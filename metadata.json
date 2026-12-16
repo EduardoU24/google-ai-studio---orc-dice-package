@@ -1,0 +1,8 @@
+{
+  "name": "ORC Dice Foundry",
+  "description": "3D polyhedral dice models, physics throws, and procedural WebGPU PBR/WGSL shaders compatible with OpenRollClient.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

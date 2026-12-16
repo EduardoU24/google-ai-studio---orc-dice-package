@@ -1,0 +1,36 @@
+{
+  "name": "@orc/dice-foundry",
+  "version": "1.0.0",
+  "description": "Physics-agnostic, UI-agnostic 3D dice visuals, shaders, geometry, atlas baking, and orientation package for OpenRollClient (openrollclient.com).",
+  "type": "module",
+  "license": "SEE LICENSE IN AGENTS.md",
+  "homepage": "https://openrollclient.com",
+  "privacy": "https://openrollclient.com/privacy",
+  "sideEffects": false,
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "import": "./index.ts"
+    },
+    "./manifest.json": "./manifest.json"
+  },
+  "files": [
+    "dist",
+    "manifest.json",
+    "README.md",
+    "IMPORT.md",
+    "AGENTS.md"
+  ],
+  "dependencies": {},
+  "peerDependencies": {
+    "@webgpu/types": "^0.1.74"
+  },
+  "peerDependenciesMeta": {
+    "@webgpu/types": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "blood-glass",
+    "pack": "orc-official",
+    "layer": "blood-glass",
+    "name": "Blood Glass",
+    "sound": "glass",
+    "animated": true,
+    "description": "Crystal-clear optical glass filled with deep ruby sloshing blood, crisp meniscus, and rising micro-bubbles."
+  },
+  {
+    "slug": "crystal",
+    "pack": "orc-official",
+    "layer": "crystal",
+    "name": "Cursed Crystal",
+    "sound": "glass",
+    "animated": true,
+    "description": "Deep royal amethyst prism housing a sharp levitating octahedral crystal heart and orbiting runic rings."
+  },
+  {
+    "slug": "magma",
+    "pack": "orc-official",
+    "layer": "magma",
+    "name": "Magma",
+    "sound": "stone",
+    "animated": true,
+    "description": "Grounded porous matte volcanic basalt (85% solid dark rock) split by sparse, deep-recessed glowing ember fissures."
+  },
+  {
+    "slug": "runestone",
+    "pack": "orc-official",
+    "layer": "runestone",
+    "name": "Runestone",
+    "sound": "stone",
+    "animated": true,
+    "description": "Clean carved Norse temple slate with warm dusty mineral strata, recessed geometric face borders, and crisp glowing cyan runic numerals."
+  },
+  {
+    "slug": "gilded",
+    "pack": "orc-official",
+    "layer": "gilded",
+    "name": "Gilded",
+    "sound": "metal",
+    "animated": false,
+    "description": "Solid 24k royal bullion gold with directional satin-brushed luster, subtle antique-bronze crevice patina, and deep dark-lacquer numerals."
+  },
+  {
+    "slug": "clockwork",
+    "pack": "orc-official",
+    "layer": "clockwork",
+    "name": "Gilded Clockwork",
+    "sound": "metal",
+    "animated": true,
+    "description": "Haute-horlogerie skeleton tourbillon in a brushed brass bezel with one precision golden balance wheel, ruby pivot, and sweep hand."
+  },
+  {
+    "slug": "frost",
+    "pack": "orc-official",
+    "layer": "frost",
+    "name": "Frost",
+    "sound": "glass",
+    "animated": true,
+    "description": "Glacial ice core with crisp frosted rime edges and sub-surface blue luminescence."
+  },
+  {
+    "slug": "spectral",
+    "pack": "orc-official",
+    "layer": "spectral",
+    "name": "Spectral",
+    "sound": "glass",
+    "animated": true,
+    "description": "Translucent ectoplasmic turquoise veil with drifting ethereal wisps."
+  },
+  {
+    "slug": "spectral-dagger",
+    "pack": "orc-official",
+    "layer": "spectral-dagger",
+    "name": "Spectral Dagger",
+    "sound": "metal",
+    "animated": true,
+    "description": "Quenched astral steel etched with Damascus ripples and razor-bright Fresnel edges."
+  },
+  {
+    "slug": "abyssal",
+    "pack": "orc-official",
+    "layer": "abyssal",
+    "name": "Abyssal Void",
+    "sound": "glass",
+    "animated": true,
+    "description": "Deep cosmic indigo glass enclosing a rotating 3D constellation of glowing star nodes and polyhedral dice filaments."
+  },
+  {
+    "slug": "black-dice",
+    "pack": "orc-official",
+    "layer": "black-dice",
+    "name": "Black Dice",
+    "sound": "stone",
+    "animated": true,
+    "description": "Sleek pitch-black obsidian stealth dice with subtle dark-charcoal depth and quiet silver-slate numerals."
+  },
+  {
+    "slug": "shadow",
+    "pack": "orc-official",
+    "layer": "shadow",
+    "name": "Shadow",
+    "sound": "glass",
+    "animated": true,
+    "description": "Living billowing shadow smoke writhing inside smoked glass with backlit dark-indigo ink tendrils, drifting ash motes, and spectral eclipse rim."
+  },
+  {
+    "slug": "rust",
+    "pack": "orc-official",
+    "layer": "rust",
+    "name": "Rusted Iron",
+    "sound": "metal",
+    "animated": false,
+    "description": "Brushed heavy gunmetal forged steel contrasted starkly against broad matte terracotta-orange rust blooms pooling in pits and edges."
+  },
+  {
+    "slug": "ooze",
+    "pack": "orc-official",
+    "layer": "ooze",
+    "name": "Necrotic Ooze",
+    "sound": "glass",
+    "animated": true,
+    "description": "Crystal-clear blown glass half-filled with translucent dark-emerald necrotic slime, glowing caustic meniscus, and rising toxic spores."
+  },
+  {
+    "slug": "bone",
+    "pack": "orc-official",
+    "layer": "bone",
+    "name": "Antique Bone",
+    "sound": "stone",
+    "animated": false,
+    "description": "Bleached carved skeletal ivory with deep dark-umber marrow patina along joints, branching dark stress fractures, and porous bone edges."
+  },
+  {
+    "slug": "fungal",
+    "pack": "orc-official",
+    "layer": "fungal",
+    "name": "Forest Fungal",
+    "sound": "stone",
+    "animated": true,
+    "description": "Moss-draped dark forest bark overgrown with bold glowing turquoise mushroom caps, velvety emerald moss patches, and luminous mycelium veins."
+  },
+  {
+    "slug": "wood",
+    "pack": "orc-official",
+    "layer": "wood",
+    "name": "Corrupted Wood",
+    "sound": "resin",
+    "animated": true,
+    "description": "Seamless 3D gnarled charred-oak heartwood rings split by organic branching bark fissures pulsing with deep arcane violet blight."
+  },
+  {
+    "slug": "art",
+    "pack": "orc-official",
+    "layer": "",
+    "name": "Pack Art (Clean PBR)",
+    "sound": "resin",
+    "animated": false,
+    "description": "Clean ORC baseline PBR resin finish ready for custom painted layers and decals."
+  }
+]

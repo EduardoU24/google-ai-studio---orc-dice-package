@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist-package/types",
+    "rootDir": "./src/orc-dice-foundry",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": false
+  },
+  "include": [
+    "src/orc-dice-foundry/**/*.ts"
+  ],
+  "exclude": [
+    "src/orc-dice-foundry/tests/**/*",
+    "src/showcase/**/*",
+    "src/**/*.test.ts",
+    "dist",
+    "dist-package"
+  ]
+}
