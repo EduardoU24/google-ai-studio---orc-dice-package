@@ -479,18 +479,18 @@ export const ORC_SHADER_PRESETS: ORCShaderPreset[] = [
     layer: 'shadow',
     category: 'orc-official',
     featured: true,
-    sound: 'arcane',
+    sound: 'obsidian',
     animated: true,
-    tint: '#07080e',
-    accent: '#23283b',
-    glow: '#a8b8e0',
-    numeralColor: '#d0dcff',
-    numeralOutline: '#05060c',
-    intensity: 1.05,
-    surface: mkSurface(0.02, 0.14, 0.75, 0.45, 0.65),
-    params: [3.2, 0.58],
-    paramLabels: ['Tendril Curl', 'Mist Contrast'],
-    description: 'Living billowing shadow smoke writhing inside smoked glass with backlit dark-indigo ink tendrils, drifting ash motes, and spectral eclipse rim.',
+    tint: '#06060b',
+    accent: '#020205',
+    glow: '#525770',
+    numeralColor: '#c2c8dc',
+    numeralOutline: '#020204',
+    intensity: 0.95,
+    surface: mkSurface(0.0, 0.72, 0.35, 0.32, 0.14),
+    params: [3.4, 0.62],
+    paramLabels: ['Umbra Tendrils', 'Penumbra Rim'],
+    description: 'Light-devouring abyssal umbral shadow with creeping pitch-black ink tendrils, velvety matte darkness, and a whisper-thin cold smoky penumbra.',
   },
   {
     id: 'rust',
@@ -646,16 +646,16 @@ export const ORC_SHADER_PRESETS: ORCShaderPreset[] = [
     featured: true,
     sound: 'crystal',
     animated: true,
-    tint: '#44607d',
-    accent: '#1a2c3e',
-    glow: '#5ff5e1',
-    numeralColor: '#f5fbff',
-    numeralOutline: '#07111c',
-    intensity: 1.0,
-    surface: mkSurface(0.06, 0.14, 0.88, 0.26, 0.72),
-    params: [3.8, 0.86],
-    paramLabels: ['Mosaic Cells', 'Color Fire'],
-    description: 'Precious Australian crystal opal with vivid 3D cellular silica play-of-color flashes across aqua, emerald, rose, and gold from every angle including top-down.',
+    tint: '#d9e5f2',
+    accent: '#8ca9cc',
+    glow: '#ff96e4',
+    numeralColor: '#261f42',
+    numeralOutline: '#ffffff',
+    intensity: 1.05,
+    surface: mkSurface(0.08, 0.08, 0.72, 0.36, 0.94),
+    params: [3.6, 0.92],
+    paramLabels: ['Opal Fire', 'Prism Shift'],
+    description: 'Milky Australian fire opal & optical prism with seamless view-reactive rainbow thin-film diffraction flashes shifting across turquoise, magenta, gold, and violet.',
   },
   {
     id: 'liquid-mercury',
@@ -1166,6 +1166,159 @@ export const ORC_SHADER_PRESETS: ORCShaderPreset[] = [
     paramLabels: ['Pane Scale', 'Sun Backlight'],
     description: 'Dark forged lead-came stained glass holding sunlit ruby, sapphire, emerald, and gold cathedral mosaic jewel panes.',
   },
+  // --- 4 Genre Collection Showcase Dice (Horror, Thriller, High Fantasy, Steampunk) ---
+  {
+    id: 'eldritch-grimoire',
+    name: 'Eldritch Grimoire',
+    layer: 'eldritch-grimoire',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'obsidian',
+    animated: true,
+    tint: '#1c0a14',
+    accent: '#080308',
+    glow: '#ff1f4a',
+    numeralColor: '#ff9cb2',
+    numeralOutline: '#120208',
+    intensity: 1.12,
+    surface: mkSurface(0.18, 0.34, 0.92, 0.32, 0.48),
+    params: [4.2, 0.56],
+    paramLabels: ['Sigil Web', 'Eldritch Pulse'],
+    description: 'Horror genre relic: cursed obsidian-bound tome seams pulsing with crimson-violet occult sigils and swirling abyssal miasma.',
+  },
+  {
+    id: 'noir-cipher',
+    name: 'Noir Cipher',
+    layer: 'noir-cipher',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'metal',
+    animated: true,
+    tint: '#232a36',
+    accent: '#0c1018',
+    glow: '#ffb43a',
+    numeralColor: '#ffe5a8',
+    numeralOutline: '#090c12',
+    intensity: 0.95,
+    surface: mkSurface(0.88, 0.22, 0.42, 0.0, 0.58),
+    params: [4.8, 0.48],
+    paramLabels: ['Cipher Grid', 'Rain Sheen'],
+    description: 'Thriller genre precision die: rain-slick brushed gunmetal titanium etched with amber detective cipher traces and crimson edge glints.',
+  },
+  {
+    id: 'aether-paladin',
+    name: 'Elven Sanctum',
+    layer: 'aether-paladin',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'stone',
+    animated: true,
+    tint: '#e4edf5',
+    accent: '#184a3d',
+    glow: '#5ee8ff',
+    numeralColor: '#f5d072',
+    numeralOutline: '#14332b',
+    intensity: 1.0,
+    surface: mkSurface(0.24, 0.22, 0.78, 0.38, 0.74),
+    params: [3.8, 0.52],
+    paramLabels: ['Marble Vein', 'Starlight Gold'],
+    description: 'High-fantasy heirloom die: carved pale moonstone inlaid with emerald-gold elven filigree and a radiant starlight arcane core.',
+  },
+  {
+    id: 'aether-boiler',
+    name: 'Aether Boiler',
+    layer: 'aether-boiler',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'clockwork',
+    animated: true,
+    tint: '#cc7f3a',
+    accent: '#24150e',
+    glow: '#ff7b1c',
+    numeralColor: '#ffe8b8',
+    numeralOutline: '#1d0d06',
+    intensity: 1.04,
+    surface: mkSurface(0.94, 0.26, 0.46, 0.0, 0.32),
+    params: [4.6, 0.58],
+    paramLabels: ['Rivet Plate', 'Furnace Glow'],
+    description: 'Steampunk foundry masterpiece: riveted burnished brass & hammered copper boiler hull revealing glowing furnace-lit clockwork gears.',
+  },
+  {
+    id: 'ethereal-wisp',
+    name: 'Ethereal',
+    layer: 'ethereal-wisp',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'arcane',
+    animated: true,
+    tint: '#07080e',
+    accent: '#23283b',
+    glow: '#a8b8e0',
+    numeralColor: '#d0dcff',
+    numeralOutline: '#05060c',
+    intensity: 1.05,
+    surface: mkSurface(0.02, 0.14, 0.75, 0.45, 0.65),
+    params: [3.2, 0.58],
+    paramLabels: ['Wisp Curl', 'Halo Glow'],
+    description: 'Billowing ethereal indigo-silver spirit smoke writhing inside smoked glass with backlit vapor tendrils, drifting astral motes, and a luminous eclipse rim.',
+  },
+  {
+    id: 'mother-of-pearl',
+    name: 'Mother of Pearl',
+    layer: 'mother-of-pearl',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'glass',
+    animated: true,
+    tint: '#f6ede8',
+    accent: '#dcc4ce',
+    glow: '#ffd6ee',
+    numeralColor: '#c98874',
+    numeralOutline: '#fff9f5',
+    intensity: 0.92,
+    surface: mkSurface(0.14, 0.16, 0.32, 0.0, 0.94),
+    params: [4.2, 0.82],
+    paramLabels: ['Nacre Bands', 'Pearl Sheen'],
+    description: 'Lustrous warm ivory-blush mother-of-pearl shell with silky lamellar contour bands, pastel rose-aqua-gold iridescence, and rose-gold numerals.',
+  },
+  {
+    id: 'abalone-shell',
+    name: 'Abalone Shell',
+    layer: 'abalone-shell',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'glass',
+    animated: true,
+    tint: '#0f5c6e',
+    accent: '#18132a',
+    glow: '#48f5dd',
+    numeralColor: '#f6ecd8',
+    numeralOutline: '#0a1420',
+    intensity: 1.08,
+    surface: mkSurface(0.28, 0.10, 0.45, 0.0, 0.98),
+    params: [3.8, 0.90],
+    paramLabels: ['Shell Swirl', 'Paua Fire'],
+    description: 'Polished Pacific Paua abalone shell with dark organic growth veins framing vivid peacock-teal, royal-violet, emerald, and magenta iridescent nacre swirls.',
+  },
+  {
+    id: 'sakura-pearl',
+    name: 'Rose Quartz Pearl',
+    layer: 'sakura-pearl',
+    category: 'foundry-new',
+    featured: true,
+    sound: 'crystal',
+    animated: true,
+    tint: '#f7c2dd',
+    accent: '#d6b6f2',
+    glow: '#ffe2f5',
+    numeralColor: '#c67d6e',
+    numeralOutline: '#fff7fb',
+    intensity: 1.0,
+    surface: mkSurface(0.10, 0.09, 0.56, 0.34, 0.96),
+    params: [3.4, 0.88],
+    paramLabels: ['Fairy Sheen', 'Diamond Dust'],
+    description: 'Dreamy translucent pastel rose-blush & lilac fairy-pearl crystal with gossamer holographic rainbow sheen, shimmering champagne diamond dust, and rose-gold numerals.',
+  },
 ];
 
 export const ORC_MATERIAL_PRESETS: ORCMaterialPreset[] = [
@@ -1629,6 +1782,8 @@ export function resolveShaderInterior(layer: string): {
     case 'black-dice':
       return { mode: 'nebula-gas', clarity: 0.78, fill: 0.28, ior: 1.28, viscosity: 0.50 };
     case 'shadow':
+      return { mode: 'nebula-gas', clarity: 0.78, fill: 0.36, ior: 1.18, viscosity: 0.48 };
+    case 'ethereal-wisp':
       return { mode: 'nebula-gas', clarity: 0.90, fill: 0.32, ior: 1.24, viscosity: 0.42 };
     case 'starforged':
       return { mode: 'nebula-gas', clarity: 0.88, fill: 0.22, ior: 1.48, viscosity: 0.40 };
@@ -1649,9 +1804,14 @@ export function resolveShaderInterior(layer: string): {
     case 'gilded':
       return { mode: 'solid', clarity: 0.0, fill: 0.0, ior: 1.50, viscosity: 0.50 };
     case 'frost':
-      return { mode: 'glacial-prism', clarity: 0.86, fill: 0.14, ior: 1.33, viscosity: 0.65 };
+      return { mode: 'glacial-prism', clarity: 0.84, fill: 0.16, ior: 1.31, viscosity: 0.65 };
     case 'opal-prism':
-      return { mode: 'solid', clarity: 0.0, fill: 0.0, ior: 1.45, viscosity: 0.55 };
+      return { mode: 'glacial-prism', clarity: 0.72, fill: 0.22, ior: 1.45, viscosity: 0.55 };
+    case 'sakura-pearl':
+      return { mode: 'glacial-prism', clarity: 0.68, fill: 0.20, ior: 1.46, viscosity: 0.52 };
+    case 'mother-of-pearl':
+    case 'abalone-shell':
+      return { mode: 'solid', clarity: 0.0, fill: 0.0, ior: 1.52, viscosity: 0.50 };
     case 'spider-web':
     case 'widow-crimson':
       return { mode: 'spider-web', clarity: 0.88, fill: 0.10, ior: 1.34, viscosity: 0.45 };
@@ -1683,6 +1843,13 @@ export function resolveShaderInterior(layer: string): {
       return { mode: 'black-hole', clarity: 0.94, fill: 0.0, ior: 1.30, viscosity: 0.40 };
     case 'storm-core':
       return { mode: 'storm-core', clarity: 0.92, fill: 0.16, ior: 1.26, viscosity: 0.35 };
+    case 'eldritch-grimoire':
+      return { mode: 'nebula-gas', clarity: 0.84, fill: 0.28, ior: 1.32, viscosity: 0.48 };
+    case 'aether-paladin':
+      return { mode: 'arcane-core', clarity: 0.76, fill: 0.14, ior: 1.48, viscosity: 0.42 };
+    case 'aether-boiler':
+      return { mode: 'clockwork', clarity: 0.86, fill: 0.08, ior: 1.06, viscosity: 0.50 };
+    case 'noir-cipher':
     default:
       return { mode: 'solid', clarity: 0.0, fill: 0.0, ior: 1.50, viscosity: 0.50 };
   }
@@ -1702,6 +1869,7 @@ export function resolveShaderLabelVfx(layer: string): Exclude<LabelVfxId, 'auto'
     case 'aurora-borealis':
     case 'abyssal-jelly':
     case 'deep-space':
+    case 'aether-paladin':
       return 'arcane-pulse';
     case 'magma':
     case 'sauron-eye':
@@ -1711,8 +1879,13 @@ export function resolveShaderLabelVfx(layer: string): Exclude<LabelVfxId, 'auto'
     case 'amber-fossil':
     case 'widow-crimson':
     case 'phoenix-feather':
+    case 'noir-cipher':
+    case 'aether-boiler':
       return 'molten-ember';
     case 'opal-prism':
+    case 'mother-of-pearl':
+    case 'abalone-shell':
+    case 'sakura-pearl':
     case 'frost':
     case 'starforged':
       return 'prismatic-holo';
@@ -1723,9 +1896,11 @@ export function resolveShaderLabelVfx(layer: string): Exclude<LabelVfxId, 'auto'
       return 'electric-arc';
     case 'abyssal':
     case 'shadow':
+    case 'ethereal-wisp':
     case 'venom-vial':
     case 'ooze':
     case 'wood':
+    case 'eldritch-grimoire':
       return 'void-shimmer';
     default:
       return 'none';
@@ -2060,7 +2235,7 @@ export const MODULAR_SHADER_ARCHETYPES: ModularShaderArchetypeSpec[] = [
     name: 'Cellular & Seam Craft',
     description: 'Voronoi cell/fissure generator parameterized for molten magma basalt, kintsugi gold seams, emerald spore webs, carved bone, and cathedral mullions.',
     customizableKnobs: ['tint', 'accent', 'glow', 'cellScale (p0)', 'seamWidth (p1)', 'roughness', 'metalness'],
-    layers: ['crystal', 'magma', 'bone', 'obsidian-gold', 'biolum-coral', 'faewild-spore', 'stained-cathedral'],
+    layers: ['crystal', 'magma', 'bone', 'obsidian-gold', 'biolum-coral', 'faewild-spore', 'stained-cathedral', 'eldritch-grimoire'],
   },
   {
     id: 'forged-metal',
@@ -2068,7 +2243,7 @@ export const MODULAR_SHADER_ARCHETYPES: ModularShaderArchetypeSpec[] = [
     name: 'Brushed & Forged Metal',
     description: 'Anisotropic brushed/folded metal & horological bezels covering gilded brass, clockwork tourbillons, Damascus steel, rusted iron, and spectral steel.',
     customizableKnobs: ['tint', 'accent', 'glow', 'grainScale (p0)', 'patina/wear (p1)', 'metalness', 'roughness'],
-    layers: ['gilded', 'clockwork', 'clockwork-atelier', 'damascus-steel', 'rust', 'spectral-dagger'],
+    layers: ['gilded', 'clockwork', 'clockwork-atelier', 'damascus-steel', 'rust', 'spectral-dagger', 'aether-boiler'],
   },
   {
     id: 'liquid-metal',
@@ -2084,7 +2259,7 @@ export const MODULAR_SHADER_ARCHETYPES: ModularShaderArchetypeSpec[] = [
     name: 'Ethereal Smoke & Void',
     description: 'Dual-flow shadow wisps and backlit eclipse rims covering Spectral, Shadow VFX, and Black Dice.',
     customizableKnobs: ['tint', 'accent', 'glow', 'wispScale (p0)', 'rimContrast (p1)'],
-    layers: ['spectral', 'shadow', 'black-dice'],
+    layers: ['spectral', 'shadow', 'ethereal-wisp', 'black-dice'],
   },
   {
     id: 'veined-mineral',
@@ -2092,23 +2267,23 @@ export const MODULAR_SHADER_ARCHETYPES: ModularShaderArchetypeSpec[] = [
     name: 'Veined Stone, Wood & Ceramic',
     description: 'Domain-warped veining and organic matte relief covering Jade, Cobalt Porcelain, Blood Marble, Runestone, Corrupted Wood, Fungal, and Amber.',
     customizableKnobs: ['tint', 'accent', 'glow', 'veinScale (p0)', 'crackle/relief (p1)', 'roughness', 'clearcoat'],
-    layers: ['', 'runestone', 'fungal', 'wood', 'jade-dragon', 'amber-fossil', 'porcelain-cobalt', 'blood-marble'],
+    layers: ['', 'runestone', 'fungal', 'wood', 'jade-dragon', 'amber-fossil', 'porcelain-cobalt', 'blood-marble', 'aether-paladin'],
   },
   {
     id: 'iridescent-prism',
     index: 6,
-    name: 'Iridescent & Glacial Prism',
-    description: 'View-angle thin-film rainbow dispersion and faceted ice refraction.',
+    name: 'Iridescent, Pearl & Glacial Prism',
+    description: 'View-angle thin-film rainbow dispersion, mother-of-pearl nacre, abalone shell, and glacial ice refraction.',
     customizableKnobs: ['tint', 'accent', 'glow', 'dispersionShift (p0)', 'frostDensity (p1)'],
-    layers: ['frost', 'opal-prism'],
+    layers: ['frost', 'opal-prism', 'mother-of-pearl', 'abalone-shell', 'sakura-pearl'],
   },
   {
     id: 'arcane-circuit',
     index: 7,
     name: 'Arcane & Tech Circuit',
-    description: 'Geometric energy traces and high-contrast focal cores (Aether Circuit, Solar Eclipse, Eye of Sauron).',
+    description: 'Geometric energy traces and high-contrast focal cores (Aether Circuit, Solar Eclipse, Eye of Sauron, Noir Cipher).',
     customizableKnobs: ['tint', 'accent', 'glow', 'gridDensity (p0)', 'pulseSpeed (p1)', 'labelVfx'],
-    layers: ['cyber-circuit', 'solar-eclipse', 'sauron-eye'],
+    layers: ['cyber-circuit', 'solar-eclipse', 'sauron-eye', 'noir-cipher'],
   },
 ];
 

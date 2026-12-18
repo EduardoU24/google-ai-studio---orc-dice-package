@@ -9,11 +9,13 @@ import {
   MatrixScreenLayout,
   QualityLodMode,
   RollSummary,
+  SetsGridScreenLayout,
   StageConfig,
   WorkspaceMode,
-  } from '../diceStageEngine';
+} from '../diceStageEngine';
 import {
   DecalStyleId,
+  DiceAppearEffectId,
   DieSoundClass,
   DieType,
   INTERIOR_CORES,
@@ -30,7 +32,10 @@ import {
   ORCShaderPreset,
   SymbolPackId,
   ThrowStyleId,
+  TowerThemeId,
+  TrayMorphWeights,
   WebGPURequiredError,
+  getTowerTheme,
   resolveShaderInterior,
 } from '../../orc-dice-foundry';
 import {
@@ -48,9 +53,24 @@ import {
   TraySurfaceId,
   diceSoundEngine,
 } from '../soundEngine';
-import { BottomDockController, CardId } from './bottomDock';
+import { BottomDockController, CardId, MatPosePresetId } from './bottomDock';
 import { ExportModalController } from './exportModal';
 import { MatrixOverlayController } from './matrixOverlay';
+import { SetsGridOverlayController } from './setsGridOverlay';
+import {
+  SETS_GRID_STORAGE_KEY,
+  SetsGridSnapshot,
+  buildSetsGridSnapshot,
+  deserializeSetsGrid,
+  serializeSetsGrid,
+} from '../setsGrid';
+import { OrcParityStage } from '../parityStage';
+import {
+  ParityViewMode,
+  ParityWorkbenchController,
+  serializeOrcTheme,
+} from './parityWorkbench';
+import { EDiceStinger, type OrcPolyhedronKind } from '../../../orc-portable';
 
 const STORAGE_KEY = 'orc-dice-foundry-prefs-v7';
 const LEGACY_STORAGE_KEY = 'orc-dice-foundry-prefs-v6';
@@ -84,8 +104,11 @@ interface PersistedPrefs {
   matrixFilterGroup: MatrixFilterGroup;
   matrixShowAll: boolean;
   matrixShowLabels: boolean;
+  setsGridFilterGroup: MatrixFilterGroup;
   swarmCount: number;
   qualityLod: QualityLodMode;
+  appearEffect: DiceAppearEffectId;
+  towerTheme: TowerThemeId;
   matrixRatings: Record<string, MatrixRating>;
   matrixRatedCells: Record<string, MatrixCellSpec>;
 }
@@ -116,6 +139,24 @@ function savePrefs(p: PersistedPrefs) {
   }
 }
 
+function loadSavedSetsGridSnapshot(): SetsGridSnapshot | null {
+  try {
+    const raw = localStorage.getItem(SETS_GRID_STORAGE_KEY);
+    if (!raw) return null;
+    return deserializeSetsGrid(raw);
+  } catch {
+    return null;
+  }
+}
+
+function saveSetsGridSnapshot(snapshot: SetsGridSnapshot) {
+  try {
+    localStorage.setItem(SETS_GRID_STORAGE_KEY, serializeSetsGrid(snapshot, false));
+  } catch {
+    // storage unavailable
+  }
+}
+
 export function mountStudioApp(rootEl: HTMLElement): () => void {
   const saved = loadPrefs();
   const initialShader =
@@ -127,6 +168,22 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   const initialAutoInterior = resolveShaderInterior(initialShader.layer);
   const initialProfile =
     MODEL_PROFILES.find((p) => p.id === saved.profile) ?? MODEL_PROFILES[0];
+
+  const restoredSetsSnapshot = loadSavedSetsGridSnapshot();
+  const initialSetsFilterGroup = (
+    restoredSetsSnapshot?.layout.filterGroup ??
+    saved.setsGridFilterGroup ??
+    'all'
+  ) as MatrixFilterGroup;
+  const initialSetsSnapshot: SetsGridSnapshot =
+    restoredSetsSnapshot ??
+    buildSetsGridSnapshot({
+      filterGroup: initialSetsFilterGroup,
+      profile: initialProfile.id as ModelProfileId,
+      edgeSoftness: saved.edgeSoftness ?? initialProfile.defaultEdgeSoftness,
+      decalStyle: (saved.decalStyle ?? 'serif') as DecalStyleId,
+      symbolPack: (saved.symbolPack ?? 'numerals') as SymbolPackId,
+    });
 
   const state = {
     mode: 'matrix' as WorkspaceMode,
@@ -179,11 +236,24 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
     matrixSpin: false,
     matrixShowAll: saved.matrixShowAll ?? true,
     matrixShowLabels: saved.matrixShowLabels ?? false,
+    setsGridFilterGroup: initialSetsFilterGroup,
+    setsGridShowLabels: false,
+    setsGridSpin: false,
+    setsGridSnapshot: initialSetsSnapshot,
     swarmCount: saved.swarmCount ?? 0,
     qualityLod: (saved.qualityLod ?? 'auto') as QualityLodMode,
     perfStressLoop: false,
+    appearEffect: (saved.appearEffect ?? 'auto') as DiceAppearEffectId,
+    towerTheme: getTowerTheme(saved.towerTheme).id,
+    trayVisible: true,
+    trayMorph: { openFlat: 0, bendCurl: 0, placeLift: 0, cornerRelax: 0 } as TrayMorphWeights,
+    diceVisible: true,
+    cinematicOrbit: false,
     matrixRatings: (saved.matrixRatings ? { ...saved.matrixRatings } : {}) as Record<string, MatrixRating>,
     matrixRatedCells: (saved.matrixRatedCells ? { ...saved.matrixRatedCells } : {}) as Record<string, MatrixCellSpec>,
+    parityActive: false,
+    parityViewMode: 'split' as ParityViewMode,
+    webgpuUnavailable: false,
   };
 
   diceSoundEngine.setEnabled(state.audioEnabled);
@@ -259,10 +329,41 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   webgpuAgentsBtn.className =
     'px-3.5 py-2 rounded-lg text-xs font-medium bg-white/8 text-[#f4f4f5] hover:bg-white/14 transition-colors cursor-pointer';
 
-  webgpuActions.append(webgpuExportBtn, webgpuAgentsBtn);
+  const webgpuParityBtn = document.createElement('button');
+  webgpuParityBtn.type = 'button';
+  webgpuParityBtn.dataset.testid = 'fallback-parity-btn';
+  webgpuParityBtn.textContent = 'Open ORC Parity Workbench (TSL)';
+  webgpuParityBtn.className =
+    'px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#38bdf8] text-[#090b10] hover:bg-[#7dd3fc] transition-colors cursor-pointer';
+
+  webgpuActions.append(webgpuParityBtn, webgpuExportBtn, webgpuAgentsBtn);
   webgpuCard.append(webgpuTitle, webgpuDetail, webgpuReason, webgpuActions);
   webgpuFallback.appendChild(webgpuCard);
   appShell.appendChild(webgpuFallback);
+
+  // ORC Parity Split / TSL Canvas Pane (Three.js 0.187 WebGPURenderer with automatic WebGL2 TSL fallback)
+  const parityPane = document.createElement('div');
+  parityPane.dataset.testid = 'parity-pane';
+  parityPane.className = 'fixed top-13 bottom-0 right-0 left-1/2 z-14 hidden bg-[#0d0f15] border-l border-white/12';
+
+  const parityCanvas = document.createElement('canvas');
+  parityCanvas.dataset.testid = 'parity-canvas';
+  parityCanvas.className = 'block w-full h-full cursor-grab active:cursor-grabbing touch-none';
+  parityPane.appendChild(parityCanvas);
+
+  const parityPaneLabel = document.createElement('div');
+  parityPaneLabel.className =
+    'pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#0e0f14]/90 border border-[#38bdf8]/35 text-[11px] font-mono text-[#bae6fd]';
+  parityPaneLabel.textContent = 'ORC Parity · Instanced TSL';
+  parityPane.appendChild(parityPaneLabel);
+
+  const originalPaneLabel = document.createElement('div');
+  originalPaneLabel.dataset.testid = 'original-pane-label';
+  originalPaneLabel.className =
+    'pointer-events-none fixed top-16 left-3 z-16 hidden px-2.5 py-1 rounded-md bg-[#0e0f14]/90 border border-[#f2c96b]/35 text-[11px] font-mono text-[#fde68a]';
+  originalPaneLabel.textContent = 'Original · Native WebGPU WGSL';
+
+  appShell.append(parityPane, originalPaneLabel);
 
   // Top Bar — strict 3-zone contract: [Brand] — [Nav links] — [1 Primary Action]
   const header = document.createElement('header');
@@ -284,11 +385,27 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   matrixNavBtn.className =
     'text-xs font-medium py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
+  const setsGridNavBtn = document.createElement('button');
+  setsGridNavBtn.type = 'button';
+  setsGridNavBtn.dataset.testid = 'nav-sets-grid';
+  setsGridNavBtn.textContent = 'Sets Grid';
+  setsGridNavBtn.title = `All ${ORC_SHADER_PRESETS.length} dice sets (7 shapes each = ${ORC_SHADER_PRESETS.length * 7} dice) with interactive 3D Tumble buttons`;
+  setsGridNavBtn.className =
+    'text-xs font-medium py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+
   const arenaNavBtn = document.createElement('button');
   arenaNavBtn.type = 'button';
   arenaNavBtn.dataset.testid = 'nav-arena';
   arenaNavBtn.textContent = 'Arena Throw';
   arenaNavBtn.className =
+    'text-xs font-medium py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+
+  const towerNavBtn = document.createElement('button');
+  towerNavBtn.type = 'button';
+  towerNavBtn.dataset.testid = 'nav-tower';
+  towerNavBtn.textContent = 'Dice Tower';
+  towerNavBtn.title = 'Gothic Royal Purple Velvet 3D Dice Tower with interior baffles and live Q/E style switching';
+  towerNavBtn.className =
     'text-xs font-medium py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
   const inspectNavBtn = document.createElement('button');
@@ -313,7 +430,15 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   agentsNavBtn.className =
     'text-xs font-medium py-1 border-b-2 border-transparent text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
-  nav.append(matrixNavBtn, arenaNavBtn, inspectNavBtn, exportNavBtn, agentsNavBtn);
+  const parityNavBtn = document.createElement('button');
+  parityNavBtn.type = 'button';
+  parityNavBtn.dataset.testid = 'nav-parity';
+  parityNavBtn.textContent = 'ORC Parity';
+  parityNavBtn.title = 'Side-by-Side Original vs. Three.js 0.187 TSL Instanced ORC Parity Workbench';
+  parityNavBtn.className =
+    'text-xs font-medium py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+
+  nav.append(matrixNavBtn, setsGridNavBtn, arenaNavBtn, towerNavBtn, inspectNavBtn, parityNavBtn, exportNavBtn, agentsNavBtn);
 
   const primaryCtaBtn = document.createElement('button');
   primaryCtaBtn.type = 'button';
@@ -325,14 +450,14 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   header.append(brand, nav, primaryCtaBtn);
   appShell.appendChild(header);
 
-  // Floating HUD strip below top bar (Arena roll results or Inspect hint; hidden in Matrix mode)
+  // Floating HUD strip below top bar (Arena/Tower roll results + live Q/E style switcher or Inspect hint)
   const hudWrap = document.createElement('div');
   hudWrap.dataset.testid = 'roll-hud';
   hudWrap.className =
-    'fixed top-15 left-1/2 -translate-x-1/2 z-10 pointer-events-none flex items-center gap-3 px-4 py-1.5 rounded-lg bg-[#111217]/92 border border-white/10 text-xs';
+    'fixed top-15 left-1/2 -translate-x-1/2 z-10 pointer-events-auto flex items-center gap-3 px-4 py-1.5 rounded-lg bg-[#111217]/92 border border-white/10 text-xs max-w-[92vw]';
 
   const hudLeft = document.createElement('div');
-  hudLeft.className = 'flex items-center gap-2.5';
+  hudLeft.className = 'flex items-center gap-2.5 shrink-0';
   const hudNotation = document.createElement('span');
   hudNotation.className = 'font-mono text-[#a1a1aa]';
   const hudTotal = document.createElement('span');
@@ -340,7 +465,7 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   hudLeft.append(hudNotation, hudTotal);
 
   const hudSep = document.createElement('span');
-  hudSep.className = 'w-px h-3.5 bg-white/12';
+  hudSep.className = 'w-px h-3.5 bg-white/12 shrink-0';
   hudSep.setAttribute('aria-hidden', 'true');
 
   const hudDiceList = document.createElement('div');
@@ -349,7 +474,39 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   const hudInspectHint = document.createElement('div');
   hudInspectHint.className = 'hidden items-center gap-2 text-xs text-[#d4d4d8]';
 
-  hudWrap.append(hudLeft, hudSep, hudDiceList, hudInspectHint);
+  const hudStyleSep = document.createElement('span');
+  hudStyleSep.className = 'w-px h-3.5 bg-white/12 shrink-0';
+  hudStyleSep.setAttribute('aria-hidden', 'true');
+
+  const hudStyleWrap = document.createElement('div');
+  hudStyleWrap.className = 'flex items-center gap-1.5 shrink-0';
+
+  const hudStylePrevBtn = document.createElement('button');
+  hudStylePrevBtn.type = 'button';
+  hudStylePrevBtn.dataset.testid = 'hud-style-prev';
+  hudStylePrevBtn.setAttribute('aria-label', 'Previous dice style (Q or Left Arrow)');
+  hudStylePrevBtn.title = 'Previous dice style (Q / ←) — switches live mid-roll';
+  hudStylePrevBtn.textContent = '‹ Q';
+  hudStylePrevBtn.className =
+    'px-1.5 py-0.5 rounded bg-white/8 hover:bg-[#f2c96b] hover:text-[#111216] text-[10px] font-mono font-semibold text-[#d4d4d8] transition-colors cursor-pointer';
+
+  const hudStyleName = document.createElement('span');
+  hudStyleName.dataset.testid = 'hud-style-name';
+  hudStyleName.className =
+    'font-medium text-[#f4f4f5] text-[11px] whitespace-nowrap max-w-[175px] truncate tabular-nums';
+
+  const hudStyleNextBtn = document.createElement('button');
+  hudStyleNextBtn.type = 'button';
+  hudStyleNextBtn.dataset.testid = 'hud-style-next';
+  hudStyleNextBtn.setAttribute('aria-label', 'Next dice style (E or Right Arrow)');
+  hudStyleNextBtn.title = 'Next dice style (E / →) — switches live mid-roll';
+  hudStyleNextBtn.textContent = 'E ›';
+  hudStyleNextBtn.className =
+    'px-1.5 py-0.5 rounded bg-white/8 hover:bg-[#f2c96b] hover:text-[#111216] text-[10px] font-mono font-semibold text-[#d4d4d8] transition-colors cursor-pointer';
+
+  hudStyleWrap.append(hudStylePrevBtn, hudStyleName, hudStyleNextBtn);
+
+  hudWrap.append(hudLeft, hudSep, hudDiceList, hudInspectHint, hudStyleSep, hudStyleWrap);
   appShell.appendChild(hudWrap);
 
   const toStageConfig = (): StageConfig => ({
@@ -394,9 +551,15 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
     matrixSpin: state.matrixSpin,
     matrixShowAll: state.matrixShowAll,
     matrixShowLabels: state.matrixShowLabels,
+    setsGridFilterGroup: state.setsGridFilterGroup,
+    setsGridShowLabels: state.setsGridShowLabels,
+    setsGridSpin: state.setsGridSpin,
     swarmCount: state.swarmCount,
     qualityLod: state.qualityLod,
     perfStressLoop: state.perfStressLoop,
+    appearEffect: state.appearEffect,
+    towerTheme: state.towerTheme,
+    cinematicOrbit: state.cinematicOrbit,
   });
 
   let lastRoll: RollSummary = {
@@ -408,6 +571,30 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   };
 
   let latestMatrixLayout: MatrixScreenLayout | null = null;
+  let latestSetsLayout: SetsGridScreenLayout | null = null;
+
+  const inspectShaderById = (shaderId: string, dieType: DieType) => {
+    const sh = ORC_SHADER_PRESETS.find((s) => s.id === shaderId);
+    if (sh) {
+      state.shader = sh;
+      state.tint = sh.tint;
+      state.accent = sh.accent;
+      state.glow = sh.glow;
+      state.intensity = sh.intensity;
+      state.params = [...sh.params];
+      state.numeralColor = sh.numeralColor;
+      state.numeralOutline = sh.numeralOutline;
+      state.sound = sh.sound;
+      if (state.interiorCore === 'auto') {
+        const autoInt = resolveShaderInterior(sh.layer);
+        state.glassClarity = autoInt.clarity;
+        state.interiorFill = autoInt.fill;
+      }
+    }
+    state.inspectDieType = dieType;
+    state.mode = 'inspect';
+    syncAll();
+  };
 
   const applyCellToInspector = (cell: MatrixCellSpec) => {
     const sh = ORC_SHADER_PRESETS.find((s) => s.id === cell.shaderId);
@@ -486,12 +673,26 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   });
   appShell.appendChild(matrixOverlay.getElement());
 
+  const setsGridOverlay = new SetsGridOverlayController({
+    onTumbleSet: (setIndex) => {
+      engine.tumbleSingleSet(setIndex);
+    },
+    onInspectSet: inspectShaderById,
+    onFocusSet: (setIndex) => {
+      engine.focusCameraOnSet(setIndex);
+    },
+  });
+  appShell.appendChild(setsGridOverlay.getElement());
+
   const renderHud = () => {
-    if (state.mode === 'matrix') {
+    if (state.parityActive || state.mode === 'matrix' || state.mode === 'sets-grid') {
       hudWrap.classList.add('hidden');
       return;
     }
     hudWrap.classList.remove('hidden');
+
+    const shIdx = ORC_SHADER_PRESETS.findIndex((s) => s.id === state.shader.id);
+    hudStyleName.textContent = `${shIdx >= 0 ? shIdx + 1 : 1}/${ORC_SHADER_PRESETS.length} · ${state.shader.name}`;
 
     if (state.mode === 'inspect') {
       hudLeft.classList.add('hidden');
@@ -503,11 +704,6 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       const dSpan = document.createElement('span');
       dSpan.className = 'font-semibold text-[#f4f4f5]';
       dSpan.textContent = state.inspectDieType.toUpperCase();
-      const s1 = document.createElement('span');
-      s1.textContent = '·';
-      s1.className = 'text-[#71717a]';
-      const shSpan = document.createElement('span');
-      shSpan.textContent = state.shader.name;
       const s2 = document.createElement('span');
       s2.textContent = '·';
       s2.className = 'text-[#71717a]';
@@ -520,7 +716,7 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       const hintSpan = document.createElement('span');
       hintSpan.className = 'text-[#a1a1aa]';
       hintSpan.textContent = 'Drag to orbit · Scroll to zoom';
-      hudInspectHint.append(dSpan, s1, shSpan, s2, topSpan, s3, hintSpan);
+      hudInspectHint.append(dSpan, s2, topSpan, s3, hintSpan);
       return;
     }
 
@@ -530,14 +726,14 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
     hudDiceList.classList.remove('hidden');
 
     if (lastRoll.dice.length === 0) {
-      hudNotation.textContent = 'Tray empty';
+      hudNotation.textContent = state.mode === 'tower' ? 'Tower ready' : 'Tray empty';
       hudTotal.textContent = '—';
       hudSep.classList.add('hidden');
       hudDiceList.innerHTML = '';
       return;
     }
 
-    hudNotation.textContent = lastRoll.notation;
+    hudNotation.textContent = state.mode === 'tower' ? `Tower · ${lastRoll.notation}` : lastRoll.notation;
     hudTotal.textContent = lastRoll.settled ? String(lastRoll.total) : '…';
     hudSep.classList.remove('hidden');
     hudDiceList.innerHTML = '';
@@ -572,15 +768,35 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       matrixOverlay.setVisible(showOverlay);
       matrixOverlay.updateLayout(showOverlay ? layout : null, state.matrixRatings);
     },
+    onSetsGridLayout: (layout) => {
+      latestSetsLayout = layout;
+      const active = state.mode === 'sets-grid' && layout !== null;
+      setsGridOverlay.setState(active, state.setsGridShowLabels);
+      setsGridOverlay.updateLayout(active ? layout : null);
+    },
+    onSetsGridSnapshot: (snapshot) => {
+      state.setsGridSnapshot = snapshot;
+      saveSetsGridSnapshot(snapshot);
+      syncUiOnly();
+    },
     onPerfUpdate: (stats) => {
       dock.updatePerf(stats);
     },
     onInspectMatrixCell: (cell) => {
       applyCellToInspector(cell);
     },
+    onInspectSet: (shaderId, dieType) => {
+      inspectShaderById(shaderId, dieType);
+    },
     onInspectTopFace: (reading) => {
       if (state.inspectTopFaceLabel !== reading.label) {
         state.inspectTopFaceLabel = reading.label;
+        syncUiOnly();
+      }
+    },
+    onCinematicOrbitChange: (active) => {
+      if (state.cinematicOrbit !== active) {
+        state.cinematicOrbit = active;
         syncUiOnly();
       }
     },
@@ -616,8 +832,11 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       matrixFilterGroup: state.matrixFilterGroup,
       matrixShowAll: state.matrixShowAll,
       matrixShowLabels: state.matrixShowLabels,
+      setsGridFilterGroup: state.setsGridFilterGroup,
       swarmCount: state.swarmCount,
       qualityLod: state.qualityLod,
+      appearEffect: state.appearEffect,
+      towerTheme: state.towerTheme,
       matrixRatings: state.matrixRatings,
       matrixRatedCells: state.matrixRatedCells,
     });
@@ -644,7 +863,11 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       state.notation = val;
     },
     onThrowExpression: (expr) => {
-      state.mode = 'arena';
+      if (state.mode !== 'arena' && state.mode !== 'tower') {
+        state.mode = 'arena';
+      }
+      state.trayVisible = true;
+      state.diceVisible = true;
       state.notation = expr;
       syncAll();
       engine.throwNotation(expr);
@@ -682,6 +905,108 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
         state.mode = 'inspect';
       }
       syncAll();
+    },
+    onSelectAppearEffect: (effect) => {
+      state.appearEffect = effect;
+      state.diceVisible = true;
+      syncAll();
+      engine.replayDiceAppear();
+    },
+    onSelectTowerTheme: (themeId) => {
+      state.towerTheme = getTowerTheme(themeId).id;
+      if (state.mode !== 'tower' && state.mode !== 'arena' && state.mode !== 'inspect') {
+        state.mode = 'tower';
+      }
+      state.trayVisible = true;
+      syncAll();
+    },
+    onPairThemeDie: () => {
+      const theme = getTowerTheme(state.towerTheme);
+      const paired = ORC_SHADER_PRESETS.find((s) => s.id === theme.recommendedDiceIds[0]);
+      if (!paired) return;
+      state.shader = paired;
+      state.tint = paired.tint;
+      state.accent = paired.accent;
+      state.glow = paired.glow;
+      state.intensity = paired.intensity;
+      state.params = [...paired.params];
+      state.numeralColor = paired.numeralColor;
+      state.numeralOutline = paired.numeralOutline;
+      state.sound = paired.sound;
+      if (state.interiorCore === 'auto') {
+        const autoInt = resolveShaderInterior(paired.layer);
+        state.glassClarity = autoInt.clarity;
+        state.interiorFill = autoInt.fill;
+      }
+      state.diceVisible = true;
+      syncAll();
+      engine.replayDiceAppear();
+    },
+    onPreRollUnfold: () => {
+      if (state.mode !== 'arena' && state.mode !== 'tower') {
+        state.mode = 'arena';
+      }
+      state.trayVisible = true;
+      state.trayMorph = { openFlat: 0, bendCurl: 0, placeLift: 0, cornerRelax: 0 };
+      state.diceVisible = true;
+      syncAll();
+      engine.triggerPreRollSequence(state.notation || '1d20+1d12+1d8+1d6+1d10');
+    },
+    onPlayPlaceMat: () => {
+      if (state.mode !== 'arena' && state.mode !== 'inspect') {
+        state.mode = 'arena';
+        syncAll();
+      }
+      state.trayVisible = true;
+      state.trayMorph = { openFlat: 0, bendCurl: 0, placeLift: 0, cornerRelax: 0 };
+      syncUiOnly();
+      engine.playPlaceMatAnimation();
+    },
+    onMatPosePreset: (pose: MatPosePresetId) => {
+      if (state.mode !== 'arena' && state.mode !== 'inspect') {
+        state.mode = 'arena';
+        syncAll();
+      }
+      state.trayVisible = true;
+      engine.setMatPosePreset(pose);
+      state.trayMorph = engine.getTrayMorph();
+      syncUiOnly();
+    },
+    onTrayMorphChange: (partial: Partial<TrayMorphWeights>) => {
+      if (state.mode !== 'arena' && state.mode !== 'inspect') {
+        state.mode = 'arena';
+        syncAll();
+      }
+      state.trayVisible = true;
+      engine.setTrayMorph(partial);
+      state.trayMorph = engine.getTrayMorph();
+      syncUiOnly();
+    },
+    onToggleTrayVisible: () => {
+      if (state.mode !== 'arena' && state.mode !== 'tower') {
+        state.mode = 'arena';
+        state.trayVisible = true;
+        state.trayMorph = { openFlat: 0, bendCurl: 0, placeLift: 0, cornerRelax: 0 };
+        syncAll();
+        engine.setTrayVisible(true);
+        return;
+      }
+      state.trayVisible = !state.trayVisible;
+      if (state.trayVisible) {
+        state.trayMorph = { openFlat: 0, bendCurl: 0, placeLift: 0, cornerRelax: 0 };
+      }
+      syncUiOnly();
+      engine.setTrayVisible(state.trayVisible);
+    },
+    onToggleDiceVisible: () => {
+      state.diceVisible = !state.diceVisible;
+      syncUiOnly();
+      engine.setDiceVisible(state.diceVisible);
+    },
+    onReplayDiceAppear: () => {
+      state.diceVisible = true;
+      syncUiOnly();
+      engine.replayDiceAppear();
     },
     onSelectShader: (shader) => {
       state.shader = shader;
@@ -875,7 +1200,15 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       syncUiOnly();
       persist();
     },
+    onToggleCinematicOrbit: () => {
+      state.cinematicOrbit = !state.cinematicOrbit;
+      syncAll();
+    },
     onResetCamera: () => {
+      if (state.cinematicOrbit) {
+        state.cinematicOrbit = false;
+        syncAll();
+      }
       engine.resetCamera();
     },
     onMatrixRowAxis: (axis) => {
@@ -930,6 +1263,110 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
     onMatrixRegrid: () => {
       engine.regridMatrixDice();
     },
+    onSetsGridFilterGroup: (group) => {
+      state.setsGridFilterGroup = group;
+      if (state.mode !== 'sets-grid') state.mode = 'sets-grid';
+      state.setsGridSnapshot = buildSetsGridSnapshot({
+        filterGroup: group,
+        profile: state.profile,
+        edgeSoftness: state.edgeSoftness,
+        decalStyle: state.decalStyle,
+        symbolPack: state.symbolPack,
+      });
+      syncAll();
+    },
+    onSetsGridTumbleAll: () => {
+      if (state.mode !== 'sets-grid') {
+        state.mode = 'sets-grid';
+        syncAll();
+      }
+      engine.tumbleAllSets();
+    },
+    onSetsGridTumbleSet: (setIndex) => {
+      if (state.mode !== 'sets-grid') {
+        state.mode = 'sets-grid';
+        syncAll();
+      }
+      engine.tumbleSingleSet(setIndex);
+    },
+    onSetsGridRegrid: () => {
+      engine.regridAllSets();
+    },
+    onSetsGridToggleLabels: () => {
+      state.setsGridShowLabels = !state.setsGridShowLabels;
+      syncAll();
+    },
+    onSetsGridToggleSpin: () => {
+      state.setsGridSpin = !state.setsGridSpin;
+      syncAll();
+    },
+    onSetsGridFocusSet: (setIndex) => {
+      if (state.mode !== 'sets-grid') {
+        state.mode = 'sets-grid';
+        syncAll();
+      }
+      engine.focusCameraOnSet(setIndex);
+    },
+    onSetsGridCopyJson: async () => {
+      const snap =
+        state.mode === 'sets-grid' ? engine.exportSetsGridSnapshot() : state.setsGridSnapshot;
+      state.setsGridSnapshot = snap;
+      const json = serializeSetsGrid(snap, true);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(json);
+          return true;
+        }
+      } catch {
+        // Fallback below
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = json;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    },
+    onSetsGridDownloadJson: () => {
+      const snap =
+        state.mode === 'sets-grid' ? engine.exportSetsGridSnapshot() : state.setsGridSnapshot;
+      state.setsGridSnapshot = snap;
+      const json = serializeSetsGrid(snap, true);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `orc-dice-sets-grid-${snap.layout.totalSets}x7.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    },
+    onSetsGridImportJson: (rawJson) => {
+      const parsed = deserializeSetsGrid(rawJson);
+      if (!parsed) {
+        return { ok: false, message: 'Invalid Sets Grid JSON (expected schema v1.0.0 orc-dice-sets-grid).' };
+      }
+      state.setsGridFilterGroup = parsed.layout.filterGroup;
+      state.setsGridSnapshot = parsed;
+      if (state.mode !== 'sets-grid') {
+        state.mode = 'sets-grid';
+      }
+      saveSetsGridSnapshot(parsed);
+      syncAll();
+      engine.restoreSetsGridSnapshot(parsed);
+      return {
+        ok: true,
+        message: `Restored ${parsed.layout.totalSets} sets (${parsed.layout.totalDice} dice, ${parsed.totalRolls} rolls).`,
+      };
+    },
     onQualityLod: (lod) => {
       state.qualityLod = lod;
       syncAll();
@@ -956,8 +1393,137 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
   });
 
   appShell.appendChild(dock.getElement());
+
+  // ORC Parity Stage + Workbench Dock
+  let parityWorkbench!: ParityWorkbenchController;
+  const parityStage = new OrcParityStage(parityCanvas, state.shader.id, (pState) => {
+    parityWorkbench.sync(pState);
+  });
+
+  const applyThemeFromParity = (themeId: string) => {
+    const sh = ORC_SHADER_PRESETS.find((s) => s.id === themeId);
+    if (sh) {
+      state.shader = sh;
+      state.tint = sh.tint;
+      state.accent = sh.accent;
+      state.glow = sh.glow;
+      state.intensity = sh.intensity;
+      state.params = [...sh.params];
+      state.numeralColor = sh.numeralColor;
+      state.numeralOutline = sh.numeralOutline;
+      state.sound = sh.sound;
+      if (state.interiorCore === 'auto') {
+        const autoInt = resolveShaderInterior(sh.layer);
+        state.glassClarity = autoInt.clarity;
+        state.interiorFill = autoInt.fill;
+      }
+      engine.updateConfig(toStageConfig());
+      schedulePersist();
+    }
+    parityStage.setTheme(themeId);
+  };
+
+  parityWorkbench = new ParityWorkbenchController({
+    onViewModeChange: (vm) => {
+      state.parityViewMode = vm;
+      parityWorkbench.setViewMode(vm);
+      syncParityLayout();
+    },
+    onPolyhedronChange: (kind: OrcPolyhedronKind) => {
+      parityStage.setPolyhedron(kind);
+      if (kind !== 'coin') {
+        state.inspectDieType = kind;
+        engine.updateConfig(toStageConfig());
+      }
+    },
+    onGeometryModeChange: (gm) => parityStage.setGeometryMode(gm),
+    onThemeChange: applyThemeFromParity,
+    onTranslucentChange: (enabled) => parityStage.setTranslucent(enabled),
+    onReducedMotionChange: (enabled) => parityStage.setReducedMotion(enabled),
+    onPlayPauseToggle: () => {
+      const cur = parityStage.getState();
+      if (!cur.playing && cur.progress >= 0.99) {
+        parityStage.reroll();
+      } else {
+        parityStage.setPlaying(!cur.playing);
+      }
+    },
+    onReroll: () => parityStage.reroll(),
+    onProgressScrub: (p) => parityStage.setProgress(p),
+    onTimescaleChange: (s) => parityStage.setTimescale(s),
+    onImpactStrengthChange: (str) => parityStage.setImpactStrength(str),
+    onTriggerImpact: (surf) => parityStage.triggerImpact(surf),
+    onTriggerSettle: (stinger: EDiceStinger) => parityStage.triggerSettle(stinger),
+    onRollFadeChange: (alpha) => parityStage.setRollFade(alpha),
+    getThemeJson: () => serializeOrcTheme(parityStage.getCurrentTheme()),
+  });
+  appShell.appendChild(parityWorkbench.root);
   appShell.appendChild(exportModal.getElement());
   rootEl.appendChild(appShell);
+  parityWorkbench.sync(parityStage.getState());
+
+  const syncParityLayout = () => {
+    document.body.dataset.parityActive = String(state.parityActive);
+    document.body.dataset.parityView = state.parityViewMode;
+
+    if (!state.parityActive) {
+      parityPane.classList.add('hidden');
+      originalPaneLabel.classList.add('hidden');
+      parityWorkbench.setVisible(false);
+      parityStage.setVisible(false);
+      dock.getElement().classList.remove('hidden');
+      canvas.style.width = '100%';
+      webgpuFallback.style.left = '0';
+      webgpuFallback.style.right = '0';
+      if (state.webgpuUnavailable) {
+        webgpuFallback.classList.remove('hidden');
+        webgpuFallback.classList.add('flex');
+      }
+      return;
+    }
+
+    // Parity Mode active
+    dock.getElement().classList.add('hidden');
+    parityWorkbench.setVisible(true);
+    parityWorkbench.setViewMode(state.parityViewMode);
+
+    if (state.parityViewMode === 'split') {
+      canvas.style.width = '50%';
+      parityPane.classList.remove('hidden');
+      parityPane.style.left = '50%';
+      parityPane.style.right = '0';
+      originalPaneLabel.classList.remove('hidden');
+      parityStage.setVisible(true);
+      if (state.webgpuUnavailable) {
+        webgpuFallback.style.left = '0';
+        webgpuFallback.style.right = '50%';
+        webgpuFallback.classList.remove('hidden');
+        webgpuFallback.classList.add('flex');
+      }
+    } else if (state.parityViewMode === 'tsl') {
+      canvas.style.width = '100%';
+      parityPane.classList.remove('hidden');
+      parityPane.style.left = '0';
+      parityPane.style.right = '0';
+      originalPaneLabel.classList.add('hidden');
+      parityStage.setVisible(true);
+      webgpuFallback.classList.add('hidden');
+      webgpuFallback.classList.remove('flex');
+    } else {
+      // 'original'
+      canvas.style.width = '100%';
+      parityPane.classList.add('hidden');
+      originalPaneLabel.classList.remove('hidden');
+      parityStage.setVisible(false);
+      if (state.webgpuUnavailable) {
+        webgpuFallback.style.left = '0';
+        webgpuFallback.style.right = '0';
+        webgpuFallback.classList.remove('hidden');
+        webgpuFallback.classList.add('flex');
+      }
+    }
+    window.requestAnimationFrame(() => parityStage.resize());
+  };
 
   const syncTopNav = () => {
     const activeCls =
@@ -966,30 +1532,45 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       'text-xs font-medium py-1 border-b-2 border-transparent text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors whitespace-nowrap shrink-0 cursor-pointer';
     const modalOpen = exportModal.isVisible();
     const onAgentsTab = modalOpen && exportModal.getActiveTab() === 'agents';
-    matrixNavBtn.className = !modalOpen && state.mode === 'matrix' ? activeCls : idleCls;
-    arenaNavBtn.className = !modalOpen && state.mode === 'arena' ? activeCls : idleCls;
-    inspectNavBtn.className = !modalOpen && state.mode === 'inspect' ? activeCls : idleCls;
+    matrixNavBtn.className = !modalOpen && !state.parityActive && state.mode === 'matrix' ? activeCls : idleCls;
+    setsGridNavBtn.className = !modalOpen && !state.parityActive && state.mode === 'sets-grid' ? activeCls : idleCls;
+    arenaNavBtn.className = !modalOpen && !state.parityActive && state.mode === 'arena' ? activeCls : idleCls;
+    towerNavBtn.className = !modalOpen && !state.parityActive && state.mode === 'tower' ? activeCls : idleCls;
+    inspectNavBtn.className = !modalOpen && !state.parityActive && state.mode === 'inspect' ? activeCls : idleCls;
+    parityNavBtn.className = !modalOpen && state.parityActive ? activeCls : idleCls;
     exportNavBtn.className = modalOpen && !onAgentsTab ? activeCls : idleCls;
     agentsNavBtn.className = onAgentsTab ? activeCls : idleCls;
 
     const grid = computeCurrentMatrixGrid();
-    primaryCtaBtn.textContent =
-      state.mode === 'matrix'
-        ? state.swarmCount > 0 || grid.totalPages <= 1
-          ? 'Tumble All'
-          : 'Next Page ›'
-        : 'Roll Dice';
+    primaryCtaBtn.textContent = state.parityActive
+      ? 'Re-Roll Parity'
+      : state.mode === 'sets-grid'
+        ? 'Tumble All Sets'
+        : state.mode === 'matrix'
+          ? state.swarmCount > 0 || grid.totalPages <= 1
+            ? 'Tumble All'
+            : 'Next Page ›'
+          : state.mode === 'tower'
+            ? 'Drop in Tower'
+            : 'Roll Dice';
   };
 
   const syncUiOnly = () => {
     const grid = computeCurrentMatrixGrid();
     state.matrixPage = grid.page;
     syncTopNav();
+    syncParityLayout();
     renderHud();
-    const showOverlay = state.mode === 'matrix' && state.matrixShowLabels && state.swarmCount === 0;
+    const showOverlay =
+      !state.parityActive && state.mode === 'matrix' && state.matrixShowLabels && state.swarmCount === 0;
     matrixOverlay.setVisible(showOverlay);
     if (showOverlay && latestMatrixLayout) {
       matrixOverlay.updateLayout(latestMatrixLayout, state.matrixRatings);
+    }
+    const setsActive = !state.parityActive && state.mode === 'sets-grid';
+    setsGridOverlay.setState(setsActive, state.setsGridShowLabels);
+    if (setsActive && latestSetsLayout) {
+      setsGridOverlay.updateLayout(latestSetsLayout);
     }
     dock.sync({ ...state, matrixGrid: grid });
   };
@@ -1006,23 +1587,108 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
     persist();
   };
 
+  let persistDebounceTimer: number | null = null;
+  const schedulePersist = () => {
+    if (persistDebounceTimer !== null) {
+      window.clearTimeout(persistDebounceTimer);
+    }
+    persistDebounceTimer = window.setTimeout(() => {
+      persistDebounceTimer = null;
+      persist();
+    }, 240);
+  };
+
+  /**
+   * Instant mid-roll dice style switcher (Q/E or Left/Right Arrows).
+   * Reuses all active rolling rigid bodies and uploaded GPU polyhedra/atlases in-place
+   * so rapid key taps smoothly morph the dice while they tumble through the tower or arena.
+   */
+  const cycleDiceShader = (delta: number) => {
+    const total = ORC_SHADER_PRESETS.length;
+    if (total === 0) return;
+    const curIdx = ORC_SHADER_PRESETS.findIndex((s) => s.id === state.shader.id);
+    const nextIdx = ((curIdx >= 0 ? curIdx : 0) + delta + total) % total;
+    const sh = ORC_SHADER_PRESETS[nextIdx];
+    state.shader = sh;
+    state.tint = sh.tint;
+    state.accent = sh.accent;
+    state.glow = sh.glow;
+    state.intensity = sh.intensity;
+    state.params = [...sh.params];
+    state.numeralColor = sh.numeralColor;
+    state.numeralOutline = sh.numeralOutline;
+    state.sound = sh.sound;
+    if (state.interiorCore === 'auto') {
+      const autoInt = resolveShaderInterior(sh.layer);
+      state.glassClarity = autoInt.clarity;
+      state.interiorFill = autoInt.fill;
+    }
+    syncUiOnly();
+    engine.updateConfig(toStageConfig());
+    if (state.parityActive) {
+      parityStage.setTheme(sh.id);
+    }
+    schedulePersist();
+  };
+
+  hudStylePrevBtn.addEventListener('click', () => cycleDiceShader(-1));
+  hudStyleNextBtn.addEventListener('click', () => cycleDiceShader(1));
+
   matrixNavBtn.addEventListener('click', () => {
     exportModal.close();
+    state.parityActive = false;
     state.mode = 'matrix';
+    syncAll();
+  });
+
+  setsGridNavBtn.addEventListener('click', () => {
+    exportModal.close();
+    state.parityActive = false;
+    state.mode = 'sets-grid';
     syncAll();
   });
 
   arenaNavBtn.addEventListener('click', () => {
     exportModal.close();
+    state.parityActive = false;
     state.mode = 'arena';
+    state.trayVisible = true;
+    state.diceVisible = true;
+    syncAll();
+  });
+
+  towerNavBtn.addEventListener('click', () => {
+    exportModal.close();
+    state.parityActive = false;
+    state.mode = 'tower';
+    state.trayVisible = true;
+    state.diceVisible = true;
     syncAll();
   });
 
   inspectNavBtn.addEventListener('click', () => {
     exportModal.close();
+    state.parityActive = false;
     state.mode = 'inspect';
+    state.diceVisible = true;
     syncAll();
   });
+
+  const openParityWorkbench = (preferredView?: ParityViewMode) => {
+    exportModal.close();
+    state.parityActive = true;
+    state.mode = 'inspect';
+    if (preferredView) {
+      state.parityViewMode = preferredView;
+    } else if (state.webgpuUnavailable) {
+      state.parityViewMode = 'tsl';
+    }
+    parityStage.setTheme(state.shader.id);
+    syncAll();
+  };
+
+  parityNavBtn.addEventListener('click', () => openParityWorkbench());
+  webgpuParityBtn.addEventListener('click', () => openParityWorkbench('tsl'));
 
   const buildExportContext = () => ({
     dieType: state.inspectDieType,
@@ -1068,6 +1734,14 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
 
   primaryCtaBtn.addEventListener('click', () => {
     exportModal.close();
+    if (state.parityActive) {
+      parityStage.reroll();
+      return;
+    }
+    if (state.mode === 'sets-grid') {
+      engine.tumbleAllSets();
+      return;
+    }
     if (state.mode === 'matrix') {
       const grid = computeCurrentMatrixGrid();
       if (state.swarmCount === 0 && grid.totalPages > 1) {
@@ -1078,7 +1752,11 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
       }
       return;
     }
-    state.mode = 'arena';
+    if (state.mode !== 'arena' && state.mode !== 'tower') {
+      state.mode = 'arena';
+    }
+    state.trayVisible = true;
+    state.diceVisible = true;
     syncAll();
     engine.throwNotation(state.notation || '1d20+1d12+1d8+1d6+1d10');
   });
@@ -1101,25 +1779,61 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
     }
     if (e.code === 'Space' && !exportModal.isVisible()) {
       e.preventDefault();
-      if (state.mode === 'matrix') {
+      if (state.parityActive) {
+        parityStage.reroll();
+        return;
+      }
+      if (state.mode === 'sets-grid') {
+        engine.tumbleAllSets();
+      } else if (state.mode === 'matrix') {
         engine.tumbleMatrixDice();
       } else {
-        state.mode = 'arena';
+        if (state.mode !== 'arena' && state.mode !== 'tower') {
+          state.mode = 'arena';
+        }
+        state.trayVisible = true;
+        state.diceVisible = true;
         syncAll();
         engine.throwNotation(state.notation || '1d20+1d12+1d8+1d6+1d10');
       }
-    } else if ((e.key === 'g' || e.key === 'G') && state.mode === 'matrix' && !exportModal.isVisible()) {
-      engine.regridMatrixDice();
-    } else if ((e.key === 'l' || e.key === 'L') && state.mode === 'matrix' && !exportModal.isVisible()) {
-      state.matrixShowLabels = !state.matrixShowLabels;
+    } else if (
+      !exportModal.isVisible() &&
+      (state.parityActive || state.mode === 'arena' || state.mode === 'tower' || state.mode === 'inspect') &&
+      (e.code === 'KeyQ' || e.code === 'ArrowLeft' || e.code === 'KeyE' || e.code === 'ArrowRight')
+    ) {
+      e.preventDefault();
+      const delta = e.code === 'KeyQ' || e.code === 'ArrowLeft' ? -1 : 1;
+      cycleDiceShader(delta);
+    } else if ((e.key === 'g' || e.key === 'G') && !exportModal.isVisible()) {
+      if (state.mode === 'sets-grid') {
+        engine.regridAllSets();
+      } else if (state.mode === 'matrix') {
+        engine.regridMatrixDice();
+      }
+    } else if ((e.key === 'l' || e.key === 'L') && !exportModal.isVisible()) {
+      if (state.mode === 'sets-grid') {
+        state.setsGridShowLabels = !state.setsGridShowLabels;
+        syncAll();
+      } else if (state.mode === 'matrix') {
+        state.matrixShowLabels = !state.matrixShowLabels;
+        syncAll();
+      }
+    } else if ((e.key === 'o' || e.key === 'O') && !exportModal.isVisible()) {
+      state.cinematicOrbit = !state.cinematicOrbit;
       syncAll();
     } else if ((e.key === 'r' || e.key === 'R') && !exportModal.isVisible()) {
+      if (state.cinematicOrbit) {
+        state.cinematicOrbit = false;
+        syncAll();
+      }
       engine.resetCamera();
     } else if ((e.key === 'h' || e.key === 'H') && !exportModal.isVisible()) {
       if (state.openCards.size > 0) {
         state.openCards.clear();
       } else {
-        state.openCards.add(state.mode === 'matrix' ? 'matrix' : 'shaders');
+        state.openCards.add(
+          state.mode === 'sets-grid' ? 'sets' : state.mode === 'matrix' ? 'matrix' : 'shaders',
+        );
       }
       syncUiOnly();
     } else if (state.mode === 'matrix' && !exportModal.isVisible()) {
@@ -1142,23 +1856,39 @@ export function mountStudioApp(rootEl: HTMLElement): () => void {
 
   // Initial DOM sync & async WASM + WebGPU boot
   syncAll();
-  engine.init().catch((err) => {
-    const isWebGpuMissing =
-      err instanceof WebGPURequiredError ||
-      (err instanceof Error && err.name === 'WebGPURequiredError');
-    document.body.dataset.gpuBackend = 'unavailable';
-    webgpuReason.textContent = err instanceof Error ? err.message : String(err);
-    webgpuFallback.classList.remove('hidden');
-    webgpuFallback.classList.add('flex');
-    hudWrap.classList.add('hidden');
-    matrixOverlay.setVisible(false);
-    if (!isWebGpuMissing) {
-      console.error('Failed to initialize ORC Dice Foundry WebGPU/WASM engine:', err);
-    }
-  });
+  engine
+    .init()
+    .then(() => {
+      if (restoredSetsSnapshot) {
+        engine.restoreSetsGridSnapshot(restoredSetsSnapshot);
+      }
+    })
+    .catch((err) => {
+      const isWebGpuMissing =
+        err instanceof WebGPURequiredError ||
+        (err instanceof Error && err.name === 'WebGPURequiredError');
+      state.webgpuUnavailable = true;
+      document.body.dataset.gpuBackend = 'unavailable';
+      webgpuReason.textContent = err instanceof Error ? err.message : String(err);
+      if (!state.parityActive || state.parityViewMode !== 'tsl') {
+        webgpuFallback.classList.remove('hidden');
+        webgpuFallback.classList.add('flex');
+      }
+      syncParityLayout();
+      hudWrap.classList.add('hidden');
+      matrixOverlay.setVisible(false);
+      setsGridOverlay.setState(false, false);
+      if (!isWebGpuMissing) {
+        console.error('Failed to initialize ORC Dice Foundry WebGPU/WASM engine:', err);
+      }
+    });
 
   return () => {
+    if (persistDebounceTimer !== null) {
+      window.clearTimeout(persistDebounceTimer);
+    }
     window.removeEventListener('keydown', onKeyDown);
+    parityStage.dispose();
     engine.dispose();
   };
 }

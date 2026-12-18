@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  DICE_APPEAR_EFFECTS,
   DICE_WGSL,
   DICE_WGSL_MINIMAL,
   DIE_TYPES,
@@ -14,18 +15,24 @@ import {
   LAYER_INDEX_MAP,
   MODEL_PROFILES,
   MODULAR_SHADER_ARCHETYPES,
+  MORPH_DELTA_FLOATS,
   ORC_SHADER_PRESETS,
   PALETTE_BUFFER_FLOATS,
   PALETTE_STRIDE_FLOATS,
   SHADOW_WGSL,
   SOLID_ONLY_SURFACE_LAYERS,
   SURFACE_SHADER_BUCKETS,
+  TOWER_DIMS,
+  TOWER_THEMES,
+  TOWER_THEME_BY_ID,
   TRAY_WGSL,
   VOLUMETRIC_SHADER_BUCKETS,
   WIRE_WGSL,
   WebGPURequiredError,
   buildDiceWgsl,
   buildDieGlbBinary,
+  buildTowerGeometryBundle,
+  buildTrayGeometryBundle,
   createBeveledDieMeshData,
   createCustomVisualPreset,
   createLowPolySwarmDieMeshData,
@@ -33,8 +40,10 @@ import {
   getShaderArchetype,
   getShaderArchetypeIndex,
   getSurfaceShaderBucket,
+  getTowerTheme,
   getVolumetricShaderBucket,
   packShaderPaletteBuffer,
+  resolveDieAppearEffect,
 } from '../index';
 
 function assertBalancedWgsl(name: string, src: string): void {
@@ -128,7 +137,7 @@ function assertBalancedWgsl(name: string, src: string): void {
   }
 }
 
-test('all 48 presets map uniquely into LAYER_INDEX_MAP and cover 8 modular shader archetypes', () => {
+test('all 56 presets map uniquely into LAYER_INDEX_MAP and cover 8 modular shader archetypes', () => {
   assert.equal(MODULAR_SHADER_ARCHETYPES.length, 8);
   const seenLayers = new Set<number>();
 
@@ -212,7 +221,7 @@ test('pure WebGPU WGSL shaders pass static structural, uniformity, and modular s
     assert.equal(wgsl.includes('fn evalVolumetricInterior'), false);
     assert.ok(wgsl.length < DICE_WGSL.length * 0.5, `surface bucket ${b} trims dead code`);
   }
-  for (let layer = 0; layer <= 47; layer++) {
+  for (let layer = 0; layer <= 55; layer++) {
     const bucket = getSurfaceShaderBucket(layer);
     assert.ok(bucket >= 0 && bucket < SURFACE_SHADER_BUCKETS.length);
     const [lo, hi] = SURFACE_SHADER_BUCKETS[bucket];
@@ -222,7 +231,7 @@ test('pure WebGPU WGSL shaders pass static structural, uniformity, and modular s
   assert.equal(VOLUMETRIC_SHADER_BUCKETS.length, 5);
   for (let b = 1; b < VOLUMETRIC_SHADER_BUCKETS.length; b++) {
     const [vLo, vHi] = VOLUMETRIC_SHADER_BUCKETS[b];
-    const wgsl = buildDiceWgsl(vLo, vHi, 0, 47, true);
+    const wgsl = buildDiceWgsl(vLo, vHi, 0, 55, true);
     assertBalancedWgsl(`vol-bucket-${b}[${vLo}..${vHi}]`, wgsl);
     assert.ok(wgsl.includes('fn evalVolumetricInterior'));
     // Solid-only surface layers (e.g., magma/runestone/bone/wood) must be omitted in volSurfOnly mode
@@ -278,3 +287,218 @@ test('beveled geometry builder (9 profiles x 7 polyhedra), low-poly LOD, and bin
   assert.equal(dv.getUint32(8, true), glb.byteLength);
   assert.equal(dv.getUint32(16, true), 0x4e4f534a, 'JSON chunk');
 });
+
+test('all 56 presets resolve to 8 style-matched appear/disappear shader modes and AAA Gyroid SDF WGSL paths', () => {
+  assert.equal(DICE_APPEAR_EFFECTS.length, 8);
+  const modeSet = new Set<number>();
+  for (const eff of DICE_APPEAR_EFFECTS) {
+    assert.ok(eff.shaderMode >= 0 && eff.shaderMode < 8);
+    assert.ok(eff.appearDurationSec > 0.3 && eff.appearDurationSec < 2.5);
+    assert.ok(eff.disappearDurationSec > 0.2 && eff.disappearDurationSec < 2.5);
+    modeSet.add(eff.shaderMode);
+  }
+  assert.equal(modeSet.size, 8, 'all 8 appear effects use distinct shaderMode indices');
+
+  const usedEffects = new Set<string>();
+  for (const preset of ORC_SHADER_PRESETS) {
+    const resolvedId = resolveDieAppearEffect(preset.layer);
+    const spec = DICE_APPEAR_EFFECTS.find((e) => e.id === resolvedId);
+    assert.ok(spec && spec.shaderMode >= 0 && spec.shaderMode < 8);
+    usedEffects.add(resolvedId);
+  }
+  assert.equal(usedEffects.size, 8, 'all 8 appear shader modes are represented across the 56 presets');
+
+  assert.ok(DICE_WGSL.includes('appearCtrl'), 'DICE_WGSL supports per-die appearCtrl uniform');
+  assert.ok(DICE_WGSL.includes('fn orcGyroid3'), 'DICE_WGSL uses fast analytical 3D Gyroid SDF');
+  assert.ok(DICE_WGSL.includes('if (trans < 0.04)'), 'DICE_WGSL uses early transmittance raymarch exit');
+  assert.ok(INSTANCED_DICE_WGSL.includes('swarmAppear'), 'INSTANCED_DICE_WGSL supports swarmAppear uniform');
+  assert.ok(INSTANCED_DICE_WGSL.includes('fn instGyroid3'), 'INSTANCED_DICE_WGSL uses fast analytical Gyroid SDF');
+  assert.ok(TRAY_WGSL.includes('trayAnim'), 'TRAY_WGSL supports mat/tower trayAnim uniform');
+  assert.ok(TRAY_WGSL.includes('trayMorph'), 'TRAY_WGSL supports GPU blend-shape trayMorph uniform');
+  assert.ok(TRAY_WGSL.includes('fn trayGyroid3'), 'TRAY_WGSL uses fast analytical Gyroid velvet weave');
+  assert.ok(TRAY_WGSL.includes('themeGlow: vec4<f32>'), 'TRAY_WGSL exposes 48-byte themed material uniforms');
+});
+
+test('reworked Frost, Spectral Dagger, Cathedral Glass, Opal Prism, and opaque Blend-Shape Velvet Mat invariants hold', () => {
+  // 1. Frost (layer 3, mode 5) & Spectral Dagger (layer 6, mode 2) must never execute heavy orcVoronoi3
+  const frostWgsl = buildDiceWgsl(5, 5, 3, 3, false);
+  assertBalancedWgsl('exact-frost', frostWgsl);
+  assert.equal(frostWgsl.includes('orcVoronoi3('), false, 'Frost must not use Voronoi cell-wall fishnet');
+
+  const spectralWgsl = buildDiceWgsl(2, 2, 6, 6, false);
+  assertBalancedWgsl('exact-spectral-dagger', spectralWgsl);
+  assert.equal(spectralWgsl.includes('orcVoronoi3('), false, 'Spectral Dagger must not call heavy orcVoronoi3');
+
+  // 2. Cathedral Glass (layer 47) uses face-projected stained glass rose/quarry helper
+  const cathedralWgsl = buildDiceWgsl(0, 0, 47, 47, false);
+  assertBalancedWgsl('exact-cathedral-glass', cathedralWgsl);
+  assert.ok(cathedralWgsl.includes('evalCathedralWindow('), 'Cathedral Glass uses evalCathedralWindow');
+
+  // 3. Opal Prism (layer 19, mode 5) uses thin-film iridescence and zero voxel floor(q) seams
+  const opalWgsl = buildDiceWgsl(5, 5, 19, 19, false);
+  assertBalancedWgsl('exact-opal-prism', opalWgsl);
+  assert.ok(opalWgsl.includes('evalThinFilmIrid('), 'Opal Prism uses thin-film iridescence');
+  assert.equal(opalWgsl.includes('floor(q)'), false, 'Opal Prism must not have voxel floor(q) seams');
+
+  // 4. Velvet Mat fragment shader stays opaque (discard strictly gated to isTower or reveal <= 0.002)
+  const fsStart = TRAY_WGSL.indexOf('fn fs_main');
+  const fsBody = TRAY_WGSL.slice(fsStart).replace(/\/\/.*$/gm, '');
+  const discardMatches = [...fsBody.matchAll(/\bdiscard\s*;/g)];
+  assert.ok(discardMatches.length <= 2, 'TRAY_WGSL has at most 2 discard guards (hidden <=0.002 and tower summon)');
+  const revealBlockIdx = fsBody.indexOf('if (reveal < 0.998)');
+  assert.ok(revealBlockIdx > 0, 'TRAY_WGSL reveal block found');
+  const towerIfIdx = fsBody.indexOf('if (isTower)', revealBlockIdx);
+  const matElseIdx = fsBody.indexOf('} else {', towerIfIdx);
+  const matElseEnd = fsBody.indexOf('if (flash > 0.01)', matElseIdx);
+  assert.ok(matElseIdx > towerIfIdx && matElseEnd > matElseIdx);
+  const matBranch = fsBody.slice(matElseIdx, matElseEnd);
+  assert.equal(/\bdiscard\b/.test(matBranch), false, 'Velvet mat branch must never discard opaque fragments');
+
+  // 5. Velvet Mat geometry bundle bakes watertight finite 16-float GPU blend shapes and flattens walls at openFlat=1
+  const tray = buildTrayGeometryBundle();
+  for (const [label, mesh] of [
+    ['feltMesh', tray.feltMesh],
+    ['woodMesh', tray.woodMesh],
+    ['brassMesh', tray.brassMesh],
+  ] as const) {
+    assert.ok(mesh.morphDeltas, `${label} includes baked morphDeltas`);
+    assert.equal(
+      mesh.morphDeltas.length,
+      mesh.vertexCount * MORPH_DELTA_FLOATS,
+      `${label} morphDeltas length = vertexCount * 16`,
+    );
+    for (let i = 0; i < mesh.morphDeltas.length; i++) {
+      assert.ok(Number.isFinite(mesh.morphDeltas[i]), `${label} morphDeltas[${i}] is finite`);
+    }
+  }
+  // Check that elevated inner velvet wall vertices fold smoothly down near y ≈ 0 when openFlat = 1
+  let checkedWallVerts = 0;
+  const feltVerts = tray.feltMesh.vertices;
+  const feltDeltas = tray.feltMesh.morphDeltas!;
+  for (let v = 0; v < tray.feltMesh.vertexCount; v++) {
+    const baseY = feltVerts[v * 8 + 1];
+    if (baseY > 0.8) {
+      const flatY = baseY + feltDeltas[v * MORPH_DELTA_FLOATS + 1];
+      assert.ok(Math.abs(flatY) < 0.25, `velvet wall vertex ${v} unfolds flat near y=0 (got ${flatY.toFixed(3)})`);
+      checkedWallVerts++;
+    }
+  }
+  assert.ok(checkedWallVerts > 100, `verified ${checkedWallVerts} subdivided velvet wall vertices unfold flat`);
+});
+
+test('3D Dice Tower geometry bundle enforces jam-free architectural clearances and valid meshes', () => {
+  const tower = buildTowerGeometryBundle();
+  assert.ok(tower.feltMesh.vertexCount > 100, 'tower felt mesh has substantial vertices');
+  assert.ok(tower.woodMesh.vertexCount > 200, 'tower frame mesh has substantial vertices');
+  assert.ok(tower.brassMesh.vertexCount > 60, 'tower hardware mesh has substantial vertices');
+  assert.equal(tower.feltMesh.vertices.length, tower.feltMesh.vertexCount * 8);
+  assert.equal(tower.woodMesh.vertices.length, tower.woodMesh.vertexCount * 8);
+  assert.equal(tower.brassMesh.vertices.length, tower.brassMesh.vertexCount * 8);
+
+  for (const [label, arr] of [
+    ['feltMesh', tower.feltMesh.vertices],
+    ['woodMesh', tower.woodMesh.vertices],
+    ['brassMesh', tower.brassMesh.vertices],
+  ] as const) {
+    for (let i = 0; i < arr.length; i += 8) {
+      assert.ok(Number.isFinite(arr[i]) && Number.isFinite(arr[i + 1]) && Number.isFinite(arr[i + 2]), `${label} finite pos`);
+      const nLen = Math.hypot(arr[i + 3], arr[i + 4], arr[i + 5]);
+      assert.ok(nLen > 0.9 && nLen < 1.1, `${label} unit normal`);
+    }
+  }
+
+  // Jam-free architectural clearance invariants (exceeding max d20 diameter ~2.12 at 1.06x scale)
+  const shaftWidth = TOWER_DIMS.shaftHalfW * 2;
+  const shaftDepth = TOWER_DIMS.shaftZFront - TOWER_DIMS.shaftZBack;
+  assert.ok(shaftWidth >= 4.6, `shaft clear width (${shaftWidth}) must allow multi-die tumble side-by-side`);
+  assert.ok(shaftDepth >= 4.0, `shaft clear depth (${shaftDepth}) must allow generous drop slots`);
+  assert.ok(TOWER_DIMS.exitArchHeight >= 2.8, `exit arch height (${TOWER_DIMS.exitArchHeight}) must clear tumbling d20`);
+  assert.ok(TOWER_DIMS.exitArchHalfW * 2 >= 4.4, 'exit arch width prevents side-by-side wedge');
+
+  assert.equal(TOWER_DIMS.baffles.length, 3, 'tower has 3 staggered interior baffles');
+  const [b0, b1, b2] = TOWER_DIMS.baffles;
+  assert.ok(b0.y0 > b1.y0 && b1.y0 > b2.y0, 'baffles descend monotonically');
+  assert.equal(b0.anchor, 'back');
+  assert.equal(b1.anchor, 'front');
+  assert.equal(b2.anchor, 'back');
+
+  // Drop-slot gap from each upper baffle lip to opposite wall >= 2.25
+  const slot0 = TOWER_DIMS.shaftZFront - b0.z1;
+  const slot1 = b1.z1 - TOWER_DIMS.shaftZBack;
+  assert.ok(slot0 >= 2.25, `baffle 0 drop slot (${slot0.toFixed(2)}) must exceed d20 diameter`);
+  assert.ok(slot1 >= 2.25, `baffle 1 drop slot (${slot1.toFixed(2)}) must exceed d20 diameter`);
+  // Zero horizontal Z-overlap between upper baffles 0 & 1
+  assert.ok(b0.z1 < b1.z1, `upper baffles must have zero Z-overlap (b0.z1=${b0.z1}, b1.z1=${b1.z1})`);
+  // Steep self-clearing slope >= 38 deg on every baffle
+  for (let i = 0; i < TOWER_DIMS.baffles.length; i++) {
+    const b = TOWER_DIMS.baffles[i];
+    const slopeDeg = (Math.atan2(Math.abs(b.y0 - b.y1), Math.abs(b.z1 - b.z0)) * 180) / Math.PI;
+    assert.ok(slopeDeg >= 38, `baffle ${i} slope (${slopeDeg.toFixed(1)}°) must be >= 38° for self-clearing`);
+  }
+});
+
+test('6 genre TOWER_THEMES registry entries have distinct patternIds and valid paired dice', () => {
+  assert.equal(TOWER_THEMES.length, 6, '6 genre tower & mat themes');
+  assert.equal(TOWER_THEME_BY_ID.size, 6);
+  const presetIds = new Set(ORC_SHADER_PRESETS.map((p) => p.id));
+  const patternIds = new Set<number>();
+
+  for (const theme of TOWER_THEMES) {
+    assert.equal(patternIds.has(theme.patternId), false, `unique patternId ${theme.patternId}`);
+    patternIds.add(theme.patternId);
+    assert.ok(theme.recommendedDiceIds.length >= 2, `${theme.id} provides recommended dice`);
+    for (const dieId of theme.recommendedDiceIds) {
+      assert.ok(presetIds.has(dieId), `${theme.id} recommended die "${dieId}" exists in ORC_SHADER_PRESETS`);
+    }
+  }
+  assert.equal(getTowerTheme('unknown-theme').id, 'royal-velvet');
+  assert.equal(getTowerTheme('eldritch-horror').patternId, 1);
+  assert.equal(getTowerTheme('steampunk-brass').patternId, 4);
+});
+
+test('WebGPU bind group layouts grant VERTEX | FRAGMENT visibility and 48-byte TrayUniforms buffer size', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { resolve } = await import('node:path');
+  const gpuSrc = readFileSync(resolve(process.cwd(), 'src/orc-dice-foundry/runtime/gpuBackend.ts'), 'utf8');
+  const instVsSection = INSTANCED_DICE_WGSL.slice(
+    INSTANCED_DICE_WGSL.indexOf('fn vs_main'),
+    INSTANCED_DICE_WGSL.indexOf('fn fs_main'),
+  );
+  if (instVsSection.includes('palette.')) {
+    const palBlock = gpuSrc.slice(gpuSrc.indexOf('const paletteBgl'), gpuSrc.indexOf('const dicePipelineLayout'));
+    assert.ok(
+      palBlock.includes('GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT'),
+      'paletteBgl must include GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT when vs_main reads palette',
+    );
+  }
+  const trayMatBlock = gpuSrc.slice(gpuSrc.indexOf('const makeTrayMatBg'), gpuSrc.indexOf('const defaultTheme'));
+  assert.ok(trayMatBlock.includes('size: 48'), 'makeTrayMatBg must allocate 48-byte uniform buffer for TrayUniforms');
+});
+
+test('volumetric interior WGSL never multiplies time t by agitation (zero phase whiplash while rolling)', () => {
+  const volStart = DICE_WGSL.indexOf('fn evalVolumetricInterior');
+  const volEnd = DICE_WGSL.indexOf('// @VOL_SECTION_END');
+  assert.ok(volStart > 0 && volEnd > volStart, 'evalVolumetricInterior section found');
+  const volSrc = DICE_WGSL.slice(volStart, volEnd);
+
+  // Never multiply elapsed time `t` by a parenthesized or select() expression containing `agitation`
+  const whiplashPatterns = [
+    /\bt\s*\*\s*\([^;\n]*\bagitation\b/g,
+    /\bt\s*\*\s*select\([^;\n]*\bagitation\b/g,
+    /\bswirlSpeed\s*=\s*[^;\n]*\bagitation\b/g,
+    /\bt\s*\*\s*bSpeed\s*\+\s*agitation\b/g,
+  ];
+  for (const rx of whiplashPatterns) {
+    const match = volSrc.match(rx);
+    assert.equal(match, null, `volumetric WGSL must not multiply time by agitation: matched ${match?.[0]}`);
+  }
+
+  // Camera-facing volumetric interiors must use worldZLoc fallback instead of die-local vec3(0, 0, 1)
+  assert.ok(volSrc.includes('let worldZLoc = normalize('), 'worldZLoc fallback defined');
+  assert.equal(
+    /select\(\s*gravUp\s*,\s*vec3<f32>\(0\.0,\s*0\.0,\s*1\.0\)/.test(volSrc),
+    false,
+    'camera-aligned interiors must not snap to die-local +Z pole while tumbling',
+  );
+});
+

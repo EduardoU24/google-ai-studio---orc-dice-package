@@ -26,8 +26,10 @@ import {
 } from '../soundEngine';
 import {
   DECAL_STYLES,
+  DICE_APPEAR_EFFECTS,
   DIE_TYPES,
   DecalStyleId,
+  DiceAppearEffectId,
   DieSoundClass,
   DieType,
   INK_FINISHES,
@@ -48,7 +50,11 @@ import {
   SYMBOL_PACKS,
   SymbolPackId,
   THROW_STYLES,
+  TOWER_THEMES,
   ThrowStyleId,
+  TowerThemeId,
+  TrayMorphWeights,
+  getTowerTheme,
   resolveFaceDisplaySymbol,
   resolveShaderInterior,
 } from '../../orc-dice-foundry';
@@ -62,9 +68,11 @@ import {
   REWORKED_SHADER_IDS,
 } from '../matrixGrid';
 import { getPolyhedronBlueprint } from '../../orc-dice-foundry';
-import { iconReset, iconTrash, iconVolumeOff, iconVolumeOn } from './icons';
+import type { SetsGridSnapshot } from '../setsGrid';
+import { iconOrbit, iconReset, iconTrash, iconVolumeOff, iconVolumeOn } from './icons';
 
-export type CardId = 'throw' | 'shaders' | 'models' | 'matrix' | 'sfx' | 'picks';
+export type CardId = 'throw' | 'shaders' | 'models' | 'matrix' | 'sets' | 'sfx' | 'picks';
+export type MatPosePresetId = 'snapped' | 'open-flat' | 'bend-flex' | 'relaxed';
 type ShaderCategoryFilter = 'reworked' | 'featured' | 'all' | 'orc-official' | 'foundry-new';
 
 export interface DockState {
@@ -117,12 +125,22 @@ export interface DockState {
   matrixSpin: boolean;
   matrixShowAll: boolean;
   matrixShowLabels: boolean;
+  setsGridFilterGroup: MatrixFilterGroup;
+  setsGridShowLabels: boolean;
+  setsGridSpin: boolean;
+  setsGridSnapshot: SetsGridSnapshot;
   swarmCount: number;
   matrixGrid: MatrixGridLayout;
   matrixRatings: Record<string, MatrixRating>;
   matrixRatedCells: Record<string, MatrixCellSpec>;
   qualityLod: QualityLodMode;
   perfStressLoop: boolean;
+  appearEffect: DiceAppearEffectId;
+  towerTheme: TowerThemeId;
+  trayVisible: boolean;
+  trayMorph: TrayMorphWeights;
+  diceVisible: boolean;
+  cinematicOrbit: boolean;
 }
 
 export interface DockActions {
@@ -138,6 +156,16 @@ export interface DockActions {
   onLoadedLandingMode: (mode: LoadedLandingMode) => void;
   onLoadedCustomValue: (value: number) => void;
   onInspectAlignMode: (mode: InspectAlignMode) => void;
+  onSelectAppearEffect: (effect: DiceAppearEffectId) => void;
+  onSelectTowerTheme: (theme: TowerThemeId) => void;
+  onPairThemeDie: () => void;
+  onPreRollUnfold: () => void;
+  onPlayPlaceMat: () => void;
+  onMatPosePreset: (pose: MatPosePresetId) => void;
+  onTrayMorphChange: (partial: Partial<TrayMorphWeights>) => void;
+  onToggleTrayVisible: () => void;
+  onToggleDiceVisible: () => void;
+  onReplayDiceAppear: () => void;
   onSelectShader: (shader: ORCShaderPreset) => void;
   onSelectMaterial: (mat: ORCMaterialPreset) => void;
   onSelectInteriorCore: (core: InteriorCoreId) => void;
@@ -168,6 +196,7 @@ export interface DockActions {
   onToggleTurntable: () => void;
   onFocusFace: (faceIdx: number) => void;
   onToggleAudio: () => void;
+  onToggleCinematicOrbit: () => void;
   onResetCamera: () => void;
   onMatrixRowAxis: (axis: MatrixRowAxis) => void;
   onMatrixColAxis: (axis: MatrixColAxis) => void;
@@ -179,6 +208,16 @@ export interface DockActions {
   onSwarmCount: (count: number) => void;
   onMatrixTumbleAll: () => void;
   onMatrixRegrid: () => void;
+  onSetsGridFilterGroup: (group: MatrixFilterGroup) => void;
+  onSetsGridTumbleAll: () => void;
+  onSetsGridTumbleSet: (setIndex: number) => void;
+  onSetsGridRegrid: () => void;
+  onSetsGridToggleLabels: () => void;
+  onSetsGridToggleSpin: () => void;
+  onSetsGridFocusSet: (setIndex: number) => void;
+  onSetsGridCopyJson: () => Promise<boolean> | boolean;
+  onSetsGridDownloadJson: () => void;
+  onSetsGridImportJson: (rawJson: string) => { ok: boolean; message: string };
   onQualityLod: (lod: QualityLodMode) => void;
   onTogglePerfStressLoop: () => void;
   onApplyRatedCell: (cell: MatrixCellSpec) => void;
@@ -204,8 +243,12 @@ export class BottomDockController {
   private barPageNext!: HTMLButtonElement;
   private barMatrixActions!: HTMLDivElement;
   private barLabelsBtn!: HTMLButtonElement;
+  private barSetsActions!: HTMLDivElement;
+  private barSetsLabelsBtn!: HTMLButtonElement;
   private quickSwarmBtns = new Map<number, HTMLButtonElement>();
   private barPerfReadout!: HTMLSpanElement;
+  private orbitBtn!: HTMLButtonElement;
+  private orbitBtnLabel!: HTMLSpanElement;
   private audioBtn!: HTMLButtonElement;
 
   // Dynamic Throw controls
@@ -219,6 +262,21 @@ export class BottomDockController {
   private forceVal!: HTMLSpanElement;
   private spinInput!: HTMLInputElement;
   private spinVal!: HTMLSpanElement;
+  private preRollMatBtn!: HTMLButtonElement;
+  private toggleTrayBtn!: HTMLButtonElement;
+  private toggleDiceAppearBtn!: HTMLButtonElement;
+  private replayAppearBtn!: HTMLButtonElement;
+  private appearStyleSelect!: HTMLSelectElement;
+  private themeBtns = new Map<TowerThemeId, HTMLButtonElement>();
+  private pairThemeDieBtn!: HTMLButtonElement;
+  private matMorphSection!: HTMLDivElement;
+  private matPoseBtns = new Map<MatPosePresetId, HTMLButtonElement>();
+  private matOpenFlatInput!: HTMLInputElement;
+  private matOpenFlatVal!: HTMLSpanElement;
+  private matBendCurlInput!: HTMLInputElement;
+  private matBendCurlVal!: HTMLSpanElement;
+  private matCornerRelaxInput!: HTMLInputElement;
+  private matCornerRelaxVal!: HTMLSpanElement;
 
   // Dynamic Shader controls
   private shaderFilter: ShaderCategoryFilter = 'reworked';
@@ -303,6 +361,19 @@ export class BottomDockController {
   private sfxChatterVal!: HTMLSpanElement;
   private sfxSubtitleEl!: HTMLSpanElement;
 
+  // Dynamic Gigantic Sets Grid Card controls
+  private setsGroupBtns = new Map<MatrixFilterGroup, HTMLButtonElement>();
+  private setsLabelsCardBtn!: HTMLButtonElement;
+  private setsSpinCardBtn!: HTMLButtonElement;
+  private setsMetaSummary!: HTMLSpanElement;
+  private setsCopyBtn!: HTMLButtonElement;
+  private setsCopyTimer: number | null = null;
+  private setsImportWrap!: HTMLDivElement;
+  private setsImportTextarea!: HTMLTextAreaElement;
+  private setsImportStatus!: HTMLSpanElement;
+  private setsListEl!: HTMLDivElement;
+  private lastSetsListSig = '';
+
   private latestState: DockState | null = null;
   private lastPicksSig = '';
 
@@ -320,6 +391,7 @@ export class BottomDockController {
     this.registerCard('shaders', 'Shaders & Cores', 'w-[min(94vw,560px)]', this.buildShadersPane());
     this.registerCard('models', 'Models, Edges & Decals', 'w-[min(94vw,560px)]', this.buildModelsPane());
     this.registerCard('matrix', 'Combinations Matrix', 'w-[min(94vw,440px)]', this.buildMatrixPane());
+    this.registerCard('sets', `Gigantic Dice Sets Grid (${ORC_SHADER_PRESETS.length} × 7)`, 'w-[min(94vw,680px)]', this.buildSetsGridPane());
     this.registerCard('sfx', 'Tabletop SFX & Foley Studio', 'w-[min(94vw,608px)]', this.buildSfxPane());
     this.registerCard('picks', 'Liked & Disliked Picks', 'w-[min(94vw,420px)]', this.buildPicksPane());
 
@@ -336,7 +408,7 @@ export class BottomDockController {
   private registerCard(id: CardId, title: string, widthClass: string, body: HTMLElement) {
     const card = document.createElement('div');
     card.dataset.testid = `studio-card-${id}`;
-    card.className = `hidden pointer-events-auto ${widthClass} rounded-xl bg-[#111217]/96 border border-white/12 shadow-2xl px-3.5 py-2.5 space-y-2`;
+    card.className = `hidden pointer-events-auto ${widthClass} rounded-xl bg-[#111217] border border-white/14 shadow-2xl px-3.5 py-2.5 space-y-2`;
 
     const hdr = document.createElement('div');
     hdr.className = 'flex items-center justify-between gap-2 pb-1.5 border-b border-white/8';
@@ -361,8 +433,9 @@ export class BottomDockController {
 
   private buildBottomBar(): HTMLDivElement {
     const bar = document.createElement('div');
+    bar.dataset.testid = 'bottom-bar';
     bar.className =
-      'pointer-events-auto flex flex-wrap items-center justify-between gap-2.5 px-3 py-1.5 rounded-xl bg-[#111217]/96 border border-white/12 shadow-2xl max-w-[min(96vw,1260px)]';
+      'pointer-events-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#111217] border border-white/14 shadow-2xl max-w-[min(97vw,1400px)]';
 
     // Left: Always-Visible "On Table" Combination Summary
     const summaryWrap = document.createElement('div');
@@ -379,10 +452,10 @@ export class BottomDockController {
     sep.setAttribute('aria-hidden', 'true');
 
     this.onTablePrimary = document.createElement('span');
-    this.onTablePrimary.className = 'text-[#f4f4f5] font-medium whitespace-nowrap truncate max-w-[260px] sm:max-w-[360px]';
+    this.onTablePrimary.className = 'text-[#f4f4f5] font-medium whitespace-nowrap truncate max-w-[240px] sm:max-w-[300px]';
 
     this.onTableSecondary = document.createElement('span');
-    this.onTableSecondary.className = 'hidden md:inline font-mono text-[11px] text-[#a1a1aa] whitespace-nowrap';
+    this.onTableSecondary.className = 'hidden xl:inline font-mono text-[11px] text-[#a1a1aa] whitespace-nowrap';
 
     // Inline page controls when in Matrix mode
     this.barPageControls = document.createElement('div');
@@ -452,7 +525,7 @@ export class BottomDockController {
     const swarmQuickWrap = document.createElement('div');
     swarmQuickWrap.className = 'flex items-center gap-0.5 pl-1 border-l border-white/10';
     for (const [cnt, lbl] of [
-      [0, '48'],
+      [0, String(ORC_SHADER_PRESETS.length)],
       [1000, '1K'],
       [5000, '5K'],
     ] as Array<[number, string]>) {
@@ -460,13 +533,48 @@ export class BottomDockController {
       sb.type = 'button';
       sb.dataset.testid = `quick-swarm-${cnt}`;
       sb.textContent = lbl;
-      sb.title = cnt === 0 ? '48 full-shader Matrix Grid' : `Hardware-instanced ${cnt.toLocaleString()}-die WASM swarm`;
+      sb.title =
+        cnt === 0
+          ? `${ORC_SHADER_PRESETS.length} full-shader Matrix Grid`
+          : `Hardware-instanced ${cnt.toLocaleString()}-die WASM swarm`;
       sb.addEventListener('click', () => this.actions.onSwarmCount(cnt));
       this.quickSwarmBtns.set(cnt, sb);
       swarmQuickWrap.appendChild(sb);
     }
 
     this.barMatrixActions.append(quickTumbleBtn, quickRegridBtn, this.barLabelsBtn, swarmQuickWrap);
+
+    // Inline quick actions for Gigantic Dice Sets Grid mode
+    this.barSetsActions = document.createElement('div');
+    this.barSetsActions.className = 'hidden items-center gap-1 pl-1.5 border-l border-white/10 shrink-0';
+
+    const setsQuickTumbleBtn = document.createElement('button');
+    setsQuickTumbleBtn.type = 'button';
+    setsQuickTumbleBtn.dataset.testid = 'sets-bar-tumble-all';
+    setsQuickTumbleBtn.textContent = 'Tumble All';
+    setsQuickTumbleBtn.title = 'Cascade-tumble all visible 7-die sets with unique rolls (Space)';
+    setsQuickTumbleBtn.className =
+      'px-2 py-0.5 rounded bg-[#f2c96b]/20 border border-[#f2c96b]/55 hover:bg-[#f2c96b] hover:text-[#111216] text-[#f2c96b] text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap';
+    setsQuickTumbleBtn.addEventListener('click', () => this.actions.onSetsGridTumbleAll());
+
+    const setsQuickRegridBtn = document.createElement('button');
+    setsQuickRegridBtn.type = 'button';
+    setsQuickRegridBtn.dataset.testid = 'sets-bar-regrid';
+    setsQuickRegridBtn.textContent = 'Re-Grid';
+    setsQuickRegridBtn.title = 'Snap all 7-die sets neatly back into their pod formations (G)';
+    setsQuickRegridBtn.className =
+      'px-2 py-0.5 rounded bg-white/6 hover:bg-white/14 text-[#d4d4d8] hover:text-white text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap';
+    setsQuickRegridBtn.addEventListener('click', () => this.actions.onSetsGridRegrid());
+
+    this.barSetsLabelsBtn = document.createElement('button');
+    this.barSetsLabelsBtn.type = 'button';
+    this.barSetsLabelsBtn.dataset.testid = 'sets-labels-toggle';
+    this.barSetsLabelsBtn.textContent = 'Labels: Off';
+    this.barSetsLabelsBtn.setAttribute('aria-pressed', 'false');
+    this.barSetsLabelsBtn.title = 'Toggle floating set badges above each pod (L)';
+    this.barSetsLabelsBtn.addEventListener('click', () => this.actions.onSetsGridToggleLabels());
+
+    this.barSetsActions.append(setsQuickTumbleBtn, setsQuickRegridBtn, this.barSetsLabelsBtn);
 
     this.barPerfReadout = document.createElement('span');
     this.barPerfReadout.dataset.testid = 'perf-readout';
@@ -481,6 +589,7 @@ export class BottomDockController {
       this.onTableSecondary,
       this.barPageControls,
       this.barMatrixActions,
+      this.barSetsActions,
       this.barPerfReadout,
     );
 
@@ -490,6 +599,7 @@ export class BottomDockController {
 
     const cardDefs: Array<[CardId, string]> = [
       ['matrix', 'Matrix'],
+      ['sets', 'Sets'],
       ['shaders', 'Shaders'],
       ['models', 'Models & Edges'],
       ['throw', 'Throw'],
@@ -519,6 +629,20 @@ export class BottomDockController {
     utilSep.className = 'w-px h-3.5 bg-white/10 mx-0.5';
     utilSep.setAttribute('aria-hidden', 'true');
 
+    this.orbitBtn = document.createElement('button');
+    this.orbitBtn.type = 'button';
+    this.orbitBtn.dataset.testid = 'cinematic-orbit-btn';
+    this.orbitBtn.setAttribute('aria-label', 'Start cinematic camera orbit (O)');
+    this.orbitBtn.setAttribute('aria-pressed', 'false');
+    this.orbitBtn.title = 'Toggle smooth cinematic camera orbit for video recording (O)';
+    this.orbitBtn.className =
+      'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium text-[#d4d4d8] hover:text-[#f4f4f5] hover:bg-white/8 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+    this.orbitBtn.appendChild(iconOrbit());
+    this.orbitBtnLabel = document.createElement('span');
+    this.orbitBtnLabel.textContent = 'Orbit';
+    this.orbitBtn.appendChild(this.orbitBtnLabel);
+    this.orbitBtn.addEventListener('click', () => this.actions.onToggleCinematicOrbit());
+
     this.audioBtn = document.createElement('button');
     this.audioBtn.type = 'button';
     this.audioBtn.className =
@@ -534,7 +658,7 @@ export class BottomDockController {
     resetBtn.appendChild(iconReset());
     resetBtn.addEventListener('click', () => this.actions.onResetCamera());
 
-    rightWrap.append(utilSep, this.audioBtn, resetBtn);
+    rightWrap.append(utilSep, this.orbitBtn, this.audioBtn, resetBtn);
     bar.append(summaryWrap, rightWrap);
     return bar;
   }
@@ -694,7 +818,190 @@ export class BottomDockController {
     loadedWrap.appendChild(this.loadedCustomInput);
 
     sliders.append(sScale.wrap, sForce.wrap, sSpin.wrap);
-    pane.append(quickGroup, presetsRow, styleWrap, loadedWrap, sliders);
+
+    // Stage Unfold & Dice Appear/Vanish Shader Transitions
+    const stageRow = document.createElement('div');
+    stageRow.className = 'flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-white/6';
+
+    const stageBtns = document.createElement('div');
+    stageBtns.className = 'flex flex-wrap items-center gap-1';
+
+    const stageLbl = document.createElement('span');
+    stageLbl.className = 'text-[11px] text-[#71717a] mr-1';
+    stageLbl.textContent = 'Stage';
+
+    this.preRollMatBtn = document.createElement('button');
+    this.preRollMatBtn.type = 'button';
+    this.preRollMatBtn.dataset.testid = 'btn-preroll-mat';
+    this.preRollMatBtn.textContent = 'Pre-Roll Unfold';
+    this.preRollMatBtn.title = 'Unfold the purple velvet mat or summon the tower, then materialize and roll';
+    this.preRollMatBtn.className =
+      'px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#f2c96b]/18 border border-[#f2c96b]/55 text-[#f2c96b] hover:bg-[#f2c96b] hover:text-[#111216] whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    this.preRollMatBtn.addEventListener('click', () => this.actions.onPreRollUnfold());
+
+    this.toggleTrayBtn = document.createElement('button');
+    this.toggleTrayBtn.type = 'button';
+    this.toggleTrayBtn.dataset.testid = 'btn-toggle-mat';
+    this.toggleTrayBtn.textContent = 'Fold Mat';
+    this.toggleTrayBtn.title = 'Fold or unfold the velvet rolling mat / dice tower';
+    this.toggleTrayBtn.className =
+      'px-2 py-0.5 rounded-md text-[11px] bg-white/6 text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    this.toggleTrayBtn.addEventListener('click', () => this.actions.onToggleTrayVisible());
+
+    this.toggleDiceAppearBtn = document.createElement('button');
+    this.toggleDiceAppearBtn.type = 'button';
+    this.toggleDiceAppearBtn.dataset.testid = 'btn-toggle-dice-appear';
+    this.toggleDiceAppearBtn.textContent = 'Vanish Dice';
+    this.toggleDiceAppearBtn.title = 'Animate dice disappearing or appearing with their style-matched shader';
+    this.toggleDiceAppearBtn.className =
+      'px-2 py-0.5 rounded-md text-[11px] bg-white/6 text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    this.toggleDiceAppearBtn.addEventListener('click', () => this.actions.onToggleDiceVisible());
+
+    this.replayAppearBtn = document.createElement('button');
+    this.replayAppearBtn.type = 'button';
+    this.replayAppearBtn.dataset.testid = 'btn-replay-dice-appear';
+    this.replayAppearBtn.textContent = 'Replay Appear';
+    this.replayAppearBtn.title = 'Replay the dice materialize shader animation';
+    this.replayAppearBtn.className =
+      'px-2 py-0.5 rounded-md text-[11px] bg-white/6 text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    this.replayAppearBtn.addEventListener('click', () => this.actions.onReplayDiceAppear());
+
+    stageBtns.append(stageLbl, this.preRollMatBtn, this.toggleTrayBtn, this.toggleDiceAppearBtn, this.replayAppearBtn);
+
+    const appearWrap = document.createElement('label');
+    appearWrap.className = 'flex items-center gap-1.5 text-[11px] text-[#a1a1aa]';
+    appearWrap.appendChild(document.createTextNode('Appear FX'));
+    this.appearStyleSelect = document.createElement('select');
+    this.appearStyleSelect.dataset.testid = 'appear-style-select';
+    this.appearStyleSelect.className =
+      'px-1.5 py-0.5 rounded bg-[#090a0e] border border-white/14 text-[11px] text-[#f4f4f5] focus:outline-none focus:border-[#f2c96b] cursor-pointer';
+    const autoAppearOpt = document.createElement('option');
+    autoAppearOpt.value = 'auto';
+    autoAppearOpt.textContent = 'Auto (Match Style)';
+    this.appearStyleSelect.appendChild(autoAppearOpt);
+    for (const eff of DICE_APPEAR_EFFECTS) {
+      const opt = document.createElement('option');
+      opt.value = eff.id;
+      opt.textContent = eff.name;
+      this.appearStyleSelect.appendChild(opt);
+    }
+    this.appearStyleSelect.addEventListener('change', () => {
+      this.actions.onSelectAppearEffect(this.appearStyleSelect.value as DiceAppearEffectId);
+    });
+    appearWrap.appendChild(this.appearStyleSelect);
+
+    stageRow.append(stageBtns, appearWrap);
+
+    // Genre Tower & Mat Theme selector (6 procedural architectural themes + 1-click curated genre die pairing)
+    const themeRow = document.createElement('div');
+    themeRow.className = 'space-y-1.5 pt-1.5 border-t border-white/6';
+
+    const themeHdr = document.createElement('div');
+    themeHdr.className = 'flex items-center justify-between gap-2';
+
+    const themeLbl = document.createElement('span');
+    themeLbl.className = 'text-[11px] text-[#71717a]';
+    themeLbl.textContent = 'Tower & Mat Theme';
+
+    this.pairThemeDieBtn = document.createElement('button');
+    this.pairThemeDieBtn.type = 'button';
+    this.pairThemeDieBtn.dataset.testid = 'btn-pair-theme-die';
+    this.pairThemeDieBtn.textContent = 'Pair Theme Die';
+    this.pairThemeDieBtn.title = 'Equip the curated genre dice preset designed for the active tower/mat theme';
+    this.pairThemeDieBtn.className =
+      'px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/8 border border-white/14 text-[#e4e4e7] hover:bg-[#f2c96b]/20 hover:border-[#f2c96b]/60 hover:text-[#f2c96b] whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    this.pairThemeDieBtn.addEventListener('click', () => this.actions.onPairThemeDie());
+
+    themeHdr.append(themeLbl, this.pairThemeDieBtn);
+
+    const themeBtnsWrap = document.createElement('div');
+    themeBtnsWrap.className = 'grid grid-cols-6 gap-1';
+
+    for (const theme of TOWER_THEMES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.testid = `theme-${theme.id}`;
+      btn.title = `${theme.name} (${theme.genre}) — ${theme.description}`;
+      const dot = document.createElement('span');
+      dot.className = 'inline-block w-1.5 h-1.5 rounded-full shrink-0';
+      dot.style.backgroundColor = theme.badgeHex;
+      const txt = document.createElement('span');
+      txt.className = 'truncate';
+      txt.textContent = theme.shortLabel === 'Steampunk' ? 'Steam' : theme.shortLabel;
+      btn.append(dot, txt);
+      btn.addEventListener('click', () => this.actions.onSelectTowerTheme(theme.id));
+      this.themeBtns.set(theme.id, btn);
+      themeBtnsWrap.appendChild(btn);
+    }
+
+    themeRow.append(themeHdr, themeBtnsWrap);
+
+    // Velvet Mat GPU Blend Shapes (Place Mat animation + Pose Presets + Open/Bend/Corner sliders)
+    this.matMorphSection = document.createElement('div');
+    this.matMorphSection.dataset.testid = 'mat-blendshapes-section';
+    this.matMorphSection.className = 'space-y-1.5 pt-1.5 border-t border-white/6';
+
+    const matTopRow = document.createElement('div');
+    matTopRow.className = 'flex flex-wrap items-center justify-between gap-1';
+
+    const matLbl = document.createElement('span');
+    matLbl.className = 'text-[11px] text-[#71717a]';
+    matLbl.textContent = 'Mat Blend Shapes';
+
+    const matPoseWrap = document.createElement('div');
+    matPoseWrap.className = 'flex flex-wrap items-center gap-1';
+
+    const placeMatBtn = document.createElement('button');
+    placeMatBtn.type = 'button';
+    placeMatBtn.dataset.testid = 'btn-mat-place';
+    placeMatBtn.textContent = 'Place Mat';
+    placeMatBtn.title = 'Animate placing the velvet mat down flat and snapping all 6 corners upright';
+    placeMatBtn.className =
+      'px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#f2c96b]/18 border border-[#f2c96b]/55 text-[#f2c96b] hover:bg-[#f2c96b] hover:text-[#111216] whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    placeMatBtn.addEventListener('click', () => this.actions.onPlayPlaceMat());
+    matPoseWrap.appendChild(placeMatBtn);
+
+    for (const [poseId, poseLabel] of [
+      ['snapped', 'Snapped'],
+      ['open-flat', 'Open Flat'],
+      ['bend-flex', 'Flex Bend'],
+      ['relaxed', 'Relaxed'],
+    ] as Array<[MatPosePresetId, string]>) {
+      const pb = document.createElement('button');
+      pb.type = 'button';
+      pb.dataset.testid = `btn-mat-pose-${poseId}`;
+      pb.textContent = poseLabel;
+      pb.className =
+        'px-1.5 py-0.5 rounded-md text-[11px] bg-white/6 text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+      pb.addEventListener('click', () => this.actions.onMatPosePreset(poseId));
+      this.matPoseBtns.set(poseId, pb);
+      matPoseWrap.appendChild(pb);
+    }
+
+    matTopRow.append(matLbl, matPoseWrap);
+
+    const matSliders = document.createElement('div');
+    matSliders.className = 'flex flex-wrap items-center justify-between gap-2';
+
+    const sOpenFlat = this.mkSlider('Open', 0, 1, 0.02, (v) => this.actions.onTrayMorphChange({ openFlat: v }));
+    sOpenFlat.input.dataset.testid = 'slider-mat-open';
+    this.matOpenFlatInput = sOpenFlat.input;
+    this.matOpenFlatVal = sOpenFlat.val;
+
+    const sBendCurl = this.mkSlider('Bend', -1, 1, 0.02, (v) => this.actions.onTrayMorphChange({ bendCurl: v }));
+    sBendCurl.input.dataset.testid = 'slider-mat-bend';
+    this.matBendCurlInput = sBendCurl.input;
+    this.matBendCurlVal = sBendCurl.val;
+
+    const sCorner = this.mkSlider('Corner', 0, 1, 0.02, (v) => this.actions.onTrayMorphChange({ cornerRelax: v }));
+    sCorner.input.dataset.testid = 'slider-mat-corner';
+    this.matCornerRelaxInput = sCorner.input;
+    this.matCornerRelaxVal = sCorner.val;
+
+    matSliders.append(sOpenFlat.wrap, sBendCurl.wrap, sCorner.wrap);
+    this.matMorphSection.append(matTopRow, matSliders);
+
+    pane.append(quickGroup, presetsRow, styleWrap, loadedWrap, sliders, themeRow, this.matMorphSection, stageRow);
     return pane;
   }
 
@@ -1183,7 +1490,7 @@ export class BottomDockController {
     swarmRow.appendChild(swarmLbl);
 
     for (const [cnt, label] of [
-      [0, 'Grid (48)'],
+      [0, `Grid (${ORC_SHADER_PRESETS.length})`],
       [250, '250'],
       [1000, '1K'],
       [2500, '2.5K'],
@@ -1763,6 +2070,259 @@ export class BottomDockController {
     }
   }
 
+  private buildSetsGridPane(): HTMLDivElement {
+    const pane = document.createElement('div');
+    pane.className = 'space-y-2.5';
+
+    // Row 1: Filter Group + Global Actions
+    const topRow = document.createElement('div');
+    topRow.className = 'flex flex-wrap items-center justify-between gap-2';
+
+    const groupRow = document.createElement('div');
+    groupRow.className = 'flex flex-wrap items-center gap-1';
+    const groups: Array<[MatrixFilterGroup, string]> = [
+      ['all', `All (${ORC_SHADER_PRESETS.length})`],
+      ['reworked', `Reworked (${REWORKED_SHADER_IDS.length})`],
+      ['glass-cores', 'Glass'],
+      ['craft-matte', 'Craft'],
+    ];
+    for (const [id, label] of groups) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.testid = `sets-filter-${id}`;
+      b.textContent = label;
+      b.addEventListener('click', () => this.actions.onSetsGridFilterGroup(id));
+      this.setsGroupBtns.set(id, b);
+      groupRow.appendChild(b);
+    }
+
+    const actionRow = document.createElement('div');
+    actionRow.className = 'flex flex-wrap items-center gap-1';
+
+    const tumbleAllBtn = document.createElement('button');
+    tumbleAllBtn.type = 'button';
+    tumbleAllBtn.dataset.testid = 'sets-card-tumble-all';
+    tumbleAllBtn.textContent = '▶ Tumble All Sets';
+    tumbleAllBtn.className =
+      'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#f2c96b] text-[#111216] hover:bg-[#f7d787] transition-colors cursor-pointer whitespace-nowrap';
+    tumbleAllBtn.addEventListener('click', () => this.actions.onSetsGridTumbleAll());
+
+    const regridBtn = document.createElement('button');
+    regridBtn.type = 'button';
+    regridBtn.dataset.testid = 'sets-card-regrid';
+    regridBtn.textContent = 'Re-Grid';
+    regridBtn.className =
+      'px-2 py-1 rounded-md text-[11px] bg-white/6 border border-white/10 text-[#d4d4d8] hover:text-white hover:bg-white/12 transition-colors cursor-pointer whitespace-nowrap';
+    regridBtn.addEventListener('click', () => this.actions.onSetsGridRegrid());
+
+    this.setsLabelsCardBtn = document.createElement('button');
+    this.setsLabelsCardBtn.type = 'button';
+    this.setsLabelsCardBtn.dataset.testid = 'sets-card-labels-toggle';
+    this.setsLabelsCardBtn.textContent = 'Labels: Off';
+    this.setsLabelsCardBtn.addEventListener('click', () => this.actions.onSetsGridToggleLabels());
+
+    this.setsSpinCardBtn = document.createElement('button');
+    this.setsSpinCardBtn.type = 'button';
+    this.setsSpinCardBtn.dataset.testid = 'sets-card-spin-toggle';
+    this.setsSpinCardBtn.textContent = 'Spin';
+    this.setsSpinCardBtn.addEventListener('click', () => this.actions.onSetsGridToggleSpin());
+
+    actionRow.append(tumbleAllBtn, regridBtn, this.setsLabelsCardBtn, this.setsSpinCardBtn);
+    topRow.append(groupRow, actionRow);
+
+    // Row 2: Serialization & JSON Persistence Toolbar
+    const serialBar = document.createElement('div');
+    serialBar.className =
+      'flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/8';
+
+    this.setsMetaSummary = document.createElement('span');
+    this.setsMetaSummary.dataset.testid = 'sets-serial-summary';
+    this.setsMetaSummary.className = 'font-mono text-[10px] text-[#a1a1aa] tabular-nums';
+
+    const serialBtns = document.createElement('div');
+    serialBtns.className = 'flex items-center gap-1';
+
+    this.setsCopyBtn = document.createElement('button');
+    this.setsCopyBtn.type = 'button';
+    this.setsCopyBtn.dataset.testid = 'sets-copy-json';
+    this.setsCopyBtn.textContent = 'Copy JSON';
+    this.setsCopyBtn.className =
+      'px-2 py-0.5 rounded text-[11px] font-medium bg-white/8 text-[#e4e4e7] hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap';
+    this.setsCopyBtn.addEventListener('click', async () => {
+      const ok = await this.actions.onSetsGridCopyJson();
+      this.setsCopyBtn.textContent = ok ? 'Copied JSON' : 'Copy Failed';
+      if (this.setsCopyTimer !== null) window.clearTimeout(this.setsCopyTimer);
+      this.setsCopyTimer = window.setTimeout(() => {
+        this.setsCopyBtn.textContent = 'Copy JSON';
+        this.setsCopyTimer = null;
+      }, 1500);
+    });
+
+    const downloadBtn = document.createElement('button');
+    downloadBtn.type = 'button';
+    downloadBtn.dataset.testid = 'sets-download-json';
+    downloadBtn.textContent = 'Download JSON';
+    downloadBtn.className =
+      'px-2 py-0.5 rounded text-[11px] font-medium bg-white/8 text-[#e4e4e7] hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap';
+    downloadBtn.addEventListener('click', () => this.actions.onSetsGridDownloadJson());
+
+    const toggleImportBtn = document.createElement('button');
+    toggleImportBtn.type = 'button';
+    toggleImportBtn.dataset.testid = 'sets-toggle-import';
+    toggleImportBtn.textContent = 'Import JSON';
+    toggleImportBtn.className =
+      'px-2 py-0.5 rounded text-[11px] font-medium bg-[#f2c96b]/15 text-[#f2c96b] hover:bg-[#f2c96b]/25 transition-colors cursor-pointer whitespace-nowrap';
+    toggleImportBtn.addEventListener('click', () => {
+      this.setsImportWrap.classList.toggle('hidden');
+      if (!this.setsImportWrap.classList.contains('hidden')) {
+        this.setsImportStatus.textContent = '';
+        this.setsImportTextarea.focus();
+      }
+    });
+
+    serialBtns.append(this.setsCopyBtn, downloadBtn, toggleImportBtn);
+    serialBar.append(this.setsMetaSummary, serialBtns);
+
+    // Collapsible JSON Restore Panel
+    this.setsImportWrap = document.createElement('div');
+    this.setsImportWrap.dataset.testid = 'sets-import-panel';
+    this.setsImportWrap.className = 'hidden space-y-1.5 p-2 rounded-lg bg-[#0b0c10] border border-white/10';
+
+    this.setsImportTextarea = document.createElement('textarea');
+    this.setsImportTextarea.dataset.testid = 'sets-import-textarea';
+    this.setsImportTextarea.rows = 3;
+    this.setsImportTextarea.placeholder = 'Paste serialized orc-dice-sets-grid JSON snapshot here...';
+    this.setsImportTextarea.className =
+      'w-full rounded bg-[#111217] border border-white/10 px-2 py-1.5 font-mono text-[10px] text-[#e4e4e7] focus:outline-none focus:border-[#f2c96b] resize-none';
+
+    const importFooter = document.createElement('div');
+    importFooter.className = 'flex items-center justify-between gap-2';
+
+    this.setsImportStatus = document.createElement('span');
+    this.setsImportStatus.dataset.testid = 'sets-import-status';
+    this.setsImportStatus.className = 'text-[10px] font-mono text-[#a1a1aa] truncate';
+
+    const restoreBtn = document.createElement('button');
+    restoreBtn.type = 'button';
+    restoreBtn.dataset.testid = 'sets-restore-json-btn';
+    restoreBtn.textContent = 'Restore Snapshot';
+    restoreBtn.className =
+      'px-2.5 py-1 rounded text-[11px] font-semibold bg-[#f2c96b] text-[#111216] hover:bg-[#f7d787] transition-colors cursor-pointer shrink-0';
+    restoreBtn.addEventListener('click', () => {
+      const res = this.actions.onSetsGridImportJson(this.setsImportTextarea.value);
+      this.setsImportStatus.textContent = res.message;
+      this.setsImportStatus.className = res.ok
+        ? 'text-[10px] font-mono text-emerald-400 truncate'
+        : 'text-[10px] font-mono text-rose-400 truncate';
+      if (res.ok) {
+        this.setsImportTextarea.value = '';
+      }
+    });
+
+    importFooter.append(this.setsImportStatus, restoreBtn);
+    this.setsImportWrap.append(this.setsImportTextarea, importFooter);
+
+    // Hint strip explaining physical 3D button interaction
+    const hint = document.createElement('div');
+    hint.className = 'text-[10px] text-[#a1a1aa] flex items-center justify-between gap-2';
+    hint.textContent =
+      'Each set includes all 7 polyhedra (d4–d20) + a brass 3D ▶ push-button on the table. Every roll uses fresh entropy.';
+
+    // Row 3: Scrollable Serialized Sets Index (SET-01 .. SET-48)
+    this.setsListEl = document.createElement('div');
+    this.setsListEl.dataset.testid = 'sets-serialized-list';
+    this.setsListEl.className =
+      'max-h-[210px] overflow-y-auto space-y-1 pr-1';
+
+    pane.append(topRow, serialBar, this.setsImportWrap, hint, this.setsListEl);
+    return pane;
+  }
+
+  private syncSetsGrid(state: DockState) {
+    const snap = state.setsGridSnapshot;
+
+    for (const [id, btn] of this.setsGroupBtns.entries()) {
+      const active = id === state.setsGridFilterGroup;
+      btn.className = active
+        ? 'px-2 py-1 rounded-md text-[11px] font-semibold bg-[#f2c96b] text-[#111216] whitespace-nowrap shrink-0 cursor-pointer'
+        : 'px-2 py-1 rounded-md text-[11px] bg-white/5 text-[#d4d4d8] hover:bg-white/12 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+    }
+
+    this.setsLabelsCardBtn.textContent = state.setsGridShowLabels ? 'Labels: On' : 'Labels: Off';
+    this.setsLabelsCardBtn.setAttribute('aria-pressed', String(state.setsGridShowLabels));
+    this.setsLabelsCardBtn.className = state.setsGridShowLabels
+      ? 'px-2 py-1 rounded-md text-[11px] font-medium bg-[#f2c96b]/20 border border-[#f2c96b] text-[#f2c96b] cursor-pointer whitespace-nowrap'
+      : 'px-2 py-1 rounded-md text-[11px] bg-white/5 border border-white/10 text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors cursor-pointer whitespace-nowrap';
+
+    this.setsSpinCardBtn.setAttribute('aria-pressed', String(state.setsGridSpin));
+    this.setsSpinCardBtn.className = state.setsGridSpin
+      ? 'px-2 py-1 rounded-md text-[11px] font-medium bg-[#f2c96b]/20 border border-[#f2c96b] text-[#f2c96b] cursor-pointer whitespace-nowrap'
+      : 'px-2 py-1 rounded-md text-[11px] bg-white/5 border border-white/10 text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors cursor-pointer whitespace-nowrap';
+
+    this.setsMetaSummary.textContent = `Schema v${snap.schemaVersion} · ${snap.layout.totalSets} sets · ${snap.layout.totalDice} dice · ${snap.totalRolls} rolls`;
+
+    if (!state.openCards.has('sets')) return;
+
+    const sig = `${snap.layout.filterGroup}|${snap.totalRolls}|${snap.sets
+      .map((s) => `${s.serialId}:${s.rollCount}:${s.rollTotal}:${s.settled ? 1 : 0}:${s.dice.map((d) => d.label).join(',')}`)
+      .join(';')}`;
+    if (sig === this.lastSetsListSig) return;
+    this.lastSetsListSig = sig;
+
+    this.setsListEl.innerHTML = '';
+    for (const s of snap.sets) {
+      const row = document.createElement('div');
+      row.dataset.testid = `sets-row-${s.setIndex}`;
+      row.className =
+        'flex items-center justify-between gap-2 px-2 py-1 rounded-md bg-white/[0.03] border border-white/8 text-[11px]';
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-2 min-w-0 flex-1';
+
+      const serial = document.createElement('span');
+      serial.className = 'font-mono text-[10px] font-semibold text-[#f2c96b] shrink-0 w-[44px]';
+      serial.textContent = s.serialId;
+
+      const name = document.createElement('span');
+      name.className = 'text-[#f4f4f5] font-medium truncate max-w-[132px] shrink-0';
+      name.textContent = s.shaderName;
+      name.title = `${s.serialId} · ${s.shaderName} (${s.recipeId})`;
+
+      const diceStrip = document.createElement('span');
+      diceStrip.className = 'hidden sm:inline font-mono text-[10px] text-[#a1a1aa] truncate tabular-nums';
+      diceStrip.textContent = s.dice.map((d) => `${d.dieType}:${d.label}`).join(' ');
+
+      left.append(serial, name, diceStrip);
+
+      const right = document.createElement('div');
+      right.className = 'flex items-center gap-1.5 shrink-0';
+
+      const sumBadge = document.createElement('span');
+      sumBadge.className = 'font-mono text-[10px] tabular-nums text-[#d4d4d8] min-w-[66px] text-right';
+      sumBadge.textContent = s.settled ? `Σ ${s.rollTotal} #${s.rollCount}` : `… #${s.rollCount}`;
+
+      const focusBtn = document.createElement('button');
+      focusBtn.type = 'button';
+      focusBtn.dataset.testid = `sets-row-focus-${s.setIndex}`;
+      focusBtn.textContent = 'Focus';
+      focusBtn.className =
+        'px-1.5 py-0.5 rounded text-[10px] bg-white/6 text-[#d4d4d8] hover:text-white hover:bg-white/14 transition-colors cursor-pointer';
+      focusBtn.addEventListener('click', () => this.actions.onSetsGridFocusSet(s.setIndex));
+
+      const tumbleBtn = document.createElement('button');
+      tumbleBtn.type = 'button';
+      tumbleBtn.dataset.testid = `sets-row-tumble-${s.setIndex}`;
+      tumbleBtn.textContent = '▶ Tumble';
+      tumbleBtn.className =
+        'px-2 py-0.5 rounded text-[10px] font-semibold bg-[#f2c96b]/18 text-[#f2c96b] hover:bg-[#f2c96b] hover:text-[#111216] transition-colors cursor-pointer whitespace-nowrap';
+      tumbleBtn.addEventListener('click', () => this.actions.onSetsGridTumbleSet(s.setIndex));
+
+      right.append(sumBadge, focusBtn, tumbleBtn);
+      row.append(left, right);
+      this.setsListEl.appendChild(row);
+    }
+  }
+
   public sync(state: DockState) {
     this.latestState = state;
 
@@ -1829,6 +2389,8 @@ export class BottomDockController {
 
       this.barMatrixActions.classList.remove('hidden');
       this.barMatrixActions.classList.add('flex');
+      this.barSetsActions.classList.add('hidden');
+      this.barSetsActions.classList.remove('flex');
 
       const labelsOn = state.matrixShowLabels && state.swarmCount === 0;
       this.barLabelsBtn.textContent = labelsOn ? 'Labels: On' : 'Labels: Off';
@@ -1843,16 +2405,47 @@ export class BottomDockController {
           ? 'px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-[#f2c96b] text-[#111216] cursor-pointer'
           : 'px-1.5 py-0.5 rounded font-mono text-[10px] bg-white/6 text-[#a1a1aa] hover:text-white hover:bg-white/14 transition-colors cursor-pointer';
       }
+    } else if (state.mode === 'sets-grid') {
+      const snap = state.setsGridSnapshot;
+      this.onTablePrimary.textContent = `Sets Grid (${snap.layout.totalSets} × 7 = ${snap.layout.totalDice} Dice)`;
+      this.onTableSecondary.textContent = `3D ▶ Buttons · Rolls: ${snap.totalRolls}`;
+      this.barPageControls.classList.add('hidden');
+      this.barPageControls.classList.remove('flex');
+      this.barMatrixActions.classList.add('hidden');
+      this.barMatrixActions.classList.remove('flex');
+      this.barSetsActions.classList.remove('hidden');
+      this.barSetsActions.classList.add('flex');
+
+      this.barSetsLabelsBtn.textContent = state.setsGridShowLabels ? 'Labels: On' : 'Labels: Off';
+      this.barSetsLabelsBtn.setAttribute('aria-pressed', String(state.setsGridShowLabels));
+      this.barSetsLabelsBtn.className = state.setsGridShowLabels
+        ? 'px-2 py-0.5 rounded bg-[#f2c96b]/20 border border-[#f2c96b]/60 text-[#f2c96b] text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap'
+        : 'px-2 py-0.5 rounded bg-white/6 border border-white/10 text-[#a1a1aa] hover:text-white hover:bg-white/12 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap';
     } else {
       const resolvedCore =
         state.interiorCore === 'auto' ? resolveShaderInterior(state.shader.layer).mode : state.interiorCore;
-      this.onTablePrimary.textContent = `${state.shader.name} · ${profName}`;
+      const activeTheme = getTowerTheme(state.towerTheme);
+      const modePrefix = state.mode === 'tower' ? `Tower (${activeTheme.shortLabel}) · ` : '';
+      this.onTablePrimary.textContent = `${modePrefix}${state.shader.name} · ${profName}`;
       this.onTableSecondary.textContent = `${state.inspectDieType.toUpperCase()} · Soft ${softPct} · Int ${state.intensity.toFixed(2)} · ${resolvedCore === 'solid' ? 'Solid' : resolvedCore}`;
       this.barPageControls.classList.add('hidden');
       this.barPageControls.classList.remove('flex');
       this.barMatrixActions.classList.add('hidden');
       this.barMatrixActions.classList.remove('flex');
+      this.barSetsActions.classList.add('hidden');
+      this.barSetsActions.classList.remove('flex');
     }
+
+    // Cinematic Orbit toggle button
+    this.orbitBtn.setAttribute('aria-pressed', String(state.cinematicOrbit));
+    this.orbitBtn.setAttribute(
+      'aria-label',
+      state.cinematicOrbit ? 'Stop cinematic camera orbit (O)' : 'Start cinematic camera orbit (O)',
+    );
+    this.orbitBtnLabel.textContent = state.cinematicOrbit ? 'Orbiting' : 'Orbit';
+    this.orbitBtn.className = state.cinematicOrbit
+      ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#f2c96b] text-[#111216] hover:bg-[#f7d787] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
+      : 'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium text-[#d4d4d8] hover:text-[#f4f4f5] hover:bg-white/8 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
     // Audio icon
     this.audioBtn.innerHTML = '';
@@ -1888,6 +2481,70 @@ export class BottomDockController {
     this.forceVal.textContent = state.throwForce.toFixed(2);
     this.spinInput.value = String(state.throwSpin);
     this.spinVal.textContent = state.throwSpin.toFixed(2);
+    this.preRollMatBtn.textContent = state.mode === 'tower' ? 'Summon Tower + Drop' : 'Pre-Roll Unfold';
+    this.toggleTrayBtn.textContent =
+      state.mode === 'tower'
+        ? state.trayVisible
+          ? 'Hide Tower'
+          : 'Show Tower'
+        : state.trayVisible
+          ? 'Fold Mat'
+          : 'Unfold Mat';
+    this.toggleTrayBtn.setAttribute('aria-pressed', String(!state.trayVisible));
+    this.toggleTrayBtn.className = !state.trayVisible
+      ? 'px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f2c96b]/20 border border-[#f2c96b] text-[#f2c96b] whitespace-nowrap shrink-0 cursor-pointer'
+      : 'px-2 py-0.5 rounded-md text-[11px] bg-white/6 border border-transparent text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+
+    this.toggleDiceAppearBtn.textContent = state.diceVisible ? 'Vanish Dice' : 'Appear Dice';
+    this.toggleDiceAppearBtn.setAttribute('aria-pressed', String(!state.diceVisible));
+    this.toggleDiceAppearBtn.className = !state.diceVisible
+      ? 'px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f2c96b]/20 border border-[#f2c96b] text-[#f2c96b] whitespace-nowrap shrink-0 cursor-pointer'
+      : 'px-2 py-0.5 rounded-md text-[11px] bg-white/6 border border-transparent text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+
+    this.appearStyleSelect.value = state.appearEffect;
+
+    // Sync Genre Tower & Mat Theme pills + Pair Theme Die hint
+    for (const [id, btn] of this.themeBtns.entries()) {
+      const active = id === state.towerTheme;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'inline-flex items-center justify-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#f2c96b]/18 border border-[#f2c96b] text-[#f4f4f5] min-w-0 cursor-pointer'
+        : 'inline-flex items-center justify-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] bg-white/5 border border-white/8 text-[#a1a1aa] hover:text-[#f4f4f5] hover:bg-white/10 min-w-0 transition-colors cursor-pointer';
+    }
+    const activeThemeSpec = getTowerTheme(state.towerTheme);
+    const pairedDie = ORC_SHADER_PRESETS.find((s) => s.id === activeThemeSpec.recommendedDiceIds[0]);
+    this.pairThemeDieBtn.textContent = pairedDie ? `Pair: ${pairedDie.name}` : 'Pair Theme Die';
+
+    // Sync Velvet Mat Blend Shapes section (visible in Arena & Inspect modes, hidden in Tower mode)
+    const showMatMorph = state.mode !== 'tower';
+    this.matMorphSection.classList.toggle('hidden', !showMatMorph);
+    if (showMatMorph) {
+      const m = state.trayMorph;
+      this.matOpenFlatInput.value = String(m.openFlat);
+      this.matOpenFlatVal.textContent = `${Math.round(m.openFlat * 100)}%`;
+      this.matBendCurlInput.value = String(m.bendCurl);
+      this.matBendCurlVal.textContent = `${Math.round(m.bendCurl * 100)}%`;
+      this.matCornerRelaxInput.value = String(m.cornerRelax);
+      this.matCornerRelaxVal.textContent = `${Math.round(m.cornerRelax * 100)}%`;
+
+      const isSnapped = m.openFlat < 0.05 && Math.abs(m.bendCurl) < 0.05 && m.cornerRelax < 0.05;
+      const isOpenFlat = m.openFlat > 0.92 && Math.abs(m.bendCurl) < 0.08 && m.cornerRelax < 0.1;
+      const isBendFlex = m.openFlat > 0.65 && Math.abs(m.bendCurl) > 0.4;
+      const isRelaxed = m.cornerRelax > 0.75 && m.openFlat < 0.6;
+      const poseMatch: Record<MatPosePresetId, boolean> = {
+        snapped: isSnapped,
+        'open-flat': isOpenFlat,
+        'bend-flex': isBendFlex,
+        relaxed: isRelaxed,
+      };
+      for (const [pid, btn] of this.matPoseBtns.entries()) {
+        const active = poseMatch[pid];
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'px-1.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#f2c96b] text-[#111216] whitespace-nowrap shrink-0 cursor-pointer'
+          : 'px-1.5 py-0.5 rounded-md text-[11px] bg-white/6 text-[#d4d4d8] hover:text-white hover:bg-white/14 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
+      }
+    }
 
     // 4. Sync Shaders card
     this.syncShaderFilterVisibility();
@@ -2084,7 +2741,8 @@ export class BottomDockController {
     this.sfxChatterInput.value = String(state.sfxRollChatter);
     this.sfxChatterVal.textContent = state.sfxRollChatter.toFixed(2);
 
-    // 8. Sync Picks card
+    // 8. Sync Gigantic Sets Grid card & Picks card
+    this.syncSetsGrid(state);
     this.syncPicks(state);
   }
 

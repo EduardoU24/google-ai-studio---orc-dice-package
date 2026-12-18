@@ -24,6 +24,9 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,
+  swarmAppear: vec4<f32>, // x: global appear (0..1), y: modeOverride (-1 auto, 0..7), z: dir (+1/-1), w: stagger
+  trayMorph: vec4<f32>,   // x: openFlat, y: bendCurl, z: placeLift, w: cornerRelax
 };
 
 struct PaletteUniforms {
@@ -63,10 +66,33 @@ fn rotateByQuat(v: vec3<f32>, q: vec4<f32>) -> vec3<f32> {
   return v + q.w * t + cross(q.xyz, t);
 }
 
+fn evalInstAppear(seed: f32) -> f32 {
+  let g = clamp(scene.swarmAppear.x, 0.0, 1.0);
+  if (g >= 0.999) { return 1.0; }
+  if (g <= 0.001) { return 0.0; }
+  let stag = clamp(scene.swarmAppear.w, 0.0, 0.65);
+  let off = fract(seed * 0.6180339) * stag;
+  return clamp((g * (1.0 + stag) - off), 0.0, 1.0);
+}
+
 @vertex
 fn vs_main(v: VertexIn) -> VertexOut {
   var out: VertexOut;
-  let wp = rotateByQuat(v.pos * v.iPosScale.w, v.iQuat) + v.iPosScale.xyz;
+  let a = evalInstAppear(v.iMeta.y);
+  let ease = a * a * (3.0 - 2.0 * a);
+  let invA = 1.0 - ease;
+  let spring = 1.0 + sin(ease * 3.14159265) * 0.085 * invA;
+  let pid = clamp(i32(v.iMeta.x + 0.5), 0, 63);
+  let arch = i32(palette.entries[pid * 6 + 1].a + 0.5);
+  let explodeOff = select(0.0, invA * invA * 0.30, arch == 5 || arch == 1);
+  let pLocal = select(
+    v.pos * (mix(0.68, 1.0, ease) * spring) + v.normal * explodeOff,
+    v.pos,
+    a >= 0.999
+  );
+  let lift = select(invA * invA * 0.38 * v.iPosScale.w, 0.0, a >= 0.999);
+  let wpBase = rotateByQuat(pLocal * v.iPosScale.w, v.iQuat) + v.iPosScale.xyz;
+  let wp = vec3<f32>(wpBase.x, wpBase.y + lift, wpBase.z);
   out.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);
   out.worldPos = wp;
   out.worldNormal = normalize(rotateByQuat(v.normal, v.iQuat));
@@ -78,21 +104,15 @@ fn vs_main(v: VertexIn) -> VertexOut {
   return out;
 }
 
-fn fastHash31(p: vec3<f32>) -> f32 {
-  var q = fract(p * 0.1031);
-  q = q + vec3<f32>(dot(q, q.yzx + vec3<f32>(33.33)));
-  return fract((q.x + q.y) * q.z);
+// Analytical 3D Gyroid SDF (~6 ALU ops vs ~120 ALU ops for 3D hash lattice noise)
+fn instGyroid3(p: vec3<f32>) -> f32 {
+  return dot(sin(p), cos(p.yzx)) * 0.333333 + 0.5;
 }
 
 fn fastNoise3(p: vec3<f32>) -> f32 {
-  let i = floor(p);
-  let f = fract(p);
-  let u = f * f * (3.0 - 2.0 * f);
-  let n00 = mix(fastHash31(i), fastHash31(i + vec3<f32>(1.0, 0.0, 0.0)), u.x);
-  let n10 = mix(fastHash31(i + vec3<f32>(0.0, 1.0, 0.0)), fastHash31(i + vec3<f32>(1.0, 1.0, 0.0)), u.x);
-  let n01 = mix(fastHash31(i + vec3<f32>(0.0, 0.0, 1.0)), fastHash31(i + vec3<f32>(1.0, 0.0, 1.0)), u.x);
-  let n11 = mix(fastHash31(i + vec3<f32>(0.0, 1.0, 1.0)), fastHash31(i + vec3<f32>(1.0, 1.0, 1.0)), u.x);
-  return mix(mix(n00, n10, u.y), mix(n01, n11, u.y), u.z);
+  let g1 = instGyroid3(p * 1.45);
+  let g2 = instGyroid3(p * 2.95 + vec3<f32>(1.7, -2.3, 0.9));
+  return g1 * 0.68 + g2 * 0.32;
 }
 
 fn acesFast(x: vec3<f32>) -> vec3<f32> {
@@ -277,7 +297,35 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
   let pickHl = in.instMeta.z;
   let pickRim = vec3<f32>(1.0, 0.84, 0.36) * (fr * 1.35 + 0.18) * pickHl;
 
-  let hdr = (diff + spec + coat + emissive + pickRim) * scene.bgExposure.w;
+  // AAA analytical Gyroid SDF + Dual-Band HDR phase-front appear/disappear for 5,000+ instanced dice
+  let instA = evalInstAppear(seed);
+  var appearEmit = vec3<f32>(0.0);
+  if (instA < 0.998) {
+    if (instA <= 0.004) {
+      discard;
+    }
+    let modeSel = select(i32(scene.swarmAppear.y + 0.5), archetype, scene.swarmAppear.y < -0.5);
+    let hNorm = clamp(lp.y * 0.56 + 0.5, 0.0, 1.0);
+    let gBase = instGyroid3(lp * 4.4 + vec3<f32>(seed * 1.3, t * 0.65, -seed));
+    let gFine = instGyroid3(lp * 9.2 + vec3<f32>(-t * 1.1, seed * 0.7, t * 0.5));
+    let nv = gBase * 0.72 + gFine * 0.28;
+    let metric = select(mix(hNorm, nv, 0.52), hNorm * 0.84 + nv * 0.16, modeSel == 2 || modeSel == 7);
+    let cutoff = mix(-0.16, 1.16, instA);
+    let distFront = cutoff - metric;
+    if (distFront < 0.0) {
+      discard;
+    }
+    let innerCore = exp(-distFront * 36.0);
+    let outerBand = 1.0 - smoothstep(0.0, 0.18, distFront);
+    let phaseEnv = sin(instA * 3.14159265);
+    let isMolten = modeSel == 1 || modeSel == 2;
+    let edgeCol = select(mix(glow, vec3<f32>(0.68, 0.94, 1.15), 0.35), vec3<f32>(1.75, 0.68, 0.16), isMolten);
+    let hotCore = select(vec3<f32>(1.95, 2.25, 2.60), vec3<f32>(2.75, 2.05, 1.05), isMolten);
+    let shield = (fr * 0.72 + rim * 0.42) * phaseEnv;
+    appearEmit = edgeCol * (outerBand * outerBand * 1.55 + shield * 0.85) + hotCore * innerCore * 1.35;
+  }
+
+  let hdr = (diff + spec + coat + emissive + pickRim + appearEmit) * scene.bgExposure.w;
   let mapped = acesFast(hdr);
   return vec4<f32>(sqrt(mapped), 1.0);
 }
@@ -288,6 +336,9 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,
+  swarmAppear: vec4<f32>,
+  trayMorph: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;
@@ -310,7 +361,7 @@ fn vs_main(
   let wp = vec3<f32>(iPosScale.x + pos.x * s, 0.014, iPosScale.z + pos.z * s);
   o.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);
   o.uv = uv;
-  o.alpha = 0.42 * hFade;
+  o.alpha = 0.42 * hFade * clamp(scene.swarmAppear.x, 0.0, 1.0);
   return o;
 }
 

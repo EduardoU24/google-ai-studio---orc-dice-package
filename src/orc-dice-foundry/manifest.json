@@ -6,9 +6,9 @@
   "counts": {
     "polyhedra": 7,
     "modelProfiles": 9,
-    "presets": 48,
-    "entries": 48,
-    "recipes": 48,
+    "presets": 56,
+    "entries": 56,
+    "recipes": 56,
     "officialSnapshotEntries": 18,
     "compatibilityMappings": 18,
     "archetypes": 8,
@@ -85,6 +85,14 @@
     "surface.aurora-borealis",
     "surface.phoenix-feather",
     "surface.abyssal-jelly",
-    "surface.stained-cathedral"
+    "surface.stained-cathedral",
+    "surface.eldritch-grimoire",
+    "surface.noir-cipher",
+    "surface.aether-paladin",
+    "surface.aether-boiler",
+    "surface.ethereal-wisp",
+    "surface.mother-of-pearl",
+    "surface.abalone-shell",
+    "surface.sakura-pearl"
   ]
 }

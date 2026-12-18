@@ -55,6 +55,15 @@ export const REWORKED_SHADER_IDS: string[] = [
   'stained-cathedral',
   'magma',
   'faewild-spore',
+  // Page 8: Reworked Frost, Spectral Dagger, Noir Cipher & Ethereal
+  'frost',
+  'spectral-dagger',
+  'noir-cipher',
+  'ethereal-wisp',
+  // Page 9: Pearl, Shell & Prismatic Collection
+  'mother-of-pearl',
+  'abalone-shell',
+  'sakura-pearl',
 ];
 
 export interface MatrixAxisHeader {

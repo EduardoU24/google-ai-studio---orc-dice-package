@@ -30,13 +30,13 @@ import {
   validateDiceCatalog,
 } from '../index';
 
-test('catalog validation passes with 48 unique recipes, 48 namespaced entries, and 6 populated locales', () => {
+test('catalog validation passes with 56 unique recipes, 56 namespaced entries, and 6 populated locales', () => {
   const report = validateDiceCatalog();
   assert.equal(report.valid, true, `catalog errors: ${report.errors.join('; ')}`);
 
-  assert.equal(ORC_SHADER_PRESETS.length, 48, '48 shader presets');
-  assert.equal(DICE_RECIPES.length, 48, '48 dice recipes');
-  assert.equal(DICE_ENTRIES.length, 48, '48 localized catalog entries');
+  assert.equal(ORC_SHADER_PRESETS.length, 56, '56 shader presets');
+  assert.equal(DICE_RECIPES.length, 56, '56 dice recipes');
+  assert.equal(DICE_ENTRIES.length, 56, '56 localized catalog entries');
   assert.equal(EXISTING_ORC_ENTRIES.length, 18, '18 read-only orc-official snapshot entries');
   assert.equal(DICE_COMPATIBILITY_MAPPINGS.length, 18, '18 non-destructive legacy mappings');
 
@@ -92,6 +92,19 @@ test('volumetric interior resolution, label VFX, symbol packs, and ORC die spec 
   assert.equal(resolveShaderInterior('phoenix-feather').mode, 'phoenix-plume');
   assert.equal(resolveShaderInterior('abyssal-jelly').mode, 'jellyfish');
   assert.equal(resolveShaderInterior('stained-cathedral').mode, 'solid');
+  assert.equal(resolveShaderInterior('eldritch-grimoire').mode, 'nebula-gas');
+  assert.equal(resolveShaderInterior('noir-cipher').mode, 'solid');
+  assert.equal(resolveShaderInterior('aether-paladin').mode, 'arcane-core');
+  assert.equal(resolveShaderInterior('aether-boiler').mode, 'clockwork');
+  assert.equal(resolveShaderInterior('ethereal-wisp').mode, 'nebula-gas');
+  assert.equal(resolveShaderInterior('opal-prism').mode, 'glacial-prism');
+  assert.equal(resolveShaderInterior('sakura-pearl').mode, 'glacial-prism');
+  assert.equal(resolveShaderInterior('mother-of-pearl').mode, 'solid');
+  assert.equal(resolveShaderInterior('abalone-shell').mode, 'solid');
+  for (const id of ['ethereal-wisp', 'mother-of-pearl', 'abalone-shell', 'sakura-pearl']) {
+    assert.ok(ORC_SHADER_PRESETS.some((p) => p.id === id), `preset ${id} exists`);
+    assert.ok(resolveDiceRecipe(id), `recipe ${id} resolves`);
+  }
 
   assert.ok(resolveShaderInterior('mana-elixir').viscosity < resolveShaderInterior('blood-glass').viscosity);
   assert.ok(resolveShaderInterior('blood-glass').viscosity < resolveShaderInterior('venom-vial').viscosity);
@@ -100,6 +113,10 @@ test('volumetric interior resolution, label VFX, symbol packs, and ORC die spec 
   assert.equal(resolveShaderLabelVfx('liquid-mercury'), 'none');
   assert.equal(resolveShaderLabelVfx('mercury-cyber'), 'electric-arc');
   assert.equal(resolveShaderLabelVfx('widow-crimson'), 'molten-ember');
+  assert.equal(resolveShaderLabelVfx('eldritch-grimoire'), 'void-shimmer');
+  assert.equal(resolveShaderLabelVfx('noir-cipher'), 'molten-ember');
+  assert.equal(resolveShaderLabelVfx('aether-paladin'), 'arcane-pulse');
+  assert.equal(resolveShaderLabelVfx('aether-boiler'), 'molten-ember');
 
   const critMax = resolveFaceDisplaySymbol('d20', 0, 20, '20', 20, 'crit-emblems');
   assert.equal(critMax.symbol, '👑');

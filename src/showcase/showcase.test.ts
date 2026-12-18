@@ -26,6 +26,18 @@ import {
   getDieAcousticScale,
 } from './soundEngine';
 import { DiceSwarmEngine } from './swarmEngine';
+import {
+  DEFAULT_SETS_POD_GEOM,
+  FULL_SET_DIE_TYPES,
+  SETS_GRID_ID,
+  SETS_GRID_SCHEMA_VERSION,
+  buildSetsGridSnapshot,
+  computeSetRollTotal,
+  deserializeSetsGrid,
+  generateUniqueSetRollPlan,
+  serializeSetsGrid,
+} from './setsGrid';
+import { createTumbleButton3DMesh, createTumbleButtonAtlas } from './setsGrid3dButton';
 
 test('Showcase Matrix Grid layout builder paginates reworked shaders, guards colliding axes, and emits edge-softness steps', () => {
   const reworked = getMatrixShadersForGroup('reworked');
@@ -154,3 +166,157 @@ test('Showcase AAA SFX catalog covers all 48 presets with 10 acoustic materials,
   assert.ok(d4Scale.pitch > d20Scale.pitch);
   assert.ok(d4Scale.mass < d20Scale.mass);
 });
+
+test('Showcase Gigantic Dice Sets Grid builds all 48x7=336 serialized dice sets and round-trips JSON losslessly', () => {
+  const snap = buildSetsGridSnapshot({
+    filterGroup: 'all',
+    profile: 'soft-blend',
+    edgeSoftness: 0.72,
+    decalStyle: 'serif',
+    symbolPack: 'numerals',
+    serializedAt: '2026-01-01T00:00:00.000Z',
+  });
+
+  assert.equal(snap.schemaVersion, SETS_GRID_SCHEMA_VERSION);
+  assert.equal(snap.gridId, SETS_GRID_ID);
+  assert.equal(snap.layout.totalSets, ORC_SHADER_PRESETS.length);
+  assert.equal(snap.layout.totalSets, 48);
+  assert.equal(snap.layout.totalDice, 48 * 7);
+  assert.equal(snap.sets.length, 48);
+
+  const serialIds = new Set<string>();
+  const dieIds = new Set<string>();
+  for (const s of snap.sets) {
+    assert.ok(/^SET-\d{2}$/.test(s.serialId), `unexpected serialId ${s.serialId}`);
+    serialIds.add(s.serialId);
+    assert.equal(s.dice.length, FULL_SET_DIE_TYPES.length);
+    assert.deepEqual(
+      s.dice.map((d) => d.dieType),
+      [...FULL_SET_DIE_TYPES],
+    );
+    assert.equal(s.rollTotal, computeSetRollTotal(s.dice));
+    for (const d of s.dice) {
+      dieIds.add(d.dieId);
+      const qLen = Math.hypot(d.quat[0], d.quat[1], d.quat[2], d.quat[3]);
+      assert.ok(Math.abs(qLen - 1) < 1e-4, `quaternion not unit length for ${d.dieId}`);
+    }
+  }
+  assert.equal(serialIds.size, 48);
+  assert.equal(dieIds.size, 336);
+
+  // Full JSON round-trip
+  const json = serializeSetsGrid(snap, false);
+  const parsed = deserializeSetsGrid(json);
+  assert.ok(parsed, 'expected deserializeSetsGrid to return a valid snapshot');
+  assert.equal(parsed.sets.length, 48);
+  assert.equal(parsed.layout.totalDice, 336);
+  assert.equal(parsed.sets[0].serialId, 'SET-01');
+  assert.equal(parsed.sets[47].serialId, 'SET-48');
+  assert.equal(parsed.sets[0].dice[6].dieId, 'SET-01-d20');
+
+  // Rejects corrupted payloads cleanly
+  assert.equal(deserializeSetsGrid('{not-json'), null);
+  assert.equal(deserializeSetsGrid(JSON.stringify({ schemaVersion: '9.9.9' })), null);
+});
+
+test('Showcase Sets Grid roll planner generates distinct seeds, SO(3) orientations, and trajectories on every roll', () => {
+  const snap = buildSetsGridSnapshot({
+    filterGroup: 'all',
+    profile: 'soft-blend',
+    edgeSoftness: 0.72,
+    decalStyle: 'serif',
+    symbolPack: 'numerals',
+  });
+  const set0 = snap.sets[0];
+  const homes0 = set0.dice.map((d) => ({
+    dieType: d.dieType,
+    homeX: d.homePos[0],
+    homeY: d.homePos[1],
+    homeZ: d.homePos[2],
+  }));
+
+  // Consecutive rolls on the exact same set must never repeat
+  const seeds = new Set<number>();
+  const signatures = new Set<string>();
+  let prevSeed = 0;
+  for (let r = 1; r <= 12; r++) {
+    const plan = generateUniqueSetRollPlan({
+      setIndex: set0.setIndex,
+      serialId: set0.serialId,
+      centerX: set0.centerX,
+      centerZ: set0.centerZ,
+      diceHomes: homes0,
+      rollNonce: r,
+      previousSeed: prevSeed,
+      entropyBits: (0x9e3779b9 ^ Math.imul(r, 0x85ebca6b)) >>> 0,
+    });
+    assert.equal(plan.dice.length, 7);
+    assert.notEqual(plan.seed, prevSeed);
+    seeds.add(plan.seed);
+    prevSeed = plan.seed;
+
+    const sig = plan.dice
+      .map(
+        (d) =>
+          `${d.startQuat.x.toFixed(3)},${d.startQuat.y.toFixed(3)},${d.startQuat.z.toFixed(3)},${d.startQuat.w.toFixed(3)}|${d.linVel.map((v) => v.toFixed(2)).join(',')}`,
+      )
+      .join(';');
+    signatures.add(sig);
+
+    for (const d of plan.dice) {
+      const qLen = Math.hypot(d.startQuat.x, d.startQuat.y, d.startQuat.z, d.startQuat.w);
+      assert.ok(Math.abs(qLen - 1) < 1e-4);
+      assert.ok(d.startPos[1] >= 1.0 && d.linVel[1] > 1.0);
+    }
+  }
+  assert.equal(seeds.size, 12);
+  assert.equal(signatures.size, 12);
+
+  // Tumble-all across all 48 sets produces 48 distinct seeds and staggered delays
+  const allSeeds = new Set<number>();
+  for (let i = 0; i < snap.sets.length; i++) {
+    const s = snap.sets[i];
+    const plan = generateUniqueSetRollPlan({
+      setIndex: s.setIndex,
+      serialId: s.serialId,
+      centerX: s.centerX,
+      centerZ: s.centerZ,
+      diceHomes: s.dice.map((d) => ({
+        dieType: d.dieType,
+        homeX: d.homePos[0],
+        homeY: d.homePos[1],
+        homeZ: d.homePos[2],
+      })),
+      rollNonce: 1,
+      previousSeed: 0,
+      entropyBits: 0x12345678,
+      delaySec: i * 0.015,
+    });
+    allSeeds.add(plan.seed);
+  }
+  assert.equal(allSeeds.size, 48);
+});
+
+test('Showcase 3D Tumble push-button mesh and V-carve play atlas bake cleanly with finite normals and UVs', async () => {
+  const wasm = await getFoundryWasmKernel();
+  const mesh = createTumbleButton3DMesh();
+  assert.ok(mesh.vertexCount >= 100);
+  assert.equal(mesh.vertices.length, mesh.vertexCount * 13);
+  assert.ok(mesh.wireIndices.length >= 60 * 2);
+  assert.ok(mesh.boundsMax[1] > mesh.boundsMin[1]);
+  for (let i = 0; i < mesh.vertices.length; i++) {
+    assert.ok(Number.isFinite(mesh.vertices[i]), `non-finite vertex float at ${i}`);
+  }
+
+  const atlas = createTumbleButtonAtlas(wasm);
+  assert.equal(atlas.width, 256);
+  assert.equal(atlas.height, 256);
+  assert.equal(atlas.decalRgba.length, 256 * 256 * 4);
+  assert.equal(atlas.normalRgba.length, 256 * 256 * 4);
+  let carvedPixels = 0;
+  for (let i = 0; i < atlas.decalRgba.length; i += 4) {
+    if (atlas.decalRgba[i] > 120) carvedPixels++;
+  }
+  assert.ok(carvedPixels > 2500, `expected carved ▶ play glyph pixels, got ${carvedPixels}`);
+});
+

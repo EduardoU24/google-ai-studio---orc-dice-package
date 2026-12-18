@@ -98,7 +98,7 @@ export class DiceVisualDriver {
       computeLocalUpVector(inst.quaternion, inst.localGravity);
       const baseRestAgitation = 0.14 + seededUnit(inst.seed ^ 0x51f15e) * 0.06;
       inst.agitation = baseRestAgitation + Math.max(0, inst.agitation - baseRestAgitation) * decay;
-      inst.sloshPhase = (inst.sloshPhase + safeDt * clampedMotion * (2.6 + inst.agitation * 3.8)) % (Math.PI * 200);
+      inst.sloshPhase = (inst.sloshPhase + safeDt * clampedMotion * (1.35 + Math.min(inst.agitation, 1.0) * 1.05)) % (Math.PI * 200);
     }
   }
 }

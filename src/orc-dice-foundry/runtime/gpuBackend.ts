@@ -5,10 +5,22 @@
  * Zero Three.js. Pure WebGPU 1.0 + WGSL. Zero per-frame heap allocations during rendering.
  */
 
-import { DieType, GpuBackendKind } from '../contracts/types';
+import {
+  DieDrawCommand,
+  DieType,
+  GpuBackendKind,
+  InstancedBatchCommand,
+  RenderSceneFrame,
+} from '../contracts/types';
 import { RawNumeralAtlas } from '../geometry/numeralAtlas';
 import { DIE_VERTEX_STRIDE_BYTES, DieMeshData } from '../geometry/polyhedra';
-import { STATIC_VERTEX_STRIDE_BYTES, TrayGeometryBundle } from '../geometry/tray';
+import {
+  MORPH_DELTA_FLOATS,
+  MORPH_DELTA_STRIDE_BYTES,
+  STATIC_VERTEX_STRIDE_BYTES,
+  StaticMeshData,
+  TrayGeometryBundle,
+} from '../geometry/tray';
 import {
   DICE_WGSL_MINIMAL,
   SHADOW_WGSL,
@@ -21,6 +33,8 @@ import {
   getSurfaceShaderBucket,
   getVolumetricShaderBucket,
 } from '../shaders/pbrShaders';
+import { getTowerTheme } from '../data/towerThemes';
+import { hexToLinearRgb } from '../math/mat4';
 import {
   INSTANCED_DICE_WGSL,
   INSTANCED_SHADOW_WGSL,
@@ -30,77 +44,13 @@ import {
   PALETTE_BUFFER_FLOATS,
 } from '../shaders/instancedShaders';
 
-export type { GpuBackendKind };
+export type { DieDrawCommand, GpuBackendKind, InstancedBatchCommand, RenderSceneFrame };
 
 export class WebGPURequiredError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'WebGPURequiredError';
   }
-}
-
-export interface InstancedBatchCommand {
-  meshKey: string;
-  atlasKey: string;
-  instances: Float32Array;
-  instanceCount: number;
-  drawShadows?: boolean;
-}
-
-export interface DieDrawCommand {
-  meshKey: string;
-  atlasKey: string;
-  modelMatrix: Float32Array;
-  shadowX: number;
-  shadowZ: number;
-  shadowScale: number;
-  shadowAlpha: number;
-  shadowGlow: [number, number, number];
-  shadowGlowAlpha: number;
-  tint: [number, number, number];
-  accent: [number, number, number];
-  glow: [number, number, number];
-  intensity: number;
-  layerId: number;
-  inkFinish: number;
-  params: [number, number, number, number];
-  numColor: [number, number, number];
-  numOutline: [number, number, number];
-  numDepth: number;
-  critStrength: number;
-  critColor: [number, number, number];
-  critMode: number;
-  metalness: number;
-  roughness: number;
-  clearcoat: number;
-  transmission: number;
-  interiorMode: number;
-  glassClarity: number;
-  interiorFill: number;
-  agitation: number;
-  localGravity: [number, number, number];
-  labelVfxMode: number;
-  worldCenter: [number, number, number];
-  dieScale: number;
-  sloshPhase: number;
-  viscosity: number;
-  ior: number;
-  dieSeed: number;
-  wireframe: boolean;
-}
-
-export interface RenderSceneFrame {
-  viewProj: Float32Array;
-  cameraPos: [number, number, number];
-  time: number;
-  exposure: number;
-  showTray: boolean;
-  showShadows: boolean;
-  qualityTier: number; // 0 = fast/LOD, 1 = balanced, 2 = ultra
-  dice: DieDrawCommand[];
-  diceCount?: number;
-  instancedBatches?: InstancedBatchCommand[];
-  instancedBatchCount?: number;
 }
 
 export interface FoundryGpuBackend {
@@ -120,8 +70,8 @@ export interface FoundryGpuBackend {
   dispose: () => void;
 }
 
-const MAX_DICE_SLOTS = 256;
-const DIE_UNIFORM_STRIDE = 256; // WebGPU minUniformBufferOffsetAlignment
+const MAX_DICE_SLOTS = 512;
+const DIE_UNIFORM_STRIDE = 512; // 272 bytes DieUniforms aligned to WebGPU 256-byte dynamic offset stride
 const SHADOW_UNIFORM_STRIDE = 256;
 
 interface AdapterWithOptionalMeta extends GPUAdapter {
@@ -143,6 +93,7 @@ function detectSoftwareAdapter(adapter: AdapterWithOptionalMeta, wasFallbackRequ
 export async function createFoundryGpuBackend(
   canvas: HTMLCanvasElement,
   tray: TrayGeometryBundle,
+  tower?: TrayGeometryBundle,
 ): Promise<FoundryGpuBackend> {
   if (typeof navigator === 'undefined' || !navigator.gpu) {
     throw new WebGPURequiredError(
@@ -233,7 +184,13 @@ export async function createFoundryGpuBackend(
   });
 
   const paletteBgl = device.createBindGroupLayout({
-    entries: [{ binding: 0, visibility: GPUShaderStage.FRAGMENT, buffer: { type: 'uniform' } }],
+    entries: [
+      {
+        binding: 0,
+        visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
+        buffer: { type: 'uniform' },
+      },
+    ],
   });
 
   const dicePipelineLayout = device.createPipelineLayout({
@@ -273,6 +230,17 @@ export async function createFoundryGpuBackend(
       { shaderLocation: 0, offset: 0, format: 'float32x3' },
       { shaderLocation: 1, offset: 12, format: 'float32x3' },
       { shaderLocation: 2, offset: 24, format: 'float32x2' },
+    ],
+  };
+
+  const morphVertexLayout: GPUVertexBufferLayout = {
+    arrayStride: MORPH_DELTA_STRIDE_BYTES,
+    attributes: [
+      { shaderLocation: 3, offset: 0, format: 'float32x3' },
+      { shaderLocation: 4, offset: 12, format: 'float32x3' },
+      { shaderLocation: 5, offset: 24, format: 'float32x3' },
+      { shaderLocation: 6, offset: 36, format: 'float32x3' },
+      { shaderLocation: 7, offset: 48, format: 'float32x4' },
     ],
   };
 
@@ -379,7 +347,7 @@ export async function createFoundryGpuBackend(
       device.createRenderPipelineAsync({
         label: 'tray-pipeline',
         layout: device.createPipelineLayout({ bindGroupLayouts: [sceneBgl, trayMatBgl] }),
-        vertex: { module: trayMod, entryPoint: 'vs_main', buffers: [staticVertexLayout] },
+        vertex: { module: trayMod, entryPoint: 'vs_main', buffers: [staticVertexLayout, morphVertexLayout] },
         fragment: { module: trayMod, entryPoint: 'fs_main', targets: [{ format }] },
         primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
         depthStencil: { format: 'depth24plus', depthWriteEnabled: true, depthCompare: 'less' },
@@ -519,7 +487,7 @@ export async function createFoundryGpuBackend(
           const [vLo, vHi] = VOLUMETRIC_SHADER_BUCKETS[volBucket];
           pipeline = await tryCompileDicePipelineAsync(
             `dice-vol-b${volBucket}`,
-            buildDiceWgsl(vLo, vHi, 0, 47, true),
+            buildDiceWgsl(vLo, vHi, 0, 55, true),
             sampleCount,
           );
         }
@@ -555,7 +523,7 @@ export async function createFoundryGpuBackend(
     layerIdRaw: number,
     interiorModeRaw: number,
   ): { pipeline: GPURenderPipeline; id: number } => {
-    const layerId = Math.max(0, Math.min(47, Math.round(layerIdRaw)));
+    const layerId = Math.max(0, Math.min(55, Math.round(layerIdRaw)));
     const interiorMode = Math.max(0, Math.min(18, Math.round(interiorModeRaw)));
     const volBucket = getVolumetricShaderBucket(interiorMode);
 
@@ -655,26 +623,69 @@ export async function createFoundryGpuBackend(
     return buf;
   };
 
-  // Upload tray meshes & textures once
+  const createMorphVb = (mesh: StaticMeshData): GPUBuffer => {
+    const data = mesh.morphDeltas ?? new Float32Array(mesh.vertexCount * MORPH_DELTA_FLOATS);
+    return createStaticVb(data);
+  };
+
+  // Upload tray meshes, blend-shape morph targets & textures once (+ optional 3D Dice Tower)
   const feltVb = createStaticVb(tray.feltMesh.vertices);
   const woodVb = createStaticVb(tray.woodMesh.vertices);
   const brassVb = createStaticVb(tray.brassMesh.vertices);
+  const feltMorphVb = createMorphVb(tray.feltMesh);
+  const woodMorphVb = createMorphVb(tray.woodMesh);
+  const brassMorphVb = createMorphVb(tray.brassMesh);
   const shadowVb = createStaticVb(tray.shadowDiscMesh.vertices);
+
+  const towerFeltVb = tower ? createStaticVb(tower.feltMesh.vertices) : null;
+  const towerWoodVb = tower ? createStaticVb(tower.woodMesh.vertices) : null;
+  const towerBrassVb = tower ? createStaticVb(tower.brassMesh.vertices) : null;
+  const towerFeltMorphVb = tower ? createMorphVb(tower.feltMesh) : null;
+  const towerWoodMorphVb = tower ? createMorphVb(tower.woodMesh) : null;
+  const towerBrassMorphVb = tower ? createMorphVb(tower.brassMesh) : null;
 
   const feltTex = uploadRgbaTex(tray.feltTexture.width, tray.feltTexture.height, tray.feltTexture.rgba);
   const woodTex = uploadRgbaTex(tray.woodTexture.width, tray.woodTexture.height, tray.woodTexture.rgba);
   const whiteTex = uploadRgbaTex(1, 1, new Uint8Array([255, 255, 255, 255]));
 
-  const makeTrayMatBg = (
-    rgb: [number, number, number],
+  const trayMatScratch = new Float32Array(12);
+  const writeTrayMat = (
+    ub: GPUBuffer,
+    rgb: readonly [number, number, number],
     metal: number,
     rough: number,
     useTex: number,
+    themePatternId: number,
+    partRole: number,
+    glow: readonly [number, number, number],
+  ): void => {
+    trayMatScratch[0] = rgb[0];
+    trayMatScratch[1] = rgb[1];
+    trayMatScratch[2] = rgb[2];
+    trayMatScratch[3] = metal;
+    trayMatScratch[4] = rough;
+    trayMatScratch[5] = useTex;
+    trayMatScratch[6] = themePatternId;
+    trayMatScratch[7] = partRole;
+    trayMatScratch[8] = glow[0];
+    trayMatScratch[9] = glow[1];
+    trayMatScratch[10] = glow[2];
+    trayMatScratch[11] = 1.0;
+    device.queue.writeBuffer(ub, 0, trayMatScratch.buffer, 0, trayMatScratch.byteLength);
+  };
+
+  const makeTrayMatBg = (
+    rgb: readonly [number, number, number],
+    metal: number,
+    rough: number,
+    useTex: number,
+    partRole: number,
+    glow: readonly [number, number, number],
     tex: GPUTexture,
     samp: GPUSampler,
   ) => {
-    const ub = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-    device.queue.writeBuffer(ub, 0, new Float32Array([rgb[0], rgb[1], rgb[2], metal, rough, useTex, 0, 0]));
+    const ub = device.createBuffer({ size: 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+    writeTrayMat(ub, rgb, metal, rough, useTex, 0.0, partRole, glow);
     return {
       ub,
       bg: device.createBindGroup({
@@ -688,13 +699,48 @@ export async function createFoundryGpuBackend(
     };
   };
 
-  const feltMat = makeTrayMatBg([1.0, 1.0, 1.0], 0.02, 0.92, 1.0, feltTex, clampSampler);
-  const woodMat = makeTrayMatBg([1.0, 1.0, 1.0], 0.05, 0.56, 1.0, woodTex, repeatSampler);
-  const brassMat = makeTrayMatBg([0.74, 0.52, 0.22], 0.9, 0.26, 0.0, whiteTex, clampSampler);
+  const defaultTheme = getTowerTheme('royal-velvet');
+  const defaultGlow = hexToLinearRgb(defaultTheme.glowHex);
+  const feltMat = makeTrayMatBg([1.0, 1.0, 1.0], 0.0, defaultTheme.feltRoughness, 1.0, 0.0, defaultGlow, feltTex, clampSampler);
+  const woodMat = makeTrayMatBg(
+    [1.0, 1.0, 1.0],
+    defaultTheme.frameMetalness,
+    defaultTheme.frameRoughness,
+    1.0,
+    1.0,
+    defaultGlow,
+    woodTex,
+    repeatSampler,
+  );
+  const brassMat = makeTrayMatBg(
+    hexToLinearRgb(defaultTheme.metalHex),
+    defaultTheme.metalMetalness,
+    defaultTheme.metalRoughness,
+    0.0,
+    2.0,
+    defaultGlow,
+    whiteTex,
+    clampSampler,
+  );
 
-  // Persistent uniform buffers (zero per-frame heap allocations)
-  const sceneUniformBuf = device.createBuffer({ size: 128, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-  const sceneUniformData = new Float32Array(24);
+  let lastTowerThemeId = defaultTheme.id;
+  const syncTrayTheme = (themeId?: string): void => {
+    const theme = getTowerTheme(themeId);
+    if (theme.id === lastTowerThemeId) return;
+    lastTowerThemeId = theme.id;
+    const glow = hexToLinearRgb(theme.glowHex);
+    const isRoyal = theme.patternId === 0;
+    const feltRgb: readonly [number, number, number] = isRoyal ? [1.0, 1.0, 1.0] : hexToLinearRgb(theme.feltHex);
+    const frameRgb: readonly [number, number, number] = isRoyal ? [1.0, 1.0, 1.0] : hexToLinearRgb(theme.frameHex);
+    const metalRgb = hexToLinearRgb(theme.metalHex);
+    writeTrayMat(feltMat.ub, feltRgb, 0.0, theme.feltRoughness, 1.0, theme.patternId, 0.0, glow);
+    writeTrayMat(woodMat.ub, frameRgb, theme.frameMetalness, theme.frameRoughness, 1.0, theme.patternId, 1.0, glow);
+    writeTrayMat(brassMat.ub, metalRgb, theme.metalMetalness, theme.metalRoughness, 0.0, theme.patternId, 2.0, glow);
+  };
+
+  // Persistent uniform buffers (zero per-frame heap allocations; 144 bytes = 36 floats)
+  const sceneUniformBuf = device.createBuffer({ size: 144, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  const sceneUniformData = new Float32Array(36);
   const sceneBg = device.createBindGroup({
     layout: sceneBgl,
     entries: [{ binding: 0, resource: { buffer: sceneUniformBuf } }],
@@ -846,7 +892,7 @@ export async function createFoundryGpuBackend(
       if (disposed) return;
       ensureRenderTargets(canvas.width, canvas.height);
 
-      // Pack SceneUniforms
+      // Pack SceneUniforms (144 bytes = 36 floats)
       sceneUniformData.set(frame.viewProj, 0);
       sceneUniformData[16] = frame.cameraPos[0];
       sceneUniformData[17] = frame.cameraPos[1];
@@ -856,7 +902,23 @@ export async function createFoundryGpuBackend(
       sceneUniformData[21] = 0.058;
       sceneUniformData[22] = frame.qualityTier;
       sceneUniformData[23] = frame.exposure;
+      const isTowerMode = Boolean(frame.showTower && tower && towerFeltVb && towerWoodVb && towerBrassVb);
+      const trayReveal = frame.trayReveal ?? 1.0;
+      sceneUniformData[24] = trayReveal;
+      sceneUniformData[25] = frame.trayFlash ?? 0.0;
+      sceneUniformData[26] = isTowerMode ? 1.0 : 0.0;
+      sceneUniformData[27] = 0.0;
+      sceneUniformData[28] = frame.swarmAppear ?? 1.0;
+      sceneUniformData[29] = frame.swarmAppearMode ?? -1.0;
+      sceneUniformData[30] = 1.0;
+      sceneUniformData[31] = 0.35;
+      const tm = frame.trayMorph;
+      sceneUniformData[32] = tm ? tm[0] : 0.0;
+      sceneUniformData[33] = tm ? tm[1] : 0.0;
+      sceneUniformData[34] = tm ? tm[2] : 0.0;
+      sceneUniformData[35] = tm ? tm[3] : 0.0;
       device.queue.writeBuffer(sceneUniformBuf, 0, sceneUniformData.buffer, 0, sceneUniformData.byteLength);
+      syncTrayTheme(frame.towerTheme);
 
       // Pack DieUniforms & ShadowUniforms + resolve specialized WGSL pipelines
       const dieCount = Math.min(frame.diceCount ?? frame.dice.length, MAX_DICE_SLOTS);
@@ -913,6 +975,11 @@ export async function createFoundryGpuBackend(
         dieUniformCpu[o + 61] = d.viscosity;
         dieUniformCpu[o + 62] = d.ior;
         dieUniformCpu[o + 63] = d.dieSeed;
+        const dieAppear = d.appear ?? 1.0;
+        dieUniformCpu[o + 64] = dieAppear;
+        dieUniformCpu[o + 65] = d.appearMode ?? 0;
+        dieUniformCpu[o + 66] = d.appearDir ?? 1.0;
+        dieUniformCpu[o + 67] = 0.0;
 
         const resolved = resolveDicePipeline(d.layerId, d.interiorMode);
         drawOrder[i] = i;
@@ -922,15 +989,17 @@ export async function createFoundryGpuBackend(
 
         if (frame.showShadows) {
           const so = (i * SHADOW_UNIFORM_STRIDE) / 4;
+          const trayVis = frame.showTray || isTowerMode ? trayReveal : 1.0;
+          const shFade = dieAppear * Math.min(1.0, trayVis * 1.25);
           shadowUniformCpu[so] = d.shadowX;
           shadowUniformCpu[so + 1] = 0.015;
           shadowUniformCpu[so + 2] = d.shadowZ;
-          shadowUniformCpu[so + 3] = d.shadowScale;
-          shadowUniformCpu[so + 4] = d.shadowAlpha;
+          shadowUniformCpu[so + 3] = d.shadowScale * (0.72 + 0.28 * dieAppear);
+          shadowUniformCpu[so + 4] = d.shadowAlpha * shFade;
           shadowUniformCpu[so + 8] = d.shadowGlow[0];
           shadowUniformCpu[so + 9] = d.shadowGlow[1];
           shadowUniformCpu[so + 10] = d.shadowGlow[2];
-          shadowUniformCpu[so + 11] = d.shadowGlowAlpha;
+          shadowUniformCpu[so + 11] = d.shadowGlowAlpha * shFade;
         }
       }
 
@@ -1012,19 +1081,38 @@ export async function createFoundryGpuBackend(
 
       pass.setBindGroup(0, sceneBg);
 
-      // 1. Draw octagonal tray (3 batched draw calls)
-      if (frame.showTray) {
+      // 1. Draw either Gothic Royal Velvet 3D Dice Tower OR Hexagonal Blend-Shape Velvet Mat (3 batched draw calls)
+      if (isTowerMode && trayReveal > 0.002) {
+        pass.setPipeline(trayPipeline);
+        pass.setBindGroup(1, feltMat.bg);
+        pass.setVertexBuffer(0, towerFeltVb!);
+        pass.setVertexBuffer(1, towerFeltMorphVb!);
+        pass.draw(tower!.feltMesh.vertexCount);
+
+        pass.setBindGroup(1, woodMat.bg);
+        pass.setVertexBuffer(0, towerWoodVb!);
+        pass.setVertexBuffer(1, towerWoodMorphVb!);
+        pass.draw(tower!.woodMesh.vertexCount);
+
+        pass.setBindGroup(1, brassMat.bg);
+        pass.setVertexBuffer(0, towerBrassVb!);
+        pass.setVertexBuffer(1, towerBrassMorphVb!);
+        pass.draw(tower!.brassMesh.vertexCount);
+      } else if (frame.showTray && trayReveal > 0.002) {
         pass.setPipeline(trayPipeline);
         pass.setBindGroup(1, feltMat.bg);
         pass.setVertexBuffer(0, feltVb);
+        pass.setVertexBuffer(1, feltMorphVb);
         pass.draw(tray.feltMesh.vertexCount);
 
         pass.setBindGroup(1, woodMat.bg);
         pass.setVertexBuffer(0, woodVb);
+        pass.setVertexBuffer(1, woodMorphVb);
         pass.draw(tray.woodMesh.vertexCount);
 
         pass.setBindGroup(1, brassMat.bg);
         pass.setVertexBuffer(0, brassVb);
+        pass.setVertexBuffer(1, brassMorphVb);
         pass.draw(tray.brassMesh.vertexCount);
       }
 
@@ -1034,6 +1122,7 @@ export async function createFoundryGpuBackend(
         pass.setVertexBuffer(0, shadowVb);
         for (let i = 0; i < dieCount; i++) {
           const d = frame.dice[i];
+          if ((d.appear ?? 1.0) <= 0.002) continue;
           if (d.shadowAlpha <= 0.01 && d.shadowGlowAlpha <= 0.01) continue;
           pass.setBindGroup(1, shadowBg, [i * SHADOW_UNIFORM_STRIDE]);
           pass.draw(tray.shadowDiscMesh.vertexCount);
@@ -1048,6 +1137,7 @@ export async function createFoundryGpuBackend(
         for (let k = 0; k < dieCount; k++) {
           const i = drawOrder[k];
           const d = frame.dice[i];
+          if ((d.appear ?? 1.0) <= 0.002) continue;
           const gpuMesh = meshCache.get(d.meshKey);
           const gpuAtlas = atlasCache.get(d.atlasKey);
           if (!gpuMesh || !gpuAtlas) continue;
@@ -1075,7 +1165,7 @@ export async function createFoundryGpuBackend(
           let lastWireMesh = '';
           for (let i = 0; i < dieCount; i++) {
             const d = frame.dice[i];
-            if (!d.wireframe) continue;
+            if (!d.wireframe || (d.appear ?? 1.0) <= 0.002) continue;
             const gpuMesh = meshCache.get(d.meshKey);
             if (!gpuMesh) continue;
             pass.setBindGroup(1, dieUniformBg, [i * DIE_UNIFORM_STRIDE]);
@@ -1151,7 +1241,16 @@ export async function createFoundryGpuBackend(
       feltVb.destroy();
       woodVb.destroy();
       brassVb.destroy();
+      feltMorphVb.destroy();
+      woodMorphVb.destroy();
+      brassMorphVb.destroy();
       shadowVb.destroy();
+      towerFeltVb?.destroy();
+      towerWoodVb?.destroy();
+      towerBrassVb?.destroy();
+      towerFeltMorphVb?.destroy();
+      towerWoodMorphVb?.destroy();
+      towerBrassMorphVb?.destroy();
       feltTex.destroy();
       woodTex.destroy();
       whiteTex.destroy();

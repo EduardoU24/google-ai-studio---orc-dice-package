@@ -548,6 +548,12 @@ export interface DieDrawCommand {
   ior: number;
   dieSeed: number;
   wireframe: boolean;
+  /** Appear / disappear transition progress in [0..1] (1 = fully materialized, 0 = vanished). */
+  appear?: number;
+  /** Style-matched appear shader mode (0..7). */
+  appearMode?: number;
+  /** Transition direction (+1 = appearing, -1 = disappearing). */
+  appearDir?: number;
 }
 
 export interface InstancedBatchCommand {
@@ -558,14 +564,39 @@ export interface InstancedBatchCommand {
   drawShadows?: boolean;
 }
 
+export interface TrayMorphWeights {
+  /** 0 = snapped-up hexagonal dice tray, 1 = completely open flat hexagonal velvet mat. */
+  openFlat: number;
+  /** -1..+1 smooth cylindrical bend / unroll curl across the flexible leather-velvet mat. */
+  bendCurl: number;
+  /** 0..1 elevated placement lift with gravity-draped outer rim for placing the mat onto the table. */
+  placeLift: number;
+  /** 0..1 independent articulation/flare of the 6 pinched corner snap ears & upper walls. */
+  cornerRelax: number;
+}
+
 export interface RenderSceneFrame {
   viewProj: Float32Array;
   cameraPos: [number, number, number];
   time: number;
   exposure: number;
   showTray: boolean;
+  /** When true, renders the architectural 3D Dice Tower & integrated velvet catch tray instead of the hexagonal mat. */
+  showTower?: boolean;
   showShadows: boolean;
   qualityTier: number;
+  /** Hexagonal velvet tray / Dice Tower pre-roll reveal progress (0 = hidden, 1 = fully unfolded/assembled). */
+  trayReveal?: number;
+  /** Starlight lock-in flash pulse on the ORC constellation cloth (0..1). */
+  trayFlash?: number;
+  /** Packed GPU blend-shape weights for the hexagonal velvet mat: [openFlat, bendCurl, placeLift, cornerRelax]. */
+  trayMorph?: [number, number, number, number];
+  /** Global appear/disappear progress for hardware-instanced swarm dice (0..1). */
+  swarmAppear?: number;
+  /** Optional explicit appear shader mode override for swarm (-1 = auto per archetype). */
+  swarmAppearMode?: number;
+  /** Active genre theme ID for the 3D Dice Tower and Hexagonal Velvet Mat. */
+  towerTheme?: string;
   dice: DieDrawCommand[];
   diceCount?: number;
   instancedBatches?: InstancedBatchCommand[];

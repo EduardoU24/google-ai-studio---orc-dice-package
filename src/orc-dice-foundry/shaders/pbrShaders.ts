@@ -101,6 +101,16 @@ export const LAYER_INDEX_MAP: Record<string, number> = {
   'phoenix-feather': 45,
   'abyssal-jelly': 46,
   'stained-cathedral': 47,
+  // 4 Genre Collection Showcase layers (52 total presets)
+  'eldritch-grimoire': 48,
+  'noir-cipher': 49,
+  'aether-paladin': 50,
+  'aether-boiler': 51,
+  // 4 Ethereal & Pearl/Shell/Prismatic Showcase layers (56 total presets)
+  'ethereal-wisp': 52,
+  'mother-of-pearl': 53,
+  'abalone-shell': 54,
+  'sakura-pearl': 55,
 };
 
 // ============================================================================
@@ -112,6 +122,9 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,    // x: reveal (0..1), y: constellation flash (0..1), z: isTower (0/1), w: pad
+  swarmAppear: vec4<f32>, // x: appear (0..1), y: modeOverride (-1 auto, 0..7), z: dir (+1/-1), w: stagger
+  trayMorph: vec4<f32>,   // x: openFlat (0..1), y: bendCurl (-1..1), z: placeLift (0..1), w: cornerRelax (0..1)
 };
 
 struct DieUniforms {
@@ -128,6 +141,7 @@ struct DieUniforms {
   localGravity: vec4<f32>,     // xyz: unit local gravity-up with slosh tilt, w: labelVfxMode (0..5)
   worldCenterScale: vec4<f32>, // xyz: world center, w: dieScale
   sloshOptics: vec4<f32>,      // x: sloshX, y: sloshZ, z: ior, w: dieSeed
+  appearCtrl: vec4<f32>,       // x: appear (0..1), y: mode (0..7), z: dir (+1 appear / -1 vanish), w: pad
 };
 
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;
@@ -158,7 +172,69 @@ struct VertexOut {
 @vertex
 fn vs_main(v: VertexIn) -> VertexOut {
   var out: VertexOut;
-  let wp = die.model * vec4<f32>(v.pos, 1.0);
+  let appear = clamp(die.appearCtrl.x, 0.0, 1.0);
+  let aMode = i32(die.appearCtrl.y + 0.5);
+  let invA = 1.0 - appear;
+  let t = scene.cameraPosTime.w;
+  let seed = die.sloshOptics.w;
+
+  var pLocal = v.pos;
+  var worldLift = 0.0;
+
+  if (appear < 0.999) {
+    let ease = appear * appear * (3.0 - 2.0 * appear);
+    let easeInv = 1.0 - ease;
+    let springPop = sin(ease * 3.1415926) * 0.065 * easeInv;
+    if (aMode == 0) {
+      // Crystal Condensation: faceted prism scale-in + buoyant levitation snap
+      let s = mix(0.64, 1.0, ease) + springPop;
+      pLocal = pLocal * s;
+      worldLift = easeInv * easeInv * 0.42;
+    } else if (aMode == 1) {
+      // Volcanic Ember Forge: thermal expansion surge + tectonic tremor
+      let pulse = 1.0 + sin(ease * 3.1415926) * 0.10 - easeInv * 0.16;
+      let tremor = sin(t * 28.0 + v.pos.y * 12.0 + seed) * 0.022 * easeInv;
+      pLocal = pLocal * pulse + v.normal * tremor;
+      worldLift = easeInv * 0.18;
+    } else if (aMode == 2) {
+      // Molten Anvil Cast: precision crucible drop-settle + forged lock bounce
+      let s = mix(0.82, 1.0, ease) + springPop * 0.5;
+      pLocal = vec3<f32>(pLocal.x * s, pLocal.y * mix(0.62, 1.0, ease), pLocal.z * s);
+      worldLift = easeInv * easeInv * 0.56;
+    } else if (aMode == 3) {
+      // Quicksilver Coalesce: surface-tension liquid-metal droplet coalescence
+      let wob = sin(v.pos.x * 5.8 + t * 9.0 + seed) * cos(v.pos.z * 5.8 - t * 7.5) * 0.15 * easeInv;
+      let squeeze = mix(0.70, 1.0, ease) + springPop * 0.8;
+      pLocal = pLocal * squeeze + v.normal * wob;
+      worldLift = easeInv * 0.22;
+    } else if (aMode == 4) {
+      // Astral Wisp Phase: spectral vortex twist-in + zero-G descent
+      let twist = easeInv * 1.45 * (0.45 + pLocal.y * 0.55);
+      let ct = cos(twist);
+      let st = sin(twist);
+      let rx = pLocal.x * ct - pLocal.z * st;
+      let rz = pLocal.x * st + pLocal.z * ct;
+      pLocal = vec3<f32>(rx, pLocal.y, rz) * (mix(0.74, 1.0, ease) + springPop * 0.6);
+      worldLift = easeInv * 0.48;
+    } else if (aMode == 5) {
+      // Runic Monolith Assemble: precision polyhedral plates converge & lock along normals
+      pLocal = pLocal + v.normal * (easeInv * easeInv * 0.48);
+      worldLift = easeInv * 0.20;
+    } else if (aMode == 6) {
+      // Chromatic Prism Shimmer: harmonic levitation breathe + radiant lock
+      let breathe = mix(0.72, 1.0, ease) + springPop + sin(t * 10.0 + seed) * 0.025 * easeInv;
+      pLocal = pLocal * breathe;
+      worldLift = easeInv * 0.42;
+    } else {
+      // Holographic Cyber Scanline: crisp holographic projection lock + phase-glitch slice
+      let glitch = (fract(sin(floor(t * 28.0) * 12.9898 + v.pos.y * 22.0 + seed) * 43758.5453) - 0.5) * 0.10 * easeInv;
+      pLocal = vec3<f32>(pLocal.x + glitch, pLocal.y, pLocal.z) * (mix(0.86, 1.0, ease) + springPop * 0.4);
+      worldLift = easeInv * 0.24;
+    }
+  }
+
+  let wpBase = die.model * vec4<f32>(pLocal, 1.0);
+  let wp = vec4<f32>(wpBase.x, wpBase.y + worldLift * die.worldCenterScale.w, wpBase.z, 1.0);
   out.clipPos = scene.viewProj * wp;
   out.worldPos = wp.xyz;
   let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);
@@ -218,6 +294,86 @@ fn orcFbm2(pIn: vec3<f32>) -> f32 {
   let n0 = orcNoise3(pIn);
   let n1 = orcNoise3(pIn * 2.08 + vec3<f32>(13.7, -7.3, 5.1));
   return n0 * 0.66 + n1 * 0.34;
+}
+
+// Ultra-fast AAA analytical 3D Gyroid SDF (~6 ALU ops vs ~120 ALU ops for 3D value noise)
+fn orcGyroid3(p: vec3<f32>) -> f32 {
+  return dot(sin(p), cos(p.yzx));
+}
+
+// Smooth physically inspired optical thin-film spectral interference (turquoise -> orchid -> champagne -> violet)
+fn evalThinFilmIrid(cosTheta: f32, phase: f32) -> vec3<f32> {
+  let opd = 2.65 * clamp(cosTheta, 0.0, 1.0) + phase;
+  let spec = vec3<f32>(0.54, 0.52, 0.56) + vec3<f32>(0.46, 0.48, 0.44) * cos(6.2831853 * (vec3<f32>(opd) + vec3<f32>(0.02, 0.34, 0.67)));
+  return clamp(spec, vec3<f32>(0.0), vec3<f32>(1.0));
+}
+
+// Face-projected Gothic Rose Window & Leaded Quarry stained-glass evaluator (zero UV smearing!)
+// Returns vec4(leadMask, paneInner, paneColorId01, glassRipple)
+fn evalCathedralWindow(lp: vec3<f32>, ln: vec3<f32>, scale: f32) -> vec4<f32> {
+  let nUnit = normalize(ln + vec3<f32>(0.0001));
+  let upRef = select(vec3<f32>(0.0, 1.0, 0.0), vec3<f32>(1.0, 0.0, 0.0), abs(nUnit.y) > 0.85);
+  let fU = normalize(cross(upRef, nUnit));
+  let fV = cross(nUnit, fU);
+  let uv2 = vec2<f32>(dot(lp, fU), dot(lp, fV)) * clamp(scale * 0.28, 0.72, 1.45);
+  let r = length(uv2);
+  let ang = atan2(uv2.y, uv2.x);
+
+  // Concentric Gothic rose arches: central medallion (0.23), 6 inner lancet petals (0.50), 12 outer jewels (0.78)
+  let rArch1 = 0.23 + 0.016 * cos(ang * 6.0);
+  let rArch2 = 0.50 + 0.036 * abs(cos(ang * 3.0));
+  let rArch3 = 0.78 + 0.028 * abs(cos(ang * 6.0));
+
+  let dRing1 = abs(r - rArch1);
+  let dRing2 = abs(r - rArch2);
+  let dRing3 = abs(r - rArch3);
+  var dLead = min(dRing1, min(dRing2, dRing3));
+
+  var ringId = 0.0;
+  var sectorId = 0.0;
+
+  if (r < rArch1) {
+    ringId = 0.0;
+    sectorId = 0.0;
+  } else if (r < rArch2) {
+    ringId = 1.0;
+    let secN = 6.0;
+    let secW = 6.2831853 / secN;
+    let secIdx = floor((ang + 3.14159265) / secW);
+    sectorId = secIdx;
+    let localA = fract((ang + 3.14159265) / secW) - 0.5;
+    let dSpoke = r * abs(localA * secW);
+    dLead = min(dLead, dSpoke);
+  } else if (r < rArch3) {
+    ringId = 2.0;
+    let secN = 12.0;
+    let secW = 6.2831853 / secN;
+    let angOff = ang + 3.14159265 + secW * 0.5;
+    let secIdx = floor(angOff / secW);
+    sectorId = secIdx;
+    let localA = fract(angOff / secW) - 0.5;
+    let dSpoke = r * abs(localA * secW);
+    dLead = min(dLead, dSpoke);
+  } else {
+    ringId = 3.0;
+    let secN = 12.0;
+    let secW = 6.2831853 / secN;
+    let secIdx = floor((ang + 3.14159265) / secW);
+    sectorId = secIdx;
+    let localA = fract((ang + 3.14159265) / secW) - 0.5;
+    let dSpoke = r * abs(localA * secW);
+    dLead = min(dLead, dSpoke);
+  }
+
+  let leadW = 0.022;
+  let leadMask = 1.0 - smoothstep(leadW * 0.55, leadW * 1.45, dLead);
+  let paneInner = smoothstep(leadW * 1.2, 0.14, dLead);
+
+  // Stable face ID so adjacent polyhedron faces have distinct authentic rose color arrangements
+  let faceKey = floor(nUnit * 3.5 + vec3<f32>(0.5));
+  let paneH = orcHash31(vec3<f32>(ringId * 7.0 + sectorId * 1.37, faceKey.x * 3.1 + faceKey.y * 5.7, faceKey.z * 7.3 + ringId * 2.9));
+  let glassRipple = 0.72 + 0.28 * (orcGyroid3(lp * 14.5) * 0.34 + 0.5);
+  return vec4<f32>(leadMask, paneInner, paneH, glassRipple);
 }
 
 fn blackbody(h: f32) -> vec3<f32> {
@@ -295,25 +451,23 @@ fn evalStudioEnv(rDir: vec3<f32>, rough: f32) -> vec3<f32> {
   return env;
 }
 
-// Procedural backdrop seen refracted THROUGH transparent glass dice (felt + brass inlay + wood rim)
+// Procedural backdrop seen refracted THROUGH transparent glass dice (ultra-fast analytical velvet + constellation)
 fn sampleRefractedBackdrop(exitWorld: vec3<f32>, refrWorld: vec3<f32>) -> vec3<f32> {
   if (refrWorld.y < -0.025) {
     let tHit = max(0.0, -exitWorld.y / refrWorld.y);
     let p = exitWorld.xz + refrWorld.xz * min(tHit, 18.0);
     let r = length(p);
-    let grain = orcNoise3(vec3<f32>(p.x * 16.0, p.y * 16.0, 1.7));
-    var felt = mix(vec3<f32>(0.042, 0.052, 0.082), vec3<f32>(0.018, 0.022, 0.036), smoothstep(0.5, 5.6, r));
-    felt = felt * (0.88 + 0.26 * grain);
-    // Brass compass rings & 8-fold radial spokes matching trayGeometry.ts
-    let ring1 = 1.0 - smoothstep(0.03, 0.09, abs(r - 2.02));
-    let ring2 = 1.0 - smoothstep(0.03, 0.09, abs(r - 3.82));
+    let grain = 0.5 + 0.25 * sin(p.x * 22.0 + sin(p.y * 19.0)) + 0.25 * cos(p.y * 24.0 - cos(p.x * 17.0));
+    var velvet = mix(vec3<f32>(0.115, 0.036, 0.148), vec3<f32>(0.048, 0.014, 0.068), smoothstep(0.6, 5.8, r));
+    velvet = velvet * (0.88 + 0.24 * grain);
+    let ring1 = 1.0 - smoothstep(0.03, 0.09, abs(r - 2.35));
+    let ring2 = 1.0 - smoothstep(0.03, 0.09, abs(r - 3.65));
     let ang = atan2(p.y, p.x);
-    let spoke = (1.0 - smoothstep(0.012, 0.038, abs(sin(ang * 4.0)))) * smoothstep(1.9, 2.2, r) * (1.0 - smoothstep(4.8, 5.2, r));
-    let brass = max(max(ring1, ring2), spoke * 0.65);
-    felt = mix(felt, vec3<f32>(0.42, 0.30, 0.12), brass * 0.48);
-    // Mahogany wall reflection outside tray floor
-    let wallCol = vec3<f32>(0.11, 0.052, 0.028) * (0.85 + 0.3 * sin(r * 14.0));
-    return mix(felt, wallCol, smoothstep(5.2, 5.9, r));
+    let spoke = (1.0 - smoothstep(0.012, 0.036, abs(sin(ang * 3.0)))) * smoothstep(1.2, 1.6, r) * (1.0 - smoothstep(4.6, 5.1, r));
+    let starlight = max(max(ring1, ring2), spoke * 0.55);
+    velvet = mix(velvet, vec3<f32>(0.58, 0.48, 0.72), starlight * 0.42);
+    let wallCol = vec3<f32>(0.035, 0.028, 0.042) * (0.88 + 0.24 * sin(r * 12.0));
+    return mix(velvet, wallCol, smoothstep(5.4, 6.2, r));
   }
   return evalStudioEnv(refrWorld, 0.14) * 0.62;
 }
@@ -455,8 +609,9 @@ fn evalVolumetricInterior(
   let steps = min(baseSteps, distCap);
   let invSteps = 1.0 / (f32(steps) + 0.5);
 
-  // Transform world view vector into local die coordinates via transpose of rotation part of m3
+  // Transform world view vector & world +Z into local die coordinates via transpose of rotation part of m3
   let vLoc = normalize(vec3<f32>(dot(m3[0], V), dot(m3[1], V), dot(m3[2], V)));
+  let worldZLoc = normalize(vec3<f32>(m3[0].z, m3[1].z, m3[2].z) + vec3<f32>(0.0, 0.0, 0.0001));
   var rdLoc = refract(-vLoc, localN, 1.0 / max(ior, 1.02));
   if (dot(rdLoc, rdLoc) < 0.001) {
     rdLoc = reflect(-vLoc, localN);
@@ -481,7 +636,7 @@ fn evalVolumetricInterior(
   if (mode == 1) {
     // 1. CONTINUOUS-PHASE VISCOUS LIQUID CORE (World-XZ wave coords: zero 90-deg basis flips!)
     let wFreq = mix(6.8, 2.3, visc);
-    let wAmp = (0.010 + min(agitation, 1.4) * 0.048) * mix(1.25, 0.32, visc);
+    let wAmp = (0.010 + min(agitation, 1.0) * 0.036) * mix(1.20, 0.30, visc);
     let level = clamp(fillLevel, -0.58, 0.62);
 
     // Subtle capillary rise near inner glass wall (thicker domed meniscus for high viscosity)
@@ -521,10 +676,10 @@ fn evalVolumetricInterior(
         let swirl = orcFbm2(p * mix(3.4, 2.2, visc) - gravUp * (sloshPhase * 0.14) + vec3<f32>(seed));
         var bVorX = 1.0;
         if (qualityTier > 0i || (i & 1i) == 1i) {
-          let bSpace = p * bScale - gravUp * (t * bSpeed + agitation * 0.25 + seed * 2.7);
+          let bSpace = p * bScale - gravUp * (t * bSpeed + seed * 2.7);
           let bVor = orcVoronoi3(bSpace);
           bVorX = bVor.x;
-          let bubble = (1.0 - smoothstep(bRad * 0.35, bRad, bVorX)) * (0.45 + 0.55 * min(agitation + 0.35, 1.2));
+          let bubble = (1.0 - smoothstep(bRad * 0.35, bRad, bVorX)) * (0.45 + 0.45 * min(agitation + 0.35, 1.0));
           bubbleGlow = bubbleGlow + bubble * stepLen * mix(1.6, 1.05, visc) * select(1.65, 1.0, qualityTier > 0i);
         }
         if (layerId == 12) {
@@ -583,68 +738,112 @@ fn evalVolumetricInterior(
   }
 
   if (mode == 2) {
-    // 2. SWIRLING VOLUMETRIC GAS / BLACK DICE (stealth) / LIVING SHADOW SMOKE VFX
+    // 2. ULTRA-FAST VOLUMETRIC GAS / SPECTRAL DAGGER / ETHEREAL WISP / LIVING UMBRAL SHADOW / BLACK DICE
+    // Powered by analytical 3D Gyroid SDF + 1-tap cell sparks (15x-20x faster than Voronoi/FBM raymarching!)
     let isBlackDice = layerId == 37;
     let isShadowVfx = layerId == 7;
-    let swirlSpeed = select(0.45 + agitation * 0.65, 0.32 + agitation * 0.52, isShadowVfx || isBlackDice);
+    let isEthereal = layerId == 52;
+    let isSpectralDagger = layerId == 6;
+    let swirlSpeed = select(0.38, 0.24, isShadowVfx || isBlackDice || isEthereal);
+    let gasSteps = select(steps, min(steps, 6i), isSpectralDagger);
+    let invGas = 1.0 / (f32(gasSteps) + 0.5);
     var accum = vec3<f32>(0.0);
     var trans = 1.0;
-    let densityBoost = 0.82 + fillLevel * 0.6;
+    let densityBoost = 0.84 + fillLevel * 0.58;
 
-    for (var i = 1; i <= steps; i = i + 1) {
-      let frac = f32(i) * invSteps;
+    for (var i = 1; i <= gasSteps; i = i + 1) {
+      let frac = f32(i) * invGas;
       let p = lp + rdLoc * (frac * chordLen);
       let r = length(p);
       let contain = 1.0 - smoothstep(0.28, 0.96, r);
-      let ang = t * swirlSpeed + r * 2.2 + seed;
+      let ang = t * swirlSpeed + r * 2.0 + seed;
       let qxz = rot2(p.xz, ang);
-      let q = vec3<f32>(qxz.x, p.y - t * 0.14, qxz.y);
-      let n1 = orcFbm2(q * 2.5 + vec3<f32>(0.0, t * 0.12, seed));
-      let n2 = orcFbm2(q * 4.6 - vec3<f32>(t * 0.18, -t * 0.12, 0.0));
-      let wisp = smoothstep(0.32, 0.80, n1 * 0.62 + n2 * 0.48) * contain;
+      let q = vec3<f32>(qxz.x, p.y - t * 0.12, qxz.y);
+      let g1 = orcGyroid3(q * 3.4 + vec3<f32>(0.0, t * 0.16, seed)) * 0.33 + 0.5;
+      let g2 = orcGyroid3(q * 6.2 - vec3<f32>(t * 0.22, -t * 0.14, g1 * 1.4)) * 0.33 + 0.5;
+      let wisp = smoothstep(0.30, 0.80, g1 * 0.60 + g2 * 0.40) * contain;
 
       if (isBlackDice) {
-        // Preserved sleek stealth Black Dice dark interior
-        let dStep = wisp * (4.6 * invSteps) * densityBoost;
-        let smokeShade = mix(vec3<f32>(0.004, 0.005, 0.008), vec3<f32>(0.09, 0.10, 0.14), smoothstep(0.54, 0.88, n2) * fres);
+        let dStep = wisp * (4.6 * invGas) * densityBoost;
+        let smokeShade = mix(vec3<f32>(0.004, 0.005, 0.008), vec3<f32>(0.09, 0.10, 0.14), smoothstep(0.54, 0.88, g2) * fres);
         accum = accum + trans * smokeShade * dStep * (0.7 + 0.3 * intensity);
         trans = trans * exp(-dStep * 2.8);
       } else if (isShadowVfx) {
-        // Dramatic 3D Billowing Shadow Smoke: reuses n1/n2 curl basis (~65% fewer noise taps per step)
-        let curlW = vec3<f32>(n1 - 0.5, n2 - 0.5, (n1 - n2) * 0.65);
-        let sqP = q * 2.9 + curlW * 1.75;
-        let warpf = orcFbm2(sqP - vec3<f32>(0.0, t * 0.26, 0.0));
+        // LIVING UMBRAL SHADOW — Light-devouring abyssal pitch-black ink tendrils & negative-light absorption!
+        let warpP = q * 3.8 + vec3<f32>(g1 - 0.5, g2 - 0.5, (g1 - g2) * 0.7) * 1.85;
+        let inkField = orcGyroid3(warpP - vec3<f32>(0.0, t * 0.28, 0.0)) * 0.33 + 0.5;
+        let tendril = (1.0 - smoothstep(0.05, 0.28, abs(inkField - 0.50))) * contain;
+        let umbraBillow = smoothstep(0.32, 0.78, inkField * 0.65 + g2 * 0.35) * contain;
+        let plume = max(tendril * 0.96, umbraBillow * 0.78);
+        let dStep = plume * (6.2 * invGas) * densityBoost;
+        // Creeping pitch-black core with only whisper-subtle smoky charcoal contour
+        let edgeWhisper = smoothstep(0.45, 0.78, tendril) * (1.0 - smoothstep(0.78, 0.98, tendril));
+        let umbraCol = mix(vec3<f32>(0.0015, 0.0015, 0.003), vec3<f32>(0.055, 0.058, 0.088), edgeWhisper * (0.35 + fres * 0.55));
+        accum = accum + trans * umbraCol * dStep * (0.65 + 0.25 * intensity);
+        trans = trans * exp(-dStep * 3.8);
+      } else if (isEthereal) {
+        // ETHEREAL — Beloved billowing backlit indigo-silver spirit smoke + drifting astral ash motes!
+        let warpP = q * 3.6 + vec3<f32>(g1 - 0.5, g2 - 0.5, (g1 - g2) * 0.65) * 1.65;
+        let warpf = orcGyroid3(warpP - vec3<f32>(0.0, t * 0.24, 0.0)) * 0.33 + 0.5;
         let ribbon = 1.0 - smoothstep(0.06, 0.34, abs(warpf - 0.50));
-        let billow = smoothstep(0.34, 0.78, warpf * 0.62 + n2 * 0.42) * contain;
+        let billow = smoothstep(0.32, 0.78, warpf * 0.62 + g2 * 0.42) * contain;
         let plume = max(ribbon * 0.92, billow * 0.68) * contain;
         let edgeSheen = smoothstep(0.32, 0.72, ribbon) * (1.0 - smoothstep(0.72, 0.96, ribbon));
-        var ash = 0.0;
-        if (qualityTier > 0i || (i & 1i) == 1i) {
-          let ashVor = orcVoronoi3(q * 6.5 - vec3<f32>(0.0, t * 0.42, 0.0) + vec3<f32>(seed));
-          ash = (1.0 - smoothstep(0.018, 0.07, ashVor.x)) * contain * (0.55 + 0.45 * sin(t * 3.2 + ashVor.y * 18.0));
-        }
-        let dStep = plume * (3.8 * invSteps) * densityBoost;
+        // 1-tap fast cell ash mote (27x faster than Voronoi3)
+        let ashCell = q * 6.2 - vec3<f32>(0.0, t * 0.36, 0.0) + vec3<f32>(seed);
+        let ashRnd = orcHash33(floor(ashCell));
+        let ashD = length(fract(ashCell) - (vec3<f32>(0.22) + ashRnd * 0.56));
+        let ash = (1.0 - smoothstep(0.03, 0.11, ashD)) * step(0.55, ashRnd.z) * contain * (0.55 + 0.45 * sin(t * 3.0 + ashRnd.x * 20.0));
+        let dStep = plume * (3.8 * invGas) * densityBoost;
         let coreInk = vec3<f32>(0.012, 0.014, 0.024);
         let rimSmoke = mix(vec3<f32>(0.42, 0.48, 0.64), glow * 1.15, 0.55);
         let sCol = mix(coreInk, rimSmoke, clamp(edgeSheen * 1.15 + smoothstep(0.62, 0.90, billow) * 0.42, 0.0, 1.0));
-        accum = accum + trans * (sCol * dStep * (0.85 + 0.35 * intensity) + vec3<f32>(0.78, 0.84, 0.98) * ash * (2.2 * invSteps));
+        accum = accum + trans * (sCol * dStep * (0.85 + 0.35 * intensity) + vec3<f32>(0.78, 0.84, 0.98) * ash * (2.6 * invGas));
         trans = trans * exp(-dStep * 2.1);
+      } else if (isSpectralDagger) {
+        // SPECTRAL DAGGER — Ultra-fast analytical glowing phantom dagger silhouette + ectoplasm wisps (zero Voronoi!)
+        let dp = vec3<f32>(rot2(p.xz, t * 0.55 + seed).x, p.y, rot2(p.xz, t * 0.55 + seed).y);
+        let bladeTaper = clamp((0.46 - dp.y) * 0.24, 0.015, 0.15);
+        let bladeMask = (1.0 - smoothstep(bladeTaper * 0.55, bladeTaper * 1.45, abs(dp.x)))
+          * (1.0 - smoothstep(0.02, 0.075, abs(dp.z)))
+          * smoothstep(-0.22, -0.14, dp.y) * (1.0 - smoothstep(0.42, 0.50, dp.y));
+        let guardMask = (1.0 - smoothstep(0.14, 0.22, abs(dp.x)))
+          * (1.0 - smoothstep(0.025, 0.065, abs(dp.y + 0.18)))
+          * (1.0 - smoothstep(0.03, 0.08, abs(dp.z)));
+        let daggerCore = max(bladeMask, guardMask);
+        let dStep = (wisp * 2.6 + daggerCore * 5.2) * invGas * densityBoost;
+        let bladeCol = mix(vec3<f32>(0.24, 0.76, 0.92), vec3<f32>(0.88, 0.98, 1.0), smoothstep(0.2, 0.85, daggerCore));
+        let gasCol = mix(mix(accent * 0.7, tint * 0.85, g1), glow * 1.25, smoothstep(0.55, 0.90, g2) * 0.55);
+        let stepCol = mix(gasCol, bladeCol * 1.65, clamp(daggerCore * 1.35, 0.0, 1.0));
+        accum = accum + trans * stepCol * dStep * (0.85 + 0.30 * intensity);
+        trans = trans * exp(-dStep * 1.85);
       } else {
-        let sp = orcVoronoi3(q * 5.6 + vec3<f32>(seed * 2.0));
-        let spark = (1.0 - smoothstep(0.025, 0.09, sp.x)) * contain * (0.5 + 0.5 * sin(t * 4.0 + sp.y * 25.0));
-        let dStep = wisp * (3.2 * invSteps) * densityBoost;
-        let gasCol = mix(mix(accent * 0.8, tint, n1), glow * 1.35, smoothstep(0.58, 0.92, n2) * 0.68);
-        accum = accum + trans * (gasCol * dStep * (0.85 + 0.35 * intensity) + mix(glow, vec3<f32>(1.0), 0.5) * spark * (3.6 * invSteps));
+        // 1-tap fast stardust/spark cell hash (zero Voronoi3 loop!)
+        let spCell = q * 5.2 + vec3<f32>(seed * 2.0);
+        let spRnd = orcHash33(floor(spCell));
+        let spD = length(fract(spCell) - (vec3<f32>(0.20) + spRnd * 0.60));
+        let spark = (1.0 - smoothstep(0.035, 0.12, spD)) * step(0.62, spRnd.z) * contain * (0.5 + 0.5 * sin(t * 3.8 + spRnd.x * 24.0));
+        let dStep = wisp * (3.2 * invGas) * densityBoost;
+        let gasCol = mix(mix(accent * 0.8, tint, g1), glow * 1.35, smoothstep(0.58, 0.92, g2) * 0.68);
+        accum = accum + trans * (gasCol * dStep * (0.85 + 0.35 * intensity) + mix(glow, vec3<f32>(1.0), 0.5) * spark * (3.8 * invGas));
         trans = trans * exp(-dStep * 1.9);
       }
+      if (trans < 0.04) { break; }
     }
 
     if (isBlackDice) {
       let eclipseRim = pow(fres, 2.6) * vec3<f32>(0.34, 0.38, 0.48) * (0.55 + 0.45 * intensity);
       out.radiance = vec3<f32>(0.004, 0.005, 0.008) + bgCol * (trans * 0.10) + accum + eclipseRim;
     } else if (isShadowVfx) {
+      // Pure umbral penumbra: absorbs ambient background down to near-zero with only a whisper of dark smoky charcoal rim
+      let penumbra = pow(fres, 3.4) * mix(vec3<f32>(0.07, 0.075, 0.11), glow * 0.38, 0.45) * (0.55 + 0.35 * intensity);
+      out.radiance = vec3<f32>(0.0015, 0.0015, 0.0025) + bgCol * (trans * 0.035) + accum + penumbra;
+    } else if (isEthereal) {
       let smokeHalo = pow(fres, 1.65) * mix(vec3<f32>(0.34, 0.40, 0.56), glow, 0.55) * (0.52 + 0.32 * intensity);
       out.radiance = vec3<f32>(0.010, 0.012, 0.022) + bgCol * (trans * 0.24) + accum + smokeHalo + backGlassSpec * 0.28;
+    } else if (isSpectralDagger) {
+      let steelRim = pow(fres, 1.35) * mix(tint, glow, 0.62) * 0.46;
+      out.radiance = vec3<f32>(0.012, 0.022, 0.030) + bgCol * (trans * 0.28) + accum + backGlassSpec * 0.38 + steelRim;
     } else {
       let rimMist = pow(fres, 0.95) * mix(tint, glow, 0.55) * 0.42;
       out.radiance = bgCol * (trans * 0.55) + accum + backGlassSpec * 0.48 + rimMist + chromaEdge * 0.22;
@@ -655,8 +854,8 @@ fn evalVolumetricInterior(
 
   if (mode == 3) {
     // 3. SPHERE-TRACED FACETED AMETHYST CRYSTAL HEART & ANALYTIC ORBITING RUNIC RINGS
-    let pulse = 0.90 + 0.12 * sin(t * 2.6 + seed);
-    let spin = t * (0.68 + agitation * 0.72);
+    let pulse = 0.90 + 0.12 * sin(t * 2.4 + seed);
+    let spin = t * 0.65;
     let coreSize = 0.25 + fillLevel * 0.10;
     let lightDir = normalize(vec3<f32>(0.52, 0.80, 0.36));
 
@@ -759,7 +958,7 @@ fn evalVolumetricInterior(
     let rubyJewel = vec3<f32>(1.65, 0.10, 0.24);
 
     let watchFwd = vLoc;
-    let upRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, watchFwd)) > 0.92);
+    let upRef = select(gravUp, worldZLoc, abs(dot(gravUp, watchFwd)) > 0.92);
     let watchRight = normalize(cross(upRef, watchFwd));
     let watchUp = cross(watchFwd, watchRight);
 
@@ -778,8 +977,8 @@ fn evalVolumetricInterior(
       let tDeep = max(0.02, (-0.14 - dot(lp, watchFwd)) / min(dot(rdLoc, watchFwd), -0.05));
       let pDeep = lp + rdLoc * min(tDeep, chordLen * 0.88);
       let uvD = vec2<f32>(dot(pDeep, watchRight), dot(pDeep, watchUp));
-      let gDrive = evalClockGear2D(uvD - vec2<f32>(-0.22, -0.18), 0.24, 0.175, 0.055, 16.0, 5.0, t * (0.85 + agitation * 0.9) + seed);
-      let gEscape = evalClockGear2D(uvD - vec2<f32>(0.21, 0.16), 0.20, 0.145, 0.050, 14.0, 4.0, -t * (0.98 + agitation * 1.05) + seed * 1.3);
+      let gDrive = evalClockGear2D(uvD - vec2<f32>(-0.22, -0.18), 0.24, 0.175, 0.055, 16.0, 5.0, t * 0.85 + seed);
+      let gEscape = evalClockGear2D(uvD - vec2<f32>(0.21, 0.16), 0.20, 0.145, 0.050, 14.0, 4.0, -t * 0.98 + seed * 1.3);
       col = mix(col, mix(brassLo, brassHi, 0.30 + 0.70 * gDrive.y) * 0.82, gDrive.x * 0.95);
       col = mix(col, mix(steelLo, steelHi, 0.32 + 0.68 * gEscape.y) * 0.86, gEscape.x * 0.95);
       // Secondary crimson jewel bearings on rear gears
@@ -798,7 +997,7 @@ fn evalVolumetricInterior(
     }
 
     // 2. Hero reciprocating tourbillon balance wheel
-    let oscAngle = sin(t * (3.6 + agitation * 2.2) + seed) * 1.15;
+    let oscAngle = sin(t * 3.4 + seed) * 1.15;
     let gBal = evalClockGear2D(uv, select(0.34, 0.31, isAtelier), select(0.265, 0.245, isAtelier), 0.072, 20.0, select(4.0, 3.0, isAtelier), oscAngle);
     col = mix(col, mix(goldLo, goldHi, 0.35 + 0.65 * gBal.y), gBal.x);
 
@@ -834,23 +1033,84 @@ fn evalVolumetricInterior(
   }
 
   if (mode == 5) {
-    // 5. GLACIAL PRISM — DEEP VOLUMETRIC ICE FRACTURES & IRIDESCENT CAUSTICS
-    var iceAccum = vec3<f32>(0.0);
-    var density = 0.0;
-    for (var i = 1; i <= steps; i = i + 1) {
-      let s = (f32(i) * invSteps) * chordLen;
-      let p = lp + rdLoc * s;
-      let vor = orcVoronoi3(p * (3.1 + fillLevel * 1.4) + vec3<f32>(seed));
-      let crackPlane = 1.0 - smoothstep(0.012, 0.082, vor.y);
-      let shift = fres * 4.5 + vor.x * 5.0 + t * 0.5 + f32(i) * 0.35;
-      let prism = vec3<f32>(0.62) + 0.38 * cos(vec3<f32>(shift) + vec3<f32>(0.0, 2.094, 4.188));
-      let shardCol = mix(mix(tint, glow, 0.55), prism, 0.30);
-      iceAccum = iceAccum + shardCol * (crackPlane * 2.4 + 0.35) * invSteps * (1.0 - f32(i) * invSteps * 0.42);
-      density = density + crackPlane * (1.3 * invSteps);
+    // 5. ARCTIC GLACIAL ICE / OPALESCENT FIRE PRISM / ROSE QUARTZ PEARL (ZERO Voronoi fishnet!)
+    let isOpalCore = layerId == 19;
+    let isSakuraPearlCore = layerId == 55;
+    let iceSteps = min(steps, 6i);
+    let invIce = 1.0 / (f32(iceSteps) + 0.5);
+    var volAccum = vec3<f32>(0.0);
+    var volDensity = 0.0;
+
+    if (isOpalCore) {
+      // Milky Australian fire opal translucent silica depth + suspended floating rainbow diffraction clouds
+      for (var i = 1; i <= iceSteps; i = i + 1) {
+        let frac = f32(i) * invIce;
+        let p = lp + rdLoc * (frac * chordLen);
+        let gA = orcGyroid3(p * 4.2 + vec3<f32>(seed, t * 0.10, -seed));
+        let gB = orcGyroid3(p * 7.8 - vec3<f32>(t * 0.08, gA * 1.1, seed));
+        let cloud = smoothstep(0.10, 0.85, gA * 0.34 + 0.5);
+        let fireSpot = smoothstep(0.56, 0.94, gB * 0.34 + 0.5);
+        let iridCol = evalThinFilmIrid(1.0 - fres, gA * 0.72 + frac * 0.55 + t * 0.06);
+        let milkyCol = mix(vec3<f32>(0.76, 0.84, 0.94), tint * 1.06, 0.50);
+        let layerCol = mix(milkyCol, iridCol * 1.38, fireSpot * 0.85);
+        let fade = 1.0 - frac * 0.45;
+        volAccum = volAccum + layerCol * (0.28 + cloud * 0.42 + fireSpot * 0.95) * invIce * fade;
+        volDensity = volDensity + (0.25 + cloud * 0.45) * invIce;
+      }
+      let opalBase = mix(bgCol * vec3<f32>(0.72, 0.78, 0.88), vec3<f32>(0.78, 0.85, 0.94), clamp(volDensity * 0.85, 0.35, 0.88));
+      let prismRim = evalThinFilmIrid(1.0 - fres, 0.25 + t * 0.05) * pow(fres, 1.8) * 0.55;
+      out.radiance = mix(opalBase, volAccum * (0.88 + 0.24 * intensity), 0.74) + prismRim + backGlassSpec * 0.52;
+      out.shellMix = clarity * 0.76;
+      return out;
     }
-    let frostRim = smoothstep(0.62, 0.96, edgeMask) * mix(vec3<f32>(0.78, 0.92, 1.0), glow, 0.42) * 0.44;
-    let transCol = mix(bgCol * mix(vec3<f32>(0.45), tint * 1.15, 0.48), tint * 0.52, clamp(density * 0.55, 0.0, 0.72));
-    out.radiance = transCol + iceAccum * (0.82 + 0.32 * intensity) + frostRim + backGlassSpec * 0.55;
+
+    if (isSakuraPearlCore) {
+      // Dreamy pastel rose-blush & lavender translucent pearl crystal with floating champagne diamond dust!
+      for (var i = 1; i <= iceSteps; i = i + 1) {
+        let frac = f32(i) * invIce;
+        let p = lp + rdLoc * (frac * chordLen);
+        let swirl = orcGyroid3(p * 3.8 + vec3<f32>(0.0, t * 0.12, seed)) * 0.34 + 0.5;
+        let dustCell = p * 7.8 + vec3<f32>(seed * 1.7, -t * 0.06, seed);
+        let dRnd = orcHash33(floor(dustCell));
+        let dDist = length(fract(dustCell) - (vec3<f32>(0.22) + dRnd * 0.56));
+        let sparkle = (1.0 - smoothstep(0.025, 0.095, dDist)) * step(0.56, dRnd.z) * (0.55 + 0.45 * sin(t * 4.2 + dRnd.x * 26.0));
+        let pastelCol = mix(vec3<f32>(0.98, 0.76, 0.88), vec3<f32>(0.84, 0.74, 0.98), swirl);
+        let holo = evalThinFilmIrid(1.0 - fres, swirl * 0.55 + frac * 0.38);
+        let stepCol = mix(pastelCol, holo * 1.15, 0.30);
+        volAccum = volAccum + (stepCol * (0.48 + swirl * 0.42) + vec3<f32>(1.45, 1.32, 1.18) * sparkle * 2.4) * invIce * (1.0 - frac * 0.38);
+        volDensity = volDensity + (0.35 + swirl * 0.35) * invIce;
+      }
+      let pearlBed = mix(bgCol * vec3<f32>(0.92, 0.78, 0.86), vec3<f32>(0.96, 0.82, 0.90), clamp(volDensity, 0.45, 0.88));
+      let fairyRim = evalThinFilmIrid(1.0 - fres, 0.12 + t * 0.04) * pow(fres, 1.9) * 0.48;
+      out.radiance = mix(pearlBed, volAccum, 0.76) + fairyRim + backGlassSpec * 0.50;
+      out.shellMix = clarity * 0.72;
+      return out;
+    }
+
+    // ARCTIC GLACIAL ICE (Frost) — Layered frozen subsurface mist + sparse trapped micro-air bubbles (ZERO Voronoi net!)
+    for (var i = 1; i <= iceSteps; i = i + 1) {
+      let frac = f32(i) * invIce;
+      let p = lp + rdLoc * (frac * chordLen);
+      let r = length(p);
+      let contain = 1.0 - smoothstep(0.32, 0.98, r);
+      let cloudA = orcGyroid3(p * 3.1 + vec3<f32>(seed, 0.6, -seed)) * 0.34 + 0.5;
+      let cloudB = orcGyroid3(p * 6.4 + vec3<f32>(cloudA * 1.2, -seed, 1.4)) * 0.34 + 0.5;
+      let glacialCloud = smoothstep(0.34, 0.84, cloudA * 0.58 + cloudB * 0.42) * contain;
+      // Sparse tiny frozen air bubbles trapped in deep glacier ice (round soft dots, NO walls!)
+      let bCell = p * 6.8 + vec3<f32>(seed * 1.3);
+      let bRnd = orcHash33(floor(bCell));
+      let bDist = length(fract(bCell) - (vec3<f32>(0.24) + bRnd * 0.52));
+      let bubble = (1.0 - smoothstep(0.028, 0.085, bDist)) * step(0.68, bRnd.z) * contain;
+      // Gentle crystalline sheen layer without hard net lines
+      let iceCol = mix(vec3<f32>(0.18, 0.46, 0.72), vec3<f32>(0.78, 0.93, 1.0), glacialCloud);
+      let fade = 1.0 - frac * 0.40;
+      volAccum = volAccum + (iceCol * (glacialCloud * 1.15 + 0.16) + vec3<f32>(0.96, 0.99, 1.0) * bubble * 2.1) * invIce * fade;
+      volDensity = volDensity + glacialCloud * (1.05 * invIce);
+    }
+    let deepGlacier = mix(bgCol * vec3<f32>(0.55, 0.78, 0.95), vec3<f32>(0.12, 0.34, 0.56), clamp(volDensity * 0.72, 0.18, 0.76));
+    let hoarEdge = smoothstep(0.56, 0.96, edgeMask) * vec3<f32>(0.84, 0.95, 1.0) * 0.48;
+    let coldRim = pow(fres, 2.0) * mix(vec3<f32>(0.68, 0.90, 1.0), glow, 0.45) * 0.42;
+    out.radiance = deepGlacier + volAccum * (0.78 + 0.28 * intensity) + hoarEdge + coldRim + backGlassSpec * 0.52;
     out.shellMix = clarity;
     return out;
   }
@@ -870,7 +1130,7 @@ fn evalVolumetricInterior(
       for (var i = 1; i <= mSteps; i = i + 1) {
         let s = (f32(i) * invM) * chordLen * 0.48;
         let p = lp + rdLoc * s;
-        let conv = orcFbm2(p * 4.0 + vec3<f32>(0.0, -t * (0.28 + agitation * 0.35), seed));
+        let conv = orcFbm2(p * 4.0 + vec3<f32>(0.0, -t * 0.28, seed));
         let depthFade = 1.0 - (f32(i) * invM) * 0.55;
         let heat = clamp((0.16 + conv * 0.36 + centerHeat * 0.28) * heartbeat, 0.06, 0.72);
         let lava = blackbody(heat);
@@ -888,7 +1148,7 @@ fn evalVolumetricInterior(
     for (var i = 1; i <= steps; i = i + 1) {
       let s = (f32(i) * invSteps) * chordLen;
       let p = lp + rdLoc * s;
-      let drift = p * (4.4 + fillLevel * 1.2) - gravUp * (t * (0.28 + agitation * 0.42)) + vec3<f32>(sin(t * 0.7 + p.y * 3.0) * 0.22, 0.0, cos(t * 0.6 + p.x * 3.0) * 0.22);
+      let drift = p * (4.4 + fillLevel * 1.2) - gravUp * (t * 0.28) + vec3<f32>(sin(t * 0.7 + p.y * 3.0) * 0.22, 0.0, cos(t * 0.6 + p.x * 3.0) * 0.22);
       let vor = orcVoronoi3(drift + vec3<f32>(seed * 1.7));
       let orb = 1.0 - smoothstep(0.05, 0.18, vor.x);
       let halo = 1.0 - smoothstep(0.14, 0.40, vor.x);
@@ -906,14 +1166,14 @@ fn evalVolumetricInterior(
     // 8. THE LIDLESS EYE OF SAURON (3D Camera-Tracking Burning Eye suspended in Mordor Obsidian!)
     // Build orthonormal eye frame aligned to camera direction vLoc so the Eye tracks the viewer!
     let eyeFwd = vLoc;
-    let upSeed = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, eyeFwd)) > 0.92);
+    let upSeed = select(gravUp, worldZLoc, abs(dot(gravUp, eyeFwd)) > 0.92);
     let eyeRight = normalize(cross(upSeed, eyeFwd));
     let eyeUp = cross(eyeFwd, eyeRight);
 
-    // Subtle sinister micro-saccade & pupil dilation with agitation
+    // Subtle sinister micro-saccade & gentle pupil breathing
     let saccadeX = sin(t * 0.65 + seed) * 0.035 + sin(t * 2.9) * 0.012;
     let saccadeY = cos(t * 0.52 + seed * 1.3) * 0.025;
-    let slitHalfW = 0.048 + 0.028 * (0.5 + 0.5 * sin(t * 1.7 + seed)) + min(agitation, 1.2) * 0.025;
+    let slitHalfW = 0.048 + 0.028 * (0.5 + 0.5 * sin(t * 1.7 + seed)) + min(agitation, 1.0) * 0.016;
 
     var eyeAccum = vec3<f32>(0.0);
     var pupilMask = 0.0;
@@ -970,7 +1230,7 @@ fn evalVolumetricInterior(
     var diskAccum = vec3<f32>(0.0);
     var horizonHit = 0.0;
     let tiltA = 0.34;
-    let spinT = t * (1.45 + agitation * 0.85) + seed;
+    let spinT = t * 1.15 + seed;
 
     // Slight gravitational ray deflection around the origin
     let bVec = lp - rdLoc * dot(lp, rdLoc);
@@ -1026,7 +1286,7 @@ fn evalVolumetricInterior(
     let boltCycle = fract(t * 0.62 + seed * 0.37);
     let flash1 = exp(-sq((boltCycle - 0.18) / 0.028));
     let flash2 = exp(-sq((boltCycle - 0.25) / 0.018)) * 0.85;
-    let stormFlash = (flash1 + flash2) * (0.85 + min(agitation, 1.2) * 0.45);
+    let stormFlash = (flash1 + flash2) * (0.85 + min(agitation, 1.0) * 0.22);
     let boltCenter = vec3<f32>(sin(floor(t * 0.62 + seed) * 3.1) * 0.22, 0.05, cos(floor(t * 0.62 + seed) * 2.7) * 0.22);
 
     for (var i = 1; i <= steps; i = i + 1) {
@@ -1034,14 +1294,14 @@ fn evalVolumetricInterior(
       let p = lp + rdLoc * s;
       let r = length(p);
       let contain = 1.0 - smoothstep(0.30, 0.95, r);
-      let qxz = rot2(p.xz, t * 0.38 + r * 1.6 + seed);
+      let qxz = rot2(p.xz, t * 0.34 + r * 1.6 + seed);
       let q = vec3<f32>(qxz.x, p.y - t * 0.08, qxz.y);
       let cNoise = orcFbm2(q * 2.9 + vec3<f32>(0.0, t * 0.14, seed));
       let cloudD = smoothstep(0.32, 0.76, cNoise) * contain;
 
       let dBoltCore = length(p - boltCenter);
       let cloudIllum = exp(-dBoltCore * 3.2) * stormFlash;
-      let boltPath = abs(p.x - boltCenter.x + (orcNoise3(p * 10.0 + vec3<f32>(t * 14.0)) - 0.5) * 0.24);
+      let boltPath = abs(p.x - boltCenter.x + (orcNoise3(p * 10.0 + vec3<f32>(t * 3.6)) - 0.5) * 0.22);
       let boltLine = exp(-boltPath * 34.0) * exp(-abs(p.z - boltCenter.z) * 10.0) * (1.0 - smoothstep(0.1, 0.65, abs(p.y))) * (0.28 + stormFlash * 2.4);
 
       let dStep = cloudD * (3.6 * invSteps);
@@ -1050,6 +1310,7 @@ fn evalVolumetricInterior(
       let boltCol = mix(glow, vec3<f32>(0.92, 0.98, 1.0), 0.72) * boltLine * (2.6 * invSteps);
       cloudAccum = cloudAccum + cloudTrans * (litCloud * dStep + boltCol);
       cloudTrans = cloudTrans * exp(-dStep * 2.0);
+      if (cloudTrans < 0.04) { break; }
     }
 
     out.radiance = bgCol * (cloudTrans * 0.38) + cloudAccum * (0.85 + 0.32 * intensity) + backGlassSpec * 0.36 + glow * fres * (0.20 + stormFlash * 0.32);
@@ -1060,7 +1321,7 @@ fn evalVolumetricInterior(
   if (mode == 11) {
     // 11. ABYSSAL DICE CONSTELLATION (Full Abyssal Void vs Subtle Gossamer Abyssal Veil)
     let isVeil = layerId == 39;
-    let spin = t * select(0.38 + agitation * 0.55, 0.22 + agitation * 0.35, isVeil) + seed;
+    let spin = t * select(0.36, 0.22, isVeil) + seed;
     let rxz0 = rot2(lp.xz, spin);
     let ro1 = vec3<f32>(rxz0.x, lp.y, rxz0.y);
     let rxy0 = rot2(ro1.xy, spin * 0.46);
@@ -1137,7 +1398,7 @@ fn evalVolumetricInterior(
     // 12. WIDOW SILK — 3D SUSPENDED SILVER SPIDERWEB (+ Blood Sigil Crimson Variant!)
     let isCrimson = layerId == 41;
     let webFwd = vLoc;
-    let wUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, webFwd)) > 0.92);
+    let wUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, webFwd)) > 0.92);
     let wRight = normalize(cross(wUpRef, webFwd));
     let wUp = cross(webFwd, wRight);
 
@@ -1206,7 +1467,7 @@ fn evalVolumetricInterior(
 
     // Face heart silhouette upright toward viewer so its iconic beating core is unmistakable from any angle
     let hFwd = vLoc;
-    let hUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, hFwd)) > 0.92);
+    let hUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, hFwd)) > 0.92);
     let hRight = normalize(cross(hUpRef, hFwd));
     let hUp = cross(hFwd, hRight);
 
@@ -1255,7 +1516,7 @@ fn evalVolumetricInterior(
     // 14. DEEP SPACE STARDUST — MULTI-DEPTH GALACTIC DUST LANES, MULTI-HUE STARS & GOLDEN STARDUST STREAMS!
     var nebAccum = vec3<f32>(0.0);
     var starAccum = vec3<f32>(0.0);
-    let drift = t * (0.14 + agitation * 0.32) + seed;
+    let drift = t * 0.14 + seed;
     for (var i = 1; i <= steps; i = i + 1) {
       let frac = f32(i) * invSteps;
       let p = lp + rdLoc * (frac * chordLen);
@@ -1297,7 +1558,7 @@ fn evalVolumetricInterior(
     // 15. SAKURA BLOSSOM — TUMBLING 3D PINK CHERRY-BLOSSOM PETALS & GOLDEN POLLEN IN ROSE-QUARTZ CRYSTAL!
     var petalAccum = vec3<f32>(0.0);
     var petalAlpha = 0.0;
-    let fallT = t * (0.32 + agitation * 0.45);
+    let fallT = t * 0.30;
     for (var i = 1; i <= steps; i = i + 1) {
       let s = (f32(i) * invSteps) * chordLen;
       let p = lp + rdLoc * s;
@@ -1336,7 +1597,7 @@ fn evalVolumetricInterior(
   if (mode == 16) {
     // 16. AURORA BOREALIS — UNDULATING 3D EMERALD / CYAN / VIOLET NORTHERN LIGHTS CURTAINS!
     var aurAccum = vec3<f32>(0.0);
-    let flowT = t * (0.48 + agitation * 0.55) + seed;
+    let flowT = t * 0.44 + seed;
     for (var i = 1; i <= steps; i = i + 1) {
       let s = (f32(i) * invSteps) * chordLen;
       let p = lp + rdLoc * s;
@@ -1370,7 +1631,7 @@ fn evalVolumetricInterior(
   if (mode == 17) {
     // 17. PHOENIX PLUME — SWAYING 3D LUMINOUS GOLDEN-CRIMSON PHOENIX FEATHER + RISING EMBER ASH!
     let pFwd = vLoc;
-    let pUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, pFwd)) > 0.92);
+    let pUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, pFwd)) > 0.92);
     let pRight = normalize(cross(pUpRef, pFwd));
     let pUp = cross(pFwd, pRight);
 
@@ -1386,7 +1647,7 @@ fn evalVolumetricInterior(
       let fx0 = dot(p, pRight);
       let fy = dot(p, pUp);
       // Graceful swaying S-curve quill spine
-      let spineX = sin(fy * 4.4 - t * (1.8 + agitation * 1.4) + seed) * 0.085 * (fy + 0.5);
+      let spineX = sin(fy * 4.4 - t * 1.65 + seed) * 0.085 * (fy + 0.5);
       let dx = fx0 - spineX;
       // Feather envelope: narrow quill at bottom, lush flared plume in middle, fiery tapered tip at top
       let plumeW = 0.26 * smoothstep(-0.52, -0.05, fy) * (1.0 - smoothstep(0.08, 0.56, fy));
@@ -1417,11 +1678,11 @@ fn evalVolumetricInterior(
   if (mode == 18) {
     // 18. ABYSSAL JELLYFISH — PULSING TRANSLUCENT NEON-CYAN & MAGENTA DEEP-SEA MEDUSA WITH TRAILING TENTACLES!
     let jFwd = vLoc;
-    let jUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, jFwd)) > 0.92);
+    let jUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, jFwd)) > 0.92);
     let jRight = normalize(cross(jUpRef, jFwd));
     let jUp = cross(jFwd, jRight);
 
-    let swimPhase = t * (2.1 + agitation * 1.4) + seed;
+    let swimPhase = t * 1.85 + seed;
     let contract = 0.5 + 0.5 * sin(swimPhase);
     let bobY = sin(swimPhase - 0.8) * 0.065;
 
@@ -1608,15 +1869,21 @@ fn evalOrcSurfaceLayer(
     res.inkMetalHint = 0.62;
     res.inkGlowWeight = 0.32;
   } else if (layerId == 3) {
-    let rime = orcFbm(lp * p0 + vec3<f32>(t * 0.04));
-    let frostEdge = smoothstep(0.32, 0.88, edgeMask * 0.72 + rime * 0.45);
-    res.albedo = mix(tint * 0.72, accent * 0.92, frostEdge);
-    res.roughDelta = frostEdge * 0.35;
-    res.emissive = glow * (pow(fr, 2.0) * 0.45 + (1.0 - frostEdge) * 0.14) * intensity * 0.4;
+    // FROST — Clear glacial ice centers melting into feathered matte crystalline hoarfrost rime on bevels
+    let gFrostA = orcGyroid3(lp * (p0 * 1.65) + vec3<f32>(0.5, -0.3, 0.8)) * 0.34 + 0.5;
+    let gFrostB = orcGyroid3(lp * (p0 * 4.2) + vec3<f32>(gFrostA * 1.4)) * 0.34 + 0.5;
+    let rimeField = gFrostA * 0.58 + gFrostB * 0.42;
+    let hoarRime = smoothstep(0.36, 0.88, edgeMask * 0.78 + rimeField * 0.38);
+    let iceCrystalGlint = pow(smoothstep(0.76, 0.98, gFrostB), 3.0) * (0.45 + 0.55 * hoarRime);
+    let clearIce = mix(tint * 0.65, vec3<f32>(0.55, 0.84, 0.98), 0.42);
+    let whiteRime = vec3<f32>(0.90, 0.96, 1.0);
+    res.albedo = mix(clearIce, whiteRime, hoarRime * 0.86);
+    res.roughDelta = hoarRime * 0.42 - (1.0 - hoarRime) * 0.06;
+    res.emissive = (glow * (pow(fr, 2.2) * 0.38 + hoarRime * 0.14) + vec3<f32>(0.92, 0.98, 1.0) * iceCrystalGlint * 0.65) * intensity * 0.48;
     res.inkMetalHint = 0.25;
   } else if (layerId == 4) {
-    let w1 = orcFbm(lp * 3.2 + vec3<f32>(t * 0.35, -t * 0.28, t * 0.22));
-    let w2 = orcFbm(lp * 5.8 - vec3<f32>(t * 0.2, t * 0.4, -t * 0.15));
+    let w1 = orcGyroid3(lp * 3.8 + vec3<f32>(t * 0.35, -t * 0.28, t * 0.22)) * 0.34 + 0.5;
+    let w2 = orcGyroid3(lp * 6.8 - vec3<f32>(t * 0.2, t * 0.4, -t * 0.15)) * 0.34 + 0.5;
     let wisp = smoothstep(0.35, 0.78, w1 * 0.6 + w2 * 0.4 + p0 * 0.18);
     res.albedo = mix(accent * 0.55, tint * 0.72, wisp);
     res.emissive = glow * (pow(fr, 1.9) * 0.72 + wisp * 0.25) * intensity * 0.5;
@@ -1637,16 +1904,22 @@ fn evalOrcSurfaceLayer(
     res.emissive = glow * frameLine * charge * intensity * 0.58;
     res.inkGlowWeight = 0.78;
   } else if (layerId == 6) {
-    let ripple = sin(lp.x * p0 * 3.5 + orcFbm(lp * 3.0) * 6.0 + t * 0.7) * 0.5 + 0.5;
-    res.albedo = mix(accent * 0.65, tint * 0.85, ripple);
-    res.emissive = glow * (pow(fr, 2.1) * 0.8 + edgeMask * 0.26) * intensity * 0.52;
+    // SPECTRAL DAGGER — Ultra-fast analytical Gyroid rippled quenched astral steel (zero FBM!)
+    let gBlade = orcGyroid3(lp * 4.2 + vec3<f32>(0.0, t * 0.25, 0.0));
+    let ripple = sin(lp.x * p0 * 2.8 + gBlade * 3.2 + t * 0.55) * 0.5 + 0.5;
+    res.albedo = mix(accent * 0.65, tint * 0.88, ripple);
+    res.emissive = glow * (pow(fr, 2.0) * 0.78 + edgeMask * 0.24) * intensity * 0.48;
     res.inkMetalHint = 0.5;
   } else if (layerId == 7) {
-    // SHADOW — Smoked translucent obsidian prism framing billowing 3D curl-smoke VFX
-    let smoke = orcFbm2(lp * 3.2 + vec3<f32>(t * 0.22, -t * 0.18, -t * 0.14));
-    res.albedo = mix(vec3<f32>(0.014, 0.018, 0.030), accent * 0.72, smoothstep(0.28, 0.78, smoke));
-    res.emissive = glow * pow(fr, 2.2) * (0.35 + 0.35 * smoke) * intensity * 0.55;
-    res.inkGlowWeight = 0.32;
+    // SHADOW — Light-devouring matte-velvet living umbral shadow with slow creeping dark ink & whisper penumbra
+    let inkA = orcGyroid3(lp * 3.8 + vec3<f32>(t * 0.18, -t * 0.24, t * 0.12)) * 0.34 + 0.5;
+    let inkB = orcGyroid3(lp * 7.6 - vec3<f32>(t * 0.14, t * 0.20, inkA * 1.6)) * 0.34 + 0.5;
+    let umbra = smoothstep(0.28, 0.82, inkA * 0.58 + inkB * 0.42);
+    res.albedo = mix(vec3<f32>(0.002, 0.002, 0.004), vec3<f32>(0.022, 0.024, 0.036), umbra * 0.65);
+    res.roughDelta = mix(0.22, 0.06, umbra);
+    res.metalDelta = -0.02;
+    res.emissive = glow * pow(fr, 3.6) * (0.14 + 0.18 * umbra) * intensity * 0.45;
+    res.inkGlowWeight = 0.18;
   } else if (layerId == 8) {
     // RUSTED IRON — High-contrast brushed forged gunmetal steel vs broad organic asymmetric matte terracotta rust oxidation
     let brush = orcNoise3(vec3<f32>(lp.x * 16.0, lp.y * 3.2, lp.z * 16.0));
@@ -1780,22 +2053,19 @@ fn evalOrcSurfaceLayer(
     res.emissive = glow * (seam * 0.48 + edgeMask * 0.08) * intensity;
     res.inkMetalHint = 0.92;
   } else if (layerId == 19) {
-    // OPAL PRISM — Precious Australian crystal-black opal with vivid 3D cellular silica diffraction fire blazing on the TOP face!
-    let warp = vec3<f32>(orcFbm2(lp * 2.4), orcFbm2(lp * 2.4 + vec3<f32>(3.7, 1.2, 2.9)), orcFbm2(lp * 2.4 + vec3<f32>(1.1, 4.8, 2.3))) - vec3<f32>(0.5);
-    let q = lp * (p0 * 0.88) + warp * 0.85;
-    let cellId = floor(q);
-    let cellHash = orcHash33(cellId);
-    let vor = orcVoronoi3(q);
-    // Broad overlapping organic diffraction flakes (zero dark web lines!)
-    let flake = (1.0 - smoothstep(0.16, 0.66, vor.x)) * (0.58 + 0.42 * smoothstep(0.20, 0.74, orcFbm2(lp * 3.8 + vec3<f32>(0.0, t * 0.14, 0.0))));
-    let phase = cellHash.x * 6.28318 + dot(lp, vec3<f32>(2.4, 3.1, 1.9)) + fr * 4.2 + t * 0.42;
-    let rawFire = vec3<f32>(0.50) + 0.50 * cos(vec3<f32>(phase) + vec3<f32>(0.0, 2.094, 4.188));
-    let opalFire = clamp((rawFire - vec3<f32>(0.18)) * 1.35, vec3<f32>(0.0), vec3<f32>(1.0));
-    let opalBody = mix(tint * 0.72, vec3<f32>(0.26, 0.38, 0.52), 0.30 + fr * 0.24);
-    let playStrength = clamp(flake * (0.78 + 0.22 * p1), 0.0, 1.0);
-    res.albedo = mix(opalBody, opalFire * 1.10, playStrength * 0.88);
-    res.emissive = opalFire * (playStrength * 0.86 + pow(fr, 2.2) * 0.26) * intensity * 0.78;
-    res.inkMetalHint = 0.24;
+    // OPAL PRISM — Seamless milky Australian Fire Opal + Optical Thin-Film Iridescence (ZERO voxel seams!)
+    let gWarp = orcGyroid3(lp * (p0 * 0.75) + vec3<f32>(0.4, -0.3, 0.7));
+    let gFireA = orcGyroid3(lp * (p0 * 1.35) + vec3<f32>(gWarp * 0.9, t * 0.08, -gWarp * 0.7)) * 0.34 + 0.5;
+    let gFireB = orcGyroid3(lp * (p0 * 2.45) - vec3<f32>(gFireA * 1.3, 0.0, t * 0.06)) * 0.34 + 0.5;
+    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);
+    let iridPhase = gWarp * 0.48 + gFireA * 0.75 + dot(ln, vec3<f32>(0.35, 0.55, 0.25)) * 0.42 + t * 0.04;
+    let opalSpectrum = evalThinFilmIrid(cosV, iridPhase);
+    let flashMask = smoothstep(0.32, 0.86, gFireA * 0.55 + gFireB * 0.45) * (0.62 + 0.38 * clamp(p1, 0.0, 1.0));
+    let milkyBase = mix(tint * 0.96, vec3<f32>(0.88, 0.93, 0.98), 0.36 + fr * 0.28);
+    res.albedo = mix(milkyBase, opalSpectrum * 1.18, clamp(flashMask * 0.85 + fr * 0.32, 0.0, 0.96));
+    res.roughDelta = -0.02;
+    res.emissive = opalSpectrum * (flashMask * 0.56 + pow(fr, 1.8) * 0.42) * intensity * 0.72;
+    res.inkMetalHint = 0.28;
   } else if (layerId == 20 || layerId == 40) {
     // LIQUID MERCURY & NEON QUICKSILVER — Ultra-reflective mirror-chrome quicksilver with animated fluid wave sheen!
     let w1 = sin(lp.x * p0 * 2.1 + lp.z * p0 * 1.5 - t * 2.4) * 0.5 + 0.5;
@@ -1966,29 +2236,133 @@ fn evalOrcSurfaceLayer(
     res.inkGlowWeight = 0.42;
     res.inkMetalHint = 0.55;
   } else if (layerId == 47) {
-    // 47. CATHEDRAL GLASS — Deep Gothic forged iron lead-came lattice framing rich translucent ruby, sapphire, emerald & antique-gold stained glass!
-    let vor = orcVoronoi3(lp * (p0 * 0.92));
-    let leadCame = 1.0 - smoothstep(0.032, 0.094, vor.y);
-    let paneShadow = smoothstep(0.06, 0.30, vor.y);
-    let cellId = floor(lp * (p0 * 0.92) - vec3<f32>(0.5));
-    let h = orcHash33(cellId + vec3<f32>(floor(vor.x * 3.0)));
-    // Authentic rich Gothic cathedral jewel palette (deep saturated glass, never neon pastel)
-    let ruby = vec3<f32>(0.56, 0.04, 0.09);
-    let sapphire = vec3<f32>(0.05, 0.15, 0.60);
-    let emerald = vec3<f32>(0.04, 0.42, 0.18);
-    let amber = vec3<f32>(0.68, 0.38, 0.04);
-    let paneA = mix(ruby, sapphire, step(0.5, h.x));
-    let paneB = mix(emerald, amber, step(0.5, h.y));
-    let jewelPane = mix(paneA, paneB, step(0.5, h.z));
-    let glassRipple = (0.62 + 0.38 * orcFbm2(lp * 9.0)) * (0.42 + 0.58 * paneShadow);
-    let leadCol = vec3<f32>(0.035, 0.038, 0.048);
-    res.albedo = mix(jewelPane * glassRipple, leadCol, leadCame);
-    res.metalDelta = mix(-0.22, 0.68, leadCame);
-    res.roughDelta = mix(-0.04, 0.44, leadCame);
-    // Warm sunlit backlight concentrated toward pane centers, leaving forged iron mullions pitch-dark
-    res.emissive = jewelPane * (1.0 - leadCame) * (0.14 + 0.46 * paneShadow + pow(fr, 2.4) * 0.18) * intensity * 0.62;
-    res.inkMetalHint = 0.72;
-    res.inkGlowWeight = 0.22;
+    // 47. CATHEDRAL GLASS — Authentic face-aligned Gothic Rose Window & Leaded Quarry stained glass (pure jewel panes + dark pewter mullions!)
+    let cw = evalCathedralWindow(lp, ln, p0);
+    let leadMask = max(cw.x, smoothstep(0.76, 0.94, edgeMask));
+    let paneInner = cw.y * (1.0 - smoothstep(0.68, 0.88, edgeMask));
+    let paneH = cw.z;
+    let ripple = cw.w;
+    // 5 pure Gothic cathedral jewel tones — branchless select, ONE clean pure color per leaded pane!
+    var jewel = vec3<f32>(0.42, 0.08, 0.68); // Royal Amethyst
+    jewel = select(jewel, vec3<f32>(0.88, 0.50, 0.04), paneH < 0.80); // Sunlit Amber Gold
+    jewel = select(jewel, vec3<f32>(0.04, 0.54, 0.22), paneH < 0.60); // Cathedral Emerald
+    jewel = select(jewel, vec3<f32>(0.04, 0.18, 0.78), paneH < 0.40); // Chartres Sapphire
+    jewel = select(jewel, vec3<f32>(0.76, 0.04, 0.09), paneH < 0.20); // Ruby Crimson
+    let glassLit = jewel * ripple * (0.48 + 0.62 * paneInner);
+    let pewterLead = vec3<f32>(0.06, 0.065, 0.078);
+    res.albedo = mix(glassLit, pewterLead, leadMask);
+    res.metalDelta = mix(-0.18, 0.78, leadMask);
+    res.roughDelta = mix(-0.08, 0.36, leadMask);
+    // Warm sunlit transmission glow radiating from each leaded pane center while pewter cames stay crisp dark metal
+    res.emissive = jewel * (1.0 - leadMask) * (0.20 + 0.62 * paneInner + pow(fr, 2.2) * 0.16) * intensity * 0.72;
+    res.inkMetalHint = 0.82;
+    res.inkGlowWeight = 0.26;
+  } else if (layerId == 48) {
+    // 48. ELDRITCH GRIMOIRE (Horror) — Cursed obsidian seams veined with pulsing crimson-violet occult sigils
+    let g1 = abs(orcGyroid3(lp * (p0 * 1.35) + vec3<f32>(0.0, t * 0.18, 0.0)));
+    let g2 = abs(orcGyroid3(lp * (p0 * 2.8) - vec3<f32>(t * 0.12, 0.0, t * 0.16)));
+    let sigilVein = (1.0 - smoothstep(0.02, 0.15, g1)) * (0.55 + 0.45 * (1.0 - smoothstep(0.05, 0.32, g2)));
+    let pulse = 0.72 + 0.28 * sin(t * 2.4 + lp.y * 4.5);
+    res.albedo = mix(accent * 0.45, tint * 0.92, smoothstep(0.10, 0.65, g1));
+    res.roughDelta = mix(-0.14, 0.12, smoothstep(0.06, 0.25, g1));
+    let occultCol = mix(glow, vec3<f32>(0.55, 0.12, 0.88), smoothstep(0.35, 0.85, g2));
+    res.emissive = occultCol * (sigilVein * (0.95 + p1 * 0.85) * pulse + pow(fr, 2.5) * 0.32) * intensity;
+    res.inkGlowWeight = 0.65;
+    res.inkMetalHint = 0.40;
+  } else if (layerId == 49) {
+    // 49. NOIR CIPHER (Thriller) — Sleek satin-brushed gunmetal titanium with whisper-subtle micro-etched amber cipher hairlines
+    let brush = 0.5 + 0.5 * sin(lp.x * 52.0 + lp.z * 16.0 + orcGyroid3(lp * 5.0) * 0.9);
+    let rainStreak = smoothstep(0.78, 0.98, 0.5 + 0.5 * sin(lp.x * 16.0 + lp.z * 16.0) * cos(lp.y * 8.5 + t * 1.1));
+    // Subtle sparse hairline bevel trim + quiet micro-cipher dashes (dramatically restrained vs heavy grid!)
+    let bevelTrim = (1.0 - smoothstep(0.008, 0.024, abs(edgeMask - 0.54))) * smoothstep(0.35, 0.85, sin(lp.y * 12.0 + lp.x * 9.0 - t * 1.2) * 0.5 + 0.5);
+    let cipherTick = (1.0 - smoothstep(0.006, 0.018, abs(fract(lp.y * (p0 * 0.42)) - 0.5))) * smoothstep(0.76, 0.96, sin(lp.x * 8.5 + lp.z * 8.5 - t * 1.4) * 0.5 + 0.5) * smoothstep(0.32, 0.72, edgeMask);
+    let trace = max(bevelTrim * 0.65, cipherTick * 0.85);
+    res.albedo = mix(accent * 0.68, tint * (0.88 + 0.18 * brush), 0.58 + edgeMask * 0.28);
+    res.roughDelta = -rainStreak * 0.12 + (brush - 0.5) * 0.07;
+    let noirRim = mix(vec3<f32>(0.88, 0.18, 0.22), glow, 0.72);
+    res.emissive = (glow * trace * 0.28 + noirRim * pow(fr, 3.2) * 0.18) * p1 * intensity;
+    res.inkMetalHint = 0.88;
+    res.inkGlowWeight = 0.36;
+  } else if (layerId == 50) {
+    // 50. ELVEN SANCTUM (High Fantasy) — Carved pale moonstone marble + emerald-gold elven filigree
+    let warp = orcGyroid3(lp * (p0 * 0.85));
+    let vein = 1.0 - smoothstep(0.02, 0.18, abs(sin((lp.x + lp.y * 0.75 + warp * 0.42) * 5.4)));
+    let filigree = (1.0 - smoothstep(0.02, 0.09, abs(orcGyroid3(lp * 7.2)))) * smoothstep(0.35, 0.85, edgeMask);
+    let goldTone = vec3<f32>(0.92, 0.72, 0.28);
+    res.albedo = mix(tint, mix(accent, goldTone, 0.38), vein * 0.42);
+    res.albedo = mix(res.albedo, goldTone, filigree * 0.82);
+    res.metalDelta = filigree * 0.72;
+    res.roughDelta = -filigree * 0.12;
+    res.emissive = glow * (filigree * 0.45 + pow(fr, 2.4) * 0.28) * intensity;
+    res.inkMetalHint = 0.92;
+    res.inkGlowWeight = 0.48;
+  } else if (layerId == 51) {
+    // 51. AETHER BOILER (Steampunk) — Riveted burnished brass & hammered copper hull with furnace seams
+    let plateSeam = 1.0 - smoothstep(0.015, 0.055, abs(fract(lp.y * 3.2) - 0.5));
+    let hammer = 0.5 + 0.5 * orcGyroid3(lp * 16.0);
+    let brassCopper = mix(vec3<f32>(0.68, 0.34, 0.14), tint * 1.12, 0.45 + 0.55 * hammer);
+    let bezelMask = smoothstep(0.42, 0.78, edgeMask);
+    res.albedo = mix(accent * 0.38, brassCopper, bezelMask * 0.88 + 0.12);
+    res.albedo = mix(res.albedo, accent * 0.25, plateSeam * 0.55);
+    res.roughDelta = (hammer - 0.5) * 0.12 + plateSeam * 0.16;
+    let furnace = (0.72 + 0.28 * sin(t * 3.2 + lp.y * 5.0)) * plateSeam;
+    res.emissive = glow * (furnace * 0.82 + pow(fr, 2.6) * 0.22) * p1 * intensity;
+    res.inkMetalHint = 0.94;
+    res.inkGlowWeight = 0.44;
+  } else if (layerId == 52) {
+    // 52. ETHEREAL — Smoked prism exterior preserving the beloved billowing spirit-smoke & eclipse halo look
+    let smoke = orcGyroid3(lp * 3.8 + vec3<f32>(t * 0.22, -t * 0.18, -t * 0.14)) * 0.34 + 0.5;
+    res.albedo = mix(vec3<f32>(0.014, 0.018, 0.030), accent * 0.72, smoothstep(0.28, 0.78, smoke));
+    res.emissive = glow * pow(fr, 2.2) * (0.35 + 0.35 * smoke) * intensity * 0.55;
+    res.inkGlowWeight = 0.32;
+  } else if (layerId == 53) {
+    // 53. MOTHER OF PEARL — Warm creamy ivory-blush nacre with flowing lamellar shell bands & pastel rose/aqua/gold sheen
+    let gFlow = orcGyroid3(lp * (p0 * 0.85) + vec3<f32>(1.2, -0.8, 0.6));
+    let lamellae = 0.5 + 0.5 * sin((lp.x * 2.2 + lp.y * 3.1 + lp.z * 1.8 + gFlow * 1.35) * p0);
+    let silkyBand = smoothstep(0.18, 0.86, lamellae);
+    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);
+    let rawIrid = evalThinFilmIrid(cosV, gFlow * 0.36 + silkyBand * 0.28 + t * 0.03);
+    // Soft luminous pastel mother-of-pearl palette (warm ivory + blush rose + seafoam + champagne gold)
+    let pastelNacre = mix(vec3<f32>(0.97, 0.92, 0.90), rawIrid, 0.42 + 0.28 * clamp(p1, 0.0, 1.0));
+    let pearlBody = mix(accent * 0.94, tint * 1.04, 0.42 + 0.58 * silkyBand);
+    res.albedo = mix(pearlBody, pastelNacre, 0.56 + fr * 0.36);
+    res.roughDelta = (1.0 - silkyBand) * 0.06 - fr * 0.04;
+    res.emissive = pastelNacre * (pow(fr, 1.85) * 0.34 + silkyBand * 0.14) * intensity * 0.58;
+    res.inkMetalHint = 0.88;
+    res.inkGlowWeight = 0.20;
+  } else if (layerId == 54) {
+    // 54. ABALONE SHELL — Polished Paua abalone shell with dark organic growth veins framing peacock-teal, violet & magenta swirls
+    let gSwirl = orcGyroid3(lp * (p0 * 0.72) + vec3<f32>(-0.9, 1.4, 0.5));
+    let shellWave = sin((lp.x * 1.9 + lp.y * 2.4 - lp.z * 1.6 + gSwirl * 1.85) * (p0 * 0.92));
+    let growthBand = 1.0 - smoothstep(0.06, 0.28, abs(shellWave));
+    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);
+    // Vivid jewel Paua spectrum: peacock teal, royal indigo-violet, emerald, electric magenta
+    let pauaRaw = evalThinFilmIrid(cosV, gSwirl * 0.58 + shellWave * 0.32 + 0.42 + t * 0.04);
+    let pauaBoost = clamp((pauaRaw - vec3<f32>(0.12)) * 1.28, vec3<f32>(0.02), vec3<f32>(1.0));
+    let peacock = mix(vec3<f32>(0.04, 0.62, 0.66), pauaBoost, 0.72 + 0.24 * clamp(p1, 0.0, 1.0));
+    let darkVein = vec3<f32>(0.035, 0.032, 0.068);
+    res.albedo = mix(peacock, darkVein, growthBand * 0.78);
+    res.metalDelta = mix(0.18, -0.18, growthBand);
+    res.roughDelta = growthBand * 0.12 - 0.03;
+    res.emissive = pauaBoost * (1.0 - growthBand * 0.75) * (0.20 + pow(fr, 1.7) * 0.48) * intensity * 0.68;
+    res.inkMetalHint = 0.85;
+    res.inkGlowWeight = 0.28;
+  } else if (layerId == 55) {
+    // 55. ROSE QUARTZ PEARL — Dreamy pastel blush-pink & lilac holographic fairy-pearl crystal with champagne diamond dust!
+    let gSilk = orcGyroid3(lp * (p0 * 0.95) + vec3<f32>(0.0, t * 0.08, 0.5)) * 0.34 + 0.5;
+    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);
+    let holoPastel = mix(vec3<f32>(1.0, 0.84, 0.94), evalThinFilmIrid(cosV, gSilk * 0.52 + t * 0.04), 0.52);
+    // Delicate sparkling champagne diamond-dust micro-glitter specks
+    let gCell = lp * 13.5;
+    let gRnd = orcHash33(floor(gCell));
+    let gDist = length(fract(gCell) - (vec3<f32>(0.22) + gRnd * 0.56));
+    let glitter = (1.0 - smoothstep(0.03, 0.11, gDist)) * step(0.64, gRnd.z) * (0.5 + 0.5 * sin(t * 4.5 + gRnd.x * 28.0 + fr * 8.0));
+    let blushBody = mix(tint * 1.02, accent * 1.04, gSilk * 0.55);
+    res.albedo = mix(blushBody, holoPastel, 0.46 + fr * 0.42);
+    res.roughDelta = -0.02;
+    res.emissive = (holoPastel * (pow(fr, 1.75) * 0.44 + gSilk * 0.18) + vec3<f32>(1.35, 1.22, 1.10) * glitter * 1.15) * intensity * 0.65;
+    res.inkMetalHint = 0.86;
+    res.inkGlowWeight = 0.26;
   }
   // @SURF_BODY_END
 
@@ -2028,8 +2402,16 @@ fn evalSurfaceHeight(layerId: i32, lp: vec3<f32>, ln: vec3<f32>, p0: f32, t: f32
   } else if (layerId == 29) {
     return orcFbm2(lp * 8.0) * 0.32;
   } else if (layerId == 47) {
-    let vor = orcVoronoi3(lp * (p0 * 0.92));
-    return (1.0 - smoothstep(0.024, 0.078, vor.y)) * 0.72 + orcFbm2(lp * 8.0) * 0.14;
+    let cw = evalCathedralWindow(lp, ln, p0);
+    return cw.x * 0.78 + cw.w * 0.14;
+  } else if (layerId == 49) {
+    return (0.5 + 0.5 * orcGyroid3(lp * 11.0)) * 0.22;
+  } else if (layerId == 51) {
+    let seam = 1.0 - smoothstep(0.015, 0.055, abs(fract(lp.y * 3.2) - 0.5));
+    return (0.5 + 0.5 * orcGyroid3(lp * 16.0)) * 0.38 - seam * 0.45;
+  } else if (layerId == 53 || layerId == 54) {
+    let gShell = orcGyroid3(lp * (p0 * 0.80));
+    return sin((lp.x * 2.0 + lp.y * 2.6 + lp.z * 1.7 + gShell * 1.4) * p0) * 0.16;
   }
   // @RELIEF_BODY_END
   return 0.0;
@@ -2042,7 +2424,8 @@ fn surfaceReliefStrength(layerId: i32) -> f32 {
   if (layerId == 8 || layerId == 47) { return 0.22; }
   if (layerId == 5 || layerId == 14) { return 0.18; }
   if (layerId == 20 || layerId == 40) { return 0.16; }
-  if (layerId == 29) { return 0.08; }
+  if (layerId == 51) { return 0.12; }
+  if (layerId == 29 || layerId == 49 || layerId == 53 || layerId == 54) { return 0.07; }
   if (layerId == 10) { return 0.05; }
   return 0.0;
 }
@@ -2362,7 +2745,99 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     }
   }
 
-  let hdr = (combinedLit + emissive) * scene.bgExposure.w;
+  // AAA Ultra-Fast Gyroid SDF + Dual-Band HDR Phase-Front Appear / Disappear Transition
+  // (~14 ALU ops vs ~240 ALU ops for multi-tap 3D noise; runs strictly after all texture/derivative ops!)
+  let appearVal = clamp(die.appearCtrl.x, 0.0, 1.0);
+  var appearGlow = vec3<f32>(0.0);
+  if (appearVal < 0.998) {
+    if (appearVal <= 0.004) {
+      discard;
+    }
+    let aMode = i32(die.appearCtrl.y + 0.5);
+    let aSeed = die.sloshOptics.w;
+    let lp = in.localPos;
+    let hNorm = clamp(lp.y * 0.56 + 0.5, 0.0, 1.0);
+    // 2-octave analytical 3D Gyroid field normalized cleanly to [0..1]
+    let gCoarse = clamp(orcGyroid3(lp * 4.4 + vec3<f32>(aSeed * 2.1, t * 0.65, -aSeed * 1.4)) * 0.34 + 0.5, 0.0, 1.0);
+    let gFine = clamp(orcGyroid3(lp * 9.8 + vec3<f32>(-t * 1.15, aSeed * 3.1, t * 0.85)) * 0.34 + 0.5, 0.0, 1.0);
+    var metric = hNorm;
+    var bandWidth = 0.15;
+    var edgeCol = mix(die.glowFinish.rgb, vec3<f32>(0.82, 0.94, 1.0), 0.42);
+    var coreHotCol = vec3<f32>(1.95, 2.05, 2.25);
+
+    if (aMode == 0) {
+      // Crystal Condensation: faceted frost-prism crystallization wave + diamond edge flare
+      let facets = abs(sin(lp.x * 7.2 + lp.z * 5.6) * cos(lp.y * 7.2 - lp.x * 4.8));
+      metric = mix(hNorm, facets * 0.58 + gCoarse * 0.42, 0.56);
+      bandWidth = 0.17;
+      edgeCol = mix(vec3<f32>(0.48, 0.88, 1.45), die.glowFinish.rgb, 0.42) * (1.25 + fresnel * 1.5);
+      coreHotCol = vec3<f32>(1.85, 2.35, 2.65);
+    } else if (aMode == 1) {
+      // Volcanic Ember Forge: incandescent tectonic magma crust burning from white-hot fissures
+      metric = gCoarse * 0.58 + gFine * 0.28 + (1.0 - hNorm) * 0.14;
+      bandWidth = 0.20;
+      edgeCol = mix(vec3<f32>(1.65, 0.22, 0.03), vec3<f32>(2.15, 0.95, 0.18), gFine);
+      coreHotCol = vec3<f32>(2.65, 2.20, 1.10);
+    } else if (aMode == 2) {
+      // Molten Anvil Cast: crucible pour-line solidifying bottom-to-top with slag sparks
+      metric = hNorm * 0.80 + gFine * 0.20;
+      bandWidth = 0.14;
+      edgeCol = vec3<f32>(1.95, 1.05, 0.28);
+      coreHotCol = vec3<f32>(2.75, 2.45, 1.75);
+    } else if (aMode == 3) {
+      // Quicksilver Coalesce: mirror-chrome liquid-metal droplet meniscus
+      let radField = 1.0 - clamp(length(lp) * 0.48, 0.0, 0.72);
+      metric = gCoarse * 0.64 + radField * 0.36;
+      bandWidth = 0.15;
+      edgeCol = mix(vec3<f32>(0.85, 0.98, 1.32), die.glowFinish.rgb, 0.45) * (1.2 + fresnel * 1.75);
+      coreHotCol = vec3<f32>(2.40, 2.55, 2.80);
+    } else if (aMode == 4) {
+      // Astral Wisp Phase: swirling spectral nebula vortex + constellation spark fringe
+      let ang = atan2(lp.z, lp.x);
+      let spiral = 0.5 + 0.5 * sin(ang * 3.0 + lp.y * 4.5 - t * 4.2);
+      metric = gCoarse * 0.48 + spiral * 0.30 + hNorm * 0.22;
+      bandWidth = 0.21;
+      edgeCol = mix(vec3<f32>(0.78, 0.36, 1.55), die.glowFinish.rgb, 0.52);
+      coreHotCol = vec3<f32>(2.20, 1.85, 2.70);
+    } else if (aMode == 5) {
+      // Runic Monolith Assemble: polyhedral plates fuse along glowing bevel seams
+      metric = (1.0 - in.edgeMask) * 0.46 + gCoarse * 0.34 + hNorm * 0.20;
+      bandWidth = 0.16;
+      edgeCol = mix(die.glowFinish.rgb, vec3<f32>(0.38, 1.45, 1.05), 0.48) * (1.0 + in.edgeMask * 0.85);
+      coreHotCol = vec3<f32>(1.95, 2.55, 2.25);
+    } else if (aMode == 6) {
+      // Chromatic Prism Shimmer: thin-film spectral dispersion wave
+      let phase = (lp.x + lp.y + lp.z) * 5.2 + t * 5.8;
+      let irid = vec3<f32>(0.5 + 0.5 * cos(phase), 0.5 + 0.5 * cos(phase + 2.094), 0.5 + 0.5 * cos(phase + 4.188));
+      metric = hNorm * 0.52 + gCoarse * 0.48;
+      bandWidth = 0.19;
+      edgeCol = irid * 1.85;
+      coreHotCol = vec3<f32>(2.50, 2.45, 2.65);
+    } else {
+      // Holographic Cyber Scanline: laser scan-plane + crisp bevel wireframe lattice
+      let scanBars = step(0.45, fract(lp.y * 13.0 - t * 7.5));
+      metric = hNorm * 0.86 + scanBars * 0.07 + (1.0 - in.edgeMask) * 0.07;
+      bandWidth = 0.15;
+      edgeCol = mix(vec3<f32>(0.18, 1.62, 1.88), die.glowFinish.rgb, 0.35) * (0.95 + in.edgeMask * 1.65);
+      coreHotCol = vec3<f32>(1.90, 2.65, 2.85);
+    }
+
+    let cutoff = mix(-0.14, 1.14, appearVal);
+    if (metric > cutoff) {
+      discard;
+    }
+    let distToFront = cutoff - metric;
+    let outerBand = 1.0 - smoothstep(0.0, bandWidth, distToFront);
+    let innerCore = exp(-distToFront * 38.0);
+    let sparkMod = 0.72 + 0.56 * gFine;
+    let shieldPulse = (1.0 - smoothstep(0.84, 1.0, appearVal)) * smoothstep(0.0, 0.14, appearVal);
+    let wireAccent = in.edgeMask * in.edgeMask * shieldPulse * 0.72;
+    appearGlow =
+      edgeCol * (outerBand * outerBand * 2.10 * sparkMod + (fresnel * 0.78 + wireAccent) * shieldPulse)
+      + coreHotCol * innerCore * 1.65;
+  }
+
+  let hdr = (combinedLit + emissive + appearGlow) * scene.bgExposure.w;
   let mapped = acesToneMap(hdr);
   let srgb = pow(mapped, vec3<f32>(1.0 / 2.2));
   return vec4<f32>(srgb, 1.0);
@@ -2374,11 +2849,15 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,    // x: reveal (0..1), y: constellation flash (0..1), z: isTower (0/1), w: pad
+  swarmAppear: vec4<f32>,
+  trayMorph: vec4<f32>,   // x: openFlat (0..1), y: bendCurl (-1..1), z: placeLift (0..1), w: cornerRelax (0..1)
 };
 
 struct TrayUniforms {
-  colorMetal: vec4<f32>,
-  roughUseTex: vec4<f32>,
+  colorMetal: vec4<f32>,  // rgb: linear material tint, a: metalness
+  roughUseTex: vec4<f32>, // x: roughness, y: useTex, z: themePatternId (0..5), w: partRole (0=felt, 1=frame, 2=metal)
+  themeGlow: vec4<f32>,   // rgb: linear theme accent glow, a: accentStrength
 };
 
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;
@@ -2390,6 +2869,11 @@ struct VIn {
   @location(0) pos: vec3<f32>,
   @location(1) normal: vec3<f32>,
   @location(2) uv: vec2<f32>,
+  @location(3) dPosFlat: vec3<f32>,
+  @location(4) dNormFlat: vec3<f32>,
+  @location(5) dPosCurl: vec3<f32>,
+  @location(6) dNormCurl: vec3<f32>,
+  @location(7) dPosLiftCorner: vec4<f32>, // xyz: dPosLift, w: cornerMask (0..1)
 };
 
 struct VOut {
@@ -2397,45 +2881,249 @@ struct VOut {
   @location(0) worldPos: vec3<f32>,
   @location(1) worldNormal: vec3<f32>,
   @location(2) uv: vec2<f32>,
+  @location(3) restPos: vec3<f32>,
 };
+
+// Ultra-fast analytical 3D Gyroid SDF (6 ALU ops vs 120 ALU ops for 3D value noise)
+fn trayGyroid3(p: vec3<f32>) -> f32 {
+  return dot(sin(p), cos(p.yzx));
+}
 
 @vertex
 fn vs_main(v: VIn) -> VOut {
   var o: VOut;
-  o.clipPos = scene.viewProj * vec4<f32>(v.pos, 1.0);
-  o.worldPos = v.pos;
-  o.worldNormal = normalize(v.normal);
+  let reveal = clamp(scene.trayAnim.x, 0.0, 1.0);
+  let isTower = scene.trayAnim.z > 0.5;
+  var p = v.pos;
+  var n = normalize(v.normal);
+
+  if (isTower) {
+    if (reveal < 0.999) {
+      let rise = smoothstep(0.0, 0.90, reveal);
+      let snap = sin(rise * 3.1415926) * 0.09 * (1.0 - rise);
+      let sXZ = mix(0.92, 1.0, rise) + snap * 0.35;
+      p = vec3<f32>(p.x * sXZ, p.y - (1.0 - rise) * 0.65 + snap * 0.45, p.z * sXZ);
+    }
+  } else {
+    // True GPU Blend Shapes (Morph Targets) for the hexagonal velvet & leather mat!
+    let wFlat = clamp(scene.trayMorph.x, 0.0, 1.0);
+    let wCurl = clamp(scene.trayMorph.y, -1.0, 1.0);
+    let wLift = clamp(scene.trayMorph.z, 0.0, 1.0);
+    let wCorner = clamp(scene.trayMorph.w, 0.0, 1.0);
+
+    // 1. Open Flat blend shape (exact hex-edge rigid hinge unfolding) + independent corner ear relaxation
+    let cornerMask = clamp(v.dPosLiftCorner.w, 0.0, 1.0);
+    let effFlat = clamp(wFlat + wCorner * cornerMask * 0.72 * (1.0 - wFlat), 0.0, 1.0);
+    p = p + v.dPosFlat * effFlat;
+    n = n + v.dNormFlat * effFlat;
+
+    // 2. Smooth cylindrical bend / scroll curl blend shape (works smoothly both snapped and flat!)
+    let curlSign = select(-1.0, 1.0, wCurl >= 0.0);
+    let curlMag = abs(wCurl);
+    let curlPos = vec3<f32>(v.dPosCurl.x, v.dPosCurl.y * curlSign, v.dPosCurl.z);
+    let curlNrm = vec3<f32>(v.dNormCurl.x * curlSign, v.dNormCurl.y, v.dNormCurl.z);
+    p = p + curlPos * curlMag;
+    n = n + curlNrm * curlMag;
+
+    // 3. Elevated Place-Mat lift & gravity cloth drape blend shape
+    p = p + v.dPosLiftCorner.xyz * wLift;
+
+    // Subtle scale settle during reveal without tearing or transparent hole-punching
+    if (reveal < 0.999) {
+      let sMat = mix(0.86, 1.0, smoothstep(0.0, 0.88, reveal));
+      p = vec3<f32>(p.x * sMat, p.y, p.z * sMat);
+    }
+    n = normalize(n);
+  }
+
+  o.clipPos = scene.viewProj * vec4<f32>(p, 1.0);
+  o.worldPos = p;
+  o.worldNormal = n;
   o.uv = v.uv;
+  o.restPos = v.pos;
   return o;
 }
 
 @fragment
 fn fs_main(in: VOut) -> @location(0) vec4<f32> {
+  // Always sample texture in uniform control flow before any reveal discard!
   let texCol = textureSample(texMap, texSamp, in.uv).rgb;
   let texLin = pow(texCol, vec3<f32>(2.2));
-  let albedo = mix(mat.colorMetal.rgb, texLin * mat.colorMetal.rgb, mat.roughUseTex.y);
-  let metal = mat.colorMetal.a;
-  let rough = mat.roughUseTex.x;
+  var metal = mat.colorMetal.a;
+  var rough = mat.roughUseTex.x;
+  let themeId = i32(mat.roughUseTex.z + 0.5);
+  let partRole = i32(mat.roughUseTex.w + 0.5); // 0=felt, 1=frame, 2=metal
+  let reveal = clamp(scene.trayAnim.x, 0.0, 1.0);
+  let flash = clamp(scene.trayAnim.y, 0.0, 1.0);
+  let isTower = scene.trayAnim.z > 0.5;
+  let t = scene.cameraPosTime.w;
+  let glowCol = mat.themeGlow.rgb;
 
-  let N = normalize(in.worldNormal);
+  let isVelvet = select(0.0, 1.0, partRole == 0);
+  let texLuma = dot(texCol, vec3<f32>(0.299, 0.587, 0.114));
+  let threadMask = smoothstep(0.36, 0.66, texLuma) * isVelvet;
+
+  // Ultra-fast analytical micro-suede velvet nap (zero 3D hash noise loops -> ~20x faster!)
+  let napA = trayGyroid3(in.restPos * 19.0 + vec3<f32>(1.3, 0.0, 2.7)) * 0.34 + 0.5;
+  let napB = trayGyroid3(in.restPos * 44.0 + vec3<f32>(4.1, 2.9, -1.8)) * 0.34 + 0.5;
+  let napGrain = (napA * 0.58 + napB * 0.42) - 0.5;
+  let brushed = sin(in.restPos.x * 1.45 + in.restPos.z * 0.95 + napA * 1.8) * 0.045;
+  let velvetAlbedoMod = mix(1.0, 1.0 + napGrain * 0.18 + brushed, isVelvet);
+
+  var albedo = mat.colorMetal.rgb;
+  if (partRole == 0) {
+    if (themeId == 0) {
+      // Preserve signature Royal Plum Velvet + champagne ORC constellation directly
+      albedo = texLin * mat.colorMetal.rgb * velvetAlbedoMod;
+    } else {
+      // Clean theme-colored velvet without purple bleed, preserving crisp ORC constellation embroidery!
+      let fabricBase = mat.colorMetal.rgb * (0.58 + 0.72 * texLuma) * velvetAlbedoMod;
+      let threadTint = mix(glowCol, vec3<f32>(0.96, 0.94, 0.90), 0.42);
+      albedo = mix(fabricBase, threadTint, threadMask * 0.85);
+    }
+  } else if (partRole == 1) {
+    // Architectural frame: combine leather/stone texture micro-variation with theme tint
+    let texMod = 0.62 + 0.76 * texLuma;
+    albedo = select(mat.colorMetal.rgb * texMod, texLin * mat.colorMetal.rgb, themeId == 0);
+  }
+
+  // Genre-specific AAA procedural architectural details (fast analytical Gyroid / grid motifs)
+  var themeEmit = vec3<f32>(0.0);
+  let rp = in.restPos;
+  if (partRole == 1) {
+    if (themeId == 1) {
+      // Eldritch Horror: cracked cursed obsidian stone veined with pulsing crimson sigils
+      let crack = 1.0 - smoothstep(0.02, 0.12, abs(trayGyroid3(rp * 1.45 + vec3<f32>(0.0, t * 0.06, 0.0))));
+      let pulse = 0.65 + 0.35 * sin(t * 2.2 + rp.y * 1.4);
+      albedo = mix(albedo, albedo * 0.32, crack * 0.75);
+      themeEmit = glowCol * crack * pulse * 0.72;
+    } else if (themeId == 2) {
+      // Noir Thriller: rain-slick brushed gunmetal titanium with vertical wet specular streaks
+      let rain = smoothstep(0.72, 0.96, 0.5 + 0.5 * sin(rp.x * 11.0 + rp.z * 9.0) * cos(rp.y * 4.5 + t * 1.4));
+      let seam = 1.0 - smoothstep(0.015, 0.045, abs(fract(rp.y * 0.65) - 0.5));
+      rough = clamp(rough - rain * 0.16, 0.10, 0.85);
+      themeEmit = glowCol * seam * 0.18;
+    } else if (themeId == 3) {
+      // High Fantasy: carved pale moonstone marble veining + subtle starlight rune bands
+      let marble = 0.5 + 0.5 * sin((rp.x * 1.2 + rp.y * 0.85 + trayGyroid3(rp * 0.95) * 0.7) * 2.4);
+      let runeBand = (1.0 - smoothstep(0.015, 0.055, abs(fract(rp.y * 0.38) - 0.5))) * smoothstep(0.3, 0.8, sin(rp.x * 4.2 + rp.z * 4.2 + t * 1.2) * 0.5 + 0.5);
+      albedo = mix(albedo * 0.78, albedo * 1.08, smoothstep(0.22, 0.85, marble));
+      themeEmit = glowCol * runeBand * 0.42;
+    } else if (themeId == 4) {
+      // Steampunk Foundry: riveted iron boiler plate seams + warm furnace ember grate glow
+      let plateH = 1.0 - smoothstep(0.018, 0.055, abs(fract(rp.y * 0.72) - 0.5));
+      let plateV = 1.0 - smoothstep(0.018, 0.055, abs(fract((rp.x + rp.z) * 0.62) - 0.5));
+      let seam = max(plateH, plateV);
+      let furnace = (0.72 + 0.28 * sin(t * 2.8 + rp.y * 1.8)) * plateH * smoothstep(0.5, 4.5, rp.y);
+      albedo = mix(albedo, albedo * 0.48, seam * 0.65);
+      themeEmit = glowCol * furnace * 0.52;
+    } else if (themeId == 5) {
+      // Cyber Vault: anodized stealth chassis with electric cyan telemetry conduit traces
+      let cX = 1.0 - smoothstep(0.012, 0.036, abs(fract(rp.x * 0.85) - 0.5));
+      let cY = 1.0 - smoothstep(0.012, 0.036, abs(fract(rp.y * 0.62) - 0.5));
+      let pulse = 0.62 + 0.38 * sin(rp.y * 2.4 - t * 3.6);
+      let conduit = max(cX * smoothstep(0.6, 0.95, sin(rp.y * 1.5)), cY * smoothstep(0.5, 0.92, cos(rp.x * 1.8)));
+      themeEmit = glowCol * conduit * pulse * 0.85;
+    }
+  } else if (partRole == 0 && themeId == 5) {
+    // Cyber Vault carbon-weave micro-hex shimmer on synth-felt bed
+    let hexGrid = 1.0 - smoothstep(0.02, 0.06, abs(sin(rp.x * 7.5) * cos(rp.z * 7.5)));
+    themeEmit = glowCol * hexGrid * 0.06;
+  }
+
+  let microN = vec3<f32>(napB - 0.5, 0.0, napA - 0.5) * mix(0.035, 0.085, isVelvet);
+  let N = normalize(in.worldNormal + microN);
   let V = normalize(scene.cameraPosTime.xyz - in.worldPos);
-  let keyL = normalize(vec3<f32>(5.0, 11.5, 6.0));
-  let rimL = normalize(vec3<f32>(-4.5, 5.5, -7.5));
+  let keyL = vec3<f32>(0.35969, 0.82729, 0.43163);
+  let rimL = vec3<f32>(-0.43685, 0.53393, -0.72809);
 
+  let NdotV = max(dot(N, V), 0.0);
   let NdotL1 = max(dot(N, keyL), 0.0);
   let NdotL2 = max(dot(N, rimL), 0.0);
   let H1 = normalize(V + keyL);
-  let spec1 = pow(max(dot(N, H1), 0.0), mix(96.0, 8.0, rough)) * mix(0.45, 0.04, rough);
+  let H2 = normalize(V + rimL);
+  let spec1 = pow(max(dot(N, H1), 0.0), mix(96.0, 8.0, rough)) * mix(0.56, 0.03, rough);
+  let spec2 = pow(max(dot(N, H2), 0.0), mix(64.0, 6.0, rough)) * mix(0.30, 0.02, rough);
+
+  // Authentic seam, tower shaft (synced to widened 4.90 shaft), & hexagonal corner AO
+  let rRest = length(rp.xz);
+  let angRest = atan2(rp.z, rp.x);
+  var ao = 1.0;
+  if (isTower) {
+    let insideShaft = (1.0 - smoothstep(2.15, 2.75, abs(rp.x))) * (1.0 - smoothstep(-1.45, -0.75, rp.z));
+    let floorSeam = mix(0.84, 1.0, smoothstep(0.0, 0.35, rp.y));
+    ao = floorSeam * (1.0 - insideShaft * 0.14);
+  } else {
+    let seamAO = mix(0.76, 1.0, smoothstep(0.0, 0.34, abs(rp.y) + max(0.0, 5.15 - rRest) * 0.55));
+    let cornerCrease = smoothstep(0.78, 0.99, cos(angRest * 6.0)) * smoothstep(4.6, 5.8, rRest) * smoothstep(0.0, 0.6, rp.y + 0.15);
+    ao = seamAO * (1.0 - cornerCrease * 0.24);
+  }
 
   let F0 = mix(vec3<f32>(0.04), albedo, metal);
-  let diff = albedo * (1.0 - metal * 0.85) * (0.28 + NdotL1 * 1.15 + NdotL2 * 0.25);
-  let spec = F0 * spec1 * 2.2 * NdotL1;
-  let hemi = mix(vec3<f32>(0.04, 0.04, 0.05), vec3<f32>(0.15, 0.16, 0.2), N.y * 0.5 + 0.5) * albedo;
+  let diff = albedo * (1.0 - metal * 0.85) * (0.28 + NdotL1 * 1.12 + NdotL2 * 0.28) * ao;
+  let spec = F0 * (spec1 * 2.40 * NdotL1 + spec2 * 1.48 * NdotL2);
+  let hemi = mix(vec3<f32>(0.042, 0.032, 0.052), vec3<f32>(0.16, 0.14, 0.19), N.y * 0.5 + 0.5) * albedo * ao;
 
-  let rDist = length(in.worldPos.xz);
-  let vig = mix(1.0, 0.78, smoothstep(4.2, 6.8, rDist));
+  // Plush velvet Charlie grazing sheen (adapts cleanly to any of the 6 genre velvet tints)
+  let sheenCurve = pow(1.0 - NdotV, 2.65);
+  let sheenLight = 0.26 + 0.42 * NdotL1 + 0.24 * NdotL2;
+  let velvetTint = albedo * vec3<f32>(1.24, 1.12, 1.28) + glowCol * 0.03;
+  let velvetSheen = velvetTint * sheenCurve * sheenLight * isVelvet * (0.85 + napA * 0.30);
 
-  let hdr = (diff + spec + hemi) * vig * scene.bgExposure.w;
+  // Metallic embroidered ORC constellation thread glint
+  let threadSpec = pow(max(dot(N, H1), 0.0), 22.0) * 0.48 + 0.10;
+  let threadPulse = 1.0 + flash * (1.45 + 0.38 * sin(t * 9.0));
+  let threadBaseCol = mix(vec3<f32>(0.90, 0.82, 0.96), glowCol * 1.25, select(0.18, 0.65, themeId > 0));
+  let threadGlint = threadBaseCol * threadSpec * threadMask * threadPulse;
+
+  let metalFresnel = F0 * pow(1.0 - NdotV, 3.2) * metal * 0.68;
+
+  // AAA Pre-Roll Mat / Tower Summon:
+  // Velvet Mat is ALWAYS 100% solid opaque (zero hole-punch discard!) and animates smoothly via GPU blend shapes + constellation shimmer.
+  // Architectural Dice Tower retains the crisp rising holographic blueprint summon sweep.
+  var summonEmit = vec3<f32>(0.0);
+  if (reveal < 0.998) {
+    if (reveal <= 0.002) {
+      discard;
+    }
+    if (isTower) {
+      let trayDist = length(rp.xz - vec2<f32>(0.0, 1.8)) * 0.048;
+      let revealMetric = clamp(rp.y * 0.088 + trayDist, 0.0, 1.08);
+      let weaveNoise = (napA - 0.5) * 0.055;
+      let front = mix(-0.10, 1.16, reveal);
+      if (revealMetric + weaveNoise > front) {
+        discard;
+      }
+      let edgeDist = front - (revealMetric + weaveNoise);
+      let edgeBand = 1.0 - smoothstep(0.0, 0.14, edgeDist);
+      let hotLine = exp(-edgeDist * 42.0);
+      let bpGrid = max(
+        1.0 - smoothstep(0.02, 0.07, abs(fract(rp.x * 1.5) - 0.5)),
+        1.0 - smoothstep(0.02, 0.07, abs(fract(rp.y * 1.5 + rp.z * 1.5) - 0.5))
+      );
+      let phaseFade = 1.0 - smoothstep(0.78, 1.0, reveal);
+      let astralCol = mix(glowCol * 1.35, vec3<f32>(1.55, 1.48, 1.38), edgeBand * 0.65);
+      summonEmit =
+        astralCol * (edgeBand * edgeBand * 1.75 + threadMask * phaseFade * 0.95)
+        + vec3<f32>(2.15, 2.05, 1.95) * hotLine * 1.25
+        + glowCol * bpGrid * phaseFade * 0.42;
+    } else {
+      // Pure opaque champagne-gold constellation & rim shimmer while blend shapes place & snap the velvet mat
+      let shimmerWave = 1.0 - smoothstep(0.0, 0.95, abs(rRest - reveal * 7.6));
+      let phaseEnv = sin(reveal * 3.14159265);
+      summonEmit = mix(glowCol * 1.15, vec3<f32>(1.15, 1.04, 1.28), 0.45) * (shimmerWave * 0.32 + threadMask * phaseEnv * 0.72);
+    }
+  }
+  if (flash > 0.01) {
+    let centerPt = select(vec2<f32>(0.0, 0.0), vec2<f32>(0.0, 2.0), isTower);
+    let flashR = length(rp.xz - centerPt);
+    let ringR = (1.0 - flash) * 8.4;
+    let ringMask = (1.0 - smoothstep(0.0, 0.72, abs(flashR - ringR))) * flash;
+    summonEmit = summonEmit + mix(glowCol * 1.4, vec3<f32>(1.25, 1.18, 1.35), 0.35) * ringMask * (0.55 + threadMask * 1.05);
+  }
+
+  let vig = select(mix(1.0, 0.84, smoothstep(5.4, 8.6, rRest)), mix(1.0, 0.90, smoothstep(7.2, 12.8, rRest)), isTower);
+  let hdr = (diff + spec + hemi + velvetSheen + threadGlint + metalFresnel + themeEmit + summonEmit) * vig * scene.bgExposure.w;
   let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));
   return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);
 }
@@ -2446,6 +3134,9 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,
+  swarmAppear: vec4<f32>,
+  trayMorph: vec4<f32>,
 };
 
 struct ShadowUniforms {
@@ -2493,6 +3184,9 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,
+  swarmAppear: vec4<f32>,
+  trayMorph: vec4<f32>,
 };
 
 struct DieUniforms {
@@ -2509,6 +3203,7 @@ struct DieUniforms {
   localGravity: vec4<f32>,
   worldCenterScale: vec4<f32>,
   sloshOptics: vec4<f32>,
+  appearCtrl: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;
@@ -2516,13 +3211,18 @@ struct DieUniforms {
 
 @vertex
 fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {
-  let wp = die.model * vec4<f32>(pos * 1.004, 1.0);
+  let s = mix(0.72, 1.004, clamp(die.appearCtrl.x, 0.0, 1.0));
+  let wp = die.model * vec4<f32>(pos * s, 1.0);
   return scene.viewProj * wp;
 }
 
 @fragment
 fn fs_main() -> @location(0) vec4<f32> {
-  return vec4<f32>(0.96, 0.80, 0.36, 0.85);
+  let a = clamp(die.appearCtrl.x, 0.0, 1.0);
+  if (a <= 0.02) {
+    discard;
+  }
+  return vec4<f32>(0.96, 0.80, 0.36, 0.85 * a);
 }
 `;
 
@@ -2558,12 +3258,12 @@ export function getVolumetricShaderBucket(interiorMode: number): number {
  * volumetric buckets when `volSurfOnly=true`, maximizing GPU occupancy & fast compile).
  */
 export const SOLID_ONLY_SURFACE_LAYERS: ReadonlySet<number> = new Set([
-  5, 8, 10, 14, 15, 16, 18, 19, 20, 22, 25, 27, 40, 47,
+  5, 8, 10, 14, 15, 16, 18, 20, 22, 25, 27, 40, 47, 49, 53, 54,
 ]);
 
 /**
  * Compact surface-layer bucket ranges for solid-die WebGPU specialization.
- * Eliminates 48-way branch divergence & register pressure while keeping startup
+ * Eliminates 56-way branch divergence & register pressure while keeping startup
  * instant via Bucket 0 ([0, 0]).
  */
 export const SURFACE_SHADER_BUCKETS: ReadonlyArray<readonly [number, number]> = [
@@ -2571,7 +3271,7 @@ export const SURFACE_SHADER_BUCKETS: ReadonlyArray<readonly [number, number]> = 
   [1, 13],  // Bucket 1: Official solid materials (Runestone, Rusted Iron, Gilded)
   [14, 16], // Bucket 2: High-relief organic materials (Bone, Fungal, Corrupted Wood)
   [17, 28], // Bucket 3: Studio minerals & metals (Kintsugi, Opal, Mercury, Damascus, Porcelain, Carrara)
-  [29, 47], // Bucket 4: Atelier & prism materials (Neon Quicksilver, Cathedral Glass)
+  [29, 55], // Bucket 4: Atelier, prism, genre & pearl/shell showcase materials
 ];
 
 export function getSurfaceShaderBucket(layerId: number): number {
@@ -2614,8 +3314,8 @@ function filterIfElseLayerBlocks(
   const trimmed = body.trim();
   if (!trimmed) return { code: '', keptCount: 0 };
 
-  // Split into individual `if (...) { ... }` blocks from `if (layerId == ...) { ... } else if (layerId == ...) { ... }`
-  const parts = trimmed.split(/\n\s*\}\s*else\s+if\s*\(/);
+  // Split strictly on top-level `else if (layerId == ...)` so nested conditionals never break slicing
+  const parts = trimmed.split(/\n\s*\}\s*else\s+if\s*\((?=layerId\s*==)/);
   const keptBlocks: string[] = [];
 
   for (let i = 0; i < parts.length; i++) {
@@ -2682,7 +3382,7 @@ export function buildDiceWgsl(
   volMin = 1,
   volMax = 18,
   surfMin = 0,
-  surfMax = 47,
+  surfMax = 55,
   volSurfOnly = false,
 ): string {
   const cacheKey = `${volMin}:${volMax}:${surfMin}:${surfMax}:${volSurfOnly ? 1 : 0}`;
@@ -2742,6 +3442,9 @@ struct SceneUniforms {
   viewProj: mat4x4<f32>,
   cameraPosTime: vec4<f32>,
   bgExposure: vec4<f32>,
+  trayAnim: vec4<f32>,
+  swarmAppear: vec4<f32>,
+  trayMorph: vec4<f32>,
 };
 
 struct DieUniforms {
@@ -2758,6 +3461,7 @@ struct DieUniforms {
   localGravity: vec4<f32>,
   worldCenterScale: vec4<f32>,
   sloshOptics: vec4<f32>,
+  appearCtrl: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;

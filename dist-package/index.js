@@ -239,18 +239,18 @@ var e = /* @__PURE__ */ function(e) {
 		layer: "shadow",
 		category: "orc-official",
 		featured: !0,
-		sound: "arcane",
+		sound: "obsidian",
 		animated: !0,
-		tint: "#07080e",
-		accent: "#23283b",
-		glow: "#a8b8e0",
-		numeralColor: "#d0dcff",
-		numeralOutline: "#05060c",
-		intensity: 1.05,
-		surface: a(.02, .14, .75, .45, .65),
-		params: [3.2, .58],
-		paramLabels: ["Tendril Curl", "Mist Contrast"],
-		description: "Living billowing shadow smoke writhing inside smoked glass with backlit dark-indigo ink tendrils, drifting ash motes, and spectral eclipse rim."
+		tint: "#06060b",
+		accent: "#020205",
+		glow: "#525770",
+		numeralColor: "#c2c8dc",
+		numeralOutline: "#020204",
+		intensity: .95,
+		surface: a(0, .72, .35, .32, .14),
+		params: [3.4, .62],
+		paramLabels: ["Umbra Tendrils", "Penumbra Rim"],
+		description: "Light-devouring abyssal umbral shadow with creeping pitch-black ink tendrils, velvety matte darkness, and a whisper-thin cold smoky penumbra."
 	},
 	{
 		id: "rust",
@@ -404,16 +404,16 @@ var e = /* @__PURE__ */ function(e) {
 		featured: !0,
 		sound: "crystal",
 		animated: !0,
-		tint: "#44607d",
-		accent: "#1a2c3e",
-		glow: "#5ff5e1",
-		numeralColor: "#f5fbff",
-		numeralOutline: "#07111c",
-		intensity: 1,
-		surface: a(.06, .14, .88, .26, .72),
-		params: [3.8, .86],
-		paramLabels: ["Mosaic Cells", "Color Fire"],
-		description: "Precious Australian crystal opal with vivid 3D cellular silica play-of-color flashes across aqua, emerald, rose, and gold from every angle including top-down."
+		tint: "#d9e5f2",
+		accent: "#8ca9cc",
+		glow: "#ff96e4",
+		numeralColor: "#261f42",
+		numeralOutline: "#ffffff",
+		intensity: 1.05,
+		surface: a(.08, .08, .72, .36, .94),
+		params: [3.6, .92],
+		paramLabels: ["Opal Fire", "Prism Shift"],
+		description: "Milky Australian fire opal & optical prism with seamless view-reactive rainbow thin-film diffraction flashes shifting across turquoise, magenta, gold, and violet."
 	},
 	{
 		id: "liquid-mercury",
@@ -919,6 +919,158 @@ var e = /* @__PURE__ */ function(e) {
 		params: [3.6, .62],
 		paramLabels: ["Pane Scale", "Sun Backlight"],
 		description: "Dark forged lead-came stained glass holding sunlit ruby, sapphire, emerald, and gold cathedral mosaic jewel panes."
+	},
+	{
+		id: "eldritch-grimoire",
+		name: "Eldritch Grimoire",
+		layer: "eldritch-grimoire",
+		category: "foundry-new",
+		featured: !0,
+		sound: "obsidian",
+		animated: !0,
+		tint: "#1c0a14",
+		accent: "#080308",
+		glow: "#ff1f4a",
+		numeralColor: "#ff9cb2",
+		numeralOutline: "#120208",
+		intensity: 1.12,
+		surface: a(.18, .34, .92, .32, .48),
+		params: [4.2, .56],
+		paramLabels: ["Sigil Web", "Eldritch Pulse"],
+		description: "Horror genre relic: cursed obsidian-bound tome seams pulsing with crimson-violet occult sigils and swirling abyssal miasma."
+	},
+	{
+		id: "noir-cipher",
+		name: "Noir Cipher",
+		layer: "noir-cipher",
+		category: "foundry-new",
+		featured: !0,
+		sound: "metal",
+		animated: !0,
+		tint: "#232a36",
+		accent: "#0c1018",
+		glow: "#ffb43a",
+		numeralColor: "#ffe5a8",
+		numeralOutline: "#090c12",
+		intensity: .95,
+		surface: a(.88, .22, .42, 0, .58),
+		params: [4.8, .48],
+		paramLabels: ["Cipher Grid", "Rain Sheen"],
+		description: "Thriller genre precision die: rain-slick brushed gunmetal titanium etched with amber detective cipher traces and crimson edge glints."
+	},
+	{
+		id: "aether-paladin",
+		name: "Elven Sanctum",
+		layer: "aether-paladin",
+		category: "foundry-new",
+		featured: !0,
+		sound: "stone",
+		animated: !0,
+		tint: "#e4edf5",
+		accent: "#184a3d",
+		glow: "#5ee8ff",
+		numeralColor: "#f5d072",
+		numeralOutline: "#14332b",
+		intensity: 1,
+		surface: a(.24, .22, .78, .38, .74),
+		params: [3.8, .52],
+		paramLabels: ["Marble Vein", "Starlight Gold"],
+		description: "High-fantasy heirloom die: carved pale moonstone inlaid with emerald-gold elven filigree and a radiant starlight arcane core."
+	},
+	{
+		id: "aether-boiler",
+		name: "Aether Boiler",
+		layer: "aether-boiler",
+		category: "foundry-new",
+		featured: !0,
+		sound: "clockwork",
+		animated: !0,
+		tint: "#cc7f3a",
+		accent: "#24150e",
+		glow: "#ff7b1c",
+		numeralColor: "#ffe8b8",
+		numeralOutline: "#1d0d06",
+		intensity: 1.04,
+		surface: a(.94, .26, .46, 0, .32),
+		params: [4.6, .58],
+		paramLabels: ["Rivet Plate", "Furnace Glow"],
+		description: "Steampunk foundry masterpiece: riveted burnished brass & hammered copper boiler hull revealing glowing furnace-lit clockwork gears."
+	},
+	{
+		id: "ethereal-wisp",
+		name: "Ethereal",
+		layer: "ethereal-wisp",
+		category: "foundry-new",
+		featured: !0,
+		sound: "arcane",
+		animated: !0,
+		tint: "#07080e",
+		accent: "#23283b",
+		glow: "#a8b8e0",
+		numeralColor: "#d0dcff",
+		numeralOutline: "#05060c",
+		intensity: 1.05,
+		surface: a(.02, .14, .75, .45, .65),
+		params: [3.2, .58],
+		paramLabels: ["Wisp Curl", "Halo Glow"],
+		description: "Billowing ethereal indigo-silver spirit smoke writhing inside smoked glass with backlit vapor tendrils, drifting astral motes, and a luminous eclipse rim."
+	},
+	{
+		id: "mother-of-pearl",
+		name: "Mother of Pearl",
+		layer: "mother-of-pearl",
+		category: "foundry-new",
+		featured: !0,
+		sound: "glass",
+		animated: !0,
+		tint: "#f6ede8",
+		accent: "#dcc4ce",
+		glow: "#ffd6ee",
+		numeralColor: "#c98874",
+		numeralOutline: "#fff9f5",
+		intensity: .92,
+		surface: a(.14, .16, .32, 0, .94),
+		params: [4.2, .82],
+		paramLabels: ["Nacre Bands", "Pearl Sheen"],
+		description: "Lustrous warm ivory-blush mother-of-pearl shell with silky lamellar contour bands, pastel rose-aqua-gold iridescence, and rose-gold numerals."
+	},
+	{
+		id: "abalone-shell",
+		name: "Abalone Shell",
+		layer: "abalone-shell",
+		category: "foundry-new",
+		featured: !0,
+		sound: "glass",
+		animated: !0,
+		tint: "#0f5c6e",
+		accent: "#18132a",
+		glow: "#48f5dd",
+		numeralColor: "#f6ecd8",
+		numeralOutline: "#0a1420",
+		intensity: 1.08,
+		surface: a(.28, .1, .45, 0, .98),
+		params: [3.8, .9],
+		paramLabels: ["Shell Swirl", "Paua Fire"],
+		description: "Polished Pacific Paua abalone shell with dark organic growth veins framing vivid peacock-teal, royal-violet, emerald, and magenta iridescent nacre swirls."
+	},
+	{
+		id: "sakura-pearl",
+		name: "Rose Quartz Pearl",
+		layer: "sakura-pearl",
+		category: "foundry-new",
+		featured: !0,
+		sound: "crystal",
+		animated: !0,
+		tint: "#f7c2dd",
+		accent: "#d6b6f2",
+		glow: "#ffe2f5",
+		numeralColor: "#c67d6e",
+		numeralOutline: "#fff7fb",
+		intensity: 1,
+		surface: a(.1, .09, .56, .34, .96),
+		params: [3.4, .88],
+		paramLabels: ["Fairy Sheen", "Diamond Dust"],
+		description: "Dreamy translucent pastel rose-blush & lilac fairy-pearl crystal with gossamer holographic rainbow sheen, shimmering champagne diamond dust, and rose-gold numerals."
 	}
 ], s = [
 	{
@@ -1492,6 +1644,13 @@ function _(e) {
 		};
 		case "shadow": return {
 			mode: "nebula-gas",
+			clarity: .78,
+			fill: .36,
+			ior: 1.18,
+			viscosity: .48
+		};
+		case "ethereal-wisp": return {
+			mode: "nebula-gas",
 			clarity: .9,
 			fill: .32,
 			ior: 1.24,
@@ -1562,17 +1721,32 @@ function _(e) {
 		};
 		case "frost": return {
 			mode: "glacial-prism",
-			clarity: .86,
-			fill: .14,
-			ior: 1.33,
+			clarity: .84,
+			fill: .16,
+			ior: 1.31,
 			viscosity: .65
 		};
 		case "opal-prism": return {
+			mode: "glacial-prism",
+			clarity: .72,
+			fill: .22,
+			ior: 1.45,
+			viscosity: .55
+		};
+		case "sakura-pearl": return {
+			mode: "glacial-prism",
+			clarity: .68,
+			fill: .2,
+			ior: 1.46,
+			viscosity: .52
+		};
+		case "mother-of-pearl":
+		case "abalone-shell": return {
 			mode: "solid",
 			clarity: 0,
 			fill: 0,
-			ior: 1.45,
-			viscosity: .55
+			ior: 1.52,
+			viscosity: .5
 		};
 		case "spider-web":
 		case "widow-crimson": return {
@@ -1680,6 +1854,27 @@ function _(e) {
 			ior: 1.26,
 			viscosity: .35
 		};
+		case "eldritch-grimoire": return {
+			mode: "nebula-gas",
+			clarity: .84,
+			fill: .28,
+			ior: 1.32,
+			viscosity: .48
+		};
+		case "aether-paladin": return {
+			mode: "arcane-core",
+			clarity: .76,
+			fill: .14,
+			ior: 1.48,
+			viscosity: .42
+		};
+		case "aether-boiler": return {
+			mode: "clockwork",
+			clarity: .86,
+			fill: .08,
+			ior: 1.06,
+			viscosity: .5
+		};
 		default: return {
 			mode: "solid",
 			clarity: 0,
@@ -1702,7 +1897,8 @@ function v(e) {
 		case "sakura-glass":
 		case "aurora-borealis":
 		case "abyssal-jelly":
-		case "deep-space": return "arcane-pulse";
+		case "deep-space":
+		case "aether-paladin": return "arcane-pulse";
 		case "magma":
 		case "sauron-eye":
 		case "black-hole":
@@ -1710,8 +1906,13 @@ function v(e) {
 		case "solar-eclipse":
 		case "amber-fossil":
 		case "widow-crimson":
-		case "phoenix-feather": return "molten-ember";
+		case "phoenix-feather":
+		case "noir-cipher":
+		case "aether-boiler": return "molten-ember";
 		case "opal-prism":
+		case "mother-of-pearl":
+		case "abalone-shell":
+		case "sakura-pearl":
 		case "frost":
 		case "starforged": return "prismatic-holo";
 		case "storm-core":
@@ -1720,9 +1921,11 @@ function v(e) {
 		case "mercury-cyber": return "electric-arc";
 		case "abyssal":
 		case "shadow":
+		case "ethereal-wisp":
 		case "venom-vial":
 		case "ooze":
-		case "wood": return "void-shimmer";
+		case "wood":
+		case "eldritch-grimoire": return "void-shimmer";
 		default: return "none";
 	}
 }
@@ -1995,7 +2198,8 @@ var O = [
 			"obsidian-gold",
 			"biolum-coral",
 			"faewild-spore",
-			"stained-cathedral"
+			"stained-cathedral",
+			"eldritch-grimoire"
 		]
 	},
 	{
@@ -2018,7 +2222,8 @@ var O = [
 			"clockwork-atelier",
 			"damascus-steel",
 			"rust",
-			"spectral-dagger"
+			"spectral-dagger",
+			"aether-boiler"
 		]
 	},
 	{
@@ -2051,6 +2256,7 @@ var O = [
 		layers: [
 			"spectral",
 			"shadow",
+			"ethereal-wisp",
 			"black-dice"
 		]
 	},
@@ -2076,14 +2282,15 @@ var O = [
 			"jade-dragon",
 			"amber-fossil",
 			"porcelain-cobalt",
-			"blood-marble"
+			"blood-marble",
+			"aether-paladin"
 		]
 	},
 	{
 		id: "iridescent-prism",
 		index: 6,
-		name: "Iridescent & Glacial Prism",
-		description: "View-angle thin-film rainbow dispersion and faceted ice refraction.",
+		name: "Iridescent, Pearl & Glacial Prism",
+		description: "View-angle thin-film rainbow dispersion, mother-of-pearl nacre, abalone shell, and glacial ice refraction.",
 		customizableKnobs: [
 			"tint",
 			"accent",
@@ -2091,13 +2298,19 @@ var O = [
 			"dispersionShift (p0)",
 			"frostDensity (p1)"
 		],
-		layers: ["frost", "opal-prism"]
+		layers: [
+			"frost",
+			"opal-prism",
+			"mother-of-pearl",
+			"abalone-shell",
+			"sakura-pearl"
+		]
 	},
 	{
 		id: "arcane-circuit",
 		index: 7,
 		name: "Arcane & Tech Circuit",
-		description: "Geometric energy traces and high-contrast focal cores (Aether Circuit, Solar Eclipse, Eye of Sauron).",
+		description: "Geometric energy traces and high-contrast focal cores (Aether Circuit, Solar Eclipse, Eye of Sauron, Noir Cipher).",
 		customizableKnobs: [
 			"tint",
 			"accent",
@@ -2109,7 +2322,8 @@ var O = [
 		layers: [
 			"cyber-circuit",
 			"solar-eclipse",
-			"sauron-eye"
+			"sauron-eye",
+			"noir-cipher"
 		]
 	}
 ], k = /* @__PURE__ */ new Map();
@@ -2127,7 +2341,7 @@ var te = {
 	gilded: 2,
 	etched: 3,
 	glowing: 4
-}, ne = {
+}, j = {
 	solid: 0,
 	liquid: 1,
 	"nebula-gas": 2,
@@ -2147,14 +2361,14 @@ var te = {
 	aurora: 16,
 	"phoenix-plume": 17,
 	jellyfish: 18
-}, re = {
+}, M = {
 	none: 0,
 	"arcane-pulse": 1,
 	"molten-ember": 2,
 	"prismatic-holo": 3,
 	"electric-arc": 4,
 	"void-shimmer": 5
-}, j = {
+}, N = {
 	"": 0,
 	"blood-glass": 1,
 	crystal: 2,
@@ -2202,19 +2416,27 @@ var te = {
 	"aurora-borealis": 44,
 	"phoenix-feather": 45,
 	"abyssal-jelly": 46,
-	"stained-cathedral": 47
-}, ie = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,     // x: mode (0..7), y: clarity (0..1), z: fill (-0.8..0.8), w: agitation (0..2)\n  localGravity: vec4<f32>,     // xyz: unit local gravity-up with slosh tilt, w: labelVfxMode (0..5)\n  worldCenterScale: vec4<f32>, // xyz: world center, w: dieScale\n  sloshOptics: vec4<f32>,      // x: sloshX, y: sloshZ, z: ior, w: dieSeed\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) localNormal: vec3<f32>,\n  @location(5) uv: vec2<f32>,\n  @location(6) edgeMask: f32,\n};\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let wp = die.model * vec4<f32>(v.pos, 1.0);\n  out.clipPos = scene.viewProj * wp;\n  out.worldPos = wp.xyz;\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  out.worldNormal = normalize(m3 * v.normal);\n  out.worldTangent = vec4<f32>(normalize(m3 * v.tangent.xyz), v.tangent.w);\n  out.localPos = v.pos;\n  out.localNormal = v.normal;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  return out;\n}\n\nfn orcHash31(pIn: vec3<f32>) -> f32 {\n  var p = fract(pIn * 0.1031);\n  p = p + dot(p, p.yzx + vec3<f32>(33.33));\n  return fract((p.x + p.y) * p.z);\n}\n\nfn orcHash33(pIn: vec3<f32>) -> vec3<f32> {\n  var p = fract(pIn * vec3<f32>(0.1031, 0.1030, 0.0973));\n  p = p + dot(p, p.yxz + vec3<f32>(33.33));\n  return fract((p.xxy + p.yxx) * p.zyx);\n}\n\nfn orcNoise3(x: vec3<f32>) -> f32 {\n  let i = floor(x);\n  var f = fract(x);\n  f = f * f * (vec3<f32>(3.0) - 2.0 * f);\n  return mix(\n    mix(\n      mix(orcHash31(i + vec3<f32>(0.0, 0.0, 0.0)), orcHash31(i + vec3<f32>(1.0, 0.0, 0.0)), f.x),\n      mix(orcHash31(i + vec3<f32>(0.0, 1.0, 0.0)), orcHash31(i + vec3<f32>(1.0, 1.0, 0.0)), f.x),\n      f.y\n    ),\n    mix(\n      mix(orcHash31(i + vec3<f32>(0.0, 0.0, 1.0)), orcHash31(i + vec3<f32>(1.0, 0.0, 1.0)), f.x),\n      mix(orcHash31(i + vec3<f32>(0.0, 1.0, 1.0)), orcHash31(i + vec3<f32>(1.0, 1.0, 1.0)), f.x),\n      f.y\n    ),\n    f.z\n  );\n}\n\nfn orcFbm(pIn: vec3<f32>) -> f32 {\n  var p = pIn;\n  var v = 0.0;\n  var a = 0.54;\n  for (var i = 0; i < 3; i = i + 1) {\n    v = v + a * orcNoise3(p);\n    p = p * 2.08 + vec3<f32>(13.7, -7.3, 5.1);\n    a = a * 0.48;\n  }\n  return v;\n}\n\nfn orcFbm2(pIn: vec3<f32>) -> f32 {\n  let n0 = orcNoise3(pIn);\n  let n1 = orcNoise3(pIn * 2.08 + vec3<f32>(13.7, -7.3, 5.1));\n  return n0 * 0.66 + n1 * 0.34;\n}\n\nfn blackbody(h: f32) -> vec3<f32> {\n  let x = clamp(h, 0.0, 1.0);\n  let c0 = vec3<f32>(0.16, 0.015, 0.005);\n  let c1 = vec3<f32>(0.88, 0.09, 0.01);\n  let c2 = vec3<f32>(1.35, 0.44, 0.03);\n  let c3 = vec3<f32>(1.65, 1.42, 0.72);\n  let a = mix(c0, c1, smoothstep(0.0, 0.36, x));\n  let b = mix(a, c2, smoothstep(0.32, 0.72, x));\n  return mix(b, c3, smoothstep(0.68, 1.0, x));\n}\n\n// @HELPER_VORONOI_START\nfn orcVoronoi3(x: vec3<f32>) -> vec2<f32> {\n  let n = floor(x - vec3<f32>(0.5));\n  let f = x - n;\n  var md1 = 8.0;\n  var md2 = 8.0;\n  for (var k = 0; k <= 1; k = k + 1) {\n    for (var j = 0; j <= 1; j = j + 1) {\n      for (var i = 0; i <= 1; i = i + 1) {\n        let g = vec3<f32>(f32(i), f32(j), f32(k));\n        let o = vec3<f32>(0.16) + 0.68 * orcHash33(n + g);\n        let r = g + o - f;\n        let d = dot(r, r);\n        if (d < md1) {\n          md2 = md1;\n          md1 = d;\n        } else if (d < md2) {\n          md2 = d;\n        }\n      }\n    }\n  }\n  let d1 = sqrt(md1);\n  return vec2<f32>(d1, sqrt(md2) - d1);\n}\n// @HELPER_VORONOI_END\n\nfn sq(x: f32) -> f32 {\n  return x * x;\n}\n\nfn rot2(p: vec2<f32>, a: f32) -> vec2<f32> {\n  let c = cos(a);\n  let s = sin(a);\n  return vec2<f32>(p.x * c - p.y * s, p.x * s + p.y * c);\n}\n\nfn evalStudioEnv(rDir: vec3<f32>, rough: f32) -> vec3<f32> {\n  let d = normalize(rDir);\n  let up = clamp(d.y * 0.5 + 0.5, 0.0, 1.0);\n  // High-contrast studio lightroom horizon + bright overhead softboxes so mirror chrome / Liquid Mercury looks unmistakably metallic!\n  let horizonBand = smoothstep(-0.08, 0.05, d.y);\n  let groundDark = mix(vec3<f32>(0.025, 0.028, 0.036), vec3<f32>(0.09, 0.10, 0.13), clamp(d.y + 1.0, 0.0, 1.0));\n  let skyGrad = mix(vec3<f32>(0.16, 0.20, 0.27), vec3<f32>(0.42, 0.47, 0.56), pow(max(d.y, 0.0), 0.7));\n  var env = mix(groundDark, skyGrad, mix(horizonBand, up, rough));\n  // Crisp overhead rectangular studio softbox strip (essential for mirror reflections!)\n  let stripMask = smoothstep(0.52, 0.86, d.y) * (1.0 - smoothstep(0.15, 0.65, abs(d.x))) * (1.0 - smoothstep(0.20, 0.75, abs(d.z)));\n  env = env + vec3<f32>(1.65, 1.62, 1.56) * stripMask * mix(1.0, 0.18, rough);\n  // Secondary cool side studio window reflection\n  let sideWin = smoothstep(0.55, 0.85, -d.x) * (1.0 - smoothstep(0.08, 0.45, abs(d.y - 0.30)));\n  env = env + vec3<f32>(0.82, 0.96, 1.25) * sideWin * mix(0.85, 0.16, rough);\n  let sharpness = mix(36.0, 2.2, rough * rough);\n  let keyDir = normalize(vec3<f32>(0.42, 0.82, 0.38));\n  let keySpec = pow(max(dot(d, keyDir), 0.0), sharpness);\n  env = env + vec3<f32>(1.45, 1.34, 1.18) * keySpec * mix(1.0, 0.22, rough);\n  let rimDir = normalize(vec3<f32>(-0.68, 0.48, -0.55));\n  let rimSpec = pow(max(dot(d, rimDir), 0.0), sharpness * 0.75);\n  env = env + vec3<f32>(0.58, 0.78, 1.15) * rimSpec * mix(0.80, 0.20, rough);\n  let bounceDir = normalize(vec3<f32>(0.55, 0.25, -0.78));\n  let bounceSpec = pow(max(dot(d, bounceDir), 0.0), sharpness * 0.6);\n  env = env + vec3<f32>(0.76, 0.60, 0.42) * bounceSpec * mix(0.45, 0.14, rough);\n  return env;\n}\n\n// Procedural backdrop seen refracted THROUGH transparent glass dice (felt + brass inlay + wood rim)\nfn sampleRefractedBackdrop(exitWorld: vec3<f32>, refrWorld: vec3<f32>) -> vec3<f32> {\n  if (refrWorld.y < -0.025) {\n    let tHit = max(0.0, -exitWorld.y / refrWorld.y);\n    let p = exitWorld.xz + refrWorld.xz * min(tHit, 18.0);\n    let r = length(p);\n    let grain = orcNoise3(vec3<f32>(p.x * 16.0, p.y * 16.0, 1.7));\n    var felt = mix(vec3<f32>(0.042, 0.052, 0.082), vec3<f32>(0.018, 0.022, 0.036), smoothstep(0.5, 5.6, r));\n    felt = felt * (0.88 + 0.26 * grain);\n    // Brass compass rings & 8-fold radial spokes matching trayGeometry.ts\n    let ring1 = 1.0 - smoothstep(0.03, 0.09, abs(r - 2.02));\n    let ring2 = 1.0 - smoothstep(0.03, 0.09, abs(r - 3.82));\n    let ang = atan2(p.y, p.x);\n    let spoke = (1.0 - smoothstep(0.012, 0.038, abs(sin(ang * 4.0)))) * smoothstep(1.9, 2.2, r) * (1.0 - smoothstep(4.8, 5.2, r));\n    let brass = max(max(ring1, ring2), spoke * 0.65);\n    felt = mix(felt, vec3<f32>(0.42, 0.30, 0.12), brass * 0.48);\n    // Mahogany wall reflection outside tray floor\n    let wallCol = vec3<f32>(0.11, 0.052, 0.028) * (0.85 + 0.3 * sin(r * 14.0));\n    return mix(felt, wallCol, smoothstep(5.2, 5.9, r));\n  }\n  return evalStudioEnv(refrWorld, 0.14) * 0.62;\n}\n\nstruct VolumetricResult {\n  radiance: vec3<f32>,\n  shellMix: f32, // 0 = opaque surface, 1 = full optical glass showing volumetric interior\n};\n\n// @HELPER_MAGMA_START\n// Sparse tectonic volcanic basalt fissures (~85% dark matte basalt rock, restrained deep cracks)\nfn evalMagmaBasalt(lp: vec3<f32>, scale: f32, t: f32) -> vec2<f32> {\n  let w = vec3<f32>(\n    orcFbm2(lp * 1.9 + vec3<f32>(1.3, 4.7, 2.9)),\n    orcFbm2(lp * 1.9 + vec3<f32>(8.2, 1.9, 5.1)),\n    orcFbm2(lp * 1.9 + vec3<f32>(3.7, 6.4, 9.2))\n  ) - vec3<f32>(0.5);\n  let p = lp * (scale * 0.64) + w * 0.62 + vec3<f32>(0.0, t * 0.012, 0.0);\n  let v1 = orcVoronoi3(p);\n  // Modulate fissure visibility so large solid basalt plates remain unbroken (no over-the-top glowing net!)\n  let plateGate = smoothstep(0.24, 0.66, orcFbm2(lp * 2.1 + vec3<f32>(2.4, -3.1, 1.7)));\n  let crackDist = mix(v1.y + 0.12, v1.y, plateGate);\n  return vec2<f32>(v1.x, crackDist);\n}\n// @HELPER_MAGMA_END\n\n// @HELPER_WOOD_START\n// Seamless 3D gnarled dark-oak heartwood rings + organic elongated Voronoi blight splits (ZERO periodic UV seams!)\nfn evalWoodGrain(lp: vec3<f32>, ln: vec3<f32>, scale: f32) -> vec3<f32> {\n  let warp = vec3<f32>(\n    orcFbm2(lp * 2.1 + vec3<f32>(1.4, -2.3, 0.8)) - 0.5,\n    orcFbm2(lp * 1.6 + vec3<f32>(-3.1, 1.7, 2.5)) - 0.5,\n    orcFbm2(lp * 2.1 + vec3<f32>(2.8, 0.9, -1.9)) - 0.5\n  );\n  // Continuous 3D concentric timber rings warped organically around tilted heartwood axis\n  let q = lp + warp * 0.42;\n  let ringR = length(vec2<f32>(q.x + 0.18 * q.y, q.z - 0.14 * q.y)) * (scale * 3.8);\n  let rings = 0.5 + 0.5 * sin(ringR + orcFbm2(q * 3.2) * 3.8);\n  let fineFiber = orcNoise3(vec3<f32>(q.x * 20.0, q.y * 4.5, q.z * 20.0));\n  // Organic elongated 3D Voronoi bark fissures (continuous across every face & bevel!)\n  let fissureP = vec3<f32>(q.x * 2.8, q.y * 1.15, q.z * 2.8) * (scale * 0.48);\n  let vor = orcVoronoi3(fissureP);\n  let blightGate = smoothstep(0.36, 0.72, orcFbm2(lp * 2.4 + vec3<f32>(3.1, -1.2, 2.4)));\n  let crack = (1.0 - smoothstep(0.014, 0.088, vor.y)) * blightGate;\n  return vec3<f32>(rings, fineFiber, crack);\n}\n// @HELPER_WOOD_END\n\n// @HELPER_FUNGAL_START\n// Bold Forest Fungal: mossy dark forest bark + lush emerald moss + glowing turquoise toadstool caps & cyan mycelium\nfn evalFungalSurface(lp: vec3<f32>, ln: vec3<f32>, scale: f32) -> vec4<f32> {\n  // 3D Voronoi mushroom cap clusters — completely seamless across edges & faces!\n  let capVor = orcVoronoi3(lp * (scale * 0.92) + vec3<f32>(1.3, -0.7, 2.1));\n  let capZone = smoothstep(0.38, 0.66, orcFbm2(lp * 2.6 + vec3<f32>(-2.1, 1.4, 0.9)));\n  // Bold domed glowing turquoise mushroom caps with darker rim collar\n  let capBody = (1.0 - smoothstep(0.14, 0.34, capVor.x)) * capZone;\n  let capSpot = (1.0 - smoothstep(0.03, 0.11, orcVoronoi3(lp * (scale * 3.4)).x)) * capBody;\n  let gills = smoothstep(0.28, 0.38, capVor.x) * (1.0 - smoothstep(0.38, 0.48, capVor.x)) * capZone;\n  // Lush velvety forest moss patches\n  let moss = smoothstep(0.40, 0.68, orcFbm2(lp * 3.6 + vec3<f32>(3.2, -1.5, 2.7))) * (1.0 - capBody * 0.85);\n  // Luminous cyan mycelium web creeping through the dark bark\n  let mycVor = orcVoronoi3(lp * (scale * 1.25));\n  let myc = (1.0 - smoothstep(0.010, 0.052, mycVor.y)) * smoothstep(0.34, 0.68, orcFbm2(lp * 2.8)) * (1.0 - capBody * 0.6);\n  return vec4<f32>(capBody, gills + capSpot * 0.5, moss, myc);\n}\n// @HELPER_FUNGAL_END\n\n// @VOL_SECTION_START\n// Minimum squared distance from a 3D ray (ro + rd * t, t >= 0) to a 3D line segment [a, b]\nfn raySegDistSq(ro: vec3<f32>, rd: vec3<f32>, a: vec3<f32>, b: vec3<f32>) -> f32 {\n  let ab = b - a;\n  let w0 = ro - a;\n  let cB = dot(rd, ab);\n  let cC = dot(ab, ab);\n  let cD = dot(rd, w0);\n  let cE = dot(ab, w0);\n  let denom = max(cC - cB * cB, 0.0001);\n  let sc = clamp((cB * cE - cC * cD) / denom, 0.0, 2.5);\n  let tc = clamp((cB * sc + cE) / max(cC, 0.0001), 0.0, 1.0);\n  let diff = w0 + rd * sc - ab * tc;\n  return dot(diff, diff);\n}\n\n// Exact analytical 2D watchmaker gear evaluator: returns vec2(alphaMask, bevelMetallicShade)\nfn evalClockGear2D(uv: vec2<f32>, rOuter: f32, rInner: f32, rHub: f32, teethCount: f32, spokeCount: f32, angleOff: f32) -> vec2<f32> {\n  let r = length(uv);\n  let a = atan2(uv.y, uv.x) + angleOff;\n  // Crisp involute-like trapezoidal gear teeth\n  let toothWave = smoothstep(0.08, 0.42, sin(a * teethCount));\n  let toothR = rOuter + toothWave * (rOuter * 0.145);\n  let outerMask = 1.0 - smoothstep(toothR - 0.008, toothR + 0.008, r);\n  let rimRing = smoothstep(rInner - 0.008, rInner + 0.008, r);\n  let hubMask = 1.0 - smoothstep(rHub - 0.008, rHub + 0.008, r);\n  let spokeMask = smoothstep(0.76, 0.92, abs(cos(a * spokeCount * 0.5))) * (1.0 - smoothstep(rInner + 0.01, rInner + 0.02, r));\n  let body = outerMask * max(rimRing, max(hubMask, spokeMask));\n  // Radial circular-brushed watchmaking bevel shading\n  let radialBrush = 0.72 + 0.28 * sin(r * 78.0 + a * 2.0);\n  let bevel = 0.55 + 0.45 * smoothstep(rInner * 0.85, rOuter, r);\n  return vec2<f32>(body, radialBrush * bevel);\n}\n\nfn evalVolumetricInterior(\n  mode: i32,\n  layerId: i32,\n  clarity: f32,\n  fillLevel: f32,\n  agitation: f32,\n  lp: vec3<f32>,\n  localN: vec3<f32>,\n  worldPos: vec3<f32>,\n  geoN: vec3<f32>,\n  V: vec3<f32>,\n  m3: mat3x3<f32>,\n  gravUpIn: vec3<f32>,\n  sloshPhase: f32,\n  viscosityIn: f32,\n  ior: f32,\n  seed: f32,\n  t: f32,\n  edgeMask: f32,\n  tint: vec3<f32>,\n  accent: vec3<f32>,\n  glow: vec3<f32>,\n  intensity: f32,\n  qualityTier: i32\n) -> VolumetricResult {\n  var out: VolumetricResult;\n  out.radiance = vec3<f32>(0.0);\n  out.shellMix = 0.0;\n  if (mode <= 0 || clarity <= 0.02) {\n    return out;\n  }\n\n  let gravUp = normalize(gravUpIn + vec3<f32>(0.0, 0.0001, 0.0));\n  let visc = clamp(viscosityIn, 0.08, 0.98);\n  let camDist = length(scene.cameraPosTime.xyz - worldPos);\n  let baseSteps = select(select(4i, 7i, qualityTier == 1i), 11i, qualityTier >= 2i);\n  let distCap = select(select(11i, 6i, camDist > 9.5), 4i, camDist > 15.5);\n  let steps = min(baseSteps, distCap);\n  let invSteps = 1.0 / (f32(steps) + 0.5);\n\n  // Transform world view vector into local die coordinates via transpose of rotation part of m3\n  let vLoc = normalize(vec3<f32>(dot(m3[0], V), dot(m3[1], V), dot(m3[2], V)));\n  var rdLoc = refract(-vLoc, localN, 1.0 / max(ior, 1.02));\n  if (dot(rdLoc, rdLoc) < 0.001) {\n    rdLoc = reflect(-vLoc, localN);\n  }\n  rdLoc = normalize(rdLoc);\n\n  var refrWorld = refract(-V, geoN, 1.0 / max(ior, 1.02));\n  if (dot(refrWorld, refrWorld) < 0.001) {\n    refrWorld = reflect(-V, geoN);\n  }\n  refrWorld = normalize(refrWorld);\n\n  let chordLen = clamp(-2.0 * dot(lp, rdLoc), 0.34, 1.95);\n  let exitWorld = worldPos + refrWorld * (chordLen * max(die.worldCenterScale.w, 0.5));\n  let bgCol = sampleRefractedBackdrop(exitWorld, refrWorld);\n  let fres = pow(1.0 - clamp(abs(dot(geoN, V)), 0.0, 1.0), 3.4);\n\n  let backGlassSpec = evalStudioEnv(reflect(refrWorld, -geoN), 0.06) * (0.08 + edgeMask * 0.16);\n  let chromaEdge = vec3<f32>(0.94, 0.97, 1.06) * (fres * 0.34 + smoothstep(0.68, 1.0, edgeMask) * 0.24);\n\n  // @VOL_BODY_START\n  if (mode == 1) {\n    // 1. CONTINUOUS-PHASE VISCOUS LIQUID CORE (World-XZ wave coords: zero 90-deg basis flips!)\n    let wFreq = mix(6.8, 2.3, visc);\n    let wAmp = (0.010 + min(agitation, 1.4) * 0.048) * mix(1.25, 0.32, visc);\n    let level = clamp(fillLevel, -0.58, 0.62);\n\n    // Subtle capillary rise near inner glass wall (thicker domed meniscus for high viscosity)\n    let rEntry = clamp(length(lp), 0.0, 1.15);\n    let capRise = smoothstep(0.45, 0.98, rEntry) * mix(0.022, 0.068, visc);\n    let p0w = m3 * lp;\n    let w0 = sin(p0w.x * wFreq + sloshPhase + seed) * cos(p0w.z * (wFreq * 0.92) - sloshPhase * 0.78 + seed * 0.7) * wAmp;\n    let hEntry = dot(lp, gravUp) - (level + w0 + capRise);\n\n    var liqAccum = vec3<f32>(0.0);\n    var liqDepth = 0.0;\n    var hitSurface = 0.0;\n    var surfHitPos = lp;\n    var bubbleGlow = 0.0;\n    var prevH = hEntry;\n    let stepLen = chordLen * invSteps;\n\n    // Viscosity-driven bubble size & buoyancy speed\n    let bScale = mix(6.8, 3.1, visc);\n    let bSpeed = mix(0.75, 0.12, visc);\n    let bRad = mix(0.11, 0.24, visc);\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let pw = m3 * p;\n      let w = sin(pw.x * wFreq + sloshPhase + seed) * cos(pw.z * (wFreq * 0.92) - sloshPhase * 0.78 + seed * 0.7) * wAmp;\n      let h = dot(p, gravUp) - (level + w);\n\n      if (prevH > 0.0 && h <= 0.0 && hitSurface < 0.5) {\n        hitSurface = 1.0;\n        surfHitPos = p;\n      }\n\n      if (h < 0.0) {\n        liqDepth = liqDepth + stepLen;\n        let swirl = orcFbm2(p * mix(3.4, 2.2, visc) - gravUp * (sloshPhase * 0.14) + vec3<f32>(seed));\n        var bVorX = 1.0;\n        if (qualityTier > 0i || (i & 1i) == 1i) {\n          let bSpace = p * bScale - gravUp * (t * bSpeed + agitation * 0.25 + seed * 2.7);\n          let bVor = orcVoronoi3(bSpace);\n          bVorX = bVor.x;\n          let bubble = (1.0 - smoothstep(bRad * 0.35, bRad, bVorX)) * (0.45 + 0.55 * min(agitation + 0.35, 1.2));\n          bubbleGlow = bubbleGlow + bubble * stepLen * mix(1.6, 1.05, visc) * select(1.65, 1.0, qualityTier > 0i);\n        }\n        if (layerId == 12) {\n          // Necrotic Ooze: crystal-clear translucent deep-emerald ichor with swirling dark bile veins & pale jade bubbles!\n          let bile = select(swirl, orcFbm2(p * 4.2 + vec3<f32>(sin(t * 0.45), -t * 0.22, cos(t * 0.38))), qualityTier > 0i);\n          let tendril = smoothstep(0.34, 0.76, bile);\n          let sporeCore = 1.0 - smoothstep(0.04, 0.13, bVorX);\n          let deepEmerald = mix(vec3<f32>(0.012, 0.085, 0.045), vec3<f32>(0.08, 0.52, 0.24), tendril);\n          let necroLit = mix(deepEmerald, glow * 1.15, sporeCore * 0.65 + smoothstep(0.64, 0.92, swirl) * 0.42);\n          liqAccum = liqAccum + necroLit * stepLen;\n        } else {\n          let deepCol = mix(accent * 0.42, tint * 1.15, smoothstep(0.18, 0.82, swirl));\n          let coreLit = mix(deepCol, glow * 1.18, smoothstep(0.62, 0.94, swirl) * 0.42);\n          liqAccum = liqAccum + coreLit * stepLen;\n        }\n      }\n      prevH = h;\n    }\n\n    // Rich Beer-Lambert optical absorption (Necrotic Ooze stays vividly translucent emerald even looking straight down!)\n    let avgLiq = liqAccum / max(liqDepth, 0.001);\n    let absorb = select(vec3<f32>(3.4) - clamp(tint, vec3<f32>(0.02), vec3<f32>(0.92)) * 2.7, vec3<f32>(2.4, 0.95, 2.8), layerId == 12);\n    let liqTrans = exp(-liqDepth * absorb);\n    var col = bgCol * liqTrans;\n\n    let volScatter = avgLiq * (0.78 + 0.30 * intensity) * (1.0 - exp(-liqDepth * select(2.2, 1.55, layerId == 12)));\n    col = col + volScatter;\n    let bubTint = select(mix(glow * 1.25, vec3<f32>(1.0, 0.95, 0.92), 0.38), vec3<f32>(0.58, 1.0, 0.72), layerId == 12);\n    col = col + bubTint * min(bubbleGlow, 0.85) * select(0.52, 0.62, layerId == 12);\n\n    if (hitSurface > 0.5) {\n      let spw = m3 * surfHitPos;\n      let dWdx = cos(spw.x * wFreq + sloshPhase + seed) * wFreq * wAmp;\n      let dWdz = -sin(spw.z * (wFreq * 0.92) - sloshPhase * 0.78 + seed * 0.7) * (wFreq * 0.92) * wAmp;\n      let surfNWorld = normalize(normalize(m3 * gravUp) - vec3<f32>(dWdx, 0.0, dWdz));\n      let keyL = normalize(vec3<f32>(5.0, 11.5, 6.0));\n      let H = normalize(V + keyL);\n      let liqSpec = pow(max(dot(surfNWorld, H), 0.0), mix(72.0, 28.0, visc));\n      let surfFres = pow(1.0 - clamp(abs(dot(surfNWorld, V)), 0.0, 1.0), 3.0);\n      let surfEnv = evalStudioEnv(reflect(-V, surfNWorld), mix(0.08, 0.16, visc));\n      let oilSheen = select(mix(tint, glow, 0.36), mix(vec3<f32>(0.06, 0.44, 0.22), vec3<f32>(0.42, 0.95, 0.58), surfFres), layerId == 12);\n      col = col + oilSheen * (0.26 + surfFres * 0.58) + surfEnv * (0.18 + surfFres * 0.42) + vec3<f32>(1.25, 1.22, 1.15) * liqSpec * 0.85;\n    }\n\n    // Crisp capillary meniscus line hugging the glass wall\n    let mWidth = mix(0.055, 0.105, visc);\n    let meniscus = 1.0 - smoothstep(0.008, mWidth, abs(hEntry));\n    col = col + mix(glow * 1.15, vec3<f32>(0.96, 0.94, 0.90), 0.28) * meniscus * select(0.48 + 0.28 * intensity, 0.52 + 0.30 * intensity, layerId == 12);\n\n    let airMask = smoothstep(-0.02, 0.06, hEntry);\n    col = col + backGlassSpec * (0.48 + 0.62 * airMask) + chromaEdge * mix(vec3<f32>(0.92, 0.96, 1.0), glow, 0.22) * 0.36;\n\n    out.radiance = col;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 2) {\n    // 2. SWIRLING VOLUMETRIC GAS / BLACK DICE (stealth) / LIVING SHADOW SMOKE VFX\n    let isBlackDice = layerId == 37;\n    let isShadowVfx = layerId == 7;\n    let swirlSpeed = select(0.45 + agitation * 0.65, 0.32 + agitation * 0.52, isShadowVfx || isBlackDice);\n    var accum = vec3<f32>(0.0);\n    var trans = 1.0;\n    let densityBoost = 0.82 + fillLevel * 0.6;\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let frac = f32(i) * invSteps;\n      let p = lp + rdLoc * (frac * chordLen);\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.28, 0.96, r);\n      let ang = t * swirlSpeed + r * 2.2 + seed;\n      let qxz = rot2(p.xz, ang);\n      let q = vec3<f32>(qxz.x, p.y - t * 0.14, qxz.y);\n      let n1 = orcFbm2(q * 2.5 + vec3<f32>(0.0, t * 0.12, seed));\n      let n2 = orcFbm2(q * 4.6 - vec3<f32>(t * 0.18, -t * 0.12, 0.0));\n      let wisp = smoothstep(0.32, 0.80, n1 * 0.62 + n2 * 0.48) * contain;\n\n      if (isBlackDice) {\n        // Preserved sleek stealth Black Dice dark interior\n        let dStep = wisp * (4.6 * invSteps) * densityBoost;\n        let smokeShade = mix(vec3<f32>(0.004, 0.005, 0.008), vec3<f32>(0.09, 0.10, 0.14), smoothstep(0.54, 0.88, n2) * fres);\n        accum = accum + trans * smokeShade * dStep * (0.7 + 0.3 * intensity);\n        trans = trans * exp(-dStep * 2.8);\n      } else if (isShadowVfx) {\n        // Dramatic 3D Billowing Shadow Smoke: reuses n1/n2 curl basis (~65% fewer noise taps per step)\n        let curlW = vec3<f32>(n1 - 0.5, n2 - 0.5, (n1 - n2) * 0.65);\n        let sqP = q * 2.9 + curlW * 1.75;\n        let warpf = orcFbm2(sqP - vec3<f32>(0.0, t * 0.26, 0.0));\n        let ribbon = 1.0 - smoothstep(0.06, 0.34, abs(warpf - 0.50));\n        let billow = smoothstep(0.34, 0.78, warpf * 0.62 + n2 * 0.42) * contain;\n        let plume = max(ribbon * 0.92, billow * 0.68) * contain;\n        let edgeSheen = smoothstep(0.32, 0.72, ribbon) * (1.0 - smoothstep(0.72, 0.96, ribbon));\n        var ash = 0.0;\n        if (qualityTier > 0i || (i & 1i) == 1i) {\n          let ashVor = orcVoronoi3(q * 6.5 - vec3<f32>(0.0, t * 0.42, 0.0) + vec3<f32>(seed));\n          ash = (1.0 - smoothstep(0.018, 0.07, ashVor.x)) * contain * (0.55 + 0.45 * sin(t * 3.2 + ashVor.y * 18.0));\n        }\n        let dStep = plume * (3.8 * invSteps) * densityBoost;\n        let coreInk = vec3<f32>(0.012, 0.014, 0.024);\n        let rimSmoke = mix(vec3<f32>(0.42, 0.48, 0.64), glow * 1.15, 0.55);\n        let sCol = mix(coreInk, rimSmoke, clamp(edgeSheen * 1.15 + smoothstep(0.62, 0.90, billow) * 0.42, 0.0, 1.0));\n        accum = accum + trans * (sCol * dStep * (0.85 + 0.35 * intensity) + vec3<f32>(0.78, 0.84, 0.98) * ash * (2.2 * invSteps));\n        trans = trans * exp(-dStep * 2.1);\n      } else {\n        let sp = orcVoronoi3(q * 5.6 + vec3<f32>(seed * 2.0));\n        let spark = (1.0 - smoothstep(0.025, 0.09, sp.x)) * contain * (0.5 + 0.5 * sin(t * 4.0 + sp.y * 25.0));\n        let dStep = wisp * (3.2 * invSteps) * densityBoost;\n        let gasCol = mix(mix(accent * 0.8, tint, n1), glow * 1.35, smoothstep(0.58, 0.92, n2) * 0.68);\n        accum = accum + trans * (gasCol * dStep * (0.85 + 0.35 * intensity) + mix(glow, vec3<f32>(1.0), 0.5) * spark * (3.6 * invSteps));\n        trans = trans * exp(-dStep * 1.9);\n      }\n    }\n\n    if (isBlackDice) {\n      let eclipseRim = pow(fres, 2.6) * vec3<f32>(0.34, 0.38, 0.48) * (0.55 + 0.45 * intensity);\n      out.radiance = vec3<f32>(0.004, 0.005, 0.008) + bgCol * (trans * 0.10) + accum + eclipseRim;\n    } else if (isShadowVfx) {\n      let smokeHalo = pow(fres, 1.65) * mix(vec3<f32>(0.34, 0.40, 0.56), glow, 0.55) * (0.52 + 0.32 * intensity);\n      out.radiance = vec3<f32>(0.010, 0.012, 0.022) + bgCol * (trans * 0.24) + accum + smokeHalo + backGlassSpec * 0.28;\n    } else {\n      let rimMist = pow(fres, 0.95) * mix(tint, glow, 0.55) * 0.42;\n      out.radiance = bgCol * (trans * 0.55) + accum + backGlassSpec * 0.48 + rimMist + chromaEdge * 0.22;\n    }\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 3) {\n    // 3. SPHERE-TRACED FACETED AMETHYST CRYSTAL HEART & ANALYTIC ORBITING RUNIC RINGS\n    let pulse = 0.90 + 0.12 * sin(t * 2.6 + seed);\n    let spin = t * (0.68 + agitation * 0.72);\n    let coreSize = 0.25 + fillLevel * 0.10;\n    let lightDir = normalize(vec3<f32>(0.52, 0.80, 0.36));\n\n    // Exact 16-step SDF sphere trace onto the rotating octahedron crystal (zero stair-stepping!)\n    var hitDist = 100.0;\n    var hitCol = vec3<f32>(0.0);\n    var tTrace = 0.02;\n    var haloGlow = 0.0;\n    let baseTrace = select(select(7i, 11i, qualityTier == 1i), 16i, qualityTier >= 2i);\n    let traceSteps = min(baseTrace, select(16i, 9i, camDist > 11.0));\n    for (var i = 0; i < traceSteps; i = i + 1) {\n      if (tTrace > chordLen) { break; }\n      let p = lp + rdLoc * tTrace;\n      let c1 = rot2(p.xz, spin * 1.1 + seed);\n      let cp = vec3<f32>(c1.x, p.y, c1.y);\n      let c2 = rot2(cp.xy, spin * 0.55);\n      let q = vec3<f32>(c2.x, c2.y, cp.z);\n      let d = (abs(q.x) + abs(q.y) + abs(q.z)) * 0.57735 - coreSize * pulse;\n      haloGlow = max(haloGlow, exp(-max(d, 0.0) * 14.0));\n      if (d < 0.008) {\n        hitDist = tTrace;\n        // Analytical octahedron facet normal + jewel facet lighting (deep royal amethyst, never flat white!)\n        let octN = normalize(sign(q) + vec3<f32>(0.0001));\n        let l1 = rot2(lightDir.xz, spin * 1.1 + seed);\n        let l1p = vec3<f32>(l1.x, lightDir.y, l1.y);\n        let l2 = rot2(l1p.xy, spin * 0.55);\n        let lRot = normalize(vec3<f32>(l2.x, l2.y, l1p.z));\n        let v1 = rot2((-rdLoc).xz, spin * 1.1 + seed);\n        let v1p = vec3<f32>(v1.x, -rdLoc.y, v1.y);\n        let v2 = rot2(v1p.xy, spin * 0.55);\n        let vRot = normalize(vec3<f32>(v2.x, v2.y, v1p.z));\n\n        let ndl = max(dot(octN, lRot), 0.0);\n        let ndv = clamp(abs(dot(octN, vRot)), 0.0, 1.0);\n        let cFres = pow(1.0 - ndv, 2.2);\n        let H = normalize(lRot + vRot);\n        let spec = pow(max(dot(octN, H), 0.0), 42.0);\n        // Facet ridge edge highlight where two octants meet\n        let aq = abs(q);\n        let minAxis = min(aq.x, min(aq.y, aq.z));\n        let ridge = 1.0 - smoothstep(0.0, 0.055, minAxis);\n\n        let jewelBase = mix(accent * 0.32, tint * 1.05, 0.25 + 0.75 * ndl);\n        hitCol = jewelBase + glow * (cFres * 0.95 + ridge * 0.85) + vec3<f32>(0.96, 0.88, 1.0) * spec * 1.1;\n        break;\n      }\n      tTrace = tTrace + max(d * 0.88, 0.018);\n    }\n\n    // Exact analytic ray-plane intersections for 2 razor-sharp counter-rotating runic rings!\n    var ringCol = vec3<f32>(0.0);\n    let r1N = normalize(vec3<f32>(sin(0.56 + spin * 0.32) * 0.45, cos(0.56 + spin * 0.32), sin(0.56 + spin * 0.32) * 0.88));\n    let denom1 = dot(rdLoc, r1N);\n    if (abs(denom1) > 0.02) {\n      let tr1 = -dot(lp, r1N) / denom1;\n      if (tr1 > 0.02 && tr1 < chordLen) {\n        let p1 = lp + rdLoc * tr1;\n        let rad1 = length(p1);\n        let band1 = exp(-sq((rad1 - 0.50) / 0.018));\n        let ang1 = atan2(p1.z, p1.x) + t * 2.0;\n        let glyph1 = 0.45 + 0.55 * smoothstep(-0.2, 0.6, sin(ang1 * 12.0));\n        let occ1 = select(1.0, 0.22, tr1 > hitDist);\n        ringCol = ringCol + mix(glow, vec3<f32>(1.0, 0.82, 1.0), 0.38) * band1 * glyph1 * 1.35 * occ1;\n      }\n    }\n\n    let r2N = normalize(vec3<f32>(cos(-0.82 - spin * 0.44), sin(-0.82 - spin * 0.44) * 0.85, 0.45));\n    let denom2 = dot(rdLoc, r2N);\n    if (abs(denom2) > 0.02) {\n      let tr2 = -dot(lp, r2N) / denom2;\n      if (tr2 > 0.02 && tr2 < chordLen) {\n        let p2 = lp + rdLoc * tr2;\n        let rad2 = length(p2);\n        let band2 = exp(-sq((rad2 - 0.58) / 0.016));\n        let ang2 = atan2(p2.y, p2.x) - t * 2.4;\n        let glyph2 = 0.45 + 0.55 * smoothstep(-0.2, 0.6, sin(ang2 * 14.0));\n        let occ2 = select(1.0, 0.22, tr2 > hitDist);\n        ringCol = ringCol + mix(glow, vec3<f32>(0.78, 0.55, 1.0), 0.35) * band2 * glyph2 * 1.15 * occ2;\n      }\n    }\n\n    // Deep dark royal amethyst chamber so faceted crystal & white numerals stay razor readable!\n    let chamber = mix(bgCol * (vec3<f32>(0.12) + tint * 0.42), accent * 0.45, 0.62);\n    let crystalLayer = select(chamber + glow * haloGlow * 0.32, hitCol, hitDist < 90.0);\n    out.radiance = crystalLayer + ringCol * (0.75 + 0.25 * intensity) + backGlassSpec * 0.45 + chromaEdge * mix(glow, vec3<f32>(0.82, 0.65, 1.0), 0.45) * 0.32;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 4) {\n    // 4. HAUTE HORLOGERIE SWISS TOURBILLON (Standard Clockwork vs Dual-Depth Clockwork Atelier)\n    let isAtelier = layerId == 38;\n    let goldHi = select(vec3<f32>(1.04, 0.84, 0.36), vec3<f32>(1.12, 0.74, 0.44), isAtelier);\n    let goldLo = select(vec3<f32>(0.34, 0.22, 0.07), vec3<f32>(0.38, 0.18, 0.09), isAtelier);\n    let brassHi = vec3<f32>(0.98, 0.82, 0.38);\n    let brassLo = vec3<f32>(0.32, 0.22, 0.08);\n    let steelHi = vec3<f32>(0.80, 0.85, 0.92);\n    let steelLo = vec3<f32>(0.20, 0.23, 0.30);\n    let bluedHand = vec3<f32>(0.24, 0.56, 1.02);\n    let rubyJewel = vec3<f32>(1.65, 0.10, 0.24);\n\n    let watchFwd = vLoc;\n    let upRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, watchFwd)) > 0.92);\n    let watchRight = normalize(cross(upRef, watchFwd));\n    let watchUp = cross(watchFwd, watchRight);\n\n    let tMain = max(0.02, -dot(lp, watchFwd) / min(dot(rdLoc, watchFwd), -0.05));\n    let pMain = lp + rdLoc * min(tMain, chordLen * 0.72);\n    let uv = vec2<f32>(dot(pMain, watchRight), dot(pMain, watchUp));\n    let r = length(uv);\n    let a = atan2(uv.y, uv.x);\n\n    // Dial base: obsidian guilloche for standard, royal midnight-blue sunburst guilloche for Clockwork Atelier\n    let guilloche = 0.84 + 0.16 * sin(r * 62.0) * cos(a * 12.0);\n    var col = select(vec3<f32>(0.022, 0.024, 0.032), vec3<f32>(0.018, 0.032, 0.072), isAtelier) * guilloche;\n\n    if (isAtelier) {\n      // Deep parallax rear gear train at z = -0.14 (two cleanly meshing counter-rotating escapement wheels!)\n      let tDeep = max(0.02, (-0.14 - dot(lp, watchFwd)) / min(dot(rdLoc, watchFwd), -0.05));\n      let pDeep = lp + rdLoc * min(tDeep, chordLen * 0.88);\n      let uvD = vec2<f32>(dot(pDeep, watchRight), dot(pDeep, watchUp));\n      let gDrive = evalClockGear2D(uvD - vec2<f32>(-0.22, -0.18), 0.24, 0.175, 0.055, 16.0, 5.0, t * (0.85 + agitation * 0.9) + seed);\n      let gEscape = evalClockGear2D(uvD - vec2<f32>(0.21, 0.16), 0.20, 0.145, 0.050, 14.0, 4.0, -t * (0.98 + agitation * 1.05) + seed * 1.3);\n      col = mix(col, mix(brassLo, brassHi, 0.30 + 0.70 * gDrive.y) * 0.82, gDrive.x * 0.95);\n      col = mix(col, mix(steelLo, steelHi, 0.32 + 0.68 * gEscape.y) * 0.86, gEscape.x * 0.95);\n      // Secondary crimson jewel bearings on rear gears\n      let j1 = 1.0 - smoothstep(0.024, 0.030, length(uvD - vec2<f32>(-0.22, -0.18)));\n      let j2 = 1.0 - smoothstep(0.022, 0.028, length(uvD - vec2<f32>(0.21, 0.16)));\n      col = mix(col, rubyJewel * 0.95, max(j1, j2));\n    }\n\n    // 1. Subtle outer minute chapter track ticks + crisp golden chapter ring\n    let tickBand = smoothstep(0.42, 0.44, r) * (1.0 - smoothstep(0.49, 0.51, r));\n    let tickMark = smoothstep(0.86, 0.96, abs(cos(a * 12.0)));\n    col = mix(col, goldHi * 0.78, tickBand * tickMark * 0.88);\n    if (isAtelier) {\n      let chapRing = 1.0 - smoothstep(0.005, 0.013, abs(r - 0.415));\n      col = mix(col, goldHi * 0.85, chapRing * 0.72);\n    }\n\n    // 2. Hero reciprocating tourbillon balance wheel\n    let oscAngle = sin(t * (3.6 + agitation * 2.2) + seed) * 1.15;\n    let gBal = evalClockGear2D(uv, select(0.34, 0.31, isAtelier), select(0.265, 0.245, isAtelier), 0.072, 20.0, select(4.0, 3.0, isAtelier), oscAngle);\n    col = mix(col, mix(goldLo, goldHi, 0.35 + 0.65 * gBal.y), gBal.x);\n\n    // 3. Delicate concentric blued hairspring coil around hub\n    let springR = r - 0.10 - fract((a + oscAngle * 0.35) / 6.28318) * 0.032;\n    let hairspring = exp(-abs(sin(springR * 96.0)) * 9.0) * smoothstep(0.085, 0.105, r) * (1.0 - smoothstep(0.21, 0.23, r));\n    col = mix(col, bluedHand * 0.95, hairspring * 0.58);\n\n    // 4. Sleek satin-steel horizontal escapement bridge + 2 golden chaton screws\n    let bridgeH = 0.030 + 0.020 * exp(-uv.x * uv.x * 24.0);\n    let bridgeMask = (1.0 - smoothstep(bridgeH - 0.006, bridgeH + 0.006, abs(uv.y))) * (1.0 - smoothstep(0.41, 0.43, abs(uv.x)));\n    let bridgeShade = 0.45 + 0.55 * smoothstep(-bridgeH, bridgeH, uv.y);\n    col = mix(col, mix(steelLo, steelHi, bridgeShade), bridgeMask * 0.92);\n    let screwL = 1.0 - smoothstep(0.022, 0.028, length(uv - vec2<f32>(-0.34, 0.0)));\n    let screwR = 1.0 - smoothstep(0.022, 0.028, length(uv - vec2<f32>(0.34, 0.0)));\n    col = mix(col, goldHi, max(screwL, screwR));\n\n    // 5. Crisp ticking blued-steel sweep second hand\n    let tickStep = floor(t * 2.0 + seed) * 0.261799;\n    let hUv = rot2(uv, -tickStep);\n    let handMask = (1.0 - smoothstep(0.007, 0.012, abs(hUv.x))) * smoothstep(-0.08, -0.06, hUv.y) * (1.0 - smoothstep(0.38, 0.40, hUv.y));\n    col = mix(col, bluedHand * 1.25, handMask);\n\n    // 6. Central faceted crimson ruby pivot jewel\n    let jewelMask = 1.0 - smoothstep(0.048, 0.056, r);\n    let jewelGlint = 0.65 + 0.65 * (1.0 - smoothstep(0.005, 0.04, length(uv - vec2<f32>(0.014, 0.016))));\n    col = mix(col, rubyJewel * jewelGlint, jewelMask);\n\n    let frameMask = smoothstep(0.54, 0.76, edgeMask);\n    out.radiance = col + backGlassSpec * 0.16 + glow * fres * 0.10;\n    out.shellMix = clarity * (1.0 - frameMask);\n    return out;\n  }\n\n  if (mode == 5) {\n    // 5. GLACIAL PRISM — DEEP VOLUMETRIC ICE FRACTURES & IRIDESCENT CAUSTICS\n    var iceAccum = vec3<f32>(0.0);\n    var density = 0.0;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let vor = orcVoronoi3(p * (3.1 + fillLevel * 1.4) + vec3<f32>(seed));\n      let crackPlane = 1.0 - smoothstep(0.012, 0.082, vor.y);\n      let shift = fres * 4.5 + vor.x * 5.0 + t * 0.5 + f32(i) * 0.35;\n      let prism = vec3<f32>(0.62) + 0.38 * cos(vec3<f32>(shift) + vec3<f32>(0.0, 2.094, 4.188));\n      let shardCol = mix(mix(tint, glow, 0.55), prism, 0.30);\n      iceAccum = iceAccum + shardCol * (crackPlane * 2.4 + 0.35) * invSteps * (1.0 - f32(i) * invSteps * 0.42);\n      density = density + crackPlane * (1.3 * invSteps);\n    }\n    let frostRim = smoothstep(0.62, 0.96, edgeMask) * mix(vec3<f32>(0.78, 0.92, 1.0), glow, 0.42) * 0.44;\n    let transCol = mix(bgCol * mix(vec3<f32>(0.45), tint * 1.15, 0.48), tint * 0.52, clamp(density * 0.55, 0.0, 0.72));\n    out.radiance = transCol + iceAccum * (0.82 + 0.32 * intensity) + frostRim + backGlassSpec * 0.55;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 6) {\n    // 6. VOLCANIC MOLTEN CHAMBER (Approved Magma — untouched!)\n    let mv = evalMagmaBasalt(lp, 2.8, t);\n    let crackEdge = 0.042 + fillLevel * 0.028;\n    let fissureMask = 1.0 - smoothstep(0.008, crackEdge, mv.y);\n    let centerHeat = 1.0 - smoothstep(0.003, crackEdge * 0.45, mv.y);\n    let heartbeat = 0.70 + 0.16 * sin(t * 1.6 + seed);\n\n    var magmaAccum = vec3<f32>(0.0);\n    if (fissureMask > 0.02) {\n      let mSteps = select(select(3i, 4i, qualityTier == 1i), 6i, qualityTier >= 2i);\n      let invM = 1.0 / (f32(mSteps) + 0.5);\n      for (var i = 1; i <= mSteps; i = i + 1) {\n        let s = (f32(i) * invM) * chordLen * 0.48;\n        let p = lp + rdLoc * s;\n        let conv = orcFbm2(p * 4.0 + vec3<f32>(0.0, -t * (0.28 + agitation * 0.35), seed));\n        let depthFade = 1.0 - (f32(i) * invM) * 0.55;\n        let heat = clamp((0.16 + conv * 0.36 + centerHeat * 0.28) * heartbeat, 0.06, 0.72);\n        let lava = blackbody(heat);\n        magmaAccum = magmaAccum + lava * depthFade * (1.25 * invM);\n      }\n    }\n    out.radiance = magmaAccum * (0.68 + 0.28 * intensity);\n    out.shellMix = clamp(fissureMask * (0.72 + clarity * 0.22), 0.0, 0.92);\n    return out;\n  }\n\n  if (mode == 7) {\n    // 7. BIOLUMINESCENT FLOATING SPORES & LIVING GEL\n    var sporeAccum = vec3<f32>(0.0);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let drift = p * (4.4 + fillLevel * 1.2) - gravUp * (t * (0.28 + agitation * 0.42)) + vec3<f32>(sin(t * 0.7 + p.y * 3.0) * 0.22, 0.0, cos(t * 0.6 + p.x * 3.0) * 0.22);\n      let vor = orcVoronoi3(drift + vec3<f32>(seed * 1.7));\n      let orb = 1.0 - smoothstep(0.05, 0.18, vor.x);\n      let halo = 1.0 - smoothstep(0.14, 0.40, vor.x);\n      let breathe = 0.6 + 0.4 * sin(t * 2.8 + vor.y * 18.0 + f32(i));\n      let sporeCol = mix(glow, vec3<f32>(0.75, 1.0, 0.92), 0.35 * orb);\n      sporeAccum = sporeAccum + (sporeCol * (orb * 5.2 + halo * 1.25) * invSteps * breathe) * (0.85 + 0.32 * intensity);\n    }\n    let gelTint = mix(bgCol * mix(vec3<f32>(0.28), tint * 1.15, 0.65), mix(accent, tint, 0.55) * 0.55, 0.46);\n    out.radiance = gelTint + sporeAccum + backGlassSpec * 0.38 + glow * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 8) {\n    // 8. THE LIDLESS EYE OF SAURON (3D Camera-Tracking Burning Eye suspended in Mordor Obsidian!)\n    // Build orthonormal eye frame aligned to camera direction vLoc so the Eye tracks the viewer!\n    let eyeFwd = vLoc;\n    let upSeed = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, eyeFwd)) > 0.92);\n    let eyeRight = normalize(cross(upSeed, eyeFwd));\n    let eyeUp = cross(eyeFwd, eyeRight);\n\n    // Subtle sinister micro-saccade & pupil dilation with agitation\n    let saccadeX = sin(t * 0.65 + seed) * 0.035 + sin(t * 2.9) * 0.012;\n    let saccadeY = cos(t * 0.52 + seed * 1.3) * 0.025;\n    let slitHalfW = 0.048 + 0.028 * (0.5 + 0.5 * sin(t * 1.7 + seed)) + min(agitation, 1.2) * 0.025;\n\n    var eyeAccum = vec3<f32>(0.0);\n    var pupilMask = 0.0;\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      // Depth slab around origin along eyeFwd\n      let zPlane = dot(p, eyeFwd);\n      let slab = exp(-zPlane * zPlane * 16.0);\n      if (slab < 0.02) { continue; }\n\n      let ex = dot(p, eyeRight) - saccadeX;\n      let ey = dot(p, eyeUp) - saccadeY;\n      // Classic pointed-almond eye silhouette\n      let almondR = length(vec2<f32>(ex * 1.15, ey * 1.95 + abs(ex) * 0.38));\n      let ang = atan2(ey, ex);\n\n      // Whipping radial fire filaments licking outward from the iris\n      let flameNoise = orcFbm2(vec3<f32>(cos(ang) * 2.2, sin(ang) * 2.2, almondR * 4.5 - t * 2.4 + seed));\n      let radialStreaks = orcFbm2(vec3<f32>(ex * 7.5, ey * 4.2, t * 1.6 + zPlane * 4.0));\n      let warpedR = almondR + (flameNoise - 0.5) * 0.16;\n\n      // Vertical slit pupil (tapers to razor points at top and bottom!)\n      let slitLen = 0.30;\n      let yNorm = clamp(abs(ey) / slitLen, 0.0, 1.0);\n      let slitProfile = slitHalfW * (1.0 - yNorm * yNorm);\n      let inPupil = (1.0 - smoothstep(slitProfile * 0.65, slitProfile * 1.35, abs(ex))) * step(abs(ey), slitLen);\n      pupilMask = max(pupilMask, inPupil * smoothstep(0.3, 0.85, slab));\n\n      // Blazing golden-amber inner pupil rim + intricate radial fire iris (zero flat whiteout!)\n      let pupilRim = exp(-abs(abs(ex) - slitProfile * 1.42) * 32.0) * (1.0 - smoothstep(slitLen * 0.65, slitLen * 1.15, abs(ey)));\n\n      // Fiery iris + outer corona tongues with rich crimson -> fiery orange -> golden inner streaks\n      let irisRing = (1.0 - smoothstep(0.16, 0.66, warpedR)) * (1.0 - inPupil);\n      let corona = exp(-max(warpedR - 0.30, 0.0) * 5.6) * (0.42 + 0.72 * flameNoise);\n\n      let heat = clamp(irisRing * (0.28 + 0.54 * radialStreaks) + pupilRim * 0.88 + corona * 0.34, 0.0, 0.88);\n      let fireCol = blackbody(heat);\n      eyeAccum = eyeAccum + fireCol * (irisRing * 0.96 + pupilRim * 1.38 + corona * 0.68) * slab * (2.3 * invSteps);\n    }\n\n    // Dark smoky Mordor volcanic obsidian void around the Eye + subtle ember rim on bevels\n    let voidBg = vec3<f32>(0.020, 0.006, 0.004) + bgCol * 0.06;\n    let eyeLit = mix(voidBg + eyeAccum * (0.78 + 0.28 * intensity), vec3<f32>(0.003, 0.001, 0.001), pupilMask * 0.98);\n    let mordorBevel = smoothstep(0.70, 0.96, edgeMask);\n    out.radiance = eyeLit + backGlassSpec * 0.28 + vec3<f32>(1.05, 0.28, 0.04) * fres * 0.26;\n    out.shellMix = clarity * (1.0 - mordorBevel * 0.62);\n    return out;\n  }\n\n  if (mode == 9) {\n    // 9. GARGANTUA BLACK HOLE / SINGULARITY (Event Horizon + Warped Relativistic Accretion Disk + Photon Ring!)\n    var diskAccum = vec3<f32>(0.0);\n    var horizonHit = 0.0;\n    let tiltA = 0.34;\n    let spinT = t * (1.45 + agitation * 0.85) + seed;\n\n    // Slight gravitational ray deflection around the origin\n    let bVec = lp - rdLoc * dot(lp, rdLoc);\n    let impactParam = length(bVec);\n    let photonRing = exp(-sq((impactParam - 0.255) / 0.022));\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      // Rotate into tilted black hole disk plane\n      let pyz = rot2(p.yz, tiltA);\n      let q = vec3<f32>(p.x, pyz.x, pyz.y);\n      let r3 = length(q);\n      if (r3 < 0.225) {\n        horizonHit = 1.0;\n        break;\n      }\n\n      // Gravitational lensing warps rays passing over/under the singularity toward the disk plane\n      let rDisk = length(q.xz);\n      let lensPull = 0.14 / max(r3 * r3, 0.08);\n      let warpedY = abs(q.y) - smoothstep(0.24, 0.65, r3) * lensPull * 0.18;\n      let diskPlane = exp(-abs(warpedY) * 28.0) * smoothstep(0.23, 0.30, rDisk) * (1.0 - smoothstep(0.42, 0.84, rDisk));\n\n      // Upper & lower lensed halo arcs wrapping around the black shadow sphere\n      let lensedHalo = exp(-abs(r3 - 0.30) * 18.0) * smoothstep(0.08, 0.28, abs(q.y)) * 0.58;\n\n      let ang = atan2(q.z, q.x);\n      let spiral = orcFbm2(vec3<f32>(cos(ang * 2.0 - rDisk * 8.0 + spinT) * 1.8, sin(ang * 2.0 - rDisk * 8.0 + spinT) * 1.8, rDisk * 5.0));\n      // Relativistic Doppler beaming: brighter & hotter on approaching (+x) side!\n      let doppler = 0.72 + 0.52 * clamp(q.x / max(rDisk, 0.1), -1.0, 1.0);\n      let heat = clamp((0.35 + 0.65 * spiral) * doppler * (1.0 - smoothstep(0.26, 0.82, rDisk)), 0.0, 1.0);\n      let plasma = mix(blackbody(heat), glow * 1.25, 0.25);\n\n      diskAccum = diskAccum + plasma * (diskPlane * 2.6 + lensedHalo * 1.4) * (0.65 + 0.65 * spiral) * (2.2 * invSteps);\n    }\n\n    // Pinpoint deep-space starfield in the outer cosmos glass\n    let stVor = orcVoronoi3((lp + rdLoc * 0.85) * 8.5 + vec3<f32>(seed));\n    let stars = (1.0 - smoothstep(0.015, 0.065, stVor.x)) * (1.0 - horizonHit) * smoothstep(0.26, 0.42, impactParam);\n    let cosmosBg = vec3<f32>(0.008, 0.010, 0.022) + vec3<f32>(0.85, 0.90, 1.0) * stars * 1.35 + bgCol * 0.06;\n\n    let bhCol = mix(cosmosBg, vec3<f32>(0.0), horizonHit) + diskAccum * (0.85 + 0.35 * intensity) + vec3<f32>(1.6, 1.25, 0.75) * photonRing * 1.15;\n    out.radiance = bhCol + backGlassSpec * 0.42 + chromaEdge * vec3<f32>(1.0, 0.85, 0.65) * 0.26;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 10) {\n    // 10. TEMPEST BOTTLE — VOLUMETRIC THUNDERCLOUDS & INTERNAL LIGHTNING\n    var cloudAccum = vec3<f32>(0.0);\n    var cloudTrans = 1.0;\n    let boltCycle = fract(t * 0.62 + seed * 0.37);\n    let flash1 = exp(-sq((boltCycle - 0.18) / 0.028));\n    let flash2 = exp(-sq((boltCycle - 0.25) / 0.018)) * 0.85;\n    let stormFlash = (flash1 + flash2) * (0.85 + min(agitation, 1.2) * 0.45);\n    let boltCenter = vec3<f32>(sin(floor(t * 0.62 + seed) * 3.1) * 0.22, 0.05, cos(floor(t * 0.62 + seed) * 2.7) * 0.22);\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.30, 0.95, r);\n      let qxz = rot2(p.xz, t * 0.38 + r * 1.6 + seed);\n      let q = vec3<f32>(qxz.x, p.y - t * 0.08, qxz.y);\n      let cNoise = orcFbm2(q * 2.9 + vec3<f32>(0.0, t * 0.14, seed));\n      let cloudD = smoothstep(0.32, 0.76, cNoise) * contain;\n\n      let dBoltCore = length(p - boltCenter);\n      let cloudIllum = exp(-dBoltCore * 3.2) * stormFlash;\n      let boltPath = abs(p.x - boltCenter.x + (orcNoise3(p * 10.0 + vec3<f32>(t * 14.0)) - 0.5) * 0.24);\n      let boltLine = exp(-boltPath * 34.0) * exp(-abs(p.z - boltCenter.z) * 10.0) * (1.0 - smoothstep(0.1, 0.65, abs(p.y))) * (0.28 + stormFlash * 2.4);\n\n      let dStep = cloudD * (3.6 * invSteps);\n      let baseCloud = mix(vec3<f32>(0.03, 0.05, 0.09), mix(accent, tint, 0.65), smoothstep(0.35, 0.82, cNoise));\n      let litCloud = baseCloud + mix(glow, vec3<f32>(0.82, 0.96, 1.0), 0.55) * (cloudIllum * 2.2 + 0.12);\n      let boltCol = mix(glow, vec3<f32>(0.92, 0.98, 1.0), 0.72) * boltLine * (2.6 * invSteps);\n      cloudAccum = cloudAccum + cloudTrans * (litCloud * dStep + boltCol);\n      cloudTrans = cloudTrans * exp(-dStep * 2.0);\n    }\n\n    out.radiance = bgCol * (cloudTrans * 0.38) + cloudAccum * (0.85 + 0.32 * intensity) + backGlassSpec * 0.36 + glow * fres * (0.20 + stormFlash * 0.32);\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 11) {\n    // 11. ABYSSAL DICE CONSTELLATION (Full Abyssal Void vs Subtle Gossamer Abyssal Veil)\n    let isVeil = layerId == 39;\n    let spin = t * select(0.38 + agitation * 0.55, 0.22 + agitation * 0.35, isVeil) + seed;\n    let rxz0 = rot2(lp.xz, spin);\n    let ro1 = vec3<f32>(rxz0.x, lp.y, rxz0.y);\n    let rxy0 = rot2(ro1.xy, spin * 0.46);\n    let roC = vec3<f32>(rxy0.x, rxy0.y, ro1.z);\n\n    let dxz0 = rot2(rdLoc.xz, spin);\n    let rd1 = vec3<f32>(dxz0.x, rdLoc.y, dxz0.y);\n    let dxy0 = rot2(rd1.xy, spin * 0.46);\n    let rdC = normalize(vec3<f32>(dxy0.x, dxy0.y, rd1.z));\n\n    let sc = select(0.42, 0.39, isVeil);\n    let v0 = vec3<f32>(0.0, sc, 0.0);\n    let v1 = vec3<f32>(0.0, -sc, 0.0);\n    let v2 = vec3<f32>(sc, 0.0, 0.0);\n    let v3 = vec3<f32>(-sc, 0.0, 0.0);\n    let v4 = vec3<f32>(0.0, 0.0, sc);\n    let v5 = vec3<f32>(0.0, 0.0, -sc);\n    let v6 = vec3<f32>(0.30, 0.30, 0.30);\n    let v7 = vec3<f32>(-0.30, -0.30, 0.30);\n    let v8 = vec3<f32>(-0.30, 0.30, -0.30);\n    let v9 = vec3<f32>(0.30, -0.30, -0.30);\n\n    let lineSharp = select(3200.0, 6200.0, isVeil);\n    var lineGlow = 0.0;\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v2) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v3) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v4) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v5) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v2) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v3) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v4) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v5) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v2, v4) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v4, v3) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v3, v5) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v5, v2) * lineSharp);\n    if (!isVeil) {\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v6) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v6, v2) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v7) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v8) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v9) * 3800.0) * 0.72;\n    }\n\n    var starNodes = 0.0;\n    var pts = array<vec3<f32>, 10>(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9);\n    let nodeCount = select(10i, 6i, isVeil);\n    for (var k = 0; k < 10; k = k + 1) {\n      if (k >= nodeCount) { break; }\n      let pv = pts[k];\n      let dVec = (pv - roC) - rdC * max(dot(pv - roC, rdC), 0.0);\n      let d2 = dot(dVec, dVec);\n      let twk = 0.72 + 0.28 * sin(t * 2.4 + f32(k) * 1.9 + seed);\n      starNodes = starNodes + (exp(-d2 * select(1600.0, 2600.0, isVeil)) + exp(-d2 * 260.0) * select(0.28, 0.14, isVeil)) * twk;\n    }\n\n    let pFar = roC + rdC * 0.92;\n    let stVor = orcVoronoi3(pFar * 8.2 + vec3<f32>(seed));\n    let bgStars = (1.0 - smoothstep(0.015, 0.068, stVor.x)) * (0.6 + 0.4 * sin(t * 3.0 + stVor.y * 22.0));\n    let nebDust = orcFbm2(pFar * 2.6 + vec3<f32>(0.0, t * 0.06, 0.0));\n    let cosmosBg = vec3<f32>(0.008, 0.012, 0.028) + mix(accent * 0.32, tint * 0.75, nebDust) * select(0.45, 0.26, isVeil) + bgCol * 0.06;\n\n    let constGain = select(1.0, 0.48, isVeil);\n    let constCol = mix(glow, vec3<f32>(0.86, 0.95, 1.0), 0.55) * lineGlow * (0.95 * constGain)\n      + vec3<f32>(0.94, 0.98, 1.0) * starNodes * select(1.15, 0.72, isVeil)\n      + mix(glow, vec3<f32>(0.9, 0.94, 1.0), 0.65) * bgStars * select(1.1, 0.68, isVeil);\n\n    out.radiance = cosmosBg + constCol * (0.72 + 0.35 * intensity) + backGlassSpec * 0.36 + glow * fres * select(0.20, 0.12, isVeil);\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 12) {\n    // 12. WIDOW SILK — 3D SUSPENDED SILVER SPIDERWEB (+ Blood Sigil Crimson Variant!)\n    let isCrimson = layerId == 41;\n    let webFwd = vLoc;\n    let wUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, webFwd)) > 0.92);\n    let wRight = normalize(cross(wUpRef, webFwd));\n    let wUp = cross(webFwd, wRight);\n\n    var silkTotal = 0.0;\n    var dewTotal = 0.0;\n    var hourglassTotal = 0.0;\n    for (var layerIdx = 0; layerIdx < 2; layerIdx = layerIdx + 1) {\n      let zOff = select(-0.14, 0.08, layerIdx == 0);\n      let denomW = dot(rdLoc, webFwd);\n      if (abs(denomW) > 0.04) {\n        let tw = (zOff - dot(lp, webFwd)) / denomW;\n        if (tw > 0.02 && tw < chordLen) {\n          let p = lp + rdLoc * tw;\n          let rotAng = select(0.28 + seed * 0.5, -0.15 + seed * 0.3, layerIdx == 0);\n          let uvW = rot2(vec2<f32>(dot(p, wRight), dot(p, wUp)), rotAng);\n          let r = length(uvW);\n          if (r < 0.72) {\n            let a = atan2(uvW.y, uvW.x);\n            let spokesN = select(9.0, 12.0, layerIdx == 0);\n            let spokeAngle = abs(sin(a * spokesN * 0.5));\n            let spokeLine = exp(-spokeAngle * r * 145.0) * smoothstep(0.03, 0.12, r) * (1.0 - smoothstep(0.52, 0.72, r));\n\n            let sector = fract((a / 6.2831853) * spokesN);\n            let sag = 1.0 + 0.075 * sin(sector * 3.1415926);\n            let ringPhase = fract(r * sag * 8.5);\n            let ringDist = abs(ringPhase - 0.5);\n            let ringLine = exp(-ringDist * 42.0) * smoothstep(0.06, 0.14, r) * (1.0 - smoothstep(0.48, 0.70, r));\n\n            let nearNode = exp(-spokeAngle * r * 60.0) * exp(-ringDist * 30.0);\n            let dropHash = orcHash31(vec3<f32>(floor((a / 6.2831853) * spokesN), floor(r * sag * 8.5), f32(layerIdx) + seed));\n            let glint = 0.62 + 0.38 * sin(t * 2.8 + dropHash * 20.0 + fres * 6.0);\n            let dew = smoothstep(0.32, 0.78, nearNode) * step(0.54, dropHash) * glint;\n\n            let depthFade = select(0.55, 1.0, layerIdx == 0);\n            silkTotal = silkTotal + max(spokeLine * 0.92, ringLine * 0.85) * depthFade;\n            dewTotal = dewTotal + dew * depthFade;\n\n            if (isCrimson && layerIdx == 0) {\n              // Glowing ruby Black Widow hourglass suspended at the web's center\n              let hgY = abs(uvW.y);\n              let hgW = 0.015 + hgY * 0.68;\n              let hg = (1.0 - smoothstep(hgW * 0.75, hgW + 0.014, abs(uvW.x))) * (1.0 - smoothstep(0.14, 0.17, hgY));\n              hourglassTotal = max(hourglassTotal, hg);\n            }\n          }\n        }\n      }\n    }\n\n    let widowBg = vec3<f32>(0.010, 0.012, 0.020) + bgCol * 0.14;\n    let silkCol = mix(vec3<f32>(0.76, 0.84, 0.96), glow, select(0.42, 0.22, isCrimson)) * min(silkTotal, 1.4) * (0.72 + 0.35 * intensity);\n    let dewCol = select(vec3<f32>(1.35, 1.42, 1.55), vec3<f32>(1.65, 0.26, 0.34), isCrimson) * min(dewTotal, 1.2) * (0.85 + 0.4 * intensity);\n    let hgCol = vec3<f32>(1.85, 0.12, 0.16) * hourglassTotal * (0.75 + 0.25 * sin(t * 3.0)) * (0.8 + 0.3 * intensity);\n    out.radiance = widowBg + silkCol + dewCol + hgCol + backGlassSpec * 0.34 + glow * fres * 0.22;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 13) {\n    // 13. DRAGON HEART — 3D SPHERE-TRACED BEATING MOLTEN DRAGON HEART + RADIATING ARTERIAL VEINS!\n    let beatCycle = fract(t * 0.95 + seed * 0.17);\n    let lub = exp(-sq((beatCycle - 0.14) / 0.055));\n    let dub = exp(-sq((beatCycle - 0.30) / 0.068)) * 0.74;\n    let pulse = lub + dub;\n    let heartScale = 0.30 + fillLevel * 0.08 + pulse * 0.062;\n\n    // Face heart silhouette upright toward viewer so its iconic beating core is unmistakable from any angle\n    let hFwd = vLoc;\n    let hUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, hFwd)) > 0.92);\n    let hRight = normalize(cross(hUpRef, hFwd));\n    let hUp = cross(hFwd, hRight);\n\n    var heartAccum = vec3<f32>(0.0);\n    var arteryAccum = vec3<f32>(0.0);\n    var coreHit = 0.0;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      // Local upright cardioid-sculpted organic Dragon Heart SDF\n      let hx = dot(p, hRight);\n      let hy = dot(p, hUp) + 0.04;\n      let hz = dot(p, hFwd);\n      let qy = hy - sqrt(abs(hx) + 0.015) * 0.52;\n      let heartR = length(vec3<f32>(hx * 1.12, qy * 1.18, hz * 1.45));\n      let surfaceNoise = orcFbm2(p * 6.2 - vec3<f32>(0.0, t * 0.45, 0.0)) * 0.045;\n      let dHeart = heartR - (heartScale + surfaceNoise);\n\n      if (dHeart < 0.0) {\n        coreHit = 1.0;\n        let depthIn = clamp(-dHeart / max(heartScale, 0.1), 0.0, 1.0);\n        let magFlow = orcFbm2(p * 8.5 + vec3<f32>(0.0, -t * 1.1, seed));\n        let heat = clamp(0.28 + depthIn * 0.42 + magFlow * 0.25 + pulse * 0.34, 0.0, 1.0);\n        let coreCol = mix(vec3<f32>(1.15, 0.06, 0.02), blackbody(heat), 0.62);\n        heartAccum = heartAccum + coreCol * (2.6 * invSteps);\n      } else {\n        // Branching fiery arterial veins pulsing outward from the Dragon Heart through smoked obsidian!\n        let rOut = length(p);\n        let aura = exp(-dHeart * 9.5) * (0.45 + 0.85 * pulse);\n        let dirP = normalize(p + vec3<f32>(0.0001));\n        let veinVor = orcVoronoi3(dirP * 4.2 + vec3<f32>(rOut * 2.2 - t * 0.35, seed, 0.0));\n        let vein = (1.0 - smoothstep(0.015, 0.095, veinVor.y)) * exp(-max(dHeart, 0.0) * 3.8) * (0.42 + 0.78 * pulse);\n        let smoke = smoothstep(0.35, 0.82, orcFbm2(p * 3.6 + vec3<f32>(0.0, t * 0.16, seed))) * (1.0 - smoothstep(0.30, 0.95, rOut));\n        arteryAccum = arteryAccum + (vec3<f32>(1.35, 0.14, 0.04) * aura * 0.72 + blackbody(0.55 + 0.35 * pulse) * vein * 1.55 + vec3<f32>(0.05, 0.012, 0.010) * smoke) * (1.8 * invSteps);\n      }\n    }\n\n    let obsBg = vec3<f32>(0.014, 0.004, 0.005) + bgCol * 0.06;\n    let totalHeart = obsBg + (heartAccum + arteryAccum) * (0.76 + 0.32 * intensity);\n    out.radiance = totalHeart + backGlassSpec * 0.34 + vec3<f32>(1.15, 0.18, 0.06) * fres * (0.20 + 0.18 * pulse);\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 14) {\n    // 14. DEEP SPACE STARDUST — MULTI-DEPTH GALACTIC DUST LANES, MULTI-HUE STARS & GOLDEN STARDUST STREAMS!\n    var nebAccum = vec3<f32>(0.0);\n    var starAccum = vec3<f32>(0.0);\n    let drift = t * (0.14 + agitation * 0.32) + seed;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let frac = f32(i) * invSteps;\n      let p = lp + rdLoc * (frac * chordLen);\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.32, 0.96, r);\n\n      // Tilted Milky Way galactic dust ribbon twisting slowly in 3D\n      let qxz = rot2(p.xz, drift * 0.55 + r * 1.4);\n      let q = vec3<f32>(qxz.x, p.y * 1.35 + sin(qxz.x * 3.0 + drift) * 0.14, qxz.y);\n      let band = exp(-abs(q.y) * 5.2) * contain;\n      let dust1 = orcFbm2(q * 3.0 + vec3<f32>(0.0, t * 0.05, seed));\n      let dust2 = orcFbm2(q * 5.8 - vec3<f32>(t * 0.06, 0.0, -seed));\n      let cloud = smoothstep(0.32, 0.80, dust1 * 0.65 + dust2 * 0.35) * (0.35 + 0.85 * band);\n\n      // Rich deep-space palette: royal cosmic indigo -> nebula magenta -> teal-cyan -> golden stardust core\n      let nebCol1 = mix(vec3<f32>(0.06, 0.10, 0.38), vec3<f32>(0.58, 0.14, 0.62), smoothstep(0.30, 0.78, dust1));\n      let nebCol2 = mix(nebCol1, vec3<f32>(0.12, 0.68, 0.92), smoothstep(0.55, 0.88, dust2) * 0.65);\n      let goldStream = smoothstep(0.54, 0.86, dust1 * dust2 * 2.1) * band;\n      let nebMix = mix(nebCol2, vec3<f32>(1.45, 1.08, 0.48), goldStream * 0.85);\n      nebAccum = nebAccum + nebMix * cloud * (1.85 * invSteps);\n\n      // Multi-depth twinkling pinpoint stars + fine golden stardust sparkles\n      let sp = p * (6.2 + frac * 3.8) + vec3<f32>(seed * 1.7, -t * 0.04, seed * 0.9);\n      let stVor = orcVoronoi3(sp);\n      let cellCol = orcHash33(floor(sp));\n      let twinkle = 0.52 + 0.48 * sin(t * (2.6 + cellCol.x * 3.2) + cellCol.y * 28.0);\n      let star = (1.0 - smoothstep(0.014, 0.072, stVor.x)) * twinkle * contain;\n      let starHue = mix(vec3<f32>(0.76, 0.90, 1.0), mix(vec3<f32>(1.0, 0.86, 0.58), vec3<f32>(1.0, 0.62, 0.85), cellCol.z), cellCol.y);\n      starAccum = starAccum + starHue * star * (4.2 * invSteps);\n    }\n\n    let deepBg = vec3<f32>(0.004, 0.006, 0.018) + bgCol * 0.05;\n    out.radiance = deepBg + (nebAccum + starAccum) * (0.78 + 0.35 * intensity) + backGlassSpec * 0.38 + mix(glow, vec3<f32>(0.78, 0.62, 1.0), 0.45) * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 15) {\n    // 15. SAKURA BLOSSOM — TUMBLING 3D PINK CHERRY-BLOSSOM PETALS & GOLDEN POLLEN IN ROSE-QUARTZ CRYSTAL!\n    var petalAccum = vec3<f32>(0.0);\n    var petalAlpha = 0.0;\n    let fallT = t * (0.32 + agitation * 0.45);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.36, 0.96, r);\n      // Gentle swirling spring breeze motion\n      let driftP = p * 3.4 + vec3<f32>(sin(t * 0.65 + p.y * 3.2) * 0.28, fallT, cos(t * 0.58 + p.x * 3.0) * 0.28) + vec3<f32>(seed);\n      let cell = floor(driftP);\n      let f = fract(driftP) - vec3<f32>(0.5);\n      let rnd = orcHash33(cell);\n      let center = (rnd - vec3<f32>(0.5)) * 0.44;\n      let d = f - center;\n      // Rotate each petal uniquely as it tumbles in 3D\n      let pRot = rot2(d.xy, t * (0.9 + rnd.x * 1.4) + rnd.z * 6.28);\n      let pTilt = rot2(vec2<f32>(pRot.y, d.z), t * (0.7 + rnd.y) + rnd.x * 6.28);\n      // Soft notched teardrop sakura petal silhouette\n      let px = pRot.x;\n      let py = pTilt.x;\n      let pz = pTilt.y;\n      let petal2D = length(vec2<f32>(px * 1.35, py * 0.92 + abs(px) * 0.25));\n      let thinDisk = 1.0 - smoothstep(0.025, 0.085, abs(pz));\n      let petalMask = (1.0 - smoothstep(0.11, 0.21, petal2D)) * thinDisk * step(0.32, rnd.z) * contain;\n      let petalCol = mix(vec3<f32>(1.0, 0.58, 0.74), vec3<f32>(1.0, 0.92, 0.96), smoothstep(0.02, 0.18, petal2D));\n      // Shimmering golden pollen motes\n      let pol = (1.0 - smoothstep(0.015, 0.055, length(d + vec3<f32>(0.18, -0.14, 0.12)))) * contain;\n      petalAccum = petalAccum + (petalCol * petalMask * 2.8 + vec3<f32>(1.25, 0.96, 0.45) * pol * 2.4) * invSteps;\n      petalAlpha = min(1.0, petalAlpha + petalMask * (1.8 * invSteps));\n    }\n\n    let roseGlass = mix(bgCol * vec3<f32>(0.42, 0.26, 0.34), vec3<f32>(0.24, 0.08, 0.15), 0.58);\n    out.radiance = roseGlass + petalAccum * (0.85 + 0.30 * intensity) + backGlassSpec * 0.48 + vec3<f32>(1.0, 0.72, 0.86) * fres * 0.28;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 16) {\n    // 16. AURORA BOREALIS — UNDULATING 3D EMERALD / CYAN / VIOLET NORTHERN LIGHTS CURTAINS!\n    var aurAccum = vec3<f32>(0.0);\n    let flowT = t * (0.48 + agitation * 0.55) + seed;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.32, 0.96, r);\n      // Two sinuous vertical aurora ribbon sheets waving horizontally\n      let wave1 = sin(p.x * 4.2 + flowT + orcFbm2(p * 2.4) * 2.6) * 0.26;\n      let wave2 = cos(p.z * 3.8 - flowT * 0.8 + p.x * 2.2) * 0.24;\n      let sheet1 = exp(-abs(p.z - wave1) * 10.5);\n      let sheet2 = exp(-abs(p.x - wave2) * 9.5) * 0.75;\n      let rays = 0.55 + 0.45 * sin((p.x + p.z) * 18.0 + flowT * 2.2 + orcNoise3(p * 7.0) * 4.0);\n      let vertFade = smoothstep(-0.62, -0.10, p.y) * (1.0 - smoothstep(0.18, 0.70, p.y));\n      let curtain = max(sheet1, sheet2) * rays * vertFade * contain;\n      // Classic Arctic spectral gradient: bright emerald base -> cyan mid -> royal violet crown\n      let hNorm = clamp((p.y + 0.55) / 1.1, 0.0, 1.0);\n      let cLow = vec3<f32>(0.10, 1.18, 0.58);\n      let cMid = vec3<f32>(0.14, 0.92, 1.15);\n      let cTop = vec3<f32>(0.68, 0.24, 1.12);\n      let aurCol = mix(mix(cLow, cMid, smoothstep(0.15, 0.58, hNorm)), cTop, smoothstep(0.52, 0.92, hNorm));\n      aurAccum = aurAccum + aurCol * curtain * (3.2 * invSteps);\n    }\n\n    let stVor = orcVoronoi3((lp + rdLoc * 0.85) * 9.0 + vec3<f32>(seed));\n    let arcticStars = (1.0 - smoothstep(0.015, 0.062, stVor.x)) * 0.95;\n    let nightBg = vec3<f32>(0.008, 0.016, 0.036) + vec3<f32>(0.82, 0.94, 1.0) * arcticStars + bgCol * 0.06;\n    out.radiance = nightBg + aurAccum * (0.78 + 0.34 * intensity) + backGlassSpec * 0.38 + vec3<f32>(0.24, 0.96, 0.78) * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 17) {\n    // 17. PHOENIX PLUME — SWAYING 3D LUMINOUS GOLDEN-CRIMSON PHOENIX FEATHER + RISING EMBER ASH!\n    let pFwd = vLoc;\n    let pUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, pFwd)) > 0.92);\n    let pRight = normalize(cross(pUpRef, pFwd));\n    let pUp = cross(pFwd, pRight);\n\n    var plumeAccum = vec3<f32>(0.0);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.36, 0.96, r);\n      let zP = dot(p, pFwd);\n      let slab = exp(-zP * zP * 20.0);\n\n      let fx0 = dot(p, pRight);\n      let fy = dot(p, pUp);\n      // Graceful swaying S-curve quill spine\n      let spineX = sin(fy * 4.4 - t * (1.8 + agitation * 1.4) + seed) * 0.085 * (fy + 0.5);\n      let dx = fx0 - spineX;\n      // Feather envelope: narrow quill at bottom, lush flared plume in middle, fiery tapered tip at top\n      let plumeW = 0.26 * smoothstep(-0.52, -0.05, fy) * (1.0 - smoothstep(0.08, 0.56, fy));\n      let insideEnv = 1.0 - smoothstep(plumeW * 0.55, plumeW + 0.04, abs(dx));\n      // Angled fine glowing feather barbs radiating upward from the central rachis\n      let barbCoord = (fy - abs(dx) * 1.65) * 44.0 + orcNoise3(p * 6.5 - vec3<f32>(0.0, t * 2.2, 0.0)) * 2.6;\n      let barbs = 0.42 + 0.58 * smoothstep(-0.15, 0.72, sin(barbCoord));\n      let quill = exp(-abs(dx) * 48.0) * smoothstep(-0.58, -0.45, fy) * (1.0 - smoothstep(0.38, 0.54, fy));\n      let feather = max(quill * 1.35, insideEnv * barbs) * slab * contain;\n\n      // Golden-white quill -> fiery amber-orange barbs -> crimson flame tips\n      let edgeNorm = clamp(abs(dx) / max(plumeW, 0.04), 0.0, 1.0);\n      let heat = clamp(0.92 - edgeNorm * 0.58 + quill * 0.35 + 0.12 * sin(t * 4.2 + fy * 6.0), 0.14, 1.0);\n      let featherCol = blackbody(heat);\n\n      // Rising golden phoenix ember sparks around the plume\n      let embVor = orcVoronoi3(p * 6.4 - gravUp * (t * 0.65) + vec3<f32>(seed));\n      let spark = (1.0 - smoothstep(0.02, 0.085, embVor.x)) * contain;\n      plumeAccum = plumeAccum + (featherCol * feather * 3.4 + vec3<f32>(1.5, 0.72, 0.18) * spark * 2.8) * invSteps;\n    }\n\n    let warmBg = vec3<f32>(0.024, 0.008, 0.006) + bgCol * 0.08;\n    out.radiance = warmBg + plumeAccum * (0.82 + 0.32 * intensity) + backGlassSpec * 0.36 + vec3<f32>(1.25, 0.48, 0.12) * fres * 0.25;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 18) {\n    // 18. ABYSSAL JELLYFISH — PULSING TRANSLUCENT NEON-CYAN & MAGENTA DEEP-SEA MEDUSA WITH TRAILING TENTACLES!\n    let jFwd = vLoc;\n    let jUpRef = select(gravUp, vec3<f32>(0.0, 0.0, 1.0), abs(dot(gravUp, jFwd)) > 0.92);\n    let jRight = normalize(cross(jUpRef, jFwd));\n    let jUp = cross(jFwd, jRight);\n\n    let swimPhase = t * (2.1 + agitation * 1.4) + seed;\n    let contract = 0.5 + 0.5 * sin(swimPhase);\n    let bobY = sin(swimPhase - 0.8) * 0.065;\n\n    var jellyAccum = vec3<f32>(0.0);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.40, 0.96, r);\n      let jx = dot(p, jRight);\n      let jy = dot(p, jUp) - bobY;\n      let jz = dot(p, jFwd);\n      let radXZ = length(vec2<f32>(jx, jz));\n      let ang = atan2(jz, jx);\n\n      // Translucent pulsing dome bell (expands & contracts gracefully!)\n      let bellW = 0.28 + 0.055 * contract;\n      let bellY = jy - 0.10;\n      let domeDist = abs(length(vec3<f32>(jx / bellW, max(bellY, -0.02) / 0.22, jz / bellW)) - 1.0);\n      let bellShell = exp(-domeDist * 14.0) * smoothstep(-0.04, 0.03, bellY) * (1.0 - smoothstep(0.24, 0.30, bellY));\n      let bellFrill = exp(-abs(bellY) * 26.0) * exp(-abs(radXZ - bellW) * 18.0);\n      let ribs = 0.55 + 0.45 * cos(ang * 8.0);\n      let bellCol = mix(vec3<f32>(0.08, 0.96, 1.25), vec3<f32>(1.22, 0.22, 0.96), smoothstep(0.0, 0.22, bellY) * 0.72 + (1.0 - ribs) * 0.3);\n\n      // Undulating trailing bioluminescent tentacles beneath the bell\n      let underBell = smoothstep(-0.56, -0.44, bellY) * (1.0 - smoothstep(-0.05, 0.06, bellY));\n      let swayX = sin(bellY * 9.0 + swimPhase) * 0.065;\n      let swayZ = cos(bellY * 8.0 + swimPhase * 0.9) * 0.055;\n      let tRad = length(vec2<f32>(jx - swayX, jz - swayZ));\n      let tAng = atan2(jz - swayZ, jx - swayX);\n      let tentRing = exp(-abs(tRad - (0.14 - max(-bellY, 0.0) * 0.12)) * 24.0);\n      let tentStrands = pow(0.5 + 0.5 * cos(tAng * 7.0 + bellY * 5.0), 4.0);\n      let tentacles = tentRing * tentStrands * underBell;\n      let tentCol = mix(vec3<f32>(0.18, 0.92, 1.28), vec3<f32>(1.28, 0.32, 0.88), clamp(-bellY * 2.0, 0.0, 1.0));\n\n      // Tiny deep-sea bioluminescent plankton motes\n      let plkVor = orcVoronoi3(p * 7.5 + vec3<f32>(0.0, t * 0.25, seed));\n      let plankton = (1.0 - smoothstep(0.015, 0.065, plkVor.x)) * contain;\n\n      jellyAccum = jellyAccum + (bellCol * (bellShell * (0.75 + 0.45 * ribs) + bellFrill * 1.2) * 2.6 + tentCol * tentacles * 3.1 + vec3<f32>(0.35, 1.0, 1.15) * plankton * 1.4) * contain * invSteps;\n    }\n\n    let abyssBg = vec3<f32>(0.005, 0.014, 0.032) + bgCol * 0.06;\n    out.radiance = abyssBg + jellyAccum * (0.82 + 0.34 * intensity) + backGlassSpec * 0.38 + vec3<f32>(0.16, 0.85, 1.15) * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n  // @VOL_BODY_END\n\n  return out;\n}\n// @VOL_SECTION_END\n\nstruct LabelVfxResult {\n  albedoOverride: vec3<f32>,\n  albedoMix: f32,\n  emissiveAdd: vec3<f32>,\n};\n\nfn evalLabelVfx(\n  vfxMode: i32,\n  numFill: f32,\n  cavityAO: f32,\n  ornMask: f32,\n  chiselLip: f32,\n  lp: vec3<f32>,\n  gravUp: vec3<f32>,\n  fresnel: f32,\n  t: f32,\n  numColor: vec3<f32>,\n  glowColor: vec3<f32>,\n  intensity: f32\n) -> LabelVfxResult {\n  var res: LabelVfxResult;\n  res.albedoOverride = numColor;\n  res.albedoMix = 0.0;\n  res.emissiveAdd = vec3<f32>(0.0);\n\n  let glyphMask = clamp(numFill + ornMask * 0.55, 0.0, 1.0);\n  if (vfxMode <= 0 || (glyphMask + chiselLip) < 0.01) {\n    return res;\n  }\n\n  // Keep Label VFX tightly locked to crisp carved glyphs & bevel lips (zero outer cavity fog!)\n  let boost = clamp(intensity * 0.62, 0.35, 0.95);\n\n  if (vfxMode == 1) {\n    // 1. ARCANE PULSE — clean traveling etheric sheen inside carved strokes\n    let sweep = 0.5 + 0.5 * sin(dot(lp, vec3<f32>(5.5, 4.2, -3.8)) - t * 3.4);\n    let breath = 0.74 + 0.26 * sin(t * 2.2);\n    let magicCol = mix(numColor, glowColor, 0.52);\n    let highlight = mix(magicCol, vec3<f32>(1.0, 0.97, 0.94), pow(sweep, 5.0) * 0.45);\n    res.emissiveAdd = highlight * (numFill * (0.38 + 0.52 * sweep) + ornMask * 0.32 + chiselLip * 0.16) * breath * boost;\n  } else if (vfxMode == 2) {\n    // 2. MOLTEN EMBER — blackbody magma heat gradient inside carved numerals\n    let upCoord = dot(lp, gravUp);\n    let emberNoise = orcFbm2(lp * 7.0 - gravUp * (t * 1.4));\n    let heat = clamp(0.42 + 0.58 * emberNoise - upCoord * 0.22, 0.0, 1.0);\n    let emberCol = blackbody(heat);\n    let flicker = 0.84 + 0.16 * sin(t * 8.5 + lp.x * 12.0);\n    res.albedoOverride = emberCol;\n    res.albedoMix = numFill * 0.58;\n    res.emissiveAdd = emberCol * (numFill * 0.82 + ornMask * 0.32 + chiselLip * 0.18) * flicker * boost;\n  } else if (vfxMode == 3) {\n    // 3. PRISMATIC HOLO — view-reactive iridescent foil shift\n    let phase = fresnel * 6.5 + dot(lp, vec3<f32>(4.2, 3.1, 2.7)) + t * 1.25;\n    let holo = vec3<f32>(0.55) + 0.45 * cos(vec3<f32>(phase) + vec3<f32>(0.0, 2.094, 4.188));\n    let shimmer = 0.75 + 0.25 * sin(dot(lp, vec3<f32>(12.0, -9.0, 7.0)) - t * 3.8);\n    res.albedoOverride = mix(numColor, holo, 0.74);\n    res.albedoMix = glyphMask * 0.82;\n    res.emissiveAdd = holo * (numFill * 0.42 + chiselLip * 0.32 + ornMask * 0.28) * shimmer * boost;\n  } else if (vfxMode == 4) {\n    // 4. LIGHTNING ARC — crisp plasma surges snapping inside glyph channels\n    let nBolt = orcNoise3(lp * 11.0 + vec3<f32>(t * 6.2, -t * 5.0, t * 3.9));\n    let arc = pow(1.0 - smoothstep(0.0, 0.20, abs(nBolt - 0.5)), 2.5);\n    let surge = smoothstep(0.48, 0.95, sin(t * 7.2 + lp.y * 8.0) * 0.5 + 0.5);\n    let boltCol = mix(vec3<f32>(0.32, 0.84, 1.0), vec3<f32>(0.96, 0.99, 1.0), arc);\n    res.emissiveAdd = mix(glowColor, boltCol, 0.75) * (numFill * (0.28 + 1.25 * arc * surge) + chiselLip * 0.45 * arc) * boost;\n  } else if (vfxMode == 5) {\n    // 5. VOID SHIMMER — sleek ultraviolet abyssal pulse strictly inside glyphs\n    let ripple = sin(length(lp.xy) * 14.0 - t * 3.2 + orcFbm2(lp * 4.8) * 4.5) * 0.5 + 0.5;\n    let voidOuter = mix(vec3<f32>(0.58, 0.14, 1.0), glowColor, 0.52);\n    let voidCore = vec3<f32>(0.10, 0.03, 0.22);\n    res.albedoOverride = mix(voidCore, voidOuter, ripple * 0.65);\n    res.albedoMix = numFill * 0.48;\n    res.emissiveAdd = voidOuter * (numFill * (0.34 + 0.62 * ripple) + chiselLip * 0.38 + ornMask * 0.32) * boost;\n  }\n\n  return res;\n}\n\nstruct OrcSurfaceResult {\n  albedo: vec3<f32>,\n  emissive: vec3<f32>,\n  roughDelta: f32,\n  metalDelta: f32,\n  inkGlowWeight: f32,\n  inkMetalHint: f32,\n};\n\nfn evalOrcSurfaceLayer(\n  layerId: i32,\n  lp: vec3<f32>,\n  ln: vec3<f32>,\n  edgeMask: f32,\n  fresnel: f32,\n  t: f32,\n  tint: vec3<f32>,\n  accent: vec3<f32>,\n  glow: vec3<f32>,\n  intensity: f32,\n  params: vec4<f32>\n) -> OrcSurfaceResult {\n  var res: OrcSurfaceResult;\n  res.albedo = tint;\n  res.emissive = vec3<f32>(0.0);\n  res.roughDelta = 0.0;\n  res.metalDelta = 0.0;\n  res.inkGlowWeight = 0.0;\n  res.inkMetalHint = 0.15;\n\n  let p0 = max(params.x, 0.25);\n  let p1 = params.y;\n  let fr = max(fresnel, 0.0001);\n\n  // @SURF_BODY_START\n  if (layerId == 0) {\n    let grain = orcFbm(lp * 5.0);\n    res.albedo = mix(tint, accent, grain * 0.25 + edgeMask * 0.16);\n  } else if (layerId == 1) {\n    let n1 = orcFbm(lp * p0 + vec3<f32>(0.0, t * (0.16 + p1 * 0.35), 0.0));\n    let artery = 1.0 - smoothstep(0.02, 0.14, abs(n1 - 0.5));\n    let pulse = 0.72 + 0.28 * sin(t * 2.1 + lp.y * 3.5);\n    res.albedo = mix(accent * 0.45, tint * 0.72, smoothstep(0.22, 0.85, n1));\n    res.emissive = glow * (artery * 0.52 + pow(fr, 2.4) * 0.25) * pulse * intensity * 0.45;\n    res.inkMetalHint = 0.72;\n    res.inkGlowWeight = 0.22;\n  } else if (layerId == 2) {\n    let vor = orcVoronoi3(lp * p0);\n    let facetEdge = 1.0 - smoothstep(0.015, 0.09, vor.y);\n    let shimmer = 0.5 + 0.5 * sin(t * 1.8 + vor.x * 12.0 + lp.x * 4.0);\n    res.albedo = mix(accent * 0.5, tint * 0.78, smoothstep(0.1, 0.8, vor.x));\n    res.emissive = glow * (facetEdge * 0.68 + pow(fr, 2.2) * 0.42 + shimmer * 0.1) * intensity * 0.5;\n    res.inkMetalHint = 0.62;\n    res.inkGlowWeight = 0.32;\n  } else if (layerId == 3) {\n    let rime = orcFbm(lp * p0 + vec3<f32>(t * 0.04));\n    let frostEdge = smoothstep(0.32, 0.88, edgeMask * 0.72 + rime * 0.45);\n    res.albedo = mix(tint * 0.72, accent * 0.92, frostEdge);\n    res.roughDelta = frostEdge * 0.35;\n    res.emissive = glow * (pow(fr, 2.0) * 0.45 + (1.0 - frostEdge) * 0.14) * intensity * 0.4;\n    res.inkMetalHint = 0.25;\n  } else if (layerId == 4) {\n    let w1 = orcFbm(lp * 3.2 + vec3<f32>(t * 0.35, -t * 0.28, t * 0.22));\n    let w2 = orcFbm(lp * 5.8 - vec3<f32>(t * 0.2, t * 0.4, -t * 0.15));\n    let wisp = smoothstep(0.35, 0.78, w1 * 0.6 + w2 * 0.4 + p0 * 0.18);\n    res.albedo = mix(accent * 0.55, tint * 0.72, wisp);\n    res.emissive = glow * (pow(fr, 1.9) * 0.72 + wisp * 0.25) * intensity * 0.5;\n    res.inkGlowWeight = 0.35;\n  } else if (layerId == 5) {\n    // RUNESTONE — Clean matte carved Norse temple slate with warm mineral strata & crisp hairline face frame (ZERO polka-dots!)\n    let slate = orcFbm(lp * 6.4);\n    let strata = orcFbm2(vec3<f32>(lp.x * 2.8, lp.y * 10.5, lp.z * 2.8));\n    let microPore = orcNoise3(lp * 18.0);\n    let frameLine = 1.0 - smoothstep(0.008, 0.032, abs(edgeMask - 0.40));\n    let bevelWear = smoothstep(0.55, 0.94, edgeMask);\n    let stoneBase = mix(accent * 0.72, tint * 0.96, slate * 0.62 + strata * 0.26 + microPore * 0.12);\n    let warmMineral = mix(stoneBase, vec3<f32>(0.38, 0.34, 0.28), smoothstep(0.62, 0.88, strata) * 0.24);\n    res.albedo = mix(warmMineral, warmMineral * 1.16, bevelWear * 0.28);\n    res.albedo = mix(res.albedo, accent * 0.38, frameLine * 0.72);\n    res.roughDelta = -frameLine * 0.18;\n    let charge = 0.76 + 0.24 * sin(t * 1.7 + lp.y * 2.2);\n    res.emissive = glow * frameLine * charge * intensity * 0.58;\n    res.inkGlowWeight = 0.78;\n  } else if (layerId == 6) {\n    let ripple = sin(lp.x * p0 * 3.5 + orcFbm(lp * 3.0) * 6.0 + t * 0.7) * 0.5 + 0.5;\n    res.albedo = mix(accent * 0.65, tint * 0.85, ripple);\n    res.emissive = glow * (pow(fr, 2.1) * 0.8 + edgeMask * 0.26) * intensity * 0.52;\n    res.inkMetalHint = 0.5;\n  } else if (layerId == 7) {\n    // SHADOW — Smoked translucent obsidian prism framing billowing 3D curl-smoke VFX\n    let smoke = orcFbm2(lp * 3.2 + vec3<f32>(t * 0.22, -t * 0.18, -t * 0.14));\n    res.albedo = mix(vec3<f32>(0.014, 0.018, 0.030), accent * 0.72, smoothstep(0.28, 0.78, smoke));\n    res.emissive = glow * pow(fr, 2.2) * (0.35 + 0.35 * smoke) * intensity * 0.55;\n    res.inkGlowWeight = 0.32;\n  } else if (layerId == 8) {\n    // RUSTED IRON — High-contrast brushed forged gunmetal steel vs broad organic asymmetric matte terracotta rust oxidation\n    let brush = orcNoise3(vec3<f32>(lp.x * 16.0, lp.y * 3.2, lp.z * 16.0));\n    let forge = orcFbm2(lp * 4.5);\n    let rustPatch = orcFbm2(lp * (p0 * 0.46) + vec3<f32>(2.4, -1.7, 3.1));\n    let pitVor = orcVoronoi3(lp * (p0 * 0.62));\n    // Edge corrosion only appears where oxidation patches already reach the bevel (zero uniform orange edge outlines!)\n    let edgeRust = smoothstep(0.58, 0.96, edgeMask) * 0.20 * smoothstep(0.34, 0.74, rustPatch);\n    let rustField = rustPatch * 0.74 + (1.0 - pitVor.x) * 0.26 + edgeRust;\n    let rustMask = smoothstep(0.49, 0.65, rustField);\n    let steelCol = mix(vec3<f32>(0.24, 0.27, 0.32), vec3<f32>(0.54, 0.58, 0.64), brush * 0.42 + forge * 0.58);\n    let rustCol = mix(vec3<f32>(0.32, 0.10, 0.03), vec3<f32>(0.74, 0.27, 0.06), orcFbm2(lp * 7.5));\n    res.albedo = mix(steelCol, rustCol, rustMask);\n    res.metalDelta = mix(0.06, -0.94, rustMask);\n    res.roughDelta = mix(-0.04, 0.70, rustMask);\n    res.inkMetalHint = 0.18;\n  } else if (layerId == 9) {\n    // MAGMA — ~85% realistic dark porous matte volcanic basalt + sparse deep recessed ember fissures (APPROVED)\n    let vor = evalMagmaBasalt(lp, p0, t);\n    let crackW = mix(0.022, 0.048, clamp(p1, 0.0, 1.0));\n    let crack = 1.0 - smoothstep(0.006, crackW, vor.y);\n    let hotCore = 1.0 - smoothstep(0.002, crackW * 0.42, vor.y);\n    let basalt = orcFbm(lp * 7.5);\n    let pores = orcNoise3(lp * 14.0);\n    let charCol = mix(vec3<f32>(0.024, 0.022, 0.024), mix(accent * 0.42, tint * 0.68, basalt), 0.78);\n    res.albedo = mix(charCol, charCol * 1.32, pores * 0.28 + smoothstep(0.62, 1.0, edgeMask) * 0.14);\n    res.roughDelta = mix(0.06, -0.32, crack);\n    let flow = 0.76 + 0.24 * sin(t * 1.5 + vor.x * 8.0 + lp.y * 2.5);\n    let lavaTemp = clamp(0.16 + hotCore * 0.56 * flow, 0.0, 0.74);\n    res.emissive = blackbody(lavaTemp) * crack * (0.62 + 0.28 * intensity);\n    res.inkGlowWeight = 0.52;\n  } else if (layerId == 10) {\n    // GILDED — Pure solid satin-brushed 24k royal bullion gold with subtle antique-bronze bevel patina (ZERO blotchy UV artifacts!)\n    let satinBrush = orcNoise3(vec3<f32>(lp.x * 24.0, lp.y * 5.0, lp.z * 24.0));\n    let castHammer = orcFbm2(lp * (p0 * 1.2));\n    let patinaMask = smoothstep(0.42, 0.85, edgeMask) * 0.26 + (1.0 - castHammer) * 0.14;\n    let pureGold = mix(vec3<f32>(0.90, 0.68, 0.22), vec3<f32>(1.04, 0.86, 0.42), satinBrush * 0.45 + castHammer * 0.55);\n    let antiqueBronze = mix(accent * 1.15, vec3<f32>(0.48, 0.30, 0.08), 0.55);\n    res.albedo = mix(pureGold, antiqueBronze, clamp(patinaMask, 0.0, 0.42));\n    res.metalDelta = 0.02;\n    res.roughDelta = (satinBrush - 0.5) * 0.05 + patinaMask * 0.08;\n    res.emissive = glow * pow(fr, 3.2) * 0.10 * intensity;\n    res.inkMetalHint = 0.08;\n  } else if (layerId == 11) {\n    // GILDED CLOCKWORK — Clean brushed champagne-brass horological watch bezel\n    let brush = orcNoise3(vec3<f32>(lp.x * 28.0, lp.y * 5.0, lp.z * 28.0));\n    let bezelGold = mix(vec3<f32>(0.42, 0.30, 0.12), tint * 1.08, 0.48 + 0.52 * brush);\n    let darkBezel = mix(vec3<f32>(0.08, 0.09, 0.11), bezelGold, smoothstep(0.46, 0.78, edgeMask));\n    res.albedo = darkBezel;\n    res.roughDelta = (brush - 0.5) * 0.10;\n    res.emissive = glow * smoothstep(0.68, 0.98, edgeMask) * fr * 0.16 * intensity;\n    res.inkMetalHint = 0.88;\n  } else if (layerId == 12) {\n    // NECROTIC OOZE — Crystal-clear glass vial rim with subtle emerald reflection\n    let oil = orcFbm2(lp * p0 + vec3<f32>(0.0, -t * 0.18, 0.0));\n    res.albedo = mix(vec3<f32>(0.04, 0.12, 0.06), tint * 0.92, 0.35 + 0.55 * oil);\n    res.emissive = glow * pow(fr, 2.8) * 0.24 * intensity;\n    res.inkGlowWeight = 0.35;\n  } else if (layerId == 13) {\n    // ABYSSAL VOID — Deep midnight-indigo cosmic glass shell framing the 3D dice constellation\n    let cosmic = orcFbm2(lp * 4.5 + vec3<f32>(t * 0.05, 0.0, -t * 0.05));\n    res.albedo = mix(tint, accent * 0.75, cosmic * 0.45 + edgeMask * 0.25);\n    res.emissive = glow * (pow(fr, 2.8) * 0.32 + smoothstep(0.76, 1.0, edgeMask) * 0.16) * intensity * 0.55;\n    res.inkGlowWeight = 0.48;\n  } else if (layerId == 14) {\n    // ANTIQUE BONE — High-contrast bleached skeletal ivory vs deep dark-umber marrow patina + crisp branching Voronoi fractures!\n    let grain = orcFbm2(vec3<f32>(lp.x * 4.2, lp.y * (p0 * 1.15), lp.z * 4.2));\n    let marrowPore = smoothstep(0.68, 0.90, orcNoise3(lp * 22.0));\n    let jointPatina = smoothstep(0.44, 0.92, edgeMask) * (0.52 + 0.48 * orcFbm2(lp * 5.2));\n    // Crisp dark branching Voronoi skeletal stress cracks\n    let vorC = orcVoronoi3(lp * (p0 * 0.58) + vec3<f32>(1.4, -2.2, 0.9));\n    let crackGate = smoothstep(0.38, 0.72, orcFbm2(lp * 2.2 + vec3<f32>(3.7, 1.1, -2.4)));\n    let fracture = (1.0 - smoothstep(0.008, 0.042, vorC.y)) * crackGate;\n    let ivory = mix(vec3<f32>(0.86, 0.80, 0.67), vec3<f32>(0.97, 0.94, 0.85), grain * 0.78 + 0.22);\n    let umber = mix(vec3<f32>(0.24, 0.16, 0.09), accent * 0.88, 0.45);\n    var col = mix(ivory, umber, clamp(jointPatina * 0.72 + marrowPore * 0.24, 0.0, 0.82));\n    col = mix(col, vec3<f32>(0.11, 0.07, 0.04), fracture * 0.88);\n    res.albedo = col;\n    res.roughDelta = fracture * 0.18 + jointPatina * 0.12 + marrowPore * 0.10;\n    res.inkMetalHint = 0.04;\n  } else if (layerId == 15) {\n    // FOREST FUNGAL — Bold dark mossy bark + lush emerald moss + glowing turquoise toadstool caps & luminous cyan mycelium!\n    let fg = evalFungalSurface(lp, ln, p0);\n    let capBody = fg.x;\n    let gillsSpot = fg.y;\n    let moss = fg.z;\n    let myc = fg.w;\n    let barkN = orcFbm2(lp * 8.5);\n    let barkCol = mix(vec3<f32>(0.08, 0.06, 0.045), tint * 0.95, barkN);\n    let mossCol = mix(vec3<f32>(0.06, 0.22, 0.08), vec3<f32>(0.14, 0.38, 0.14), orcNoise3(lp * 14.0));\n    let capCol = mix(vec3<f32>(0.06, 0.56, 0.58), vec3<f32>(0.32, 0.96, 0.90), clamp(capBody + gillsSpot * 0.4, 0.0, 1.0));\n    var col = mix(barkCol, mossCol, moss * 0.88);\n    col = mix(col, vec3<f32>(0.03, 0.20, 0.22), clamp(gillsSpot, 0.0, 1.0) * 0.55);\n    col = mix(col, capCol, clamp(capBody * 0.95, 0.0, 1.0));\n    res.albedo = col;\n    res.roughDelta = mix(0.06, -0.24, capBody);\n    let breathe = 0.76 + 0.24 * sin(t * 1.9 + lp.y * 3.0);\n    res.emissive = mix(glow, vec3<f32>(0.18, 0.96, 0.92), 0.5) * (capBody * 0.62 + myc * 0.95) * breathe * intensity * 0.82;\n    res.inkGlowWeight = 0.55;\n  } else if (layerId == 16) {\n    // CORRUPTED WOOD — Seamless 3D gnarled dark oak rings + organic elongated violet-glowing bark fissures!\n    let wg = evalWoodGrain(lp, ln, p0);\n    let rings = wg.x;\n    let fiber = wg.y;\n    let crack = wg.z;\n    let darkOak = mix(vec3<f32>(0.065, 0.042, 0.026), mix(tint * 1.15, vec3<f32>(0.26, 0.17, 0.10), 0.45), rings * 0.72 + fiber * 0.28);\n    res.albedo = mix(darkOak, accent * 0.58, crack * 0.85);\n    res.roughDelta = mix(0.04, -0.26, crack);\n    let seep = 0.78 + 0.22 * sin(t * 2.1 + lp.y * 3.6);\n    res.emissive = glow * crack * seep * intensity * 1.08;\n    res.inkGlowWeight = 0.52;\n  } else if (layerId == 17) {\n    let starPos = lp * (p0 * 2.2) + ln * (p1 * 0.6);\n    let nNeb = orcFbm(lp * 2.8 + vec3<f32>(t * 0.08, -t * 0.05, 0.0));\n    let cellId = floor(starPos);\n    let cellF = fract(starPos) - vec3<f32>(0.5);\n    let rnd = orcHash33(cellId);\n    let starD = length(cellF - (rnd - vec3<f32>(0.5)) * 0.55);\n    let twinkle = 0.55 + 0.45 * sin(t * 3.5 + rnd.x * 24.0);\n    let star = (1.0 - smoothstep(0.04, 0.14, starD)) * step(0.68, rnd.z) * twinkle;\n    res.albedo = mix(tint, accent, nNeb);\n    res.emissive = (accent * nNeb * 0.55 + glow * (star * 2.3 + fr * 0.6)) * intensity * 0.78;\n    res.inkMetalHint = 0.88;\n  } else if (layerId == 18) {\n    let vor = orcVoronoi3(lp * p0);\n    let seam = 1.0 - smoothstep(0.015, max(0.05, p1 * 0.32), vor.y);\n    let flake = orcFbm(lp * 10.0);\n    res.albedo = mix(mix(tint, accent, flake * 0.35), glow, seam);\n    res.roughDelta = -seam * 0.16;\n    res.metalDelta = seam * 0.55;\n    res.emissive = glow * (seam * 0.48 + edgeMask * 0.08) * intensity;\n    res.inkMetalHint = 0.92;\n  } else if (layerId == 19) {\n    // OPAL PRISM — Precious Australian crystal-black opal with vivid 3D cellular silica diffraction fire blazing on the TOP face!\n    let warp = vec3<f32>(orcFbm2(lp * 2.4), orcFbm2(lp * 2.4 + vec3<f32>(3.7, 1.2, 2.9)), orcFbm2(lp * 2.4 + vec3<f32>(1.1, 4.8, 2.3))) - vec3<f32>(0.5);\n    let q = lp * (p0 * 0.88) + warp * 0.85;\n    let cellId = floor(q);\n    let cellHash = orcHash33(cellId);\n    let vor = orcVoronoi3(q);\n    // Broad overlapping organic diffraction flakes (zero dark web lines!)\n    let flake = (1.0 - smoothstep(0.16, 0.66, vor.x)) * (0.58 + 0.42 * smoothstep(0.20, 0.74, orcFbm2(lp * 3.8 + vec3<f32>(0.0, t * 0.14, 0.0))));\n    let phase = cellHash.x * 6.28318 + dot(lp, vec3<f32>(2.4, 3.1, 1.9)) + fr * 4.2 + t * 0.42;\n    let rawFire = vec3<f32>(0.50) + 0.50 * cos(vec3<f32>(phase) + vec3<f32>(0.0, 2.094, 4.188));\n    let opalFire = clamp((rawFire - vec3<f32>(0.18)) * 1.35, vec3<f32>(0.0), vec3<f32>(1.0));\n    let opalBody = mix(tint * 0.72, vec3<f32>(0.26, 0.38, 0.52), 0.30 + fr * 0.24);\n    let playStrength = clamp(flake * (0.78 + 0.22 * p1), 0.0, 1.0);\n    res.albedo = mix(opalBody, opalFire * 1.10, playStrength * 0.88);\n    res.emissive = opalFire * (playStrength * 0.86 + pow(fr, 2.2) * 0.26) * intensity * 0.78;\n    res.inkMetalHint = 0.24;\n  } else if (layerId == 20 || layerId == 40) {\n    // LIQUID MERCURY & NEON QUICKSILVER — Ultra-reflective mirror-chrome quicksilver with animated fluid wave sheen!\n    let w1 = sin(lp.x * p0 * 2.1 + lp.z * p0 * 1.5 - t * 2.4) * 0.5 + 0.5;\n    let w2 = cos(lp.y * p0 * 1.8 - lp.x * p0 * 1.4 + t * 1.9) * 0.5 + 0.5;\n    let flow = mix(w1, w2, 0.5);\n    res.albedo = mix(vec3<f32>(0.78, 0.83, 0.90), vec3<f32>(0.97, 0.98, 1.0), 0.55 + 0.45 * flow);\n    res.roughDelta = -0.015 + (1.0 - flow) * 0.022;\n    res.metalDelta = 0.0;\n    res.emissive = select(vec3<f32>(0.0), glow * pow(fr, 3.0) * 0.18 * intensity, layerId == 40);\n    res.inkMetalHint = select(0.06, 0.45, layerId == 40);\n    res.inkGlowWeight = select(0.0, 0.52, layerId == 40);\n  } else if (layerId == 21) {\n    let cloud = orcFbm(lp * p0 + vec3<f32>(0.4, -0.2, 0.7));\n    let vein = 1.0 - smoothstep(0.03, 0.16, abs(orcFbm(lp * (p0 * 1.5)) - 0.52));\n    let paleJade = mix(tint, vec3<f32>(0.74, 0.93, 0.82), 0.55);\n    res.albedo = mix(accent, mix(tint, paleJade, vein * 0.65), 0.35 + 0.65 * cloud);\n    res.roughDelta = vein * 0.08;\n    res.emissive = glow * (pow(fr, 1.8) * 0.52 + (1.0 - cloud) * 0.16) * p1 * intensity;\n    res.inkMetalHint = 0.88;\n  } else if (layerId == 22) {\n    let warp = orcFbm(lp * 3.2) * 1.65;\n    let bands = sin((lp.x * 2.2 + lp.y * 1.5 + lp.z * 1.8 + warp) * p0) * 0.5 + 0.5;\n    let sharpBand = smoothstep(0.22, 0.78, bands);\n    res.albedo = mix(accent, tint, mix(0.25, 1.0, sharpBand * p1 + (1.0 - p1) * 0.5));\n    res.roughDelta = (1.0 - sharpBand) * 0.18;\n    res.metalDelta = (sharpBand - 0.5) * 0.14;\n    res.emissive = glow * pow(fr, 2.5) * 0.35 * intensity;\n    res.inkMetalHint = 0.82;\n  } else if (layerId == 23) {\n    let polyp = orcVoronoi3(lp * p0);\n    let ring = smoothstep(0.18, 0.42, polyp.x) * (1.0 - smoothstep(0.42, 0.62, polyp.x));\n    let rock = orcFbm(lp * 7.0);\n    let pulse = 0.62 + 0.38 * sin(t * 2.2 + polyp.x * 9.0 + lp.y * 4.0);\n    let cyanTint = vec3<f32>(0.12, 0.92, 0.88);\n    let coralCol = mix(glow, cyanTint, smoothstep(0.35, 0.72, rock));\n    res.albedo = mix(accent, tint, rock * 0.85);\n    res.roughDelta = -ring * 0.35;\n    res.emissive = coralCol * (ring * 1.1 + pow(fr, 2.4) * 0.3) * pulse * p1 * intensity;\n    res.inkGlowWeight = 0.72;\n  } else if (layerId == 24) {\n    let depthN = orcFbm(lp * p0 + vec3<f32>(0.0, t * 0.04, 0.0));\n    let incl = orcVoronoi3(lp * (p0 * 1.4));\n    let fleck = 1.0 - smoothstep(0.05, 0.18, incl.x);\n    res.albedo = mix(accent * 0.6, tint * 0.92, smoothstep(0.18, 0.85, depthN)) * (1.0 - fleck * 0.65);\n    res.emissive = glow * (pow(max(1.0 - fr, 0.001), 1.4) * 0.35 + depthN * 0.25 + fr * 0.32) * (1.0 - fleck * 0.75) * p1 * intensity;\n    res.inkMetalHint = 0.65;\n  } else if (layerId == 25) {\n    let swirl = orcFbm(lp * p0 + vec3<f32>(orcFbm(lp * 2.1)));\n    let cobaltBand = smoothstep(0.56, 0.78, swirl);\n    let craze = orcVoronoi3(lp * (p0 * 1.9));\n    let crackle = (1.0 - smoothstep(0.01, 0.05, craze.y)) * p1;\n    res.albedo = mix(tint, accent, cobaltBand * 0.85);\n    res.albedo = mix(res.albedo, accent * 0.55, crackle * 0.42);\n    res.roughDelta = crackle * 0.24;\n    res.inkMetalHint = 0.1;\n  } else if (layerId == 26) {\n    let g = abs(fract(lp * (p0 * 0.55) + vec3<f32>(0.5)) - vec3<f32>(0.5));\n    let traceX = 1.0 - smoothstep(0.015, 0.042, min(g.x, g.y));\n    let traceZ = 1.0 - smoothstep(0.015, 0.042, min(g.y, g.z));\n    let trace = max(traceX, traceZ) * smoothstep(0.36, 0.64, orcFbm(lp * 2.4));\n    let packet = 0.55 + 0.45 * sin((lp.x + lp.y + lp.z) * 10.0 - t * (3.5 + p1 * 3.0));\n    let carbon = orcFbm(lp * 12.0);\n    res.albedo = mix(accent, tint, 0.4 + 0.6 * carbon);\n    res.roughDelta = -trace * 0.25;\n    res.emissive = glow * (trace * (0.65 + 0.75 * packet) + edgeMask * 0.12) * intensity * 0.8;\n    res.inkGlowWeight = 0.82;\n  } else if (layerId == 27) {\n    let w = orcFbm(lp * p0) * 2.4;\n    let v1 = abs(sin((lp.x * 1.9 + lp.y * 1.1 + w) * 2.2));\n    let slateVein = 1.0 - smoothstep(0.02, 0.22, v1);\n    let v2 = abs(sin((lp.z * 2.3 - lp.y * 1.4 + w * 1.2) * 2.6));\n    let crimsonVein = (1.0 - smoothstep(0.01, 0.12, v2)) * p1;\n    res.albedo = mix(tint, tint * 0.68, slateVein * 0.42);\n    res.albedo = mix(res.albedo, accent, crimsonVein * 0.92);\n    res.roughDelta = crimsonVein * 0.08;\n    res.inkMetalHint = 0.15;\n  } else if (layerId == 28) {\n    let flame = orcFbm(lp * p0 + vec3<f32>(0.0, t * 0.45, t * 0.25));\n    let corona = pow(fr, 1.55) * (0.65 + 0.55 * flame);\n    res.albedo = mix(tint, accent, flame * 0.45 + edgeMask * 0.2);\n    let plasma = mix(glow, vec3<f32>(1.0, 0.9, 0.52), smoothstep(0.45, 0.92, corona));\n    res.emissive = plasma * (corona * 1.35 + edgeMask * 0.24 * flame) * p1 * intensity;\n    res.inkGlowWeight = 0.55;\n    res.inkMetalHint = 0.85;\n  } else if (layerId == 29) {\n    // 29. EYE OF SAURON — Mordor forged obsidian frame + subtle fiery Black Speech bevel rim\n    let forge = orcFbm2(lp * 11.0);\n    let rimFire = smoothstep(0.72, 0.99, edgeMask) * (0.55 + 0.45 * sin(t * 3.0 + lp.y * 8.0 + forge * 6.0));\n    res.albedo = mix(accent * 0.28, tint * 0.52, forge * 0.75 + edgeMask * 0.25);\n    res.roughDelta = (1.0 - edgeMask) * 0.10;\n    res.emissive = blackbody(0.38 + 0.34 * rimFire) * rimFire * 0.58 * intensity;\n    res.inkGlowWeight = 0.62;\n    res.inkMetalHint = 0.78;\n  } else if (layerId == 30) {\n    // 30. SINGULARITY (BLACK HOLE) — Deep-space dark optical prism with golden photon rim\n    let dust = orcFbm2(lp * 7.5 + vec3<f32>(t * 0.08, 0.0, -t * 0.06));\n    res.albedo = mix(accent * 0.4, tint * 0.75, dust * 0.6 + edgeMask * 0.3);\n    res.emissive = glow * (smoothstep(0.76, 1.0, edgeMask) * 0.42 + pow(fr, 2.8) * 0.35) * intensity;\n    res.inkMetalHint = 0.85;\n    res.inkGlowWeight = 0.38;\n  } else if (layerId == 31) {\n    // 31. TEMPEST BOTTLE (STORM CORE) — 100% seamless smoked storm-glass (ZERO bevel-only teal streaks!)\n    res.albedo = mix(accent * 0.55, tint * 0.78, 0.48);\n    res.emissive = glow * pow(fr, 2.6) * 0.16 * intensity;\n    res.inkGlowWeight = 0.48;\n    res.inkMetalHint = 0.42;\n  } else if (layerId == 32) {\n    // 32. DRAGON HEART — Sleek smoked volcanic obsidian glass shell framing the beating 3D Dragon Heart!\n    res.albedo = mix(accent * 0.45, tint * 0.78, 0.52);\n    res.emissive = glow * pow(fr, 2.8) * 0.22 * intensity;\n    res.inkGlowWeight = 0.48;\n    res.inkMetalHint = 0.78;\n  } else if (layerId == 33) {\n    // 33. MANA ELIXIR — Crystal-clear watery cobalt alchemy glass\n    let rim = smoothstep(0.68, 0.98, edgeMask);\n    res.albedo = mix(accent * 0.45, tint * 0.85, 0.55 + rim * 0.35);\n    res.emissive = glow * (pow(fr, 2.6) * 0.38 + rim * 0.22) * intensity;\n    res.inkGlowWeight = 0.35;\n    res.inkMetalHint = 0.65;\n  } else if (layerId == 34) {\n    // 34. VENOM VIAL — Heavy syrupy neon-acid alchemy glass\n    let rim = smoothstep(0.66, 0.98, edgeMask);\n    let toxin = orcFbm2(lp * 4.5 - vec3<f32>(0.0, t * 0.25, 0.0));\n    res.albedo = mix(accent * 0.42, tint * 0.75, 0.45 + toxin * 0.35);\n    res.emissive = glow * (pow(fr, 2.3) * 0.44 + rim * 0.28) * intensity;\n    res.inkGlowWeight = 0.55;\n    res.inkMetalHint = 0.32;\n  } else if (layerId == 35) {\n    // 35. FAEWILD SPORE — Luminous emerald-teal mist glass (APPROVED — untouched!)\n    let moss = orcFbm(lp * 5.0);\n    let myc = orcVoronoi3(lp * p0);\n    let web = 1.0 - smoothstep(0.02, 0.11, myc.y);\n    let breathe = 0.68 + 0.32 * sin(t * 1.9 + lp.x * 3.0);\n    res.albedo = mix(accent, tint, moss);\n    res.emissive = glow * (web * 0.88 + pow(fr, 2.3) * 0.25) * breathe * intensity * 0.85;\n    res.inkGlowWeight = 0.58;\n  } else if (layerId == 36 || layerId == 41) {\n    // 36. WIDOW SILK & 41. WIDOW SILK: BLOOD SIGIL — Smoked midnight obsidian glass shell\n    let silk = orcFbm2(lp * 7.5);\n    res.albedo = mix(accent * 0.55, tint * 0.85, silk * 0.45 + 0.25);\n    res.emissive = glow * pow(fr, 2.8) * 0.24 * intensity;\n    res.inkMetalHint = select(0.75, 0.55, layerId == 41);\n    res.inkGlowWeight = select(0.28, 0.52, layerId == 41);\n  } else if (layerId == 37) {\n    // 37. BLACK DICE — Preserved sleek light-eating obsidian stealth die with crisp silver eclipse rim\n    let smoke = orcFbm(lp * (2.6 + p0 * 0.25) + vec3<f32>(t * 0.18, t * 0.24, -t * 0.16));\n    res.albedo = mix(vec3<f32>(0.008, 0.009, 0.012), accent * 0.42, smoothstep(0.32, 0.82, smoke));\n    res.roughDelta = 0.12;\n    res.emissive = glow * pow(fr, 3.0) * (0.28 + 0.24 * smoke) * intensity * 0.45;\n    res.inkGlowWeight = 0.18;\n  } else if (layerId == 38) {\n    // 38. CLOCKWORK ATELIER — Satin rose-gold horological watch bezel framing the dual-depth tourbillon\n    let brush = orcNoise3(vec3<f32>(lp.x * 28.0, lp.y * 5.0, lp.z * 28.0));\n    let roseGold = mix(vec3<f32>(0.48, 0.28, 0.18), tint * 1.12, 0.48 + 0.52 * brush);\n    res.albedo = mix(vec3<f32>(0.05, 0.07, 0.13), roseGold, smoothstep(0.46, 0.78, edgeMask));\n    res.roughDelta = (brush - 0.5) * 0.08;\n    res.emissive = glow * smoothstep(0.68, 0.98, edgeMask) * fr * 0.14 * intensity;\n    res.inkMetalHint = 0.90;\n  } else if (layerId == 39) {\n    // 39. ABYSSAL VEIL — Whisper-calm deep twilight crystal shell for subtle constellation variant\n    res.albedo = mix(tint, accent * 0.78, 0.45);\n    res.emissive = glow * pow(fr, 3.0) * 0.18 * intensity;\n    res.inkGlowWeight = 0.24;\n  } else if (layerId == 42 || layerId == 43 || layerId == 44 || layerId == 45 || layerId == 46) {\n    // 42..46. NEW VOLUMETRIC CRYSTAL SHELLS (Deep Space, Sakura, Aurora, Phoenix, Jellyfish) — 100% seamless optical crystal!\n    res.albedo = mix(accent * 0.55, tint * 0.85, 0.50);\n    res.emissive = glow * pow(fr, 2.6) * 0.22 * intensity;\n    res.inkGlowWeight = 0.42;\n    res.inkMetalHint = 0.55;\n  } else if (layerId == 47) {\n    // 47. CATHEDRAL GLASS — Deep Gothic forged iron lead-came lattice framing rich translucent ruby, sapphire, emerald & antique-gold stained glass!\n    let vor = orcVoronoi3(lp * (p0 * 0.92));\n    let leadCame = 1.0 - smoothstep(0.032, 0.094, vor.y);\n    let paneShadow = smoothstep(0.06, 0.30, vor.y);\n    let cellId = floor(lp * (p0 * 0.92) - vec3<f32>(0.5));\n    let h = orcHash33(cellId + vec3<f32>(floor(vor.x * 3.0)));\n    // Authentic rich Gothic cathedral jewel palette (deep saturated glass, never neon pastel)\n    let ruby = vec3<f32>(0.56, 0.04, 0.09);\n    let sapphire = vec3<f32>(0.05, 0.15, 0.60);\n    let emerald = vec3<f32>(0.04, 0.42, 0.18);\n    let amber = vec3<f32>(0.68, 0.38, 0.04);\n    let paneA = mix(ruby, sapphire, step(0.5, h.x));\n    let paneB = mix(emerald, amber, step(0.5, h.y));\n    let jewelPane = mix(paneA, paneB, step(0.5, h.z));\n    let glassRipple = (0.62 + 0.38 * orcFbm2(lp * 9.0)) * (0.42 + 0.58 * paneShadow);\n    let leadCol = vec3<f32>(0.035, 0.038, 0.048);\n    res.albedo = mix(jewelPane * glassRipple, leadCol, leadCame);\n    res.metalDelta = mix(-0.22, 0.68, leadCame);\n    res.roughDelta = mix(-0.04, 0.44, leadCame);\n    // Warm sunlit backlight concentrated toward pane centers, leaving forged iron mullions pitch-dark\n    res.emissive = jewelPane * (1.0 - leadCame) * (0.14 + 0.46 * paneShadow + pow(fr, 2.4) * 0.18) * intensity * 0.62;\n    res.inkMetalHint = 0.72;\n    res.inkGlowWeight = 0.22;\n  }\n  // @SURF_BODY_END\n\n  return res;\n}\n\n// @RELIEF_FN_START\n// Procedural 3D surface heightfield for physical normal-map relief on matte, carved, & liquid-metal materials\nfn evalSurfaceHeight(layerId: i32, lp: vec3<f32>, ln: vec3<f32>, p0: f32, t: f32) -> f32 {\n  // @RELIEF_BODY_START\n  if (layerId == 9) {\n    let v = evalMagmaBasalt(lp, p0, 0.0);\n    return smoothstep(0.008, 0.095, v.y) * 0.72 + orcFbm2(lp * 7.5) * 0.28;\n  } else if (layerId == 5) {\n    return orcFbm2(vec3<f32>(lp.x * 4.5, lp.y * 9.5, lp.z * 4.5)) * 0.75 + orcNoise3(lp * 11.0) * 0.25;\n  } else if (layerId == 8) {\n    let rustPatch = orcFbm2(lp * (p0 * 0.52) + vec3<f32>(2.4, -1.7, 3.1));\n    let pit = orcVoronoi3(lp * (p0 * 0.65)).x;\n    return rustPatch * 0.60 + pit * 0.40;\n  } else if (layerId == 10) {\n    return orcFbm2(lp * (p0 * 1.2)) * 0.35 + orcNoise3(vec3<f32>(lp.x * 24.0, lp.y * 5.0, lp.z * 24.0)) * 0.12;\n  } else if (layerId == 14) {\n    let vorC = orcVoronoi3(lp * (p0 * 0.58) + vec3<f32>(1.4, -2.2, 0.9));\n    let crack = 1.0 - smoothstep(0.008, 0.042, vorC.y);\n    return orcFbm2(vec3<f32>(lp.x * 4.2, lp.y * 10.0, lp.z * 4.2)) * 0.68 - crack * 0.65;\n  } else if (layerId == 15) {\n    let fg = evalFungalSurface(lp, ln, p0);\n    return fg.x * 0.82 + fg.z * 0.24 - fg.w * 0.22;\n  } else if (layerId == 16) {\n    let wg = evalWoodGrain(lp, ln, p0);\n    return wg.x * 0.42 + wg.y * 0.26 - wg.z * 0.75;\n  } else if (layerId == 20 || layerId == 40) {\n    let w1 = sin(lp.x * p0 * 2.2 + lp.z * p0 * 1.8 - t * 2.2);\n    let w2 = cos(lp.y * p0 * 1.9 - lp.z * p0 * 1.6 + t * 1.7);\n    let w3 = sin((lp.x - lp.y) * p0 * 2.7 + t * 2.5) * 0.45;\n    return (w1 + w2 + w3) * 0.20;\n  } else if (layerId == 29) {\n    return orcFbm2(lp * 8.0) * 0.32;\n  } else if (layerId == 47) {\n    let vor = orcVoronoi3(lp * (p0 * 0.92));\n    return (1.0 - smoothstep(0.024, 0.078, vor.y)) * 0.72 + orcFbm2(lp * 8.0) * 0.14;\n  }\n  // @RELIEF_BODY_END\n  return 0.0;\n}\n\nfn surfaceReliefStrength(layerId: i32) -> f32 {\n  if (layerId == 9) { return 0.32; }\n  if (layerId == 15) { return 0.28; }\n  if (layerId == 16) { return 0.24; }\n  if (layerId == 8 || layerId == 47) { return 0.22; }\n  if (layerId == 5 || layerId == 14) { return 0.18; }\n  if (layerId == 20 || layerId == 40) { return 0.16; }\n  if (layerId == 29) { return 0.08; }\n  if (layerId == 10) { return 0.05; }\n  return 0.0;\n}\n// @RELIEF_FN_END\n\nfn evalLightGGX(\n  N: vec3<f32>,\n  V: vec3<f32>,\n  L: vec3<f32>,\n  radiance: vec3<f32>,\n  albedo: vec3<f32>,\n  metalness: f32,\n  roughness: f32,\n  clearcoat: f32\n) -> vec3<f32> {\n  let NdotL = max(dot(N, L), 0.0);\n  if (NdotL <= 0.0) { return vec3<f32>(0.0); }\n  let NdotV = max(dot(N, V), 0.001);\n  let H = normalize(V + L);\n  let NdotH = max(dot(N, H), 0.0);\n  let VdotH = max(dot(V, H), 0.0);\n\n  let a = roughness * roughness;\n  let a2 = max(a * a, 0.0004);\n  let denom = NdotH * NdotH * (a2 - 1.0) + 1.0;\n  let D = a2 / (3.14159265 * denom * denom);\n\n  let k = (roughness + 1.0) * (roughness + 1.0) * 0.125;\n  let Gv = NdotV / (NdotV * (1.0 - k) + k);\n  let Gl = NdotL / (NdotL * (1.0 - k) + k);\n  let G = Gv * Gl;\n\n  let F0 = mix(vec3<f32>(0.04), albedo, metalness);\n  let F = F0 + (vec3<f32>(1.0) - F0) * pow(clamp(1.0 - VdotH, 0.0, 1.0), 5.0);\n\n  let spec = (D * G * F) / max(4.0 * NdotV * NdotL, 0.001);\n  let kD = (vec3<f32>(1.0) - F) * (1.0 - metalness);\n  var out = (kD * albedo * 0.31830989 + spec) * radiance * NdotL;\n\n  if (clearcoat > 0.01) {\n    let ccRough = max(0.08, roughness * 0.45);\n    let ca2 = ccRough * ccRough * ccRough * ccRough;\n    let cd = NdotH * NdotH * (ca2 - 1.0) + 1.0;\n    let cD = ca2 / (3.14159265 * cd * cd);\n    let cF = 0.04 + 0.96 * pow(clamp(1.0 - VdotH, 0.0, 1.0), 5.0);\n    out = out + vec3<f32>(cD * cF * 0.32 * clearcoat) * radiance * NdotL;\n  }\n  return out;\n}\n\nfn acesToneMap(x: vec3<f32>) -> vec3<f32> {\n  let a = 2.51;\n  let b = 0.03;\n  let c = 2.43;\n  let d = 0.59;\n  let e = 0.14;\n  return clamp((x * (a * x + vec3<f32>(b))) / (x * (c * x + vec3<f32>(d)) + vec3<f32>(e)), vec3<f32>(0.0), vec3<f32>(1.0));\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let nMap = textureSample(normalTex, decalSampler, in.uv).xyz * 2.0 - vec3<f32>(1.0);\n\n  let camDelta = scene.cameraPosTime.xyz - in.worldPos;\n  let camDist = length(camDelta);\n  let V = camDelta / max(camDist, 0.0001);\n  let baseQuality = i32(scene.bgExposure.z + 0.5);\n  let qualityTier = select(select(max(baseQuality - 1i, 0i), baseQuality, camDist < 13.5), 0i, camDist > 21.0);\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  let edgeSoft = clamp(die.params.w, 0.0, 1.0);\n  let edgeBlend = smoothstep(0.42, 1.0, in.edgeMask) * edgeSoft * 0.62;\n  let locRadN = normalize(in.localPos + vec3<f32>(0.0001));\n  let locN = normalize(mix(normalize(in.localNormal), locRadN, edgeBlend));\n  let geoN = normalize(mix(normalize(in.worldNormal), normalize(m3 * locRadN), edgeBlend));\n  let T = normalize(in.worldTangent.xyz - geoN * dot(geoN, in.worldTangent.xyz));\n  let B = cross(geoN, T) * in.worldTangent.w;\n\n  let numDepth = die.numColorDepth.a;\n  // Strictly isolate face decals/carving from bevel edges so bevels NEVER bleed UV edges!\n  let faceMask = 1.0 - smoothstep(0.46, 0.52, in.edgeMask);\n  let nScale = 0.95 * numDepth * faceMask;\n  var N = normalize(T * (nMap.x * nScale) + B * (nMap.y * nScale) + geoN * max(nMap.z, 0.1));\n\n  let layerId = i32(die.accentLayer.a + 0.5);\n  let inkFinish = i32(die.glowFinish.a + 0.5);\n  let interiorMode = i32(die.interiorCtrl.x + 0.5);\n  let labelVfxMode = i32(die.localGravity.w + 0.5);\n  let t = scene.cameraPosTime.w;\n\n  let numFill = smoothstep(0.18, 0.72, decal.r) * faceMask;\n  let cavityAO = decal.g * faceMask;\n  let ornMask = smoothstep(0.2, 0.75, decal.b) * faceMask * (1.0 - numFill);\n  let chiselLip = decal.a * faceMask;\n\n  // @RELIEF_CALL_START\n  // Uniform-guarded 1-tap Mikkelsen surface-gradient bump mapping (3x faster than 3-tap finite diff & 100% WGSL uniformity-safe)\n  let baseRelief = surfaceReliefStrength(layerId);\n  if (baseRelief > 0.001) {\n    let p0Surf = max(die.params.x, 0.25);\n    let hC = evalSurfaceHeight(layerId, in.localPos, locN, p0Surf, t);\n    let dPdx = dpdx(in.worldPos);\n    let dPdy = dpdy(in.worldPos);\n    let dhdx = dpdx(hC);\n    let dhdy = dpdy(hC);\n    let reliefFade = 1.0 - smoothstep(14.0, 26.0, camDist);\n    let reliefStr = baseRelief * (1.0 - numFill * 0.72) * reliefFade;\n    if (reliefStr > 0.008 && (qualityTier > 0i || camDist < 7.2)) {\n      let r1 = cross(dPdy, N);\n      let r2 = cross(N, dPdx);\n      let det = dot(dPdx, r1);\n      let absDet = abs(det);\n      if (absDet > 1e-6) {\n        let surfGrad = (r1 * dhdx + r2 * dhdy) * (sign(det) / absDet);\n        let gLen = length(surfGrad);\n        let clampedGrad = surfGrad * (min(gLen, 2.2) / max(gLen, 1e-5));\n        N = normalize(N - clampedGrad * (reliefStr * 0.52));\n      }\n    }\n  }\n  // @RELIEF_CALL_END\n\n  let fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 2.2);\n\n  let orcRes = evalOrcSurfaceLayer(\n    layerId,\n    in.localPos,\n    locN,\n    in.edgeMask,\n    fresnel,\n    t,\n    die.tintIntensity.rgb,\n    die.accentLayer.rgb,\n    die.glowFinish.rgb,\n    die.tintIntensity.a,\n    die.params\n  );\n\n  // Only sample high-frequency patina grain on engraved ink pixels (~90% pixel ALU skip!)\n  var patina = 0.98;\n  if (numFill > 0.01) {\n    patina = 0.86 + 0.24 * orcNoise3(in.localPos * 28.0);\n  }\n\n  var bodyColor = orcRes.albedo;\n  bodyColor = mix(bodyColor, bodyColor * 1.08 + vec3<f32>(0.012), smoothstep(0.74, 1.0, in.edgeMask) * 0.20);\n\n  let numColor = die.numColorDepth.rgb;\n  let numOutline = die.numOutlineCrit.rgb;\n\n  // Skip Label VFX completely on non-numeral pixels or static labels\n  var vfx: LabelVfxResult;\n  vfx.albedoOverride = numColor;\n  vfx.albedoMix = 0.0;\n  vfx.emissiveAdd = vec3<f32>(0.0);\n  if (labelVfxMode > 0i && (numFill + cavityAO + ornMask + chiselLip) > 0.01) {\n    vfx = evalLabelVfx(\n      labelVfxMode,\n      numFill,\n      cavityAO,\n      ornMask,\n      chiselLip,\n      in.localPos,\n      normalize(die.localGravity.xyz + vec3<f32>(0.0, 0.0001, 0.0)),\n      fresnel,\n      t,\n      numColor,\n      die.glowFinish.rgb,\n      die.tintIntensity.a\n    );\n  }\n\n  let ornColor = mix(bodyColor * 0.65, numColor, 0.36);\n  bodyColor = mix(bodyColor, ornColor, ornMask * (0.28 + 0.32 * numDepth));\n\n  let grooveShade = clamp(cavityAO * (0.45 + 0.55 * numDepth), 0.0, 0.85);\n  bodyColor = mix(bodyColor, mix(bodyColor * 0.32, numOutline * 0.55, 0.5), grooveShade * 0.78);\n\n  let bodyLum = dot(orcRes.albedo, vec3<f32>(0.299, 0.587, 0.114));\n  var organicInk = mix(numColor * patina, vfx.albedoOverride * patina, vfx.albedoMix);\n  organicInk = mix(organicInk, organicInk * (0.76 + 0.38 * bodyLum) + orcRes.albedo * 0.22, 0.20);\n  let wallShadow = clamp(cavityAO * 0.55, 0.0, 0.45);\n  organicInk = organicInk * mix(1.0, 0.82, wallShadow * (1.0 - numFill * 0.55));\n\n  if (inkFinish == 3) {\n    let frosted = mix(bodyColor * 1.28 + vec3<f32>(0.08), numColor, 0.22);\n    bodyColor = mix(bodyColor, frosted * patina, numFill * 0.78);\n  } else {\n    let inkOpacity = mix(0.86, 0.96, numDepth);\n    bodyColor = mix(bodyColor, organicInk, numFill * inkOpacity);\n  }\n\n  bodyColor = bodyColor + (bodyColor * 0.24 + vec3<f32>(0.035)) * chiselLip * numDepth * 0.55;\n\n  var roughness = clamp(die.surfacePbr.y + orcRes.roughDelta, 0.04, 0.98);\n  var targetInkRough = 0.42;\n  if (inkFinish == 2) { targetInkRough = 0.24; }\n  else if (inkFinish == 3) { targetInkRough = 0.84; }\n  else if (inkFinish == 4) { targetInkRough = 0.32; }\n  else if (inkFinish == 0) { targetInkRough = mix(0.44, 0.24, orcRes.inkMetalHint); }\n  roughness = mix(roughness, targetInkRough, numFill * 0.82);\n  roughness = mix(roughness, clamp(roughness + 0.18, 0.1, 0.95), ornMask * 0.5);\n\n  var metalness = clamp(die.surfacePbr.x + orcRes.metalDelta, 0.0, 1.0);\n  var targetInkMetal = 0.12;\n  if (inkFinish == 2) { targetInkMetal = 0.88; }\n  else if (inkFinish == 3) { targetInkMetal = metalness * 0.35; }\n  else if (inkFinish == 0) { targetInkMetal = mix(0.14, 0.84, orcRes.inkMetalHint); }\n  metalness = mix(metalness, targetInkMetal, numFill * 0.82);\n\n  // Strict matte discipline: matte rock/bone/wood/magma/dragon-scales NEVER receive glossy glass clearcoat!\n  let isOpticalGlass = interiorMode > 0 && interiorMode != 6;\n  let glassCoat = select(0.0, die.interiorCtrl.y * 0.82, isOpticalGlass);\n  let matteCoatDamp = select(1.0 - smoothstep(0.44, 0.76, roughness), 1.0, isOpticalGlass);\n  let clearcoat = min(max(die.surfacePbr.z * matteCoatDamp, glassCoat), 0.90) * (1.0 - numFill * 0.72);\n\n  let keyL = vec3<f32>(0.360041, 0.828095, 0.432049);\n  let fillL = vec3<f32>(-0.669534, 0.618031, 0.412021);\n  let rimL = vec3<f32>(-0.435714, 0.532539, -0.726190);\n\n  var lo = evalLightGGX(N, V, keyL, vec3<f32>(2.45, 2.34, 2.16), bodyColor, metalness, roughness, clearcoat);\n  lo = lo + evalLightGGX(N, V, fillL, vec3<f32>(0.78, 0.86, 1.05), bodyColor, metalness, roughness, clearcoat * 0.5);\n  if (qualityTier > 0i) {\n    lo = lo + evalLightGGX(N, V, rimL, vec3<f32>(0.92, 1.04, 1.32), bodyColor, metalness, roughness, clearcoat * 0.6);\n  } else {\n    let rimWrap = max(dot(N, rimL), 0.0);\n    lo = lo + bodyColor * (1.0 - metalness) * vec3<f32>(0.28, 0.32, 0.42) * rimWrap;\n  }\n\n  let trans = die.surfacePbr.w;\n  if (trans > 0.05) {\n    let backScatter = pow(clamp(dot(V, -keyL), 0.0, 1.0), 2.5) * 0.35 + (1.0 - abs(dot(N, V))) * 0.25;\n    lo = lo + bodyColor * backScatter * trans * 0.65;\n  }\n\n  let R = reflect(-V, N);\n  let envSpec = evalStudioEnv(R, roughness);\n  let envDiff = select(\n    mix(vec3<f32>(0.08, 0.085, 0.105), vec3<f32>(0.34, 0.36, 0.42), N.y * 0.5 + 0.5),\n    evalStudioEnv(N, 0.92),\n    qualityTier > 0i\n  );\n  let F0 = mix(vec3<f32>(0.04), bodyColor, metalness);\n  let Fenv = F0 + (max(vec3<f32>(1.0 - roughness), F0) - F0) * pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 5.0);\n  // Rough matte surfaces suppress specular environment sheen so basalt/stone/bone/wood look authentically matte\n  let matteEnvDamp = mix(0.62, 0.08, smoothstep(0.32, 0.88, roughness));\n  let envGain = select(matteEnvDamp, 1.05, metalness > 0.55);\n  let ambient = ((vec3<f32>(1.0) - Fenv) * (1.0 - metalness) * bodyColor * envDiff * 1.05 + Fenv * envSpec * envGain) * (1.0 - cavityAO * 0.42);\n\n  // Volumetric 3D Interior Raymarch — skipped completely on solid dice or opaque numeral ink pixels!\n  var vol: VolumetricResult;\n  vol.radiance = vec3<f32>(0.0);\n  vol.shellMix = 0.0;\n  // @VOL_CALL_START\n  if (interiorMode > 0 && die.interiorCtrl.y > 0.02 && numFill < 0.94) {\n    vol = evalVolumetricInterior(\n      interiorMode,\n      layerId,\n      die.interiorCtrl.y,\n      die.interiorCtrl.z,\n      die.interiorCtrl.w,\n      in.localPos,\n      locN,\n      in.worldPos,\n      geoN,\n      V,\n      m3,\n      die.localGravity.xyz,\n      die.sloshOptics.x,\n      die.sloshOptics.y,\n      die.sloshOptics.z,\n      die.sloshOptics.w,\n      t,\n      in.edgeMask,\n      die.tintIntensity.rgb,\n      die.accentLayer.rgb,\n      die.glowFinish.rgb,\n      die.tintIntensity.a,\n      qualityTier\n    );\n  }\n  // @VOL_CALL_END\n\n  // Keep carved numerals & groove ink sharply legible on top of transparent glass!\n  let glassWindow = vol.shellMix * (1.0 - clamp(numFill * 0.95 + cavityAO * 0.52 + ornMask * 0.45, 0.0, 0.96));\n  var glassSpecShell = vec3<f32>(0.0);\n  if (isOpticalGlass && glassWindow > 0.01) {\n    let ndvGlass = clamp(abs(dot(N, V)), 0.0, 1.0);\n    let glassFres = 0.03 + 0.56 * pow(1.0 - ndvGlass, 4.5);\n    glassSpecShell = envSpec * glassFres + evalLightGGX(N, V, keyL, vec3<f32>(2.1, 2.0, 1.9), vec3<f32>(0.015), 0.0, 0.055, 0.85) * 0.52;\n  }\n  let opaqueLit = ambient + lo;\n  let combinedLit = mix(opaqueLit, vol.radiance + glassSpecShell, glassWindow);\n\n  // Emissive + carved rune glow + Label VFX + crit highlight VFX (suppress outer surface emissive bleed on clear glass windows)\n  let windowSuppress = select(glassWindow * 0.65, glassWindow * 0.92, isOpticalGlass);\n  var emissive = orcRes.emissive * (1.0 - numFill * 0.55) * (1.0 - windowSuppress);\n  var glowStrength = 0.0;\n  if (inkFinish == 4) { glowStrength = 0.92; }\n  else if (inkFinish == 0) { glowStrength = orcRes.inkGlowWeight * 0.48; }\n  else if (inkFinish == 1 || inkFinish == 2) { glowStrength = clamp(die.tintIntensity.a * 0.08, 0.0, 0.12); }\n\n  if (glowStrength > 0.005) {\n    let channelGlow = mix(numColor, die.glowFinish.rgb, 0.42);\n    emissive = emissive + channelGlow * (numFill * 0.85 + cavityAO * 0.25 + ornMask * 0.22) * glowStrength * max(0.35, die.tintIntensity.a * 0.72);\n  }\n  emissive = emissive + vfx.emissiveAdd;\n\n  let critStrength = die.numOutlineCrit.a;\n  if (critStrength > 0.01) {\n    let critPulse = 0.7 + 0.3 * sin(t * 5.2);\n    let critMode = i32(die.critColorMode.a + 0.5);\n    if (critMode == 0) {\n      emissive = emissive + die.critColorMode.rgb * (numFill * 2.0 + cavityAO * 0.75 + ornMask * 0.65 + fresnel * 0.32) * critStrength * critPulse;\n    } else {\n      emissive = emissive + die.critColorMode.rgb * (pow(max(fresnel, 0.0001), 1.5) * 2.0 + in.edgeMask * 0.88 + numFill * 0.68) * critStrength * critPulse;\n    }\n  }\n\n  let hdr = (combinedLit + emissive) * scene.bgExposure.w;\n  let mapped = acesToneMap(hdr);\n  let srgb = pow(mapped, vec3<f32>(1.0 / 2.2));\n  return vec4<f32>(srgb, 1.0);\n}\n", ae = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct TrayUniforms {\n  colorMetal: vec4<f32>,\n  roughUseTex: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> mat: TrayUniforms;\n@group(1) @binding(1) var texSamp: sampler;\n@group(1) @binding(2) var texMap: texture_2d<f32>;\n\nstruct VIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n};\n\nstruct VOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n};\n\n@vertex\nfn vs_main(v: VIn) -> VOut {\n  var o: VOut;\n  o.clipPos = scene.viewProj * vec4<f32>(v.pos, 1.0);\n  o.worldPos = v.pos;\n  o.worldNormal = normalize(v.normal);\n  o.uv = v.uv;\n  return o;\n}\n\n@fragment\nfn fs_main(in: VOut) -> @location(0) vec4<f32> {\n  let texCol = textureSample(texMap, texSamp, in.uv).rgb;\n  let texLin = pow(texCol, vec3<f32>(2.2));\n  let albedo = mix(mat.colorMetal.rgb, texLin * mat.colorMetal.rgb, mat.roughUseTex.y);\n  let metal = mat.colorMetal.a;\n  let rough = mat.roughUseTex.x;\n\n  let N = normalize(in.worldNormal);\n  let V = normalize(scene.cameraPosTime.xyz - in.worldPos);\n  let keyL = normalize(vec3<f32>(5.0, 11.5, 6.0));\n  let rimL = normalize(vec3<f32>(-4.5, 5.5, -7.5));\n\n  let NdotL1 = max(dot(N, keyL), 0.0);\n  let NdotL2 = max(dot(N, rimL), 0.0);\n  let H1 = normalize(V + keyL);\n  let spec1 = pow(max(dot(N, H1), 0.0), mix(96.0, 8.0, rough)) * mix(0.45, 0.04, rough);\n\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let diff = albedo * (1.0 - metal * 0.85) * (0.28 + NdotL1 * 1.15 + NdotL2 * 0.25);\n  let spec = F0 * spec1 * 2.2 * NdotL1;\n  let hemi = mix(vec3<f32>(0.04, 0.04, 0.05), vec3<f32>(0.15, 0.16, 0.2), N.y * 0.5 + 0.5) * albedo;\n\n  let rDist = length(in.worldPos.xz);\n  let vig = mix(1.0, 0.78, smoothstep(4.2, 6.8, rDist));\n\n  let hdr = (diff + spec + hemi) * vig * scene.bgExposure.w;\n  let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n  return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);\n}\n", oe = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct ShadowUniforms {\n  posScale: vec4<f32>,\n  alphaPad: vec4<f32>,\n  glowAlpha: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> sh: ShadowUniforms;\n\nstruct VOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) uv: vec2<f32>,\n};\n\n@vertex\nfn vs_main(@location(0) pos: vec3<f32>, @location(2) uv: vec2<f32>) -> VOut {\n  var o: VOut;\n  let wp = vec3<f32>(\n    sh.posScale.x + pos.x * sh.posScale.w * 1.45,\n    sh.posScale.y,\n    sh.posScale.z + pos.z * sh.posScale.w * 1.45\n  );\n  o.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);\n  o.uv = uv;\n  return o;\n}\n\n@fragment\nfn fs_main(in: VOut) -> @location(0) vec4<f32> {\n  let d = length(in.uv - vec2<f32>(0.5)) * 2.0;\n  let coreShadow = 1.0 - smoothstep(0.08, 0.72, d);\n  let darkA = coreShadow * coreShadow * sh.alphaPad.x;\n  let causticRing = (1.0 - smoothstep(0.44, 1.0, d)) * smoothstep(0.18, 0.56, d);\n  let glowA = causticRing * sh.glowAlpha.a;\n  let totalA = clamp(darkA + glowA, 0.0, 0.92);\n  let col = mix(vec3<f32>(0.01, 0.012, 0.02), sh.glowAlpha.rgb, clamp(glowA / max(totalA, 0.001), 0.0, 1.0));\n  return vec4<f32>(col, totalA);\n}\n", se = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,\n  localGravity: vec4<f32>,\n  worldCenterScale: vec4<f32>,\n  sloshOptics: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n\n@vertex\nfn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {\n  let wp = die.model * vec4<f32>(pos * 1.004, 1.0);\n  return scene.viewProj * wp;\n}\n\n@fragment\nfn fs_main() -> @location(0) vec4<f32> {\n  return vec4<f32>(0.96, 0.80, 0.36, 0.85);\n}\n", ce = [
+	"stained-cathedral": 47,
+	"eldritch-grimoire": 48,
+	"noir-cipher": 49,
+	"aether-paladin": 50,
+	"aether-boiler": 51,
+	"ethereal-wisp": 52,
+	"mother-of-pearl": 53,
+	"abalone-shell": 54,
+	"sakura-pearl": 55
+}, ne = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,    // x: reveal (0..1), y: constellation flash (0..1), z: isTower (0/1), w: pad\n  swarmAppear: vec4<f32>, // x: appear (0..1), y: modeOverride (-1 auto, 0..7), z: dir (+1/-1), w: stagger\n  trayMorph: vec4<f32>,   // x: openFlat (0..1), y: bendCurl (-1..1), z: placeLift (0..1), w: cornerRelax (0..1)\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,     // x: mode (0..7), y: clarity (0..1), z: fill (-0.8..0.8), w: agitation (0..2)\n  localGravity: vec4<f32>,     // xyz: unit local gravity-up with slosh tilt, w: labelVfxMode (0..5)\n  worldCenterScale: vec4<f32>, // xyz: world center, w: dieScale\n  sloshOptics: vec4<f32>,      // x: sloshX, y: sloshZ, z: ior, w: dieSeed\n  appearCtrl: vec4<f32>,       // x: appear (0..1), y: mode (0..7), z: dir (+1 appear / -1 vanish), w: pad\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) localNormal: vec3<f32>,\n  @location(5) uv: vec2<f32>,\n  @location(6) edgeMask: f32,\n};\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let appear = clamp(die.appearCtrl.x, 0.0, 1.0);\n  let aMode = i32(die.appearCtrl.y + 0.5);\n  let invA = 1.0 - appear;\n  let t = scene.cameraPosTime.w;\n  let seed = die.sloshOptics.w;\n\n  var pLocal = v.pos;\n  var worldLift = 0.0;\n\n  if (appear < 0.999) {\n    let ease = appear * appear * (3.0 - 2.0 * appear);\n    let easeInv = 1.0 - ease;\n    let springPop = sin(ease * 3.1415926) * 0.065 * easeInv;\n    if (aMode == 0) {\n      // Crystal Condensation: faceted prism scale-in + buoyant levitation snap\n      let s = mix(0.64, 1.0, ease) + springPop;\n      pLocal = pLocal * s;\n      worldLift = easeInv * easeInv * 0.42;\n    } else if (aMode == 1) {\n      // Volcanic Ember Forge: thermal expansion surge + tectonic tremor\n      let pulse = 1.0 + sin(ease * 3.1415926) * 0.10 - easeInv * 0.16;\n      let tremor = sin(t * 28.0 + v.pos.y * 12.0 + seed) * 0.022 * easeInv;\n      pLocal = pLocal * pulse + v.normal * tremor;\n      worldLift = easeInv * 0.18;\n    } else if (aMode == 2) {\n      // Molten Anvil Cast: precision crucible drop-settle + forged lock bounce\n      let s = mix(0.82, 1.0, ease) + springPop * 0.5;\n      pLocal = vec3<f32>(pLocal.x * s, pLocal.y * mix(0.62, 1.0, ease), pLocal.z * s);\n      worldLift = easeInv * easeInv * 0.56;\n    } else if (aMode == 3) {\n      // Quicksilver Coalesce: surface-tension liquid-metal droplet coalescence\n      let wob = sin(v.pos.x * 5.8 + t * 9.0 + seed) * cos(v.pos.z * 5.8 - t * 7.5) * 0.15 * easeInv;\n      let squeeze = mix(0.70, 1.0, ease) + springPop * 0.8;\n      pLocal = pLocal * squeeze + v.normal * wob;\n      worldLift = easeInv * 0.22;\n    } else if (aMode == 4) {\n      // Astral Wisp Phase: spectral vortex twist-in + zero-G descent\n      let twist = easeInv * 1.45 * (0.45 + pLocal.y * 0.55);\n      let ct = cos(twist);\n      let st = sin(twist);\n      let rx = pLocal.x * ct - pLocal.z * st;\n      let rz = pLocal.x * st + pLocal.z * ct;\n      pLocal = vec3<f32>(rx, pLocal.y, rz) * (mix(0.74, 1.0, ease) + springPop * 0.6);\n      worldLift = easeInv * 0.48;\n    } else if (aMode == 5) {\n      // Runic Monolith Assemble: precision polyhedral plates converge & lock along normals\n      pLocal = pLocal + v.normal * (easeInv * easeInv * 0.48);\n      worldLift = easeInv * 0.20;\n    } else if (aMode == 6) {\n      // Chromatic Prism Shimmer: harmonic levitation breathe + radiant lock\n      let breathe = mix(0.72, 1.0, ease) + springPop + sin(t * 10.0 + seed) * 0.025 * easeInv;\n      pLocal = pLocal * breathe;\n      worldLift = easeInv * 0.42;\n    } else {\n      // Holographic Cyber Scanline: crisp holographic projection lock + phase-glitch slice\n      let glitch = (fract(sin(floor(t * 28.0) * 12.9898 + v.pos.y * 22.0 + seed) * 43758.5453) - 0.5) * 0.10 * easeInv;\n      pLocal = vec3<f32>(pLocal.x + glitch, pLocal.y, pLocal.z) * (mix(0.86, 1.0, ease) + springPop * 0.4);\n      worldLift = easeInv * 0.24;\n    }\n  }\n\n  let wpBase = die.model * vec4<f32>(pLocal, 1.0);\n  let wp = vec4<f32>(wpBase.x, wpBase.y + worldLift * die.worldCenterScale.w, wpBase.z, 1.0);\n  out.clipPos = scene.viewProj * wp;\n  out.worldPos = wp.xyz;\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  out.worldNormal = normalize(m3 * v.normal);\n  out.worldTangent = vec4<f32>(normalize(m3 * v.tangent.xyz), v.tangent.w);\n  out.localPos = v.pos;\n  out.localNormal = v.normal;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  return out;\n}\n\nfn orcHash31(pIn: vec3<f32>) -> f32 {\n  var p = fract(pIn * 0.1031);\n  p = p + dot(p, p.yzx + vec3<f32>(33.33));\n  return fract((p.x + p.y) * p.z);\n}\n\nfn orcHash33(pIn: vec3<f32>) -> vec3<f32> {\n  var p = fract(pIn * vec3<f32>(0.1031, 0.1030, 0.0973));\n  p = p + dot(p, p.yxz + vec3<f32>(33.33));\n  return fract((p.xxy + p.yxx) * p.zyx);\n}\n\nfn orcNoise3(x: vec3<f32>) -> f32 {\n  let i = floor(x);\n  var f = fract(x);\n  f = f * f * (vec3<f32>(3.0) - 2.0 * f);\n  return mix(\n    mix(\n      mix(orcHash31(i + vec3<f32>(0.0, 0.0, 0.0)), orcHash31(i + vec3<f32>(1.0, 0.0, 0.0)), f.x),\n      mix(orcHash31(i + vec3<f32>(0.0, 1.0, 0.0)), orcHash31(i + vec3<f32>(1.0, 1.0, 0.0)), f.x),\n      f.y\n    ),\n    mix(\n      mix(orcHash31(i + vec3<f32>(0.0, 0.0, 1.0)), orcHash31(i + vec3<f32>(1.0, 0.0, 1.0)), f.x),\n      mix(orcHash31(i + vec3<f32>(0.0, 1.0, 1.0)), orcHash31(i + vec3<f32>(1.0, 1.0, 1.0)), f.x),\n      f.y\n    ),\n    f.z\n  );\n}\n\nfn orcFbm(pIn: vec3<f32>) -> f32 {\n  var p = pIn;\n  var v = 0.0;\n  var a = 0.54;\n  for (var i = 0; i < 3; i = i + 1) {\n    v = v + a * orcNoise3(p);\n    p = p * 2.08 + vec3<f32>(13.7, -7.3, 5.1);\n    a = a * 0.48;\n  }\n  return v;\n}\n\nfn orcFbm2(pIn: vec3<f32>) -> f32 {\n  let n0 = orcNoise3(pIn);\n  let n1 = orcNoise3(pIn * 2.08 + vec3<f32>(13.7, -7.3, 5.1));\n  return n0 * 0.66 + n1 * 0.34;\n}\n\n// Ultra-fast AAA analytical 3D Gyroid SDF (~6 ALU ops vs ~120 ALU ops for 3D value noise)\nfn orcGyroid3(p: vec3<f32>) -> f32 {\n  return dot(sin(p), cos(p.yzx));\n}\n\n// Smooth physically inspired optical thin-film spectral interference (turquoise -> orchid -> champagne -> violet)\nfn evalThinFilmIrid(cosTheta: f32, phase: f32) -> vec3<f32> {\n  let opd = 2.65 * clamp(cosTheta, 0.0, 1.0) + phase;\n  let spec = vec3<f32>(0.54, 0.52, 0.56) + vec3<f32>(0.46, 0.48, 0.44) * cos(6.2831853 * (vec3<f32>(opd) + vec3<f32>(0.02, 0.34, 0.67)));\n  return clamp(spec, vec3<f32>(0.0), vec3<f32>(1.0));\n}\n\n// Face-projected Gothic Rose Window & Leaded Quarry stained-glass evaluator (zero UV smearing!)\n// Returns vec4(leadMask, paneInner, paneColorId01, glassRipple)\nfn evalCathedralWindow(lp: vec3<f32>, ln: vec3<f32>, scale: f32) -> vec4<f32> {\n  let nUnit = normalize(ln + vec3<f32>(0.0001));\n  let upRef = select(vec3<f32>(0.0, 1.0, 0.0), vec3<f32>(1.0, 0.0, 0.0), abs(nUnit.y) > 0.85);\n  let fU = normalize(cross(upRef, nUnit));\n  let fV = cross(nUnit, fU);\n  let uv2 = vec2<f32>(dot(lp, fU), dot(lp, fV)) * clamp(scale * 0.28, 0.72, 1.45);\n  let r = length(uv2);\n  let ang = atan2(uv2.y, uv2.x);\n\n  // Concentric Gothic rose arches: central medallion (0.23), 6 inner lancet petals (0.50), 12 outer jewels (0.78)\n  let rArch1 = 0.23 + 0.016 * cos(ang * 6.0);\n  let rArch2 = 0.50 + 0.036 * abs(cos(ang * 3.0));\n  let rArch3 = 0.78 + 0.028 * abs(cos(ang * 6.0));\n\n  let dRing1 = abs(r - rArch1);\n  let dRing2 = abs(r - rArch2);\n  let dRing3 = abs(r - rArch3);\n  var dLead = min(dRing1, min(dRing2, dRing3));\n\n  var ringId = 0.0;\n  var sectorId = 0.0;\n\n  if (r < rArch1) {\n    ringId = 0.0;\n    sectorId = 0.0;\n  } else if (r < rArch2) {\n    ringId = 1.0;\n    let secN = 6.0;\n    let secW = 6.2831853 / secN;\n    let secIdx = floor((ang + 3.14159265) / secW);\n    sectorId = secIdx;\n    let localA = fract((ang + 3.14159265) / secW) - 0.5;\n    let dSpoke = r * abs(localA * secW);\n    dLead = min(dLead, dSpoke);\n  } else if (r < rArch3) {\n    ringId = 2.0;\n    let secN = 12.0;\n    let secW = 6.2831853 / secN;\n    let angOff = ang + 3.14159265 + secW * 0.5;\n    let secIdx = floor(angOff / secW);\n    sectorId = secIdx;\n    let localA = fract(angOff / secW) - 0.5;\n    let dSpoke = r * abs(localA * secW);\n    dLead = min(dLead, dSpoke);\n  } else {\n    ringId = 3.0;\n    let secN = 12.0;\n    let secW = 6.2831853 / secN;\n    let secIdx = floor((ang + 3.14159265) / secW);\n    sectorId = secIdx;\n    let localA = fract((ang + 3.14159265) / secW) - 0.5;\n    let dSpoke = r * abs(localA * secW);\n    dLead = min(dLead, dSpoke);\n  }\n\n  let leadW = 0.022;\n  let leadMask = 1.0 - smoothstep(leadW * 0.55, leadW * 1.45, dLead);\n  let paneInner = smoothstep(leadW * 1.2, 0.14, dLead);\n\n  // Stable face ID so adjacent polyhedron faces have distinct authentic rose color arrangements\n  let faceKey = floor(nUnit * 3.5 + vec3<f32>(0.5));\n  let paneH = orcHash31(vec3<f32>(ringId * 7.0 + sectorId * 1.37, faceKey.x * 3.1 + faceKey.y * 5.7, faceKey.z * 7.3 + ringId * 2.9));\n  let glassRipple = 0.72 + 0.28 * (orcGyroid3(lp * 14.5) * 0.34 + 0.5);\n  return vec4<f32>(leadMask, paneInner, paneH, glassRipple);\n}\n\nfn blackbody(h: f32) -> vec3<f32> {\n  let x = clamp(h, 0.0, 1.0);\n  let c0 = vec3<f32>(0.16, 0.015, 0.005);\n  let c1 = vec3<f32>(0.88, 0.09, 0.01);\n  let c2 = vec3<f32>(1.35, 0.44, 0.03);\n  let c3 = vec3<f32>(1.65, 1.42, 0.72);\n  let a = mix(c0, c1, smoothstep(0.0, 0.36, x));\n  let b = mix(a, c2, smoothstep(0.32, 0.72, x));\n  return mix(b, c3, smoothstep(0.68, 1.0, x));\n}\n\n// @HELPER_VORONOI_START\nfn orcVoronoi3(x: vec3<f32>) -> vec2<f32> {\n  let n = floor(x - vec3<f32>(0.5));\n  let f = x - n;\n  var md1 = 8.0;\n  var md2 = 8.0;\n  for (var k = 0; k <= 1; k = k + 1) {\n    for (var j = 0; j <= 1; j = j + 1) {\n      for (var i = 0; i <= 1; i = i + 1) {\n        let g = vec3<f32>(f32(i), f32(j), f32(k));\n        let o = vec3<f32>(0.16) + 0.68 * orcHash33(n + g);\n        let r = g + o - f;\n        let d = dot(r, r);\n        if (d < md1) {\n          md2 = md1;\n          md1 = d;\n        } else if (d < md2) {\n          md2 = d;\n        }\n      }\n    }\n  }\n  let d1 = sqrt(md1);\n  return vec2<f32>(d1, sqrt(md2) - d1);\n}\n// @HELPER_VORONOI_END\n\nfn sq(x: f32) -> f32 {\n  return x * x;\n}\n\nfn rot2(p: vec2<f32>, a: f32) -> vec2<f32> {\n  let c = cos(a);\n  let s = sin(a);\n  return vec2<f32>(p.x * c - p.y * s, p.x * s + p.y * c);\n}\n\nfn evalStudioEnv(rDir: vec3<f32>, rough: f32) -> vec3<f32> {\n  let d = normalize(rDir);\n  let up = clamp(d.y * 0.5 + 0.5, 0.0, 1.0);\n  // High-contrast studio lightroom horizon + bright overhead softboxes so mirror chrome / Liquid Mercury looks unmistakably metallic!\n  let horizonBand = smoothstep(-0.08, 0.05, d.y);\n  let groundDark = mix(vec3<f32>(0.025, 0.028, 0.036), vec3<f32>(0.09, 0.10, 0.13), clamp(d.y + 1.0, 0.0, 1.0));\n  let skyGrad = mix(vec3<f32>(0.16, 0.20, 0.27), vec3<f32>(0.42, 0.47, 0.56), pow(max(d.y, 0.0), 0.7));\n  var env = mix(groundDark, skyGrad, mix(horizonBand, up, rough));\n  // Crisp overhead rectangular studio softbox strip (essential for mirror reflections!)\n  let stripMask = smoothstep(0.52, 0.86, d.y) * (1.0 - smoothstep(0.15, 0.65, abs(d.x))) * (1.0 - smoothstep(0.20, 0.75, abs(d.z)));\n  env = env + vec3<f32>(1.65, 1.62, 1.56) * stripMask * mix(1.0, 0.18, rough);\n  // Secondary cool side studio window reflection\n  let sideWin = smoothstep(0.55, 0.85, -d.x) * (1.0 - smoothstep(0.08, 0.45, abs(d.y - 0.30)));\n  env = env + vec3<f32>(0.82, 0.96, 1.25) * sideWin * mix(0.85, 0.16, rough);\n  let sharpness = mix(36.0, 2.2, rough * rough);\n  let keyDir = normalize(vec3<f32>(0.42, 0.82, 0.38));\n  let keySpec = pow(max(dot(d, keyDir), 0.0), sharpness);\n  env = env + vec3<f32>(1.45, 1.34, 1.18) * keySpec * mix(1.0, 0.22, rough);\n  let rimDir = normalize(vec3<f32>(-0.68, 0.48, -0.55));\n  let rimSpec = pow(max(dot(d, rimDir), 0.0), sharpness * 0.75);\n  env = env + vec3<f32>(0.58, 0.78, 1.15) * rimSpec * mix(0.80, 0.20, rough);\n  let bounceDir = normalize(vec3<f32>(0.55, 0.25, -0.78));\n  let bounceSpec = pow(max(dot(d, bounceDir), 0.0), sharpness * 0.6);\n  env = env + vec3<f32>(0.76, 0.60, 0.42) * bounceSpec * mix(0.45, 0.14, rough);\n  return env;\n}\n\n// Procedural backdrop seen refracted THROUGH transparent glass dice (ultra-fast analytical velvet + constellation)\nfn sampleRefractedBackdrop(exitWorld: vec3<f32>, refrWorld: vec3<f32>) -> vec3<f32> {\n  if (refrWorld.y < -0.025) {\n    let tHit = max(0.0, -exitWorld.y / refrWorld.y);\n    let p = exitWorld.xz + refrWorld.xz * min(tHit, 18.0);\n    let r = length(p);\n    let grain = 0.5 + 0.25 * sin(p.x * 22.0 + sin(p.y * 19.0)) + 0.25 * cos(p.y * 24.0 - cos(p.x * 17.0));\n    var velvet = mix(vec3<f32>(0.115, 0.036, 0.148), vec3<f32>(0.048, 0.014, 0.068), smoothstep(0.6, 5.8, r));\n    velvet = velvet * (0.88 + 0.24 * grain);\n    let ring1 = 1.0 - smoothstep(0.03, 0.09, abs(r - 2.35));\n    let ring2 = 1.0 - smoothstep(0.03, 0.09, abs(r - 3.65));\n    let ang = atan2(p.y, p.x);\n    let spoke = (1.0 - smoothstep(0.012, 0.036, abs(sin(ang * 3.0)))) * smoothstep(1.2, 1.6, r) * (1.0 - smoothstep(4.6, 5.1, r));\n    let starlight = max(max(ring1, ring2), spoke * 0.55);\n    velvet = mix(velvet, vec3<f32>(0.58, 0.48, 0.72), starlight * 0.42);\n    let wallCol = vec3<f32>(0.035, 0.028, 0.042) * (0.88 + 0.24 * sin(r * 12.0));\n    return mix(velvet, wallCol, smoothstep(5.4, 6.2, r));\n  }\n  return evalStudioEnv(refrWorld, 0.14) * 0.62;\n}\n\nstruct VolumetricResult {\n  radiance: vec3<f32>,\n  shellMix: f32, // 0 = opaque surface, 1 = full optical glass showing volumetric interior\n};\n\n// @HELPER_MAGMA_START\n// Sparse tectonic volcanic basalt fissures (~85% dark matte basalt rock, restrained deep cracks)\nfn evalMagmaBasalt(lp: vec3<f32>, scale: f32, t: f32) -> vec2<f32> {\n  let w = vec3<f32>(\n    orcFbm2(lp * 1.9 + vec3<f32>(1.3, 4.7, 2.9)),\n    orcFbm2(lp * 1.9 + vec3<f32>(8.2, 1.9, 5.1)),\n    orcFbm2(lp * 1.9 + vec3<f32>(3.7, 6.4, 9.2))\n  ) - vec3<f32>(0.5);\n  let p = lp * (scale * 0.64) + w * 0.62 + vec3<f32>(0.0, t * 0.012, 0.0);\n  let v1 = orcVoronoi3(p);\n  // Modulate fissure visibility so large solid basalt plates remain unbroken (no over-the-top glowing net!)\n  let plateGate = smoothstep(0.24, 0.66, orcFbm2(lp * 2.1 + vec3<f32>(2.4, -3.1, 1.7)));\n  let crackDist = mix(v1.y + 0.12, v1.y, plateGate);\n  return vec2<f32>(v1.x, crackDist);\n}\n// @HELPER_MAGMA_END\n\n// @HELPER_WOOD_START\n// Seamless 3D gnarled dark-oak heartwood rings + organic elongated Voronoi blight splits (ZERO periodic UV seams!)\nfn evalWoodGrain(lp: vec3<f32>, ln: vec3<f32>, scale: f32) -> vec3<f32> {\n  let warp = vec3<f32>(\n    orcFbm2(lp * 2.1 + vec3<f32>(1.4, -2.3, 0.8)) - 0.5,\n    orcFbm2(lp * 1.6 + vec3<f32>(-3.1, 1.7, 2.5)) - 0.5,\n    orcFbm2(lp * 2.1 + vec3<f32>(2.8, 0.9, -1.9)) - 0.5\n  );\n  // Continuous 3D concentric timber rings warped organically around tilted heartwood axis\n  let q = lp + warp * 0.42;\n  let ringR = length(vec2<f32>(q.x + 0.18 * q.y, q.z - 0.14 * q.y)) * (scale * 3.8);\n  let rings = 0.5 + 0.5 * sin(ringR + orcFbm2(q * 3.2) * 3.8);\n  let fineFiber = orcNoise3(vec3<f32>(q.x * 20.0, q.y * 4.5, q.z * 20.0));\n  // Organic elongated 3D Voronoi bark fissures (continuous across every face & bevel!)\n  let fissureP = vec3<f32>(q.x * 2.8, q.y * 1.15, q.z * 2.8) * (scale * 0.48);\n  let vor = orcVoronoi3(fissureP);\n  let blightGate = smoothstep(0.36, 0.72, orcFbm2(lp * 2.4 + vec3<f32>(3.1, -1.2, 2.4)));\n  let crack = (1.0 - smoothstep(0.014, 0.088, vor.y)) * blightGate;\n  return vec3<f32>(rings, fineFiber, crack);\n}\n// @HELPER_WOOD_END\n\n// @HELPER_FUNGAL_START\n// Bold Forest Fungal: mossy dark forest bark + lush emerald moss + glowing turquoise toadstool caps & cyan mycelium\nfn evalFungalSurface(lp: vec3<f32>, ln: vec3<f32>, scale: f32) -> vec4<f32> {\n  // 3D Voronoi mushroom cap clusters — completely seamless across edges & faces!\n  let capVor = orcVoronoi3(lp * (scale * 0.92) + vec3<f32>(1.3, -0.7, 2.1));\n  let capZone = smoothstep(0.38, 0.66, orcFbm2(lp * 2.6 + vec3<f32>(-2.1, 1.4, 0.9)));\n  // Bold domed glowing turquoise mushroom caps with darker rim collar\n  let capBody = (1.0 - smoothstep(0.14, 0.34, capVor.x)) * capZone;\n  let capSpot = (1.0 - smoothstep(0.03, 0.11, orcVoronoi3(lp * (scale * 3.4)).x)) * capBody;\n  let gills = smoothstep(0.28, 0.38, capVor.x) * (1.0 - smoothstep(0.38, 0.48, capVor.x)) * capZone;\n  // Lush velvety forest moss patches\n  let moss = smoothstep(0.40, 0.68, orcFbm2(lp * 3.6 + vec3<f32>(3.2, -1.5, 2.7))) * (1.0 - capBody * 0.85);\n  // Luminous cyan mycelium web creeping through the dark bark\n  let mycVor = orcVoronoi3(lp * (scale * 1.25));\n  let myc = (1.0 - smoothstep(0.010, 0.052, mycVor.y)) * smoothstep(0.34, 0.68, orcFbm2(lp * 2.8)) * (1.0 - capBody * 0.6);\n  return vec4<f32>(capBody, gills + capSpot * 0.5, moss, myc);\n}\n// @HELPER_FUNGAL_END\n\n// @VOL_SECTION_START\n// Minimum squared distance from a 3D ray (ro + rd * t, t >= 0) to a 3D line segment [a, b]\nfn raySegDistSq(ro: vec3<f32>, rd: vec3<f32>, a: vec3<f32>, b: vec3<f32>) -> f32 {\n  let ab = b - a;\n  let w0 = ro - a;\n  let cB = dot(rd, ab);\n  let cC = dot(ab, ab);\n  let cD = dot(rd, w0);\n  let cE = dot(ab, w0);\n  let denom = max(cC - cB * cB, 0.0001);\n  let sc = clamp((cB * cE - cC * cD) / denom, 0.0, 2.5);\n  let tc = clamp((cB * sc + cE) / max(cC, 0.0001), 0.0, 1.0);\n  let diff = w0 + rd * sc - ab * tc;\n  return dot(diff, diff);\n}\n\n// Exact analytical 2D watchmaker gear evaluator: returns vec2(alphaMask, bevelMetallicShade)\nfn evalClockGear2D(uv: vec2<f32>, rOuter: f32, rInner: f32, rHub: f32, teethCount: f32, spokeCount: f32, angleOff: f32) -> vec2<f32> {\n  let r = length(uv);\n  let a = atan2(uv.y, uv.x) + angleOff;\n  // Crisp involute-like trapezoidal gear teeth\n  let toothWave = smoothstep(0.08, 0.42, sin(a * teethCount));\n  let toothR = rOuter + toothWave * (rOuter * 0.145);\n  let outerMask = 1.0 - smoothstep(toothR - 0.008, toothR + 0.008, r);\n  let rimRing = smoothstep(rInner - 0.008, rInner + 0.008, r);\n  let hubMask = 1.0 - smoothstep(rHub - 0.008, rHub + 0.008, r);\n  let spokeMask = smoothstep(0.76, 0.92, abs(cos(a * spokeCount * 0.5))) * (1.0 - smoothstep(rInner + 0.01, rInner + 0.02, r));\n  let body = outerMask * max(rimRing, max(hubMask, spokeMask));\n  // Radial circular-brushed watchmaking bevel shading\n  let radialBrush = 0.72 + 0.28 * sin(r * 78.0 + a * 2.0);\n  let bevel = 0.55 + 0.45 * smoothstep(rInner * 0.85, rOuter, r);\n  return vec2<f32>(body, radialBrush * bevel);\n}\n\nfn evalVolumetricInterior(\n  mode: i32,\n  layerId: i32,\n  clarity: f32,\n  fillLevel: f32,\n  agitation: f32,\n  lp: vec3<f32>,\n  localN: vec3<f32>,\n  worldPos: vec3<f32>,\n  geoN: vec3<f32>,\n  V: vec3<f32>,\n  m3: mat3x3<f32>,\n  gravUpIn: vec3<f32>,\n  sloshPhase: f32,\n  viscosityIn: f32,\n  ior: f32,\n  seed: f32,\n  t: f32,\n  edgeMask: f32,\n  tint: vec3<f32>,\n  accent: vec3<f32>,\n  glow: vec3<f32>,\n  intensity: f32,\n  qualityTier: i32\n) -> VolumetricResult {\n  var out: VolumetricResult;\n  out.radiance = vec3<f32>(0.0);\n  out.shellMix = 0.0;\n  if (mode <= 0 || clarity <= 0.02) {\n    return out;\n  }\n\n  let gravUp = normalize(gravUpIn + vec3<f32>(0.0, 0.0001, 0.0));\n  let visc = clamp(viscosityIn, 0.08, 0.98);\n  let camDist = length(scene.cameraPosTime.xyz - worldPos);\n  let baseSteps = select(select(4i, 7i, qualityTier == 1i), 11i, qualityTier >= 2i);\n  let distCap = select(select(11i, 6i, camDist > 9.5), 4i, camDist > 15.5);\n  let steps = min(baseSteps, distCap);\n  let invSteps = 1.0 / (f32(steps) + 0.5);\n\n  // Transform world view vector & world +Z into local die coordinates via transpose of rotation part of m3\n  let vLoc = normalize(vec3<f32>(dot(m3[0], V), dot(m3[1], V), dot(m3[2], V)));\n  let worldZLoc = normalize(vec3<f32>(m3[0].z, m3[1].z, m3[2].z) + vec3<f32>(0.0, 0.0, 0.0001));\n  var rdLoc = refract(-vLoc, localN, 1.0 / max(ior, 1.02));\n  if (dot(rdLoc, rdLoc) < 0.001) {\n    rdLoc = reflect(-vLoc, localN);\n  }\n  rdLoc = normalize(rdLoc);\n\n  var refrWorld = refract(-V, geoN, 1.0 / max(ior, 1.02));\n  if (dot(refrWorld, refrWorld) < 0.001) {\n    refrWorld = reflect(-V, geoN);\n  }\n  refrWorld = normalize(refrWorld);\n\n  let chordLen = clamp(-2.0 * dot(lp, rdLoc), 0.34, 1.95);\n  let exitWorld = worldPos + refrWorld * (chordLen * max(die.worldCenterScale.w, 0.5));\n  let bgCol = sampleRefractedBackdrop(exitWorld, refrWorld);\n  let fres = pow(1.0 - clamp(abs(dot(geoN, V)), 0.0, 1.0), 3.4);\n\n  let backGlassSpec = evalStudioEnv(reflect(refrWorld, -geoN), 0.06) * (0.08 + edgeMask * 0.16);\n  let chromaEdge = vec3<f32>(0.94, 0.97, 1.06) * (fres * 0.34 + smoothstep(0.68, 1.0, edgeMask) * 0.24);\n\n  // @VOL_BODY_START\n  if (mode == 1) {\n    // 1. CONTINUOUS-PHASE VISCOUS LIQUID CORE (World-XZ wave coords: zero 90-deg basis flips!)\n    let wFreq = mix(6.8, 2.3, visc);\n    let wAmp = (0.010 + min(agitation, 1.0) * 0.036) * mix(1.20, 0.30, visc);\n    let level = clamp(fillLevel, -0.58, 0.62);\n\n    // Subtle capillary rise near inner glass wall (thicker domed meniscus for high viscosity)\n    let rEntry = clamp(length(lp), 0.0, 1.15);\n    let capRise = smoothstep(0.45, 0.98, rEntry) * mix(0.022, 0.068, visc);\n    let p0w = m3 * lp;\n    let w0 = sin(p0w.x * wFreq + sloshPhase + seed) * cos(p0w.z * (wFreq * 0.92) - sloshPhase * 0.78 + seed * 0.7) * wAmp;\n    let hEntry = dot(lp, gravUp) - (level + w0 + capRise);\n\n    var liqAccum = vec3<f32>(0.0);\n    var liqDepth = 0.0;\n    var hitSurface = 0.0;\n    var surfHitPos = lp;\n    var bubbleGlow = 0.0;\n    var prevH = hEntry;\n    let stepLen = chordLen * invSteps;\n\n    // Viscosity-driven bubble size & buoyancy speed\n    let bScale = mix(6.8, 3.1, visc);\n    let bSpeed = mix(0.75, 0.12, visc);\n    let bRad = mix(0.11, 0.24, visc);\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let pw = m3 * p;\n      let w = sin(pw.x * wFreq + sloshPhase + seed) * cos(pw.z * (wFreq * 0.92) - sloshPhase * 0.78 + seed * 0.7) * wAmp;\n      let h = dot(p, gravUp) - (level + w);\n\n      if (prevH > 0.0 && h <= 0.0 && hitSurface < 0.5) {\n        hitSurface = 1.0;\n        surfHitPos = p;\n      }\n\n      if (h < 0.0) {\n        liqDepth = liqDepth + stepLen;\n        let swirl = orcFbm2(p * mix(3.4, 2.2, visc) - gravUp * (sloshPhase * 0.14) + vec3<f32>(seed));\n        var bVorX = 1.0;\n        if (qualityTier > 0i || (i & 1i) == 1i) {\n          let bSpace = p * bScale - gravUp * (t * bSpeed + seed * 2.7);\n          let bVor = orcVoronoi3(bSpace);\n          bVorX = bVor.x;\n          let bubble = (1.0 - smoothstep(bRad * 0.35, bRad, bVorX)) * (0.45 + 0.45 * min(agitation + 0.35, 1.0));\n          bubbleGlow = bubbleGlow + bubble * stepLen * mix(1.6, 1.05, visc) * select(1.65, 1.0, qualityTier > 0i);\n        }\n        if (layerId == 12) {\n          // Necrotic Ooze: crystal-clear translucent deep-emerald ichor with swirling dark bile veins & pale jade bubbles!\n          let bile = select(swirl, orcFbm2(p * 4.2 + vec3<f32>(sin(t * 0.45), -t * 0.22, cos(t * 0.38))), qualityTier > 0i);\n          let tendril = smoothstep(0.34, 0.76, bile);\n          let sporeCore = 1.0 - smoothstep(0.04, 0.13, bVorX);\n          let deepEmerald = mix(vec3<f32>(0.012, 0.085, 0.045), vec3<f32>(0.08, 0.52, 0.24), tendril);\n          let necroLit = mix(deepEmerald, glow * 1.15, sporeCore * 0.65 + smoothstep(0.64, 0.92, swirl) * 0.42);\n          liqAccum = liqAccum + necroLit * stepLen;\n        } else {\n          let deepCol = mix(accent * 0.42, tint * 1.15, smoothstep(0.18, 0.82, swirl));\n          let coreLit = mix(deepCol, glow * 1.18, smoothstep(0.62, 0.94, swirl) * 0.42);\n          liqAccum = liqAccum + coreLit * stepLen;\n        }\n      }\n      prevH = h;\n    }\n\n    // Rich Beer-Lambert optical absorption (Necrotic Ooze stays vividly translucent emerald even looking straight down!)\n    let avgLiq = liqAccum / max(liqDepth, 0.001);\n    let absorb = select(vec3<f32>(3.4) - clamp(tint, vec3<f32>(0.02), vec3<f32>(0.92)) * 2.7, vec3<f32>(2.4, 0.95, 2.8), layerId == 12);\n    let liqTrans = exp(-liqDepth * absorb);\n    var col = bgCol * liqTrans;\n\n    let volScatter = avgLiq * (0.78 + 0.30 * intensity) * (1.0 - exp(-liqDepth * select(2.2, 1.55, layerId == 12)));\n    col = col + volScatter;\n    let bubTint = select(mix(glow * 1.25, vec3<f32>(1.0, 0.95, 0.92), 0.38), vec3<f32>(0.58, 1.0, 0.72), layerId == 12);\n    col = col + bubTint * min(bubbleGlow, 0.85) * select(0.52, 0.62, layerId == 12);\n\n    if (hitSurface > 0.5) {\n      let spw = m3 * surfHitPos;\n      let dWdx = cos(spw.x * wFreq + sloshPhase + seed) * wFreq * wAmp;\n      let dWdz = -sin(spw.z * (wFreq * 0.92) - sloshPhase * 0.78 + seed * 0.7) * (wFreq * 0.92) * wAmp;\n      let surfNWorld = normalize(normalize(m3 * gravUp) - vec3<f32>(dWdx, 0.0, dWdz));\n      let keyL = normalize(vec3<f32>(5.0, 11.5, 6.0));\n      let H = normalize(V + keyL);\n      let liqSpec = pow(max(dot(surfNWorld, H), 0.0), mix(72.0, 28.0, visc));\n      let surfFres = pow(1.0 - clamp(abs(dot(surfNWorld, V)), 0.0, 1.0), 3.0);\n      let surfEnv = evalStudioEnv(reflect(-V, surfNWorld), mix(0.08, 0.16, visc));\n      let oilSheen = select(mix(tint, glow, 0.36), mix(vec3<f32>(0.06, 0.44, 0.22), vec3<f32>(0.42, 0.95, 0.58), surfFres), layerId == 12);\n      col = col + oilSheen * (0.26 + surfFres * 0.58) + surfEnv * (0.18 + surfFres * 0.42) + vec3<f32>(1.25, 1.22, 1.15) * liqSpec * 0.85;\n    }\n\n    // Crisp capillary meniscus line hugging the glass wall\n    let mWidth = mix(0.055, 0.105, visc);\n    let meniscus = 1.0 - smoothstep(0.008, mWidth, abs(hEntry));\n    col = col + mix(glow * 1.15, vec3<f32>(0.96, 0.94, 0.90), 0.28) * meniscus * select(0.48 + 0.28 * intensity, 0.52 + 0.30 * intensity, layerId == 12);\n\n    let airMask = smoothstep(-0.02, 0.06, hEntry);\n    col = col + backGlassSpec * (0.48 + 0.62 * airMask) + chromaEdge * mix(vec3<f32>(0.92, 0.96, 1.0), glow, 0.22) * 0.36;\n\n    out.radiance = col;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 2) {\n    // 2. ULTRA-FAST VOLUMETRIC GAS / SPECTRAL DAGGER / ETHEREAL WISP / LIVING UMBRAL SHADOW / BLACK DICE\n    // Powered by analytical 3D Gyroid SDF + 1-tap cell sparks (15x-20x faster than Voronoi/FBM raymarching!)\n    let isBlackDice = layerId == 37;\n    let isShadowVfx = layerId == 7;\n    let isEthereal = layerId == 52;\n    let isSpectralDagger = layerId == 6;\n    let swirlSpeed = select(0.38, 0.24, isShadowVfx || isBlackDice || isEthereal);\n    let gasSteps = select(steps, min(steps, 6i), isSpectralDagger);\n    let invGas = 1.0 / (f32(gasSteps) + 0.5);\n    var accum = vec3<f32>(0.0);\n    var trans = 1.0;\n    let densityBoost = 0.84 + fillLevel * 0.58;\n\n    for (var i = 1; i <= gasSteps; i = i + 1) {\n      let frac = f32(i) * invGas;\n      let p = lp + rdLoc * (frac * chordLen);\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.28, 0.96, r);\n      let ang = t * swirlSpeed + r * 2.0 + seed;\n      let qxz = rot2(p.xz, ang);\n      let q = vec3<f32>(qxz.x, p.y - t * 0.12, qxz.y);\n      let g1 = orcGyroid3(q * 3.4 + vec3<f32>(0.0, t * 0.16, seed)) * 0.33 + 0.5;\n      let g2 = orcGyroid3(q * 6.2 - vec3<f32>(t * 0.22, -t * 0.14, g1 * 1.4)) * 0.33 + 0.5;\n      let wisp = smoothstep(0.30, 0.80, g1 * 0.60 + g2 * 0.40) * contain;\n\n      if (isBlackDice) {\n        let dStep = wisp * (4.6 * invGas) * densityBoost;\n        let smokeShade = mix(vec3<f32>(0.004, 0.005, 0.008), vec3<f32>(0.09, 0.10, 0.14), smoothstep(0.54, 0.88, g2) * fres);\n        accum = accum + trans * smokeShade * dStep * (0.7 + 0.3 * intensity);\n        trans = trans * exp(-dStep * 2.8);\n      } else if (isShadowVfx) {\n        // LIVING UMBRAL SHADOW — Light-devouring abyssal pitch-black ink tendrils & negative-light absorption!\n        let warpP = q * 3.8 + vec3<f32>(g1 - 0.5, g2 - 0.5, (g1 - g2) * 0.7) * 1.85;\n        let inkField = orcGyroid3(warpP - vec3<f32>(0.0, t * 0.28, 0.0)) * 0.33 + 0.5;\n        let tendril = (1.0 - smoothstep(0.05, 0.28, abs(inkField - 0.50))) * contain;\n        let umbraBillow = smoothstep(0.32, 0.78, inkField * 0.65 + g2 * 0.35) * contain;\n        let plume = max(tendril * 0.96, umbraBillow * 0.78);\n        let dStep = plume * (6.2 * invGas) * densityBoost;\n        // Creeping pitch-black core with only whisper-subtle smoky charcoal contour\n        let edgeWhisper = smoothstep(0.45, 0.78, tendril) * (1.0 - smoothstep(0.78, 0.98, tendril));\n        let umbraCol = mix(vec3<f32>(0.0015, 0.0015, 0.003), vec3<f32>(0.055, 0.058, 0.088), edgeWhisper * (0.35 + fres * 0.55));\n        accum = accum + trans * umbraCol * dStep * (0.65 + 0.25 * intensity);\n        trans = trans * exp(-dStep * 3.8);\n      } else if (isEthereal) {\n        // ETHEREAL — Beloved billowing backlit indigo-silver spirit smoke + drifting astral ash motes!\n        let warpP = q * 3.6 + vec3<f32>(g1 - 0.5, g2 - 0.5, (g1 - g2) * 0.65) * 1.65;\n        let warpf = orcGyroid3(warpP - vec3<f32>(0.0, t * 0.24, 0.0)) * 0.33 + 0.5;\n        let ribbon = 1.0 - smoothstep(0.06, 0.34, abs(warpf - 0.50));\n        let billow = smoothstep(0.32, 0.78, warpf * 0.62 + g2 * 0.42) * contain;\n        let plume = max(ribbon * 0.92, billow * 0.68) * contain;\n        let edgeSheen = smoothstep(0.32, 0.72, ribbon) * (1.0 - smoothstep(0.72, 0.96, ribbon));\n        // 1-tap fast cell ash mote (27x faster than Voronoi3)\n        let ashCell = q * 6.2 - vec3<f32>(0.0, t * 0.36, 0.0) + vec3<f32>(seed);\n        let ashRnd = orcHash33(floor(ashCell));\n        let ashD = length(fract(ashCell) - (vec3<f32>(0.22) + ashRnd * 0.56));\n        let ash = (1.0 - smoothstep(0.03, 0.11, ashD)) * step(0.55, ashRnd.z) * contain * (0.55 + 0.45 * sin(t * 3.0 + ashRnd.x * 20.0));\n        let dStep = plume * (3.8 * invGas) * densityBoost;\n        let coreInk = vec3<f32>(0.012, 0.014, 0.024);\n        let rimSmoke = mix(vec3<f32>(0.42, 0.48, 0.64), glow * 1.15, 0.55);\n        let sCol = mix(coreInk, rimSmoke, clamp(edgeSheen * 1.15 + smoothstep(0.62, 0.90, billow) * 0.42, 0.0, 1.0));\n        accum = accum + trans * (sCol * dStep * (0.85 + 0.35 * intensity) + vec3<f32>(0.78, 0.84, 0.98) * ash * (2.6 * invGas));\n        trans = trans * exp(-dStep * 2.1);\n      } else if (isSpectralDagger) {\n        // SPECTRAL DAGGER — Ultra-fast analytical glowing phantom dagger silhouette + ectoplasm wisps (zero Voronoi!)\n        let dp = vec3<f32>(rot2(p.xz, t * 0.55 + seed).x, p.y, rot2(p.xz, t * 0.55 + seed).y);\n        let bladeTaper = clamp((0.46 - dp.y) * 0.24, 0.015, 0.15);\n        let bladeMask = (1.0 - smoothstep(bladeTaper * 0.55, bladeTaper * 1.45, abs(dp.x)))\n          * (1.0 - smoothstep(0.02, 0.075, abs(dp.z)))\n          * smoothstep(-0.22, -0.14, dp.y) * (1.0 - smoothstep(0.42, 0.50, dp.y));\n        let guardMask = (1.0 - smoothstep(0.14, 0.22, abs(dp.x)))\n          * (1.0 - smoothstep(0.025, 0.065, abs(dp.y + 0.18)))\n          * (1.0 - smoothstep(0.03, 0.08, abs(dp.z)));\n        let daggerCore = max(bladeMask, guardMask);\n        let dStep = (wisp * 2.6 + daggerCore * 5.2) * invGas * densityBoost;\n        let bladeCol = mix(vec3<f32>(0.24, 0.76, 0.92), vec3<f32>(0.88, 0.98, 1.0), smoothstep(0.2, 0.85, daggerCore));\n        let gasCol = mix(mix(accent * 0.7, tint * 0.85, g1), glow * 1.25, smoothstep(0.55, 0.90, g2) * 0.55);\n        let stepCol = mix(gasCol, bladeCol * 1.65, clamp(daggerCore * 1.35, 0.0, 1.0));\n        accum = accum + trans * stepCol * dStep * (0.85 + 0.30 * intensity);\n        trans = trans * exp(-dStep * 1.85);\n      } else {\n        // 1-tap fast stardust/spark cell hash (zero Voronoi3 loop!)\n        let spCell = q * 5.2 + vec3<f32>(seed * 2.0);\n        let spRnd = orcHash33(floor(spCell));\n        let spD = length(fract(spCell) - (vec3<f32>(0.20) + spRnd * 0.60));\n        let spark = (1.0 - smoothstep(0.035, 0.12, spD)) * step(0.62, spRnd.z) * contain * (0.5 + 0.5 * sin(t * 3.8 + spRnd.x * 24.0));\n        let dStep = wisp * (3.2 * invGas) * densityBoost;\n        let gasCol = mix(mix(accent * 0.8, tint, g1), glow * 1.35, smoothstep(0.58, 0.92, g2) * 0.68);\n        accum = accum + trans * (gasCol * dStep * (0.85 + 0.35 * intensity) + mix(glow, vec3<f32>(1.0), 0.5) * spark * (3.8 * invGas));\n        trans = trans * exp(-dStep * 1.9);\n      }\n      if (trans < 0.04) { break; }\n    }\n\n    if (isBlackDice) {\n      let eclipseRim = pow(fres, 2.6) * vec3<f32>(0.34, 0.38, 0.48) * (0.55 + 0.45 * intensity);\n      out.radiance = vec3<f32>(0.004, 0.005, 0.008) + bgCol * (trans * 0.10) + accum + eclipseRim;\n    } else if (isShadowVfx) {\n      // Pure umbral penumbra: absorbs ambient background down to near-zero with only a whisper of dark smoky charcoal rim\n      let penumbra = pow(fres, 3.4) * mix(vec3<f32>(0.07, 0.075, 0.11), glow * 0.38, 0.45) * (0.55 + 0.35 * intensity);\n      out.radiance = vec3<f32>(0.0015, 0.0015, 0.0025) + bgCol * (trans * 0.035) + accum + penumbra;\n    } else if (isEthereal) {\n      let smokeHalo = pow(fres, 1.65) * mix(vec3<f32>(0.34, 0.40, 0.56), glow, 0.55) * (0.52 + 0.32 * intensity);\n      out.radiance = vec3<f32>(0.010, 0.012, 0.022) + bgCol * (trans * 0.24) + accum + smokeHalo + backGlassSpec * 0.28;\n    } else if (isSpectralDagger) {\n      let steelRim = pow(fres, 1.35) * mix(tint, glow, 0.62) * 0.46;\n      out.radiance = vec3<f32>(0.012, 0.022, 0.030) + bgCol * (trans * 0.28) + accum + backGlassSpec * 0.38 + steelRim;\n    } else {\n      let rimMist = pow(fres, 0.95) * mix(tint, glow, 0.55) * 0.42;\n      out.radiance = bgCol * (trans * 0.55) + accum + backGlassSpec * 0.48 + rimMist + chromaEdge * 0.22;\n    }\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 3) {\n    // 3. SPHERE-TRACED FACETED AMETHYST CRYSTAL HEART & ANALYTIC ORBITING RUNIC RINGS\n    let pulse = 0.90 + 0.12 * sin(t * 2.4 + seed);\n    let spin = t * 0.65;\n    let coreSize = 0.25 + fillLevel * 0.10;\n    let lightDir = normalize(vec3<f32>(0.52, 0.80, 0.36));\n\n    // Exact 16-step SDF sphere trace onto the rotating octahedron crystal (zero stair-stepping!)\n    var hitDist = 100.0;\n    var hitCol = vec3<f32>(0.0);\n    var tTrace = 0.02;\n    var haloGlow = 0.0;\n    let baseTrace = select(select(7i, 11i, qualityTier == 1i), 16i, qualityTier >= 2i);\n    let traceSteps = min(baseTrace, select(16i, 9i, camDist > 11.0));\n    for (var i = 0; i < traceSteps; i = i + 1) {\n      if (tTrace > chordLen) { break; }\n      let p = lp + rdLoc * tTrace;\n      let c1 = rot2(p.xz, spin * 1.1 + seed);\n      let cp = vec3<f32>(c1.x, p.y, c1.y);\n      let c2 = rot2(cp.xy, spin * 0.55);\n      let q = vec3<f32>(c2.x, c2.y, cp.z);\n      let d = (abs(q.x) + abs(q.y) + abs(q.z)) * 0.57735 - coreSize * pulse;\n      haloGlow = max(haloGlow, exp(-max(d, 0.0) * 14.0));\n      if (d < 0.008) {\n        hitDist = tTrace;\n        // Analytical octahedron facet normal + jewel facet lighting (deep royal amethyst, never flat white!)\n        let octN = normalize(sign(q) + vec3<f32>(0.0001));\n        let l1 = rot2(lightDir.xz, spin * 1.1 + seed);\n        let l1p = vec3<f32>(l1.x, lightDir.y, l1.y);\n        let l2 = rot2(l1p.xy, spin * 0.55);\n        let lRot = normalize(vec3<f32>(l2.x, l2.y, l1p.z));\n        let v1 = rot2((-rdLoc).xz, spin * 1.1 + seed);\n        let v1p = vec3<f32>(v1.x, -rdLoc.y, v1.y);\n        let v2 = rot2(v1p.xy, spin * 0.55);\n        let vRot = normalize(vec3<f32>(v2.x, v2.y, v1p.z));\n\n        let ndl = max(dot(octN, lRot), 0.0);\n        let ndv = clamp(abs(dot(octN, vRot)), 0.0, 1.0);\n        let cFres = pow(1.0 - ndv, 2.2);\n        let H = normalize(lRot + vRot);\n        let spec = pow(max(dot(octN, H), 0.0), 42.0);\n        // Facet ridge edge highlight where two octants meet\n        let aq = abs(q);\n        let minAxis = min(aq.x, min(aq.y, aq.z));\n        let ridge = 1.0 - smoothstep(0.0, 0.055, minAxis);\n\n        let jewelBase = mix(accent * 0.32, tint * 1.05, 0.25 + 0.75 * ndl);\n        hitCol = jewelBase + glow * (cFres * 0.95 + ridge * 0.85) + vec3<f32>(0.96, 0.88, 1.0) * spec * 1.1;\n        break;\n      }\n      tTrace = tTrace + max(d * 0.88, 0.018);\n    }\n\n    // Exact analytic ray-plane intersections for 2 razor-sharp counter-rotating runic rings!\n    var ringCol = vec3<f32>(0.0);\n    let r1N = normalize(vec3<f32>(sin(0.56 + spin * 0.32) * 0.45, cos(0.56 + spin * 0.32), sin(0.56 + spin * 0.32) * 0.88));\n    let denom1 = dot(rdLoc, r1N);\n    if (abs(denom1) > 0.02) {\n      let tr1 = -dot(lp, r1N) / denom1;\n      if (tr1 > 0.02 && tr1 < chordLen) {\n        let p1 = lp + rdLoc * tr1;\n        let rad1 = length(p1);\n        let band1 = exp(-sq((rad1 - 0.50) / 0.018));\n        let ang1 = atan2(p1.z, p1.x) + t * 2.0;\n        let glyph1 = 0.45 + 0.55 * smoothstep(-0.2, 0.6, sin(ang1 * 12.0));\n        let occ1 = select(1.0, 0.22, tr1 > hitDist);\n        ringCol = ringCol + mix(glow, vec3<f32>(1.0, 0.82, 1.0), 0.38) * band1 * glyph1 * 1.35 * occ1;\n      }\n    }\n\n    let r2N = normalize(vec3<f32>(cos(-0.82 - spin * 0.44), sin(-0.82 - spin * 0.44) * 0.85, 0.45));\n    let denom2 = dot(rdLoc, r2N);\n    if (abs(denom2) > 0.02) {\n      let tr2 = -dot(lp, r2N) / denom2;\n      if (tr2 > 0.02 && tr2 < chordLen) {\n        let p2 = lp + rdLoc * tr2;\n        let rad2 = length(p2);\n        let band2 = exp(-sq((rad2 - 0.58) / 0.016));\n        let ang2 = atan2(p2.y, p2.x) - t * 2.4;\n        let glyph2 = 0.45 + 0.55 * smoothstep(-0.2, 0.6, sin(ang2 * 14.0));\n        let occ2 = select(1.0, 0.22, tr2 > hitDist);\n        ringCol = ringCol + mix(glow, vec3<f32>(0.78, 0.55, 1.0), 0.35) * band2 * glyph2 * 1.15 * occ2;\n      }\n    }\n\n    // Deep dark royal amethyst chamber so faceted crystal & white numerals stay razor readable!\n    let chamber = mix(bgCol * (vec3<f32>(0.12) + tint * 0.42), accent * 0.45, 0.62);\n    let crystalLayer = select(chamber + glow * haloGlow * 0.32, hitCol, hitDist < 90.0);\n    out.radiance = crystalLayer + ringCol * (0.75 + 0.25 * intensity) + backGlassSpec * 0.45 + chromaEdge * mix(glow, vec3<f32>(0.82, 0.65, 1.0), 0.45) * 0.32;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 4) {\n    // 4. HAUTE HORLOGERIE SWISS TOURBILLON (Standard Clockwork vs Dual-Depth Clockwork Atelier)\n    let isAtelier = layerId == 38;\n    let goldHi = select(vec3<f32>(1.04, 0.84, 0.36), vec3<f32>(1.12, 0.74, 0.44), isAtelier);\n    let goldLo = select(vec3<f32>(0.34, 0.22, 0.07), vec3<f32>(0.38, 0.18, 0.09), isAtelier);\n    let brassHi = vec3<f32>(0.98, 0.82, 0.38);\n    let brassLo = vec3<f32>(0.32, 0.22, 0.08);\n    let steelHi = vec3<f32>(0.80, 0.85, 0.92);\n    let steelLo = vec3<f32>(0.20, 0.23, 0.30);\n    let bluedHand = vec3<f32>(0.24, 0.56, 1.02);\n    let rubyJewel = vec3<f32>(1.65, 0.10, 0.24);\n\n    let watchFwd = vLoc;\n    let upRef = select(gravUp, worldZLoc, abs(dot(gravUp, watchFwd)) > 0.92);\n    let watchRight = normalize(cross(upRef, watchFwd));\n    let watchUp = cross(watchFwd, watchRight);\n\n    let tMain = max(0.02, -dot(lp, watchFwd) / min(dot(rdLoc, watchFwd), -0.05));\n    let pMain = lp + rdLoc * min(tMain, chordLen * 0.72);\n    let uv = vec2<f32>(dot(pMain, watchRight), dot(pMain, watchUp));\n    let r = length(uv);\n    let a = atan2(uv.y, uv.x);\n\n    // Dial base: obsidian guilloche for standard, royal midnight-blue sunburst guilloche for Clockwork Atelier\n    let guilloche = 0.84 + 0.16 * sin(r * 62.0) * cos(a * 12.0);\n    var col = select(vec3<f32>(0.022, 0.024, 0.032), vec3<f32>(0.018, 0.032, 0.072), isAtelier) * guilloche;\n\n    if (isAtelier) {\n      // Deep parallax rear gear train at z = -0.14 (two cleanly meshing counter-rotating escapement wheels!)\n      let tDeep = max(0.02, (-0.14 - dot(lp, watchFwd)) / min(dot(rdLoc, watchFwd), -0.05));\n      let pDeep = lp + rdLoc * min(tDeep, chordLen * 0.88);\n      let uvD = vec2<f32>(dot(pDeep, watchRight), dot(pDeep, watchUp));\n      let gDrive = evalClockGear2D(uvD - vec2<f32>(-0.22, -0.18), 0.24, 0.175, 0.055, 16.0, 5.0, t * 0.85 + seed);\n      let gEscape = evalClockGear2D(uvD - vec2<f32>(0.21, 0.16), 0.20, 0.145, 0.050, 14.0, 4.0, -t * 0.98 + seed * 1.3);\n      col = mix(col, mix(brassLo, brassHi, 0.30 + 0.70 * gDrive.y) * 0.82, gDrive.x * 0.95);\n      col = mix(col, mix(steelLo, steelHi, 0.32 + 0.68 * gEscape.y) * 0.86, gEscape.x * 0.95);\n      // Secondary crimson jewel bearings on rear gears\n      let j1 = 1.0 - smoothstep(0.024, 0.030, length(uvD - vec2<f32>(-0.22, -0.18)));\n      let j2 = 1.0 - smoothstep(0.022, 0.028, length(uvD - vec2<f32>(0.21, 0.16)));\n      col = mix(col, rubyJewel * 0.95, max(j1, j2));\n    }\n\n    // 1. Subtle outer minute chapter track ticks + crisp golden chapter ring\n    let tickBand = smoothstep(0.42, 0.44, r) * (1.0 - smoothstep(0.49, 0.51, r));\n    let tickMark = smoothstep(0.86, 0.96, abs(cos(a * 12.0)));\n    col = mix(col, goldHi * 0.78, tickBand * tickMark * 0.88);\n    if (isAtelier) {\n      let chapRing = 1.0 - smoothstep(0.005, 0.013, abs(r - 0.415));\n      col = mix(col, goldHi * 0.85, chapRing * 0.72);\n    }\n\n    // 2. Hero reciprocating tourbillon balance wheel\n    let oscAngle = sin(t * 3.4 + seed) * 1.15;\n    let gBal = evalClockGear2D(uv, select(0.34, 0.31, isAtelier), select(0.265, 0.245, isAtelier), 0.072, 20.0, select(4.0, 3.0, isAtelier), oscAngle);\n    col = mix(col, mix(goldLo, goldHi, 0.35 + 0.65 * gBal.y), gBal.x);\n\n    // 3. Delicate concentric blued hairspring coil around hub\n    let springR = r - 0.10 - fract((a + oscAngle * 0.35) / 6.28318) * 0.032;\n    let hairspring = exp(-abs(sin(springR * 96.0)) * 9.0) * smoothstep(0.085, 0.105, r) * (1.0 - smoothstep(0.21, 0.23, r));\n    col = mix(col, bluedHand * 0.95, hairspring * 0.58);\n\n    // 4. Sleek satin-steel horizontal escapement bridge + 2 golden chaton screws\n    let bridgeH = 0.030 + 0.020 * exp(-uv.x * uv.x * 24.0);\n    let bridgeMask = (1.0 - smoothstep(bridgeH - 0.006, bridgeH + 0.006, abs(uv.y))) * (1.0 - smoothstep(0.41, 0.43, abs(uv.x)));\n    let bridgeShade = 0.45 + 0.55 * smoothstep(-bridgeH, bridgeH, uv.y);\n    col = mix(col, mix(steelLo, steelHi, bridgeShade), bridgeMask * 0.92);\n    let screwL = 1.0 - smoothstep(0.022, 0.028, length(uv - vec2<f32>(-0.34, 0.0)));\n    let screwR = 1.0 - smoothstep(0.022, 0.028, length(uv - vec2<f32>(0.34, 0.0)));\n    col = mix(col, goldHi, max(screwL, screwR));\n\n    // 5. Crisp ticking blued-steel sweep second hand\n    let tickStep = floor(t * 2.0 + seed) * 0.261799;\n    let hUv = rot2(uv, -tickStep);\n    let handMask = (1.0 - smoothstep(0.007, 0.012, abs(hUv.x))) * smoothstep(-0.08, -0.06, hUv.y) * (1.0 - smoothstep(0.38, 0.40, hUv.y));\n    col = mix(col, bluedHand * 1.25, handMask);\n\n    // 6. Central faceted crimson ruby pivot jewel\n    let jewelMask = 1.0 - smoothstep(0.048, 0.056, r);\n    let jewelGlint = 0.65 + 0.65 * (1.0 - smoothstep(0.005, 0.04, length(uv - vec2<f32>(0.014, 0.016))));\n    col = mix(col, rubyJewel * jewelGlint, jewelMask);\n\n    let frameMask = smoothstep(0.54, 0.76, edgeMask);\n    out.radiance = col + backGlassSpec * 0.16 + glow * fres * 0.10;\n    out.shellMix = clarity * (1.0 - frameMask);\n    return out;\n  }\n\n  if (mode == 5) {\n    // 5. ARCTIC GLACIAL ICE / OPALESCENT FIRE PRISM / ROSE QUARTZ PEARL (ZERO Voronoi fishnet!)\n    let isOpalCore = layerId == 19;\n    let isSakuraPearlCore = layerId == 55;\n    let iceSteps = min(steps, 6i);\n    let invIce = 1.0 / (f32(iceSteps) + 0.5);\n    var volAccum = vec3<f32>(0.0);\n    var volDensity = 0.0;\n\n    if (isOpalCore) {\n      // Milky Australian fire opal translucent silica depth + suspended floating rainbow diffraction clouds\n      for (var i = 1; i <= iceSteps; i = i + 1) {\n        let frac = f32(i) * invIce;\n        let p = lp + rdLoc * (frac * chordLen);\n        let gA = orcGyroid3(p * 4.2 + vec3<f32>(seed, t * 0.10, -seed));\n        let gB = orcGyroid3(p * 7.8 - vec3<f32>(t * 0.08, gA * 1.1, seed));\n        let cloud = smoothstep(0.10, 0.85, gA * 0.34 + 0.5);\n        let fireSpot = smoothstep(0.56, 0.94, gB * 0.34 + 0.5);\n        let iridCol = evalThinFilmIrid(1.0 - fres, gA * 0.72 + frac * 0.55 + t * 0.06);\n        let milkyCol = mix(vec3<f32>(0.76, 0.84, 0.94), tint * 1.06, 0.50);\n        let layerCol = mix(milkyCol, iridCol * 1.38, fireSpot * 0.85);\n        let fade = 1.0 - frac * 0.45;\n        volAccum = volAccum + layerCol * (0.28 + cloud * 0.42 + fireSpot * 0.95) * invIce * fade;\n        volDensity = volDensity + (0.25 + cloud * 0.45) * invIce;\n      }\n      let opalBase = mix(bgCol * vec3<f32>(0.72, 0.78, 0.88), vec3<f32>(0.78, 0.85, 0.94), clamp(volDensity * 0.85, 0.35, 0.88));\n      let prismRim = evalThinFilmIrid(1.0 - fres, 0.25 + t * 0.05) * pow(fres, 1.8) * 0.55;\n      out.radiance = mix(opalBase, volAccum * (0.88 + 0.24 * intensity), 0.74) + prismRim + backGlassSpec * 0.52;\n      out.shellMix = clarity * 0.76;\n      return out;\n    }\n\n    if (isSakuraPearlCore) {\n      // Dreamy pastel rose-blush & lavender translucent pearl crystal with floating champagne diamond dust!\n      for (var i = 1; i <= iceSteps; i = i + 1) {\n        let frac = f32(i) * invIce;\n        let p = lp + rdLoc * (frac * chordLen);\n        let swirl = orcGyroid3(p * 3.8 + vec3<f32>(0.0, t * 0.12, seed)) * 0.34 + 0.5;\n        let dustCell = p * 7.8 + vec3<f32>(seed * 1.7, -t * 0.06, seed);\n        let dRnd = orcHash33(floor(dustCell));\n        let dDist = length(fract(dustCell) - (vec3<f32>(0.22) + dRnd * 0.56));\n        let sparkle = (1.0 - smoothstep(0.025, 0.095, dDist)) * step(0.56, dRnd.z) * (0.55 + 0.45 * sin(t * 4.2 + dRnd.x * 26.0));\n        let pastelCol = mix(vec3<f32>(0.98, 0.76, 0.88), vec3<f32>(0.84, 0.74, 0.98), swirl);\n        let holo = evalThinFilmIrid(1.0 - fres, swirl * 0.55 + frac * 0.38);\n        let stepCol = mix(pastelCol, holo * 1.15, 0.30);\n        volAccum = volAccum + (stepCol * (0.48 + swirl * 0.42) + vec3<f32>(1.45, 1.32, 1.18) * sparkle * 2.4) * invIce * (1.0 - frac * 0.38);\n        volDensity = volDensity + (0.35 + swirl * 0.35) * invIce;\n      }\n      let pearlBed = mix(bgCol * vec3<f32>(0.92, 0.78, 0.86), vec3<f32>(0.96, 0.82, 0.90), clamp(volDensity, 0.45, 0.88));\n      let fairyRim = evalThinFilmIrid(1.0 - fres, 0.12 + t * 0.04) * pow(fres, 1.9) * 0.48;\n      out.radiance = mix(pearlBed, volAccum, 0.76) + fairyRim + backGlassSpec * 0.50;\n      out.shellMix = clarity * 0.72;\n      return out;\n    }\n\n    // ARCTIC GLACIAL ICE (Frost) — Layered frozen subsurface mist + sparse trapped micro-air bubbles (ZERO Voronoi net!)\n    for (var i = 1; i <= iceSteps; i = i + 1) {\n      let frac = f32(i) * invIce;\n      let p = lp + rdLoc * (frac * chordLen);\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.32, 0.98, r);\n      let cloudA = orcGyroid3(p * 3.1 + vec3<f32>(seed, 0.6, -seed)) * 0.34 + 0.5;\n      let cloudB = orcGyroid3(p * 6.4 + vec3<f32>(cloudA * 1.2, -seed, 1.4)) * 0.34 + 0.5;\n      let glacialCloud = smoothstep(0.34, 0.84, cloudA * 0.58 + cloudB * 0.42) * contain;\n      // Sparse tiny frozen air bubbles trapped in deep glacier ice (round soft dots, NO walls!)\n      let bCell = p * 6.8 + vec3<f32>(seed * 1.3);\n      let bRnd = orcHash33(floor(bCell));\n      let bDist = length(fract(bCell) - (vec3<f32>(0.24) + bRnd * 0.52));\n      let bubble = (1.0 - smoothstep(0.028, 0.085, bDist)) * step(0.68, bRnd.z) * contain;\n      // Gentle crystalline sheen layer without hard net lines\n      let iceCol = mix(vec3<f32>(0.18, 0.46, 0.72), vec3<f32>(0.78, 0.93, 1.0), glacialCloud);\n      let fade = 1.0 - frac * 0.40;\n      volAccum = volAccum + (iceCol * (glacialCloud * 1.15 + 0.16) + vec3<f32>(0.96, 0.99, 1.0) * bubble * 2.1) * invIce * fade;\n      volDensity = volDensity + glacialCloud * (1.05 * invIce);\n    }\n    let deepGlacier = mix(bgCol * vec3<f32>(0.55, 0.78, 0.95), vec3<f32>(0.12, 0.34, 0.56), clamp(volDensity * 0.72, 0.18, 0.76));\n    let hoarEdge = smoothstep(0.56, 0.96, edgeMask) * vec3<f32>(0.84, 0.95, 1.0) * 0.48;\n    let coldRim = pow(fres, 2.0) * mix(vec3<f32>(0.68, 0.90, 1.0), glow, 0.45) * 0.42;\n    out.radiance = deepGlacier + volAccum * (0.78 + 0.28 * intensity) + hoarEdge + coldRim + backGlassSpec * 0.52;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 6) {\n    // 6. VOLCANIC MOLTEN CHAMBER (Approved Magma — untouched!)\n    let mv = evalMagmaBasalt(lp, 2.8, t);\n    let crackEdge = 0.042 + fillLevel * 0.028;\n    let fissureMask = 1.0 - smoothstep(0.008, crackEdge, mv.y);\n    let centerHeat = 1.0 - smoothstep(0.003, crackEdge * 0.45, mv.y);\n    let heartbeat = 0.70 + 0.16 * sin(t * 1.6 + seed);\n\n    var magmaAccum = vec3<f32>(0.0);\n    if (fissureMask > 0.02) {\n      let mSteps = select(select(3i, 4i, qualityTier == 1i), 6i, qualityTier >= 2i);\n      let invM = 1.0 / (f32(mSteps) + 0.5);\n      for (var i = 1; i <= mSteps; i = i + 1) {\n        let s = (f32(i) * invM) * chordLen * 0.48;\n        let p = lp + rdLoc * s;\n        let conv = orcFbm2(p * 4.0 + vec3<f32>(0.0, -t * 0.28, seed));\n        let depthFade = 1.0 - (f32(i) * invM) * 0.55;\n        let heat = clamp((0.16 + conv * 0.36 + centerHeat * 0.28) * heartbeat, 0.06, 0.72);\n        let lava = blackbody(heat);\n        magmaAccum = magmaAccum + lava * depthFade * (1.25 * invM);\n      }\n    }\n    out.radiance = magmaAccum * (0.68 + 0.28 * intensity);\n    out.shellMix = clamp(fissureMask * (0.72 + clarity * 0.22), 0.0, 0.92);\n    return out;\n  }\n\n  if (mode == 7) {\n    // 7. BIOLUMINESCENT FLOATING SPORES & LIVING GEL\n    var sporeAccum = vec3<f32>(0.0);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let drift = p * (4.4 + fillLevel * 1.2) - gravUp * (t * 0.28) + vec3<f32>(sin(t * 0.7 + p.y * 3.0) * 0.22, 0.0, cos(t * 0.6 + p.x * 3.0) * 0.22);\n      let vor = orcVoronoi3(drift + vec3<f32>(seed * 1.7));\n      let orb = 1.0 - smoothstep(0.05, 0.18, vor.x);\n      let halo = 1.0 - smoothstep(0.14, 0.40, vor.x);\n      let breathe = 0.6 + 0.4 * sin(t * 2.8 + vor.y * 18.0 + f32(i));\n      let sporeCol = mix(glow, vec3<f32>(0.75, 1.0, 0.92), 0.35 * orb);\n      sporeAccum = sporeAccum + (sporeCol * (orb * 5.2 + halo * 1.25) * invSteps * breathe) * (0.85 + 0.32 * intensity);\n    }\n    let gelTint = mix(bgCol * mix(vec3<f32>(0.28), tint * 1.15, 0.65), mix(accent, tint, 0.55) * 0.55, 0.46);\n    out.radiance = gelTint + sporeAccum + backGlassSpec * 0.38 + glow * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 8) {\n    // 8. THE LIDLESS EYE OF SAURON (3D Camera-Tracking Burning Eye suspended in Mordor Obsidian!)\n    // Build orthonormal eye frame aligned to camera direction vLoc so the Eye tracks the viewer!\n    let eyeFwd = vLoc;\n    let upSeed = select(gravUp, worldZLoc, abs(dot(gravUp, eyeFwd)) > 0.92);\n    let eyeRight = normalize(cross(upSeed, eyeFwd));\n    let eyeUp = cross(eyeFwd, eyeRight);\n\n    // Subtle sinister micro-saccade & gentle pupil breathing\n    let saccadeX = sin(t * 0.65 + seed) * 0.035 + sin(t * 2.9) * 0.012;\n    let saccadeY = cos(t * 0.52 + seed * 1.3) * 0.025;\n    let slitHalfW = 0.048 + 0.028 * (0.5 + 0.5 * sin(t * 1.7 + seed)) + min(agitation, 1.0) * 0.016;\n\n    var eyeAccum = vec3<f32>(0.0);\n    var pupilMask = 0.0;\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      // Depth slab around origin along eyeFwd\n      let zPlane = dot(p, eyeFwd);\n      let slab = exp(-zPlane * zPlane * 16.0);\n      if (slab < 0.02) { continue; }\n\n      let ex = dot(p, eyeRight) - saccadeX;\n      let ey = dot(p, eyeUp) - saccadeY;\n      // Classic pointed-almond eye silhouette\n      let almondR = length(vec2<f32>(ex * 1.15, ey * 1.95 + abs(ex) * 0.38));\n      let ang = atan2(ey, ex);\n\n      // Whipping radial fire filaments licking outward from the iris\n      let flameNoise = orcFbm2(vec3<f32>(cos(ang) * 2.2, sin(ang) * 2.2, almondR * 4.5 - t * 2.4 + seed));\n      let radialStreaks = orcFbm2(vec3<f32>(ex * 7.5, ey * 4.2, t * 1.6 + zPlane * 4.0));\n      let warpedR = almondR + (flameNoise - 0.5) * 0.16;\n\n      // Vertical slit pupil (tapers to razor points at top and bottom!)\n      let slitLen = 0.30;\n      let yNorm = clamp(abs(ey) / slitLen, 0.0, 1.0);\n      let slitProfile = slitHalfW * (1.0 - yNorm * yNorm);\n      let inPupil = (1.0 - smoothstep(slitProfile * 0.65, slitProfile * 1.35, abs(ex))) * step(abs(ey), slitLen);\n      pupilMask = max(pupilMask, inPupil * smoothstep(0.3, 0.85, slab));\n\n      // Blazing golden-amber inner pupil rim + intricate radial fire iris (zero flat whiteout!)\n      let pupilRim = exp(-abs(abs(ex) - slitProfile * 1.42) * 32.0) * (1.0 - smoothstep(slitLen * 0.65, slitLen * 1.15, abs(ey)));\n\n      // Fiery iris + outer corona tongues with rich crimson -> fiery orange -> golden inner streaks\n      let irisRing = (1.0 - smoothstep(0.16, 0.66, warpedR)) * (1.0 - inPupil);\n      let corona = exp(-max(warpedR - 0.30, 0.0) * 5.6) * (0.42 + 0.72 * flameNoise);\n\n      let heat = clamp(irisRing * (0.28 + 0.54 * radialStreaks) + pupilRim * 0.88 + corona * 0.34, 0.0, 0.88);\n      let fireCol = blackbody(heat);\n      eyeAccum = eyeAccum + fireCol * (irisRing * 0.96 + pupilRim * 1.38 + corona * 0.68) * slab * (2.3 * invSteps);\n    }\n\n    // Dark smoky Mordor volcanic obsidian void around the Eye + subtle ember rim on bevels\n    let voidBg = vec3<f32>(0.020, 0.006, 0.004) + bgCol * 0.06;\n    let eyeLit = mix(voidBg + eyeAccum * (0.78 + 0.28 * intensity), vec3<f32>(0.003, 0.001, 0.001), pupilMask * 0.98);\n    let mordorBevel = smoothstep(0.70, 0.96, edgeMask);\n    out.radiance = eyeLit + backGlassSpec * 0.28 + vec3<f32>(1.05, 0.28, 0.04) * fres * 0.26;\n    out.shellMix = clarity * (1.0 - mordorBevel * 0.62);\n    return out;\n  }\n\n  if (mode == 9) {\n    // 9. GARGANTUA BLACK HOLE / SINGULARITY (Event Horizon + Warped Relativistic Accretion Disk + Photon Ring!)\n    var diskAccum = vec3<f32>(0.0);\n    var horizonHit = 0.0;\n    let tiltA = 0.34;\n    let spinT = t * 1.15 + seed;\n\n    // Slight gravitational ray deflection around the origin\n    let bVec = lp - rdLoc * dot(lp, rdLoc);\n    let impactParam = length(bVec);\n    let photonRing = exp(-sq((impactParam - 0.255) / 0.022));\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      // Rotate into tilted black hole disk plane\n      let pyz = rot2(p.yz, tiltA);\n      let q = vec3<f32>(p.x, pyz.x, pyz.y);\n      let r3 = length(q);\n      if (r3 < 0.225) {\n        horizonHit = 1.0;\n        break;\n      }\n\n      // Gravitational lensing warps rays passing over/under the singularity toward the disk plane\n      let rDisk = length(q.xz);\n      let lensPull = 0.14 / max(r3 * r3, 0.08);\n      let warpedY = abs(q.y) - smoothstep(0.24, 0.65, r3) * lensPull * 0.18;\n      let diskPlane = exp(-abs(warpedY) * 28.0) * smoothstep(0.23, 0.30, rDisk) * (1.0 - smoothstep(0.42, 0.84, rDisk));\n\n      // Upper & lower lensed halo arcs wrapping around the black shadow sphere\n      let lensedHalo = exp(-abs(r3 - 0.30) * 18.0) * smoothstep(0.08, 0.28, abs(q.y)) * 0.58;\n\n      let ang = atan2(q.z, q.x);\n      let spiral = orcFbm2(vec3<f32>(cos(ang * 2.0 - rDisk * 8.0 + spinT) * 1.8, sin(ang * 2.0 - rDisk * 8.0 + spinT) * 1.8, rDisk * 5.0));\n      // Relativistic Doppler beaming: brighter & hotter on approaching (+x) side!\n      let doppler = 0.72 + 0.52 * clamp(q.x / max(rDisk, 0.1), -1.0, 1.0);\n      let heat = clamp((0.35 + 0.65 * spiral) * doppler * (1.0 - smoothstep(0.26, 0.82, rDisk)), 0.0, 1.0);\n      let plasma = mix(blackbody(heat), glow * 1.25, 0.25);\n\n      diskAccum = diskAccum + plasma * (diskPlane * 2.6 + lensedHalo * 1.4) * (0.65 + 0.65 * spiral) * (2.2 * invSteps);\n    }\n\n    // Pinpoint deep-space starfield in the outer cosmos glass\n    let stVor = orcVoronoi3((lp + rdLoc * 0.85) * 8.5 + vec3<f32>(seed));\n    let stars = (1.0 - smoothstep(0.015, 0.065, stVor.x)) * (1.0 - horizonHit) * smoothstep(0.26, 0.42, impactParam);\n    let cosmosBg = vec3<f32>(0.008, 0.010, 0.022) + vec3<f32>(0.85, 0.90, 1.0) * stars * 1.35 + bgCol * 0.06;\n\n    let bhCol = mix(cosmosBg, vec3<f32>(0.0), horizonHit) + diskAccum * (0.85 + 0.35 * intensity) + vec3<f32>(1.6, 1.25, 0.75) * photonRing * 1.15;\n    out.radiance = bhCol + backGlassSpec * 0.42 + chromaEdge * vec3<f32>(1.0, 0.85, 0.65) * 0.26;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 10) {\n    // 10. TEMPEST BOTTLE — VOLUMETRIC THUNDERCLOUDS & INTERNAL LIGHTNING\n    var cloudAccum = vec3<f32>(0.0);\n    var cloudTrans = 1.0;\n    let boltCycle = fract(t * 0.62 + seed * 0.37);\n    let flash1 = exp(-sq((boltCycle - 0.18) / 0.028));\n    let flash2 = exp(-sq((boltCycle - 0.25) / 0.018)) * 0.85;\n    let stormFlash = (flash1 + flash2) * (0.85 + min(agitation, 1.0) * 0.22);\n    let boltCenter = vec3<f32>(sin(floor(t * 0.62 + seed) * 3.1) * 0.22, 0.05, cos(floor(t * 0.62 + seed) * 2.7) * 0.22);\n\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.30, 0.95, r);\n      let qxz = rot2(p.xz, t * 0.34 + r * 1.6 + seed);\n      let q = vec3<f32>(qxz.x, p.y - t * 0.08, qxz.y);\n      let cNoise = orcFbm2(q * 2.9 + vec3<f32>(0.0, t * 0.14, seed));\n      let cloudD = smoothstep(0.32, 0.76, cNoise) * contain;\n\n      let dBoltCore = length(p - boltCenter);\n      let cloudIllum = exp(-dBoltCore * 3.2) * stormFlash;\n      let boltPath = abs(p.x - boltCenter.x + (orcNoise3(p * 10.0 + vec3<f32>(t * 3.6)) - 0.5) * 0.22);\n      let boltLine = exp(-boltPath * 34.0) * exp(-abs(p.z - boltCenter.z) * 10.0) * (1.0 - smoothstep(0.1, 0.65, abs(p.y))) * (0.28 + stormFlash * 2.4);\n\n      let dStep = cloudD * (3.6 * invSteps);\n      let baseCloud = mix(vec3<f32>(0.03, 0.05, 0.09), mix(accent, tint, 0.65), smoothstep(0.35, 0.82, cNoise));\n      let litCloud = baseCloud + mix(glow, vec3<f32>(0.82, 0.96, 1.0), 0.55) * (cloudIllum * 2.2 + 0.12);\n      let boltCol = mix(glow, vec3<f32>(0.92, 0.98, 1.0), 0.72) * boltLine * (2.6 * invSteps);\n      cloudAccum = cloudAccum + cloudTrans * (litCloud * dStep + boltCol);\n      cloudTrans = cloudTrans * exp(-dStep * 2.0);\n      if (cloudTrans < 0.04) { break; }\n    }\n\n    out.radiance = bgCol * (cloudTrans * 0.38) + cloudAccum * (0.85 + 0.32 * intensity) + backGlassSpec * 0.36 + glow * fres * (0.20 + stormFlash * 0.32);\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 11) {\n    // 11. ABYSSAL DICE CONSTELLATION (Full Abyssal Void vs Subtle Gossamer Abyssal Veil)\n    let isVeil = layerId == 39;\n    let spin = t * select(0.36, 0.22, isVeil) + seed;\n    let rxz0 = rot2(lp.xz, spin);\n    let ro1 = vec3<f32>(rxz0.x, lp.y, rxz0.y);\n    let rxy0 = rot2(ro1.xy, spin * 0.46);\n    let roC = vec3<f32>(rxy0.x, rxy0.y, ro1.z);\n\n    let dxz0 = rot2(rdLoc.xz, spin);\n    let rd1 = vec3<f32>(dxz0.x, rdLoc.y, dxz0.y);\n    let dxy0 = rot2(rd1.xy, spin * 0.46);\n    let rdC = normalize(vec3<f32>(dxy0.x, dxy0.y, rd1.z));\n\n    let sc = select(0.42, 0.39, isVeil);\n    let v0 = vec3<f32>(0.0, sc, 0.0);\n    let v1 = vec3<f32>(0.0, -sc, 0.0);\n    let v2 = vec3<f32>(sc, 0.0, 0.0);\n    let v3 = vec3<f32>(-sc, 0.0, 0.0);\n    let v4 = vec3<f32>(0.0, 0.0, sc);\n    let v5 = vec3<f32>(0.0, 0.0, -sc);\n    let v6 = vec3<f32>(0.30, 0.30, 0.30);\n    let v7 = vec3<f32>(-0.30, -0.30, 0.30);\n    let v8 = vec3<f32>(-0.30, 0.30, -0.30);\n    let v9 = vec3<f32>(0.30, -0.30, -0.30);\n\n    let lineSharp = select(3200.0, 6200.0, isVeil);\n    var lineGlow = 0.0;\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v2) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v3) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v4) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v5) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v2) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v3) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v4) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v5) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v2, v4) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v4, v3) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v3, v5) * lineSharp);\n    lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v5, v2) * lineSharp);\n    if (!isVeil) {\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v6) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v6, v2) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v7) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v0, v8) * 3800.0) * 0.72;\n      lineGlow = lineGlow + exp(-raySegDistSq(roC, rdC, v1, v9) * 3800.0) * 0.72;\n    }\n\n    var starNodes = 0.0;\n    var pts = array<vec3<f32>, 10>(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9);\n    let nodeCount = select(10i, 6i, isVeil);\n    for (var k = 0; k < 10; k = k + 1) {\n      if (k >= nodeCount) { break; }\n      let pv = pts[k];\n      let dVec = (pv - roC) - rdC * max(dot(pv - roC, rdC), 0.0);\n      let d2 = dot(dVec, dVec);\n      let twk = 0.72 + 0.28 * sin(t * 2.4 + f32(k) * 1.9 + seed);\n      starNodes = starNodes + (exp(-d2 * select(1600.0, 2600.0, isVeil)) + exp(-d2 * 260.0) * select(0.28, 0.14, isVeil)) * twk;\n    }\n\n    let pFar = roC + rdC * 0.92;\n    let stVor = orcVoronoi3(pFar * 8.2 + vec3<f32>(seed));\n    let bgStars = (1.0 - smoothstep(0.015, 0.068, stVor.x)) * (0.6 + 0.4 * sin(t * 3.0 + stVor.y * 22.0));\n    let nebDust = orcFbm2(pFar * 2.6 + vec3<f32>(0.0, t * 0.06, 0.0));\n    let cosmosBg = vec3<f32>(0.008, 0.012, 0.028) + mix(accent * 0.32, tint * 0.75, nebDust) * select(0.45, 0.26, isVeil) + bgCol * 0.06;\n\n    let constGain = select(1.0, 0.48, isVeil);\n    let constCol = mix(glow, vec3<f32>(0.86, 0.95, 1.0), 0.55) * lineGlow * (0.95 * constGain)\n      + vec3<f32>(0.94, 0.98, 1.0) * starNodes * select(1.15, 0.72, isVeil)\n      + mix(glow, vec3<f32>(0.9, 0.94, 1.0), 0.65) * bgStars * select(1.1, 0.68, isVeil);\n\n    out.radiance = cosmosBg + constCol * (0.72 + 0.35 * intensity) + backGlassSpec * 0.36 + glow * fres * select(0.20, 0.12, isVeil);\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 12) {\n    // 12. WIDOW SILK — 3D SUSPENDED SILVER SPIDERWEB (+ Blood Sigil Crimson Variant!)\n    let isCrimson = layerId == 41;\n    let webFwd = vLoc;\n    let wUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, webFwd)) > 0.92);\n    let wRight = normalize(cross(wUpRef, webFwd));\n    let wUp = cross(webFwd, wRight);\n\n    var silkTotal = 0.0;\n    var dewTotal = 0.0;\n    var hourglassTotal = 0.0;\n    for (var layerIdx = 0; layerIdx < 2; layerIdx = layerIdx + 1) {\n      let zOff = select(-0.14, 0.08, layerIdx == 0);\n      let denomW = dot(rdLoc, webFwd);\n      if (abs(denomW) > 0.04) {\n        let tw = (zOff - dot(lp, webFwd)) / denomW;\n        if (tw > 0.02 && tw < chordLen) {\n          let p = lp + rdLoc * tw;\n          let rotAng = select(0.28 + seed * 0.5, -0.15 + seed * 0.3, layerIdx == 0);\n          let uvW = rot2(vec2<f32>(dot(p, wRight), dot(p, wUp)), rotAng);\n          let r = length(uvW);\n          if (r < 0.72) {\n            let a = atan2(uvW.y, uvW.x);\n            let spokesN = select(9.0, 12.0, layerIdx == 0);\n            let spokeAngle = abs(sin(a * spokesN * 0.5));\n            let spokeLine = exp(-spokeAngle * r * 145.0) * smoothstep(0.03, 0.12, r) * (1.0 - smoothstep(0.52, 0.72, r));\n\n            let sector = fract((a / 6.2831853) * spokesN);\n            let sag = 1.0 + 0.075 * sin(sector * 3.1415926);\n            let ringPhase = fract(r * sag * 8.5);\n            let ringDist = abs(ringPhase - 0.5);\n            let ringLine = exp(-ringDist * 42.0) * smoothstep(0.06, 0.14, r) * (1.0 - smoothstep(0.48, 0.70, r));\n\n            let nearNode = exp(-spokeAngle * r * 60.0) * exp(-ringDist * 30.0);\n            let dropHash = orcHash31(vec3<f32>(floor((a / 6.2831853) * spokesN), floor(r * sag * 8.5), f32(layerIdx) + seed));\n            let glint = 0.62 + 0.38 * sin(t * 2.8 + dropHash * 20.0 + fres * 6.0);\n            let dew = smoothstep(0.32, 0.78, nearNode) * step(0.54, dropHash) * glint;\n\n            let depthFade = select(0.55, 1.0, layerIdx == 0);\n            silkTotal = silkTotal + max(spokeLine * 0.92, ringLine * 0.85) * depthFade;\n            dewTotal = dewTotal + dew * depthFade;\n\n            if (isCrimson && layerIdx == 0) {\n              // Glowing ruby Black Widow hourglass suspended at the web's center\n              let hgY = abs(uvW.y);\n              let hgW = 0.015 + hgY * 0.68;\n              let hg = (1.0 - smoothstep(hgW * 0.75, hgW + 0.014, abs(uvW.x))) * (1.0 - smoothstep(0.14, 0.17, hgY));\n              hourglassTotal = max(hourglassTotal, hg);\n            }\n          }\n        }\n      }\n    }\n\n    let widowBg = vec3<f32>(0.010, 0.012, 0.020) + bgCol * 0.14;\n    let silkCol = mix(vec3<f32>(0.76, 0.84, 0.96), glow, select(0.42, 0.22, isCrimson)) * min(silkTotal, 1.4) * (0.72 + 0.35 * intensity);\n    let dewCol = select(vec3<f32>(1.35, 1.42, 1.55), vec3<f32>(1.65, 0.26, 0.34), isCrimson) * min(dewTotal, 1.2) * (0.85 + 0.4 * intensity);\n    let hgCol = vec3<f32>(1.85, 0.12, 0.16) * hourglassTotal * (0.75 + 0.25 * sin(t * 3.0)) * (0.8 + 0.3 * intensity);\n    out.radiance = widowBg + silkCol + dewCol + hgCol + backGlassSpec * 0.34 + glow * fres * 0.22;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 13) {\n    // 13. DRAGON HEART — 3D SPHERE-TRACED BEATING MOLTEN DRAGON HEART + RADIATING ARTERIAL VEINS!\n    let beatCycle = fract(t * 0.95 + seed * 0.17);\n    let lub = exp(-sq((beatCycle - 0.14) / 0.055));\n    let dub = exp(-sq((beatCycle - 0.30) / 0.068)) * 0.74;\n    let pulse = lub + dub;\n    let heartScale = 0.30 + fillLevel * 0.08 + pulse * 0.062;\n\n    // Face heart silhouette upright toward viewer so its iconic beating core is unmistakable from any angle\n    let hFwd = vLoc;\n    let hUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, hFwd)) > 0.92);\n    let hRight = normalize(cross(hUpRef, hFwd));\n    let hUp = cross(hFwd, hRight);\n\n    var heartAccum = vec3<f32>(0.0);\n    var arteryAccum = vec3<f32>(0.0);\n    var coreHit = 0.0;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      // Local upright cardioid-sculpted organic Dragon Heart SDF\n      let hx = dot(p, hRight);\n      let hy = dot(p, hUp) + 0.04;\n      let hz = dot(p, hFwd);\n      let qy = hy - sqrt(abs(hx) + 0.015) * 0.52;\n      let heartR = length(vec3<f32>(hx * 1.12, qy * 1.18, hz * 1.45));\n      let surfaceNoise = orcFbm2(p * 6.2 - vec3<f32>(0.0, t * 0.45, 0.0)) * 0.045;\n      let dHeart = heartR - (heartScale + surfaceNoise);\n\n      if (dHeart < 0.0) {\n        coreHit = 1.0;\n        let depthIn = clamp(-dHeart / max(heartScale, 0.1), 0.0, 1.0);\n        let magFlow = orcFbm2(p * 8.5 + vec3<f32>(0.0, -t * 1.1, seed));\n        let heat = clamp(0.28 + depthIn * 0.42 + magFlow * 0.25 + pulse * 0.34, 0.0, 1.0);\n        let coreCol = mix(vec3<f32>(1.15, 0.06, 0.02), blackbody(heat), 0.62);\n        heartAccum = heartAccum + coreCol * (2.6 * invSteps);\n      } else {\n        // Branching fiery arterial veins pulsing outward from the Dragon Heart through smoked obsidian!\n        let rOut = length(p);\n        let aura = exp(-dHeart * 9.5) * (0.45 + 0.85 * pulse);\n        let dirP = normalize(p + vec3<f32>(0.0001));\n        let veinVor = orcVoronoi3(dirP * 4.2 + vec3<f32>(rOut * 2.2 - t * 0.35, seed, 0.0));\n        let vein = (1.0 - smoothstep(0.015, 0.095, veinVor.y)) * exp(-max(dHeart, 0.0) * 3.8) * (0.42 + 0.78 * pulse);\n        let smoke = smoothstep(0.35, 0.82, orcFbm2(p * 3.6 + vec3<f32>(0.0, t * 0.16, seed))) * (1.0 - smoothstep(0.30, 0.95, rOut));\n        arteryAccum = arteryAccum + (vec3<f32>(1.35, 0.14, 0.04) * aura * 0.72 + blackbody(0.55 + 0.35 * pulse) * vein * 1.55 + vec3<f32>(0.05, 0.012, 0.010) * smoke) * (1.8 * invSteps);\n      }\n    }\n\n    let obsBg = vec3<f32>(0.014, 0.004, 0.005) + bgCol * 0.06;\n    let totalHeart = obsBg + (heartAccum + arteryAccum) * (0.76 + 0.32 * intensity);\n    out.radiance = totalHeart + backGlassSpec * 0.34 + vec3<f32>(1.15, 0.18, 0.06) * fres * (0.20 + 0.18 * pulse);\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 14) {\n    // 14. DEEP SPACE STARDUST — MULTI-DEPTH GALACTIC DUST LANES, MULTI-HUE STARS & GOLDEN STARDUST STREAMS!\n    var nebAccum = vec3<f32>(0.0);\n    var starAccum = vec3<f32>(0.0);\n    let drift = t * 0.14 + seed;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let frac = f32(i) * invSteps;\n      let p = lp + rdLoc * (frac * chordLen);\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.32, 0.96, r);\n\n      // Tilted Milky Way galactic dust ribbon twisting slowly in 3D\n      let qxz = rot2(p.xz, drift * 0.55 + r * 1.4);\n      let q = vec3<f32>(qxz.x, p.y * 1.35 + sin(qxz.x * 3.0 + drift) * 0.14, qxz.y);\n      let band = exp(-abs(q.y) * 5.2) * contain;\n      let dust1 = orcFbm2(q * 3.0 + vec3<f32>(0.0, t * 0.05, seed));\n      let dust2 = orcFbm2(q * 5.8 - vec3<f32>(t * 0.06, 0.0, -seed));\n      let cloud = smoothstep(0.32, 0.80, dust1 * 0.65 + dust2 * 0.35) * (0.35 + 0.85 * band);\n\n      // Rich deep-space palette: royal cosmic indigo -> nebula magenta -> teal-cyan -> golden stardust core\n      let nebCol1 = mix(vec3<f32>(0.06, 0.10, 0.38), vec3<f32>(0.58, 0.14, 0.62), smoothstep(0.30, 0.78, dust1));\n      let nebCol2 = mix(nebCol1, vec3<f32>(0.12, 0.68, 0.92), smoothstep(0.55, 0.88, dust2) * 0.65);\n      let goldStream = smoothstep(0.54, 0.86, dust1 * dust2 * 2.1) * band;\n      let nebMix = mix(nebCol2, vec3<f32>(1.45, 1.08, 0.48), goldStream * 0.85);\n      nebAccum = nebAccum + nebMix * cloud * (1.85 * invSteps);\n\n      // Multi-depth twinkling pinpoint stars + fine golden stardust sparkles\n      let sp = p * (6.2 + frac * 3.8) + vec3<f32>(seed * 1.7, -t * 0.04, seed * 0.9);\n      let stVor = orcVoronoi3(sp);\n      let cellCol = orcHash33(floor(sp));\n      let twinkle = 0.52 + 0.48 * sin(t * (2.6 + cellCol.x * 3.2) + cellCol.y * 28.0);\n      let star = (1.0 - smoothstep(0.014, 0.072, stVor.x)) * twinkle * contain;\n      let starHue = mix(vec3<f32>(0.76, 0.90, 1.0), mix(vec3<f32>(1.0, 0.86, 0.58), vec3<f32>(1.0, 0.62, 0.85), cellCol.z), cellCol.y);\n      starAccum = starAccum + starHue * star * (4.2 * invSteps);\n    }\n\n    let deepBg = vec3<f32>(0.004, 0.006, 0.018) + bgCol * 0.05;\n    out.radiance = deepBg + (nebAccum + starAccum) * (0.78 + 0.35 * intensity) + backGlassSpec * 0.38 + mix(glow, vec3<f32>(0.78, 0.62, 1.0), 0.45) * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 15) {\n    // 15. SAKURA BLOSSOM — TUMBLING 3D PINK CHERRY-BLOSSOM PETALS & GOLDEN POLLEN IN ROSE-QUARTZ CRYSTAL!\n    var petalAccum = vec3<f32>(0.0);\n    var petalAlpha = 0.0;\n    let fallT = t * 0.30;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.36, 0.96, r);\n      // Gentle swirling spring breeze motion\n      let driftP = p * 3.4 + vec3<f32>(sin(t * 0.65 + p.y * 3.2) * 0.28, fallT, cos(t * 0.58 + p.x * 3.0) * 0.28) + vec3<f32>(seed);\n      let cell = floor(driftP);\n      let f = fract(driftP) - vec3<f32>(0.5);\n      let rnd = orcHash33(cell);\n      let center = (rnd - vec3<f32>(0.5)) * 0.44;\n      let d = f - center;\n      // Rotate each petal uniquely as it tumbles in 3D\n      let pRot = rot2(d.xy, t * (0.9 + rnd.x * 1.4) + rnd.z * 6.28);\n      let pTilt = rot2(vec2<f32>(pRot.y, d.z), t * (0.7 + rnd.y) + rnd.x * 6.28);\n      // Soft notched teardrop sakura petal silhouette\n      let px = pRot.x;\n      let py = pTilt.x;\n      let pz = pTilt.y;\n      let petal2D = length(vec2<f32>(px * 1.35, py * 0.92 + abs(px) * 0.25));\n      let thinDisk = 1.0 - smoothstep(0.025, 0.085, abs(pz));\n      let petalMask = (1.0 - smoothstep(0.11, 0.21, petal2D)) * thinDisk * step(0.32, rnd.z) * contain;\n      let petalCol = mix(vec3<f32>(1.0, 0.58, 0.74), vec3<f32>(1.0, 0.92, 0.96), smoothstep(0.02, 0.18, petal2D));\n      // Shimmering golden pollen motes\n      let pol = (1.0 - smoothstep(0.015, 0.055, length(d + vec3<f32>(0.18, -0.14, 0.12)))) * contain;\n      petalAccum = petalAccum + (petalCol * petalMask * 2.8 + vec3<f32>(1.25, 0.96, 0.45) * pol * 2.4) * invSteps;\n      petalAlpha = min(1.0, petalAlpha + petalMask * (1.8 * invSteps));\n    }\n\n    let roseGlass = mix(bgCol * vec3<f32>(0.42, 0.26, 0.34), vec3<f32>(0.24, 0.08, 0.15), 0.58);\n    out.radiance = roseGlass + petalAccum * (0.85 + 0.30 * intensity) + backGlassSpec * 0.48 + vec3<f32>(1.0, 0.72, 0.86) * fres * 0.28;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 16) {\n    // 16. AURORA BOREALIS — UNDULATING 3D EMERALD / CYAN / VIOLET NORTHERN LIGHTS CURTAINS!\n    var aurAccum = vec3<f32>(0.0);\n    let flowT = t * 0.44 + seed;\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.32, 0.96, r);\n      // Two sinuous vertical aurora ribbon sheets waving horizontally\n      let wave1 = sin(p.x * 4.2 + flowT + orcFbm2(p * 2.4) * 2.6) * 0.26;\n      let wave2 = cos(p.z * 3.8 - flowT * 0.8 + p.x * 2.2) * 0.24;\n      let sheet1 = exp(-abs(p.z - wave1) * 10.5);\n      let sheet2 = exp(-abs(p.x - wave2) * 9.5) * 0.75;\n      let rays = 0.55 + 0.45 * sin((p.x + p.z) * 18.0 + flowT * 2.2 + orcNoise3(p * 7.0) * 4.0);\n      let vertFade = smoothstep(-0.62, -0.10, p.y) * (1.0 - smoothstep(0.18, 0.70, p.y));\n      let curtain = max(sheet1, sheet2) * rays * vertFade * contain;\n      // Classic Arctic spectral gradient: bright emerald base -> cyan mid -> royal violet crown\n      let hNorm = clamp((p.y + 0.55) / 1.1, 0.0, 1.0);\n      let cLow = vec3<f32>(0.10, 1.18, 0.58);\n      let cMid = vec3<f32>(0.14, 0.92, 1.15);\n      let cTop = vec3<f32>(0.68, 0.24, 1.12);\n      let aurCol = mix(mix(cLow, cMid, smoothstep(0.15, 0.58, hNorm)), cTop, smoothstep(0.52, 0.92, hNorm));\n      aurAccum = aurAccum + aurCol * curtain * (3.2 * invSteps);\n    }\n\n    let stVor = orcVoronoi3((lp + rdLoc * 0.85) * 9.0 + vec3<f32>(seed));\n    let arcticStars = (1.0 - smoothstep(0.015, 0.062, stVor.x)) * 0.95;\n    let nightBg = vec3<f32>(0.008, 0.016, 0.036) + vec3<f32>(0.82, 0.94, 1.0) * arcticStars + bgCol * 0.06;\n    out.radiance = nightBg + aurAccum * (0.78 + 0.34 * intensity) + backGlassSpec * 0.38 + vec3<f32>(0.24, 0.96, 0.78) * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 17) {\n    // 17. PHOENIX PLUME — SWAYING 3D LUMINOUS GOLDEN-CRIMSON PHOENIX FEATHER + RISING EMBER ASH!\n    let pFwd = vLoc;\n    let pUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, pFwd)) > 0.92);\n    let pRight = normalize(cross(pUpRef, pFwd));\n    let pUp = cross(pFwd, pRight);\n\n    var plumeAccum = vec3<f32>(0.0);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.36, 0.96, r);\n      let zP = dot(p, pFwd);\n      let slab = exp(-zP * zP * 20.0);\n\n      let fx0 = dot(p, pRight);\n      let fy = dot(p, pUp);\n      // Graceful swaying S-curve quill spine\n      let spineX = sin(fy * 4.4 - t * 1.65 + seed) * 0.085 * (fy + 0.5);\n      let dx = fx0 - spineX;\n      // Feather envelope: narrow quill at bottom, lush flared plume in middle, fiery tapered tip at top\n      let plumeW = 0.26 * smoothstep(-0.52, -0.05, fy) * (1.0 - smoothstep(0.08, 0.56, fy));\n      let insideEnv = 1.0 - smoothstep(plumeW * 0.55, plumeW + 0.04, abs(dx));\n      // Angled fine glowing feather barbs radiating upward from the central rachis\n      let barbCoord = (fy - abs(dx) * 1.65) * 44.0 + orcNoise3(p * 6.5 - vec3<f32>(0.0, t * 2.2, 0.0)) * 2.6;\n      let barbs = 0.42 + 0.58 * smoothstep(-0.15, 0.72, sin(barbCoord));\n      let quill = exp(-abs(dx) * 48.0) * smoothstep(-0.58, -0.45, fy) * (1.0 - smoothstep(0.38, 0.54, fy));\n      let feather = max(quill * 1.35, insideEnv * barbs) * slab * contain;\n\n      // Golden-white quill -> fiery amber-orange barbs -> crimson flame tips\n      let edgeNorm = clamp(abs(dx) / max(plumeW, 0.04), 0.0, 1.0);\n      let heat = clamp(0.92 - edgeNorm * 0.58 + quill * 0.35 + 0.12 * sin(t * 4.2 + fy * 6.0), 0.14, 1.0);\n      let featherCol = blackbody(heat);\n\n      // Rising golden phoenix ember sparks around the plume\n      let embVor = orcVoronoi3(p * 6.4 - gravUp * (t * 0.65) + vec3<f32>(seed));\n      let spark = (1.0 - smoothstep(0.02, 0.085, embVor.x)) * contain;\n      plumeAccum = plumeAccum + (featherCol * feather * 3.4 + vec3<f32>(1.5, 0.72, 0.18) * spark * 2.8) * invSteps;\n    }\n\n    let warmBg = vec3<f32>(0.024, 0.008, 0.006) + bgCol * 0.08;\n    out.radiance = warmBg + plumeAccum * (0.82 + 0.32 * intensity) + backGlassSpec * 0.36 + vec3<f32>(1.25, 0.48, 0.12) * fres * 0.25;\n    out.shellMix = clarity;\n    return out;\n  }\n\n  if (mode == 18) {\n    // 18. ABYSSAL JELLYFISH — PULSING TRANSLUCENT NEON-CYAN & MAGENTA DEEP-SEA MEDUSA WITH TRAILING TENTACLES!\n    let jFwd = vLoc;\n    let jUpRef = select(gravUp, worldZLoc, abs(dot(gravUp, jFwd)) > 0.92);\n    let jRight = normalize(cross(jUpRef, jFwd));\n    let jUp = cross(jFwd, jRight);\n\n    let swimPhase = t * 1.85 + seed;\n    let contract = 0.5 + 0.5 * sin(swimPhase);\n    let bobY = sin(swimPhase - 0.8) * 0.065;\n\n    var jellyAccum = vec3<f32>(0.0);\n    for (var i = 1; i <= steps; i = i + 1) {\n      let s = (f32(i) * invSteps) * chordLen;\n      let p = lp + rdLoc * s;\n      let r = length(p);\n      let contain = 1.0 - smoothstep(0.40, 0.96, r);\n      let jx = dot(p, jRight);\n      let jy = dot(p, jUp) - bobY;\n      let jz = dot(p, jFwd);\n      let radXZ = length(vec2<f32>(jx, jz));\n      let ang = atan2(jz, jx);\n\n      // Translucent pulsing dome bell (expands & contracts gracefully!)\n      let bellW = 0.28 + 0.055 * contract;\n      let bellY = jy - 0.10;\n      let domeDist = abs(length(vec3<f32>(jx / bellW, max(bellY, -0.02) / 0.22, jz / bellW)) - 1.0);\n      let bellShell = exp(-domeDist * 14.0) * smoothstep(-0.04, 0.03, bellY) * (1.0 - smoothstep(0.24, 0.30, bellY));\n      let bellFrill = exp(-abs(bellY) * 26.0) * exp(-abs(radXZ - bellW) * 18.0);\n      let ribs = 0.55 + 0.45 * cos(ang * 8.0);\n      let bellCol = mix(vec3<f32>(0.08, 0.96, 1.25), vec3<f32>(1.22, 0.22, 0.96), smoothstep(0.0, 0.22, bellY) * 0.72 + (1.0 - ribs) * 0.3);\n\n      // Undulating trailing bioluminescent tentacles beneath the bell\n      let underBell = smoothstep(-0.56, -0.44, bellY) * (1.0 - smoothstep(-0.05, 0.06, bellY));\n      let swayX = sin(bellY * 9.0 + swimPhase) * 0.065;\n      let swayZ = cos(bellY * 8.0 + swimPhase * 0.9) * 0.055;\n      let tRad = length(vec2<f32>(jx - swayX, jz - swayZ));\n      let tAng = atan2(jz - swayZ, jx - swayX);\n      let tentRing = exp(-abs(tRad - (0.14 - max(-bellY, 0.0) * 0.12)) * 24.0);\n      let tentStrands = pow(0.5 + 0.5 * cos(tAng * 7.0 + bellY * 5.0), 4.0);\n      let tentacles = tentRing * tentStrands * underBell;\n      let tentCol = mix(vec3<f32>(0.18, 0.92, 1.28), vec3<f32>(1.28, 0.32, 0.88), clamp(-bellY * 2.0, 0.0, 1.0));\n\n      // Tiny deep-sea bioluminescent plankton motes\n      let plkVor = orcVoronoi3(p * 7.5 + vec3<f32>(0.0, t * 0.25, seed));\n      let plankton = (1.0 - smoothstep(0.015, 0.065, plkVor.x)) * contain;\n\n      jellyAccum = jellyAccum + (bellCol * (bellShell * (0.75 + 0.45 * ribs) + bellFrill * 1.2) * 2.6 + tentCol * tentacles * 3.1 + vec3<f32>(0.35, 1.0, 1.15) * plankton * 1.4) * contain * invSteps;\n    }\n\n    let abyssBg = vec3<f32>(0.005, 0.014, 0.032) + bgCol * 0.06;\n    out.radiance = abyssBg + jellyAccum * (0.82 + 0.34 * intensity) + backGlassSpec * 0.38 + vec3<f32>(0.16, 0.85, 1.15) * fres * 0.24;\n    out.shellMix = clarity;\n    return out;\n  }\n  // @VOL_BODY_END\n\n  return out;\n}\n// @VOL_SECTION_END\n\nstruct LabelVfxResult {\n  albedoOverride: vec3<f32>,\n  albedoMix: f32,\n  emissiveAdd: vec3<f32>,\n};\n\nfn evalLabelVfx(\n  vfxMode: i32,\n  numFill: f32,\n  cavityAO: f32,\n  ornMask: f32,\n  chiselLip: f32,\n  lp: vec3<f32>,\n  gravUp: vec3<f32>,\n  fresnel: f32,\n  t: f32,\n  numColor: vec3<f32>,\n  glowColor: vec3<f32>,\n  intensity: f32\n) -> LabelVfxResult {\n  var res: LabelVfxResult;\n  res.albedoOverride = numColor;\n  res.albedoMix = 0.0;\n  res.emissiveAdd = vec3<f32>(0.0);\n\n  let glyphMask = clamp(numFill + ornMask * 0.55, 0.0, 1.0);\n  if (vfxMode <= 0 || (glyphMask + chiselLip) < 0.01) {\n    return res;\n  }\n\n  // Keep Label VFX tightly locked to crisp carved glyphs & bevel lips (zero outer cavity fog!)\n  let boost = clamp(intensity * 0.62, 0.35, 0.95);\n\n  if (vfxMode == 1) {\n    // 1. ARCANE PULSE — clean traveling etheric sheen inside carved strokes\n    let sweep = 0.5 + 0.5 * sin(dot(lp, vec3<f32>(5.5, 4.2, -3.8)) - t * 3.4);\n    let breath = 0.74 + 0.26 * sin(t * 2.2);\n    let magicCol = mix(numColor, glowColor, 0.52);\n    let highlight = mix(magicCol, vec3<f32>(1.0, 0.97, 0.94), pow(sweep, 5.0) * 0.45);\n    res.emissiveAdd = highlight * (numFill * (0.38 + 0.52 * sweep) + ornMask * 0.32 + chiselLip * 0.16) * breath * boost;\n  } else if (vfxMode == 2) {\n    // 2. MOLTEN EMBER — blackbody magma heat gradient inside carved numerals\n    let upCoord = dot(lp, gravUp);\n    let emberNoise = orcFbm2(lp * 7.0 - gravUp * (t * 1.4));\n    let heat = clamp(0.42 + 0.58 * emberNoise - upCoord * 0.22, 0.0, 1.0);\n    let emberCol = blackbody(heat);\n    let flicker = 0.84 + 0.16 * sin(t * 8.5 + lp.x * 12.0);\n    res.albedoOverride = emberCol;\n    res.albedoMix = numFill * 0.58;\n    res.emissiveAdd = emberCol * (numFill * 0.82 + ornMask * 0.32 + chiselLip * 0.18) * flicker * boost;\n  } else if (vfxMode == 3) {\n    // 3. PRISMATIC HOLO — view-reactive iridescent foil shift\n    let phase = fresnel * 6.5 + dot(lp, vec3<f32>(4.2, 3.1, 2.7)) + t * 1.25;\n    let holo = vec3<f32>(0.55) + 0.45 * cos(vec3<f32>(phase) + vec3<f32>(0.0, 2.094, 4.188));\n    let shimmer = 0.75 + 0.25 * sin(dot(lp, vec3<f32>(12.0, -9.0, 7.0)) - t * 3.8);\n    res.albedoOverride = mix(numColor, holo, 0.74);\n    res.albedoMix = glyphMask * 0.82;\n    res.emissiveAdd = holo * (numFill * 0.42 + chiselLip * 0.32 + ornMask * 0.28) * shimmer * boost;\n  } else if (vfxMode == 4) {\n    // 4. LIGHTNING ARC — crisp plasma surges snapping inside glyph channels\n    let nBolt = orcNoise3(lp * 11.0 + vec3<f32>(t * 6.2, -t * 5.0, t * 3.9));\n    let arc = pow(1.0 - smoothstep(0.0, 0.20, abs(nBolt - 0.5)), 2.5);\n    let surge = smoothstep(0.48, 0.95, sin(t * 7.2 + lp.y * 8.0) * 0.5 + 0.5);\n    let boltCol = mix(vec3<f32>(0.32, 0.84, 1.0), vec3<f32>(0.96, 0.99, 1.0), arc);\n    res.emissiveAdd = mix(glowColor, boltCol, 0.75) * (numFill * (0.28 + 1.25 * arc * surge) + chiselLip * 0.45 * arc) * boost;\n  } else if (vfxMode == 5) {\n    // 5. VOID SHIMMER — sleek ultraviolet abyssal pulse strictly inside glyphs\n    let ripple = sin(length(lp.xy) * 14.0 - t * 3.2 + orcFbm2(lp * 4.8) * 4.5) * 0.5 + 0.5;\n    let voidOuter = mix(vec3<f32>(0.58, 0.14, 1.0), glowColor, 0.52);\n    let voidCore = vec3<f32>(0.10, 0.03, 0.22);\n    res.albedoOverride = mix(voidCore, voidOuter, ripple * 0.65);\n    res.albedoMix = numFill * 0.48;\n    res.emissiveAdd = voidOuter * (numFill * (0.34 + 0.62 * ripple) + chiselLip * 0.38 + ornMask * 0.32) * boost;\n  }\n\n  return res;\n}\n\nstruct OrcSurfaceResult {\n  albedo: vec3<f32>,\n  emissive: vec3<f32>,\n  roughDelta: f32,\n  metalDelta: f32,\n  inkGlowWeight: f32,\n  inkMetalHint: f32,\n};\n\nfn evalOrcSurfaceLayer(\n  layerId: i32,\n  lp: vec3<f32>,\n  ln: vec3<f32>,\n  edgeMask: f32,\n  fresnel: f32,\n  t: f32,\n  tint: vec3<f32>,\n  accent: vec3<f32>,\n  glow: vec3<f32>,\n  intensity: f32,\n  params: vec4<f32>\n) -> OrcSurfaceResult {\n  var res: OrcSurfaceResult;\n  res.albedo = tint;\n  res.emissive = vec3<f32>(0.0);\n  res.roughDelta = 0.0;\n  res.metalDelta = 0.0;\n  res.inkGlowWeight = 0.0;\n  res.inkMetalHint = 0.15;\n\n  let p0 = max(params.x, 0.25);\n  let p1 = params.y;\n  let fr = max(fresnel, 0.0001);\n\n  // @SURF_BODY_START\n  if (layerId == 0) {\n    let grain = orcFbm(lp * 5.0);\n    res.albedo = mix(tint, accent, grain * 0.25 + edgeMask * 0.16);\n  } else if (layerId == 1) {\n    let n1 = orcFbm(lp * p0 + vec3<f32>(0.0, t * (0.16 + p1 * 0.35), 0.0));\n    let artery = 1.0 - smoothstep(0.02, 0.14, abs(n1 - 0.5));\n    let pulse = 0.72 + 0.28 * sin(t * 2.1 + lp.y * 3.5);\n    res.albedo = mix(accent * 0.45, tint * 0.72, smoothstep(0.22, 0.85, n1));\n    res.emissive = glow * (artery * 0.52 + pow(fr, 2.4) * 0.25) * pulse * intensity * 0.45;\n    res.inkMetalHint = 0.72;\n    res.inkGlowWeight = 0.22;\n  } else if (layerId == 2) {\n    let vor = orcVoronoi3(lp * p0);\n    let facetEdge = 1.0 - smoothstep(0.015, 0.09, vor.y);\n    let shimmer = 0.5 + 0.5 * sin(t * 1.8 + vor.x * 12.0 + lp.x * 4.0);\n    res.albedo = mix(accent * 0.5, tint * 0.78, smoothstep(0.1, 0.8, vor.x));\n    res.emissive = glow * (facetEdge * 0.68 + pow(fr, 2.2) * 0.42 + shimmer * 0.1) * intensity * 0.5;\n    res.inkMetalHint = 0.62;\n    res.inkGlowWeight = 0.32;\n  } else if (layerId == 3) {\n    // FROST — Clear glacial ice centers melting into feathered matte crystalline hoarfrost rime on bevels\n    let gFrostA = orcGyroid3(lp * (p0 * 1.65) + vec3<f32>(0.5, -0.3, 0.8)) * 0.34 + 0.5;\n    let gFrostB = orcGyroid3(lp * (p0 * 4.2) + vec3<f32>(gFrostA * 1.4)) * 0.34 + 0.5;\n    let rimeField = gFrostA * 0.58 + gFrostB * 0.42;\n    let hoarRime = smoothstep(0.36, 0.88, edgeMask * 0.78 + rimeField * 0.38);\n    let iceCrystalGlint = pow(smoothstep(0.76, 0.98, gFrostB), 3.0) * (0.45 + 0.55 * hoarRime);\n    let clearIce = mix(tint * 0.65, vec3<f32>(0.55, 0.84, 0.98), 0.42);\n    let whiteRime = vec3<f32>(0.90, 0.96, 1.0);\n    res.albedo = mix(clearIce, whiteRime, hoarRime * 0.86);\n    res.roughDelta = hoarRime * 0.42 - (1.0 - hoarRime) * 0.06;\n    res.emissive = (glow * (pow(fr, 2.2) * 0.38 + hoarRime * 0.14) + vec3<f32>(0.92, 0.98, 1.0) * iceCrystalGlint * 0.65) * intensity * 0.48;\n    res.inkMetalHint = 0.25;\n  } else if (layerId == 4) {\n    let w1 = orcGyroid3(lp * 3.8 + vec3<f32>(t * 0.35, -t * 0.28, t * 0.22)) * 0.34 + 0.5;\n    let w2 = orcGyroid3(lp * 6.8 - vec3<f32>(t * 0.2, t * 0.4, -t * 0.15)) * 0.34 + 0.5;\n    let wisp = smoothstep(0.35, 0.78, w1 * 0.6 + w2 * 0.4 + p0 * 0.18);\n    res.albedo = mix(accent * 0.55, tint * 0.72, wisp);\n    res.emissive = glow * (pow(fr, 1.9) * 0.72 + wisp * 0.25) * intensity * 0.5;\n    res.inkGlowWeight = 0.35;\n  } else if (layerId == 5) {\n    // RUNESTONE — Clean matte carved Norse temple slate with warm mineral strata & crisp hairline face frame (ZERO polka-dots!)\n    let slate = orcFbm(lp * 6.4);\n    let strata = orcFbm2(vec3<f32>(lp.x * 2.8, lp.y * 10.5, lp.z * 2.8));\n    let microPore = orcNoise3(lp * 18.0);\n    let frameLine = 1.0 - smoothstep(0.008, 0.032, abs(edgeMask - 0.40));\n    let bevelWear = smoothstep(0.55, 0.94, edgeMask);\n    let stoneBase = mix(accent * 0.72, tint * 0.96, slate * 0.62 + strata * 0.26 + microPore * 0.12);\n    let warmMineral = mix(stoneBase, vec3<f32>(0.38, 0.34, 0.28), smoothstep(0.62, 0.88, strata) * 0.24);\n    res.albedo = mix(warmMineral, warmMineral * 1.16, bevelWear * 0.28);\n    res.albedo = mix(res.albedo, accent * 0.38, frameLine * 0.72);\n    res.roughDelta = -frameLine * 0.18;\n    let charge = 0.76 + 0.24 * sin(t * 1.7 + lp.y * 2.2);\n    res.emissive = glow * frameLine * charge * intensity * 0.58;\n    res.inkGlowWeight = 0.78;\n  } else if (layerId == 6) {\n    // SPECTRAL DAGGER — Ultra-fast analytical Gyroid rippled quenched astral steel (zero FBM!)\n    let gBlade = orcGyroid3(lp * 4.2 + vec3<f32>(0.0, t * 0.25, 0.0));\n    let ripple = sin(lp.x * p0 * 2.8 + gBlade * 3.2 + t * 0.55) * 0.5 + 0.5;\n    res.albedo = mix(accent * 0.65, tint * 0.88, ripple);\n    res.emissive = glow * (pow(fr, 2.0) * 0.78 + edgeMask * 0.24) * intensity * 0.48;\n    res.inkMetalHint = 0.5;\n  } else if (layerId == 7) {\n    // SHADOW — Light-devouring matte-velvet living umbral shadow with slow creeping dark ink & whisper penumbra\n    let inkA = orcGyroid3(lp * 3.8 + vec3<f32>(t * 0.18, -t * 0.24, t * 0.12)) * 0.34 + 0.5;\n    let inkB = orcGyroid3(lp * 7.6 - vec3<f32>(t * 0.14, t * 0.20, inkA * 1.6)) * 0.34 + 0.5;\n    let umbra = smoothstep(0.28, 0.82, inkA * 0.58 + inkB * 0.42);\n    res.albedo = mix(vec3<f32>(0.002, 0.002, 0.004), vec3<f32>(0.022, 0.024, 0.036), umbra * 0.65);\n    res.roughDelta = mix(0.22, 0.06, umbra);\n    res.metalDelta = -0.02;\n    res.emissive = glow * pow(fr, 3.6) * (0.14 + 0.18 * umbra) * intensity * 0.45;\n    res.inkGlowWeight = 0.18;\n  } else if (layerId == 8) {\n    // RUSTED IRON — High-contrast brushed forged gunmetal steel vs broad organic asymmetric matte terracotta rust oxidation\n    let brush = orcNoise3(vec3<f32>(lp.x * 16.0, lp.y * 3.2, lp.z * 16.0));\n    let forge = orcFbm2(lp * 4.5);\n    let rustPatch = orcFbm2(lp * (p0 * 0.46) + vec3<f32>(2.4, -1.7, 3.1));\n    let pitVor = orcVoronoi3(lp * (p0 * 0.62));\n    // Edge corrosion only appears where oxidation patches already reach the bevel (zero uniform orange edge outlines!)\n    let edgeRust = smoothstep(0.58, 0.96, edgeMask) * 0.20 * smoothstep(0.34, 0.74, rustPatch);\n    let rustField = rustPatch * 0.74 + (1.0 - pitVor.x) * 0.26 + edgeRust;\n    let rustMask = smoothstep(0.49, 0.65, rustField);\n    let steelCol = mix(vec3<f32>(0.24, 0.27, 0.32), vec3<f32>(0.54, 0.58, 0.64), brush * 0.42 + forge * 0.58);\n    let rustCol = mix(vec3<f32>(0.32, 0.10, 0.03), vec3<f32>(0.74, 0.27, 0.06), orcFbm2(lp * 7.5));\n    res.albedo = mix(steelCol, rustCol, rustMask);\n    res.metalDelta = mix(0.06, -0.94, rustMask);\n    res.roughDelta = mix(-0.04, 0.70, rustMask);\n    res.inkMetalHint = 0.18;\n  } else if (layerId == 9) {\n    // MAGMA — ~85% realistic dark porous matte volcanic basalt + sparse deep recessed ember fissures (APPROVED)\n    let vor = evalMagmaBasalt(lp, p0, t);\n    let crackW = mix(0.022, 0.048, clamp(p1, 0.0, 1.0));\n    let crack = 1.0 - smoothstep(0.006, crackW, vor.y);\n    let hotCore = 1.0 - smoothstep(0.002, crackW * 0.42, vor.y);\n    let basalt = orcFbm(lp * 7.5);\n    let pores = orcNoise3(lp * 14.0);\n    let charCol = mix(vec3<f32>(0.024, 0.022, 0.024), mix(accent * 0.42, tint * 0.68, basalt), 0.78);\n    res.albedo = mix(charCol, charCol * 1.32, pores * 0.28 + smoothstep(0.62, 1.0, edgeMask) * 0.14);\n    res.roughDelta = mix(0.06, -0.32, crack);\n    let flow = 0.76 + 0.24 * sin(t * 1.5 + vor.x * 8.0 + lp.y * 2.5);\n    let lavaTemp = clamp(0.16 + hotCore * 0.56 * flow, 0.0, 0.74);\n    res.emissive = blackbody(lavaTemp) * crack * (0.62 + 0.28 * intensity);\n    res.inkGlowWeight = 0.52;\n  } else if (layerId == 10) {\n    // GILDED — Pure solid satin-brushed 24k royal bullion gold with subtle antique-bronze bevel patina (ZERO blotchy UV artifacts!)\n    let satinBrush = orcNoise3(vec3<f32>(lp.x * 24.0, lp.y * 5.0, lp.z * 24.0));\n    let castHammer = orcFbm2(lp * (p0 * 1.2));\n    let patinaMask = smoothstep(0.42, 0.85, edgeMask) * 0.26 + (1.0 - castHammer) * 0.14;\n    let pureGold = mix(vec3<f32>(0.90, 0.68, 0.22), vec3<f32>(1.04, 0.86, 0.42), satinBrush * 0.45 + castHammer * 0.55);\n    let antiqueBronze = mix(accent * 1.15, vec3<f32>(0.48, 0.30, 0.08), 0.55);\n    res.albedo = mix(pureGold, antiqueBronze, clamp(patinaMask, 0.0, 0.42));\n    res.metalDelta = 0.02;\n    res.roughDelta = (satinBrush - 0.5) * 0.05 + patinaMask * 0.08;\n    res.emissive = glow * pow(fr, 3.2) * 0.10 * intensity;\n    res.inkMetalHint = 0.08;\n  } else if (layerId == 11) {\n    // GILDED CLOCKWORK — Clean brushed champagne-brass horological watch bezel\n    let brush = orcNoise3(vec3<f32>(lp.x * 28.0, lp.y * 5.0, lp.z * 28.0));\n    let bezelGold = mix(vec3<f32>(0.42, 0.30, 0.12), tint * 1.08, 0.48 + 0.52 * brush);\n    let darkBezel = mix(vec3<f32>(0.08, 0.09, 0.11), bezelGold, smoothstep(0.46, 0.78, edgeMask));\n    res.albedo = darkBezel;\n    res.roughDelta = (brush - 0.5) * 0.10;\n    res.emissive = glow * smoothstep(0.68, 0.98, edgeMask) * fr * 0.16 * intensity;\n    res.inkMetalHint = 0.88;\n  } else if (layerId == 12) {\n    // NECROTIC OOZE — Crystal-clear glass vial rim with subtle emerald reflection\n    let oil = orcFbm2(lp * p0 + vec3<f32>(0.0, -t * 0.18, 0.0));\n    res.albedo = mix(vec3<f32>(0.04, 0.12, 0.06), tint * 0.92, 0.35 + 0.55 * oil);\n    res.emissive = glow * pow(fr, 2.8) * 0.24 * intensity;\n    res.inkGlowWeight = 0.35;\n  } else if (layerId == 13) {\n    // ABYSSAL VOID — Deep midnight-indigo cosmic glass shell framing the 3D dice constellation\n    let cosmic = orcFbm2(lp * 4.5 + vec3<f32>(t * 0.05, 0.0, -t * 0.05));\n    res.albedo = mix(tint, accent * 0.75, cosmic * 0.45 + edgeMask * 0.25);\n    res.emissive = glow * (pow(fr, 2.8) * 0.32 + smoothstep(0.76, 1.0, edgeMask) * 0.16) * intensity * 0.55;\n    res.inkGlowWeight = 0.48;\n  } else if (layerId == 14) {\n    // ANTIQUE BONE — High-contrast bleached skeletal ivory vs deep dark-umber marrow patina + crisp branching Voronoi fractures!\n    let grain = orcFbm2(vec3<f32>(lp.x * 4.2, lp.y * (p0 * 1.15), lp.z * 4.2));\n    let marrowPore = smoothstep(0.68, 0.90, orcNoise3(lp * 22.0));\n    let jointPatina = smoothstep(0.44, 0.92, edgeMask) * (0.52 + 0.48 * orcFbm2(lp * 5.2));\n    // Crisp dark branching Voronoi skeletal stress cracks\n    let vorC = orcVoronoi3(lp * (p0 * 0.58) + vec3<f32>(1.4, -2.2, 0.9));\n    let crackGate = smoothstep(0.38, 0.72, orcFbm2(lp * 2.2 + vec3<f32>(3.7, 1.1, -2.4)));\n    let fracture = (1.0 - smoothstep(0.008, 0.042, vorC.y)) * crackGate;\n    let ivory = mix(vec3<f32>(0.86, 0.80, 0.67), vec3<f32>(0.97, 0.94, 0.85), grain * 0.78 + 0.22);\n    let umber = mix(vec3<f32>(0.24, 0.16, 0.09), accent * 0.88, 0.45);\n    var col = mix(ivory, umber, clamp(jointPatina * 0.72 + marrowPore * 0.24, 0.0, 0.82));\n    col = mix(col, vec3<f32>(0.11, 0.07, 0.04), fracture * 0.88);\n    res.albedo = col;\n    res.roughDelta = fracture * 0.18 + jointPatina * 0.12 + marrowPore * 0.10;\n    res.inkMetalHint = 0.04;\n  } else if (layerId == 15) {\n    // FOREST FUNGAL — Bold dark mossy bark + lush emerald moss + glowing turquoise toadstool caps & luminous cyan mycelium!\n    let fg = evalFungalSurface(lp, ln, p0);\n    let capBody = fg.x;\n    let gillsSpot = fg.y;\n    let moss = fg.z;\n    let myc = fg.w;\n    let barkN = orcFbm2(lp * 8.5);\n    let barkCol = mix(vec3<f32>(0.08, 0.06, 0.045), tint * 0.95, barkN);\n    let mossCol = mix(vec3<f32>(0.06, 0.22, 0.08), vec3<f32>(0.14, 0.38, 0.14), orcNoise3(lp * 14.0));\n    let capCol = mix(vec3<f32>(0.06, 0.56, 0.58), vec3<f32>(0.32, 0.96, 0.90), clamp(capBody + gillsSpot * 0.4, 0.0, 1.0));\n    var col = mix(barkCol, mossCol, moss * 0.88);\n    col = mix(col, vec3<f32>(0.03, 0.20, 0.22), clamp(gillsSpot, 0.0, 1.0) * 0.55);\n    col = mix(col, capCol, clamp(capBody * 0.95, 0.0, 1.0));\n    res.albedo = col;\n    res.roughDelta = mix(0.06, -0.24, capBody);\n    let breathe = 0.76 + 0.24 * sin(t * 1.9 + lp.y * 3.0);\n    res.emissive = mix(glow, vec3<f32>(0.18, 0.96, 0.92), 0.5) * (capBody * 0.62 + myc * 0.95) * breathe * intensity * 0.82;\n    res.inkGlowWeight = 0.55;\n  } else if (layerId == 16) {\n    // CORRUPTED WOOD — Seamless 3D gnarled dark oak rings + organic elongated violet-glowing bark fissures!\n    let wg = evalWoodGrain(lp, ln, p0);\n    let rings = wg.x;\n    let fiber = wg.y;\n    let crack = wg.z;\n    let darkOak = mix(vec3<f32>(0.065, 0.042, 0.026), mix(tint * 1.15, vec3<f32>(0.26, 0.17, 0.10), 0.45), rings * 0.72 + fiber * 0.28);\n    res.albedo = mix(darkOak, accent * 0.58, crack * 0.85);\n    res.roughDelta = mix(0.04, -0.26, crack);\n    let seep = 0.78 + 0.22 * sin(t * 2.1 + lp.y * 3.6);\n    res.emissive = glow * crack * seep * intensity * 1.08;\n    res.inkGlowWeight = 0.52;\n  } else if (layerId == 17) {\n    let starPos = lp * (p0 * 2.2) + ln * (p1 * 0.6);\n    let nNeb = orcFbm(lp * 2.8 + vec3<f32>(t * 0.08, -t * 0.05, 0.0));\n    let cellId = floor(starPos);\n    let cellF = fract(starPos) - vec3<f32>(0.5);\n    let rnd = orcHash33(cellId);\n    let starD = length(cellF - (rnd - vec3<f32>(0.5)) * 0.55);\n    let twinkle = 0.55 + 0.45 * sin(t * 3.5 + rnd.x * 24.0);\n    let star = (1.0 - smoothstep(0.04, 0.14, starD)) * step(0.68, rnd.z) * twinkle;\n    res.albedo = mix(tint, accent, nNeb);\n    res.emissive = (accent * nNeb * 0.55 + glow * (star * 2.3 + fr * 0.6)) * intensity * 0.78;\n    res.inkMetalHint = 0.88;\n  } else if (layerId == 18) {\n    let vor = orcVoronoi3(lp * p0);\n    let seam = 1.0 - smoothstep(0.015, max(0.05, p1 * 0.32), vor.y);\n    let flake = orcFbm(lp * 10.0);\n    res.albedo = mix(mix(tint, accent, flake * 0.35), glow, seam);\n    res.roughDelta = -seam * 0.16;\n    res.metalDelta = seam * 0.55;\n    res.emissive = glow * (seam * 0.48 + edgeMask * 0.08) * intensity;\n    res.inkMetalHint = 0.92;\n  } else if (layerId == 19) {\n    // OPAL PRISM — Seamless milky Australian Fire Opal + Optical Thin-Film Iridescence (ZERO voxel seams!)\n    let gWarp = orcGyroid3(lp * (p0 * 0.75) + vec3<f32>(0.4, -0.3, 0.7));\n    let gFireA = orcGyroid3(lp * (p0 * 1.35) + vec3<f32>(gWarp * 0.9, t * 0.08, -gWarp * 0.7)) * 0.34 + 0.5;\n    let gFireB = orcGyroid3(lp * (p0 * 2.45) - vec3<f32>(gFireA * 1.3, 0.0, t * 0.06)) * 0.34 + 0.5;\n    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);\n    let iridPhase = gWarp * 0.48 + gFireA * 0.75 + dot(ln, vec3<f32>(0.35, 0.55, 0.25)) * 0.42 + t * 0.04;\n    let opalSpectrum = evalThinFilmIrid(cosV, iridPhase);\n    let flashMask = smoothstep(0.32, 0.86, gFireA * 0.55 + gFireB * 0.45) * (0.62 + 0.38 * clamp(p1, 0.0, 1.0));\n    let milkyBase = mix(tint * 0.96, vec3<f32>(0.88, 0.93, 0.98), 0.36 + fr * 0.28);\n    res.albedo = mix(milkyBase, opalSpectrum * 1.18, clamp(flashMask * 0.85 + fr * 0.32, 0.0, 0.96));\n    res.roughDelta = -0.02;\n    res.emissive = opalSpectrum * (flashMask * 0.56 + pow(fr, 1.8) * 0.42) * intensity * 0.72;\n    res.inkMetalHint = 0.28;\n  } else if (layerId == 20 || layerId == 40) {\n    // LIQUID MERCURY & NEON QUICKSILVER — Ultra-reflective mirror-chrome quicksilver with animated fluid wave sheen!\n    let w1 = sin(lp.x * p0 * 2.1 + lp.z * p0 * 1.5 - t * 2.4) * 0.5 + 0.5;\n    let w2 = cos(lp.y * p0 * 1.8 - lp.x * p0 * 1.4 + t * 1.9) * 0.5 + 0.5;\n    let flow = mix(w1, w2, 0.5);\n    res.albedo = mix(vec3<f32>(0.78, 0.83, 0.90), vec3<f32>(0.97, 0.98, 1.0), 0.55 + 0.45 * flow);\n    res.roughDelta = -0.015 + (1.0 - flow) * 0.022;\n    res.metalDelta = 0.0;\n    res.emissive = select(vec3<f32>(0.0), glow * pow(fr, 3.0) * 0.18 * intensity, layerId == 40);\n    res.inkMetalHint = select(0.06, 0.45, layerId == 40);\n    res.inkGlowWeight = select(0.0, 0.52, layerId == 40);\n  } else if (layerId == 21) {\n    let cloud = orcFbm(lp * p0 + vec3<f32>(0.4, -0.2, 0.7));\n    let vein = 1.0 - smoothstep(0.03, 0.16, abs(orcFbm(lp * (p0 * 1.5)) - 0.52));\n    let paleJade = mix(tint, vec3<f32>(0.74, 0.93, 0.82), 0.55);\n    res.albedo = mix(accent, mix(tint, paleJade, vein * 0.65), 0.35 + 0.65 * cloud);\n    res.roughDelta = vein * 0.08;\n    res.emissive = glow * (pow(fr, 1.8) * 0.52 + (1.0 - cloud) * 0.16) * p1 * intensity;\n    res.inkMetalHint = 0.88;\n  } else if (layerId == 22) {\n    let warp = orcFbm(lp * 3.2) * 1.65;\n    let bands = sin((lp.x * 2.2 + lp.y * 1.5 + lp.z * 1.8 + warp) * p0) * 0.5 + 0.5;\n    let sharpBand = smoothstep(0.22, 0.78, bands);\n    res.albedo = mix(accent, tint, mix(0.25, 1.0, sharpBand * p1 + (1.0 - p1) * 0.5));\n    res.roughDelta = (1.0 - sharpBand) * 0.18;\n    res.metalDelta = (sharpBand - 0.5) * 0.14;\n    res.emissive = glow * pow(fr, 2.5) * 0.35 * intensity;\n    res.inkMetalHint = 0.82;\n  } else if (layerId == 23) {\n    let polyp = orcVoronoi3(lp * p0);\n    let ring = smoothstep(0.18, 0.42, polyp.x) * (1.0 - smoothstep(0.42, 0.62, polyp.x));\n    let rock = orcFbm(lp * 7.0);\n    let pulse = 0.62 + 0.38 * sin(t * 2.2 + polyp.x * 9.0 + lp.y * 4.0);\n    let cyanTint = vec3<f32>(0.12, 0.92, 0.88);\n    let coralCol = mix(glow, cyanTint, smoothstep(0.35, 0.72, rock));\n    res.albedo = mix(accent, tint, rock * 0.85);\n    res.roughDelta = -ring * 0.35;\n    res.emissive = coralCol * (ring * 1.1 + pow(fr, 2.4) * 0.3) * pulse * p1 * intensity;\n    res.inkGlowWeight = 0.72;\n  } else if (layerId == 24) {\n    let depthN = orcFbm(lp * p0 + vec3<f32>(0.0, t * 0.04, 0.0));\n    let incl = orcVoronoi3(lp * (p0 * 1.4));\n    let fleck = 1.0 - smoothstep(0.05, 0.18, incl.x);\n    res.albedo = mix(accent * 0.6, tint * 0.92, smoothstep(0.18, 0.85, depthN)) * (1.0 - fleck * 0.65);\n    res.emissive = glow * (pow(max(1.0 - fr, 0.001), 1.4) * 0.35 + depthN * 0.25 + fr * 0.32) * (1.0 - fleck * 0.75) * p1 * intensity;\n    res.inkMetalHint = 0.65;\n  } else if (layerId == 25) {\n    let swirl = orcFbm(lp * p0 + vec3<f32>(orcFbm(lp * 2.1)));\n    let cobaltBand = smoothstep(0.56, 0.78, swirl);\n    let craze = orcVoronoi3(lp * (p0 * 1.9));\n    let crackle = (1.0 - smoothstep(0.01, 0.05, craze.y)) * p1;\n    res.albedo = mix(tint, accent, cobaltBand * 0.85);\n    res.albedo = mix(res.albedo, accent * 0.55, crackle * 0.42);\n    res.roughDelta = crackle * 0.24;\n    res.inkMetalHint = 0.1;\n  } else if (layerId == 26) {\n    let g = abs(fract(lp * (p0 * 0.55) + vec3<f32>(0.5)) - vec3<f32>(0.5));\n    let traceX = 1.0 - smoothstep(0.015, 0.042, min(g.x, g.y));\n    let traceZ = 1.0 - smoothstep(0.015, 0.042, min(g.y, g.z));\n    let trace = max(traceX, traceZ) * smoothstep(0.36, 0.64, orcFbm(lp * 2.4));\n    let packet = 0.55 + 0.45 * sin((lp.x + lp.y + lp.z) * 10.0 - t * (3.5 + p1 * 3.0));\n    let carbon = orcFbm(lp * 12.0);\n    res.albedo = mix(accent, tint, 0.4 + 0.6 * carbon);\n    res.roughDelta = -trace * 0.25;\n    res.emissive = glow * (trace * (0.65 + 0.75 * packet) + edgeMask * 0.12) * intensity * 0.8;\n    res.inkGlowWeight = 0.82;\n  } else if (layerId == 27) {\n    let w = orcFbm(lp * p0) * 2.4;\n    let v1 = abs(sin((lp.x * 1.9 + lp.y * 1.1 + w) * 2.2));\n    let slateVein = 1.0 - smoothstep(0.02, 0.22, v1);\n    let v2 = abs(sin((lp.z * 2.3 - lp.y * 1.4 + w * 1.2) * 2.6));\n    let crimsonVein = (1.0 - smoothstep(0.01, 0.12, v2)) * p1;\n    res.albedo = mix(tint, tint * 0.68, slateVein * 0.42);\n    res.albedo = mix(res.albedo, accent, crimsonVein * 0.92);\n    res.roughDelta = crimsonVein * 0.08;\n    res.inkMetalHint = 0.15;\n  } else if (layerId == 28) {\n    let flame = orcFbm(lp * p0 + vec3<f32>(0.0, t * 0.45, t * 0.25));\n    let corona = pow(fr, 1.55) * (0.65 + 0.55 * flame);\n    res.albedo = mix(tint, accent, flame * 0.45 + edgeMask * 0.2);\n    let plasma = mix(glow, vec3<f32>(1.0, 0.9, 0.52), smoothstep(0.45, 0.92, corona));\n    res.emissive = plasma * (corona * 1.35 + edgeMask * 0.24 * flame) * p1 * intensity;\n    res.inkGlowWeight = 0.55;\n    res.inkMetalHint = 0.85;\n  } else if (layerId == 29) {\n    // 29. EYE OF SAURON — Mordor forged obsidian frame + subtle fiery Black Speech bevel rim\n    let forge = orcFbm2(lp * 11.0);\n    let rimFire = smoothstep(0.72, 0.99, edgeMask) * (0.55 + 0.45 * sin(t * 3.0 + lp.y * 8.0 + forge * 6.0));\n    res.albedo = mix(accent * 0.28, tint * 0.52, forge * 0.75 + edgeMask * 0.25);\n    res.roughDelta = (1.0 - edgeMask) * 0.10;\n    res.emissive = blackbody(0.38 + 0.34 * rimFire) * rimFire * 0.58 * intensity;\n    res.inkGlowWeight = 0.62;\n    res.inkMetalHint = 0.78;\n  } else if (layerId == 30) {\n    // 30. SINGULARITY (BLACK HOLE) — Deep-space dark optical prism with golden photon rim\n    let dust = orcFbm2(lp * 7.5 + vec3<f32>(t * 0.08, 0.0, -t * 0.06));\n    res.albedo = mix(accent * 0.4, tint * 0.75, dust * 0.6 + edgeMask * 0.3);\n    res.emissive = glow * (smoothstep(0.76, 1.0, edgeMask) * 0.42 + pow(fr, 2.8) * 0.35) * intensity;\n    res.inkMetalHint = 0.85;\n    res.inkGlowWeight = 0.38;\n  } else if (layerId == 31) {\n    // 31. TEMPEST BOTTLE (STORM CORE) — 100% seamless smoked storm-glass (ZERO bevel-only teal streaks!)\n    res.albedo = mix(accent * 0.55, tint * 0.78, 0.48);\n    res.emissive = glow * pow(fr, 2.6) * 0.16 * intensity;\n    res.inkGlowWeight = 0.48;\n    res.inkMetalHint = 0.42;\n  } else if (layerId == 32) {\n    // 32. DRAGON HEART — Sleek smoked volcanic obsidian glass shell framing the beating 3D Dragon Heart!\n    res.albedo = mix(accent * 0.45, tint * 0.78, 0.52);\n    res.emissive = glow * pow(fr, 2.8) * 0.22 * intensity;\n    res.inkGlowWeight = 0.48;\n    res.inkMetalHint = 0.78;\n  } else if (layerId == 33) {\n    // 33. MANA ELIXIR — Crystal-clear watery cobalt alchemy glass\n    let rim = smoothstep(0.68, 0.98, edgeMask);\n    res.albedo = mix(accent * 0.45, tint * 0.85, 0.55 + rim * 0.35);\n    res.emissive = glow * (pow(fr, 2.6) * 0.38 + rim * 0.22) * intensity;\n    res.inkGlowWeight = 0.35;\n    res.inkMetalHint = 0.65;\n  } else if (layerId == 34) {\n    // 34. VENOM VIAL — Heavy syrupy neon-acid alchemy glass\n    let rim = smoothstep(0.66, 0.98, edgeMask);\n    let toxin = orcFbm2(lp * 4.5 - vec3<f32>(0.0, t * 0.25, 0.0));\n    res.albedo = mix(accent * 0.42, tint * 0.75, 0.45 + toxin * 0.35);\n    res.emissive = glow * (pow(fr, 2.3) * 0.44 + rim * 0.28) * intensity;\n    res.inkGlowWeight = 0.55;\n    res.inkMetalHint = 0.32;\n  } else if (layerId == 35) {\n    // 35. FAEWILD SPORE — Luminous emerald-teal mist glass (APPROVED — untouched!)\n    let moss = orcFbm(lp * 5.0);\n    let myc = orcVoronoi3(lp * p0);\n    let web = 1.0 - smoothstep(0.02, 0.11, myc.y);\n    let breathe = 0.68 + 0.32 * sin(t * 1.9 + lp.x * 3.0);\n    res.albedo = mix(accent, tint, moss);\n    res.emissive = glow * (web * 0.88 + pow(fr, 2.3) * 0.25) * breathe * intensity * 0.85;\n    res.inkGlowWeight = 0.58;\n  } else if (layerId == 36 || layerId == 41) {\n    // 36. WIDOW SILK & 41. WIDOW SILK: BLOOD SIGIL — Smoked midnight obsidian glass shell\n    let silk = orcFbm2(lp * 7.5);\n    res.albedo = mix(accent * 0.55, tint * 0.85, silk * 0.45 + 0.25);\n    res.emissive = glow * pow(fr, 2.8) * 0.24 * intensity;\n    res.inkMetalHint = select(0.75, 0.55, layerId == 41);\n    res.inkGlowWeight = select(0.28, 0.52, layerId == 41);\n  } else if (layerId == 37) {\n    // 37. BLACK DICE — Preserved sleek light-eating obsidian stealth die with crisp silver eclipse rim\n    let smoke = orcFbm(lp * (2.6 + p0 * 0.25) + vec3<f32>(t * 0.18, t * 0.24, -t * 0.16));\n    res.albedo = mix(vec3<f32>(0.008, 0.009, 0.012), accent * 0.42, smoothstep(0.32, 0.82, smoke));\n    res.roughDelta = 0.12;\n    res.emissive = glow * pow(fr, 3.0) * (0.28 + 0.24 * smoke) * intensity * 0.45;\n    res.inkGlowWeight = 0.18;\n  } else if (layerId == 38) {\n    // 38. CLOCKWORK ATELIER — Satin rose-gold horological watch bezel framing the dual-depth tourbillon\n    let brush = orcNoise3(vec3<f32>(lp.x * 28.0, lp.y * 5.0, lp.z * 28.0));\n    let roseGold = mix(vec3<f32>(0.48, 0.28, 0.18), tint * 1.12, 0.48 + 0.52 * brush);\n    res.albedo = mix(vec3<f32>(0.05, 0.07, 0.13), roseGold, smoothstep(0.46, 0.78, edgeMask));\n    res.roughDelta = (brush - 0.5) * 0.08;\n    res.emissive = glow * smoothstep(0.68, 0.98, edgeMask) * fr * 0.14 * intensity;\n    res.inkMetalHint = 0.90;\n  } else if (layerId == 39) {\n    // 39. ABYSSAL VEIL — Whisper-calm deep twilight crystal shell for subtle constellation variant\n    res.albedo = mix(tint, accent * 0.78, 0.45);\n    res.emissive = glow * pow(fr, 3.0) * 0.18 * intensity;\n    res.inkGlowWeight = 0.24;\n  } else if (layerId == 42 || layerId == 43 || layerId == 44 || layerId == 45 || layerId == 46) {\n    // 42..46. NEW VOLUMETRIC CRYSTAL SHELLS (Deep Space, Sakura, Aurora, Phoenix, Jellyfish) — 100% seamless optical crystal!\n    res.albedo = mix(accent * 0.55, tint * 0.85, 0.50);\n    res.emissive = glow * pow(fr, 2.6) * 0.22 * intensity;\n    res.inkGlowWeight = 0.42;\n    res.inkMetalHint = 0.55;\n  } else if (layerId == 47) {\n    // 47. CATHEDRAL GLASS — Authentic face-aligned Gothic Rose Window & Leaded Quarry stained glass (pure jewel panes + dark pewter mullions!)\n    let cw = evalCathedralWindow(lp, ln, p0);\n    let leadMask = max(cw.x, smoothstep(0.76, 0.94, edgeMask));\n    let paneInner = cw.y * (1.0 - smoothstep(0.68, 0.88, edgeMask));\n    let paneH = cw.z;\n    let ripple = cw.w;\n    // 5 pure Gothic cathedral jewel tones — branchless select, ONE clean pure color per leaded pane!\n    var jewel = vec3<f32>(0.42, 0.08, 0.68); // Royal Amethyst\n    jewel = select(jewel, vec3<f32>(0.88, 0.50, 0.04), paneH < 0.80); // Sunlit Amber Gold\n    jewel = select(jewel, vec3<f32>(0.04, 0.54, 0.22), paneH < 0.60); // Cathedral Emerald\n    jewel = select(jewel, vec3<f32>(0.04, 0.18, 0.78), paneH < 0.40); // Chartres Sapphire\n    jewel = select(jewel, vec3<f32>(0.76, 0.04, 0.09), paneH < 0.20); // Ruby Crimson\n    let glassLit = jewel * ripple * (0.48 + 0.62 * paneInner);\n    let pewterLead = vec3<f32>(0.06, 0.065, 0.078);\n    res.albedo = mix(glassLit, pewterLead, leadMask);\n    res.metalDelta = mix(-0.18, 0.78, leadMask);\n    res.roughDelta = mix(-0.08, 0.36, leadMask);\n    // Warm sunlit transmission glow radiating from each leaded pane center while pewter cames stay crisp dark metal\n    res.emissive = jewel * (1.0 - leadMask) * (0.20 + 0.62 * paneInner + pow(fr, 2.2) * 0.16) * intensity * 0.72;\n    res.inkMetalHint = 0.82;\n    res.inkGlowWeight = 0.26;\n  } else if (layerId == 48) {\n    // 48. ELDRITCH GRIMOIRE (Horror) — Cursed obsidian seams veined with pulsing crimson-violet occult sigils\n    let g1 = abs(orcGyroid3(lp * (p0 * 1.35) + vec3<f32>(0.0, t * 0.18, 0.0)));\n    let g2 = abs(orcGyroid3(lp * (p0 * 2.8) - vec3<f32>(t * 0.12, 0.0, t * 0.16)));\n    let sigilVein = (1.0 - smoothstep(0.02, 0.15, g1)) * (0.55 + 0.45 * (1.0 - smoothstep(0.05, 0.32, g2)));\n    let pulse = 0.72 + 0.28 * sin(t * 2.4 + lp.y * 4.5);\n    res.albedo = mix(accent * 0.45, tint * 0.92, smoothstep(0.10, 0.65, g1));\n    res.roughDelta = mix(-0.14, 0.12, smoothstep(0.06, 0.25, g1));\n    let occultCol = mix(glow, vec3<f32>(0.55, 0.12, 0.88), smoothstep(0.35, 0.85, g2));\n    res.emissive = occultCol * (sigilVein * (0.95 + p1 * 0.85) * pulse + pow(fr, 2.5) * 0.32) * intensity;\n    res.inkGlowWeight = 0.65;\n    res.inkMetalHint = 0.40;\n  } else if (layerId == 49) {\n    // 49. NOIR CIPHER (Thriller) — Sleek satin-brushed gunmetal titanium with whisper-subtle micro-etched amber cipher hairlines\n    let brush = 0.5 + 0.5 * sin(lp.x * 52.0 + lp.z * 16.0 + orcGyroid3(lp * 5.0) * 0.9);\n    let rainStreak = smoothstep(0.78, 0.98, 0.5 + 0.5 * sin(lp.x * 16.0 + lp.z * 16.0) * cos(lp.y * 8.5 + t * 1.1));\n    // Subtle sparse hairline bevel trim + quiet micro-cipher dashes (dramatically restrained vs heavy grid!)\n    let bevelTrim = (1.0 - smoothstep(0.008, 0.024, abs(edgeMask - 0.54))) * smoothstep(0.35, 0.85, sin(lp.y * 12.0 + lp.x * 9.0 - t * 1.2) * 0.5 + 0.5);\n    let cipherTick = (1.0 - smoothstep(0.006, 0.018, abs(fract(lp.y * (p0 * 0.42)) - 0.5))) * smoothstep(0.76, 0.96, sin(lp.x * 8.5 + lp.z * 8.5 - t * 1.4) * 0.5 + 0.5) * smoothstep(0.32, 0.72, edgeMask);\n    let trace = max(bevelTrim * 0.65, cipherTick * 0.85);\n    res.albedo = mix(accent * 0.68, tint * (0.88 + 0.18 * brush), 0.58 + edgeMask * 0.28);\n    res.roughDelta = -rainStreak * 0.12 + (brush - 0.5) * 0.07;\n    let noirRim = mix(vec3<f32>(0.88, 0.18, 0.22), glow, 0.72);\n    res.emissive = (glow * trace * 0.28 + noirRim * pow(fr, 3.2) * 0.18) * p1 * intensity;\n    res.inkMetalHint = 0.88;\n    res.inkGlowWeight = 0.36;\n  } else if (layerId == 50) {\n    // 50. ELVEN SANCTUM (High Fantasy) — Carved pale moonstone marble + emerald-gold elven filigree\n    let warp = orcGyroid3(lp * (p0 * 0.85));\n    let vein = 1.0 - smoothstep(0.02, 0.18, abs(sin((lp.x + lp.y * 0.75 + warp * 0.42) * 5.4)));\n    let filigree = (1.0 - smoothstep(0.02, 0.09, abs(orcGyroid3(lp * 7.2)))) * smoothstep(0.35, 0.85, edgeMask);\n    let goldTone = vec3<f32>(0.92, 0.72, 0.28);\n    res.albedo = mix(tint, mix(accent, goldTone, 0.38), vein * 0.42);\n    res.albedo = mix(res.albedo, goldTone, filigree * 0.82);\n    res.metalDelta = filigree * 0.72;\n    res.roughDelta = -filigree * 0.12;\n    res.emissive = glow * (filigree * 0.45 + pow(fr, 2.4) * 0.28) * intensity;\n    res.inkMetalHint = 0.92;\n    res.inkGlowWeight = 0.48;\n  } else if (layerId == 51) {\n    // 51. AETHER BOILER (Steampunk) — Riveted burnished brass & hammered copper hull with furnace seams\n    let plateSeam = 1.0 - smoothstep(0.015, 0.055, abs(fract(lp.y * 3.2) - 0.5));\n    let hammer = 0.5 + 0.5 * orcGyroid3(lp * 16.0);\n    let brassCopper = mix(vec3<f32>(0.68, 0.34, 0.14), tint * 1.12, 0.45 + 0.55 * hammer);\n    let bezelMask = smoothstep(0.42, 0.78, edgeMask);\n    res.albedo = mix(accent * 0.38, brassCopper, bezelMask * 0.88 + 0.12);\n    res.albedo = mix(res.albedo, accent * 0.25, plateSeam * 0.55);\n    res.roughDelta = (hammer - 0.5) * 0.12 + plateSeam * 0.16;\n    let furnace = (0.72 + 0.28 * sin(t * 3.2 + lp.y * 5.0)) * plateSeam;\n    res.emissive = glow * (furnace * 0.82 + pow(fr, 2.6) * 0.22) * p1 * intensity;\n    res.inkMetalHint = 0.94;\n    res.inkGlowWeight = 0.44;\n  } else if (layerId == 52) {\n    // 52. ETHEREAL — Smoked prism exterior preserving the beloved billowing spirit-smoke & eclipse halo look\n    let smoke = orcGyroid3(lp * 3.8 + vec3<f32>(t * 0.22, -t * 0.18, -t * 0.14)) * 0.34 + 0.5;\n    res.albedo = mix(vec3<f32>(0.014, 0.018, 0.030), accent * 0.72, smoothstep(0.28, 0.78, smoke));\n    res.emissive = glow * pow(fr, 2.2) * (0.35 + 0.35 * smoke) * intensity * 0.55;\n    res.inkGlowWeight = 0.32;\n  } else if (layerId == 53) {\n    // 53. MOTHER OF PEARL — Warm creamy ivory-blush nacre with flowing lamellar shell bands & pastel rose/aqua/gold sheen\n    let gFlow = orcGyroid3(lp * (p0 * 0.85) + vec3<f32>(1.2, -0.8, 0.6));\n    let lamellae = 0.5 + 0.5 * sin((lp.x * 2.2 + lp.y * 3.1 + lp.z * 1.8 + gFlow * 1.35) * p0);\n    let silkyBand = smoothstep(0.18, 0.86, lamellae);\n    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);\n    let rawIrid = evalThinFilmIrid(cosV, gFlow * 0.36 + silkyBand * 0.28 + t * 0.03);\n    // Soft luminous pastel mother-of-pearl palette (warm ivory + blush rose + seafoam + champagne gold)\n    let pastelNacre = mix(vec3<f32>(0.97, 0.92, 0.90), rawIrid, 0.42 + 0.28 * clamp(p1, 0.0, 1.0));\n    let pearlBody = mix(accent * 0.94, tint * 1.04, 0.42 + 0.58 * silkyBand);\n    res.albedo = mix(pearlBody, pastelNacre, 0.56 + fr * 0.36);\n    res.roughDelta = (1.0 - silkyBand) * 0.06 - fr * 0.04;\n    res.emissive = pastelNacre * (pow(fr, 1.85) * 0.34 + silkyBand * 0.14) * intensity * 0.58;\n    res.inkMetalHint = 0.88;\n    res.inkGlowWeight = 0.20;\n  } else if (layerId == 54) {\n    // 54. ABALONE SHELL — Polished Paua abalone shell with dark organic growth veins framing peacock-teal, violet & magenta swirls\n    let gSwirl = orcGyroid3(lp * (p0 * 0.72) + vec3<f32>(-0.9, 1.4, 0.5));\n    let shellWave = sin((lp.x * 1.9 + lp.y * 2.4 - lp.z * 1.6 + gSwirl * 1.85) * (p0 * 0.92));\n    let growthBand = 1.0 - smoothstep(0.06, 0.28, abs(shellWave));\n    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);\n    // Vivid jewel Paua spectrum: peacock teal, royal indigo-violet, emerald, electric magenta\n    let pauaRaw = evalThinFilmIrid(cosV, gSwirl * 0.58 + shellWave * 0.32 + 0.42 + t * 0.04);\n    let pauaBoost = clamp((pauaRaw - vec3<f32>(0.12)) * 1.28, vec3<f32>(0.02), vec3<f32>(1.0));\n    let peacock = mix(vec3<f32>(0.04, 0.62, 0.66), pauaBoost, 0.72 + 0.24 * clamp(p1, 0.0, 1.0));\n    let darkVein = vec3<f32>(0.035, 0.032, 0.068);\n    res.albedo = mix(peacock, darkVein, growthBand * 0.78);\n    res.metalDelta = mix(0.18, -0.18, growthBand);\n    res.roughDelta = growthBand * 0.12 - 0.03;\n    res.emissive = pauaBoost * (1.0 - growthBand * 0.75) * (0.20 + pow(fr, 1.7) * 0.48) * intensity * 0.68;\n    res.inkMetalHint = 0.85;\n    res.inkGlowWeight = 0.28;\n  } else if (layerId == 55) {\n    // 55. ROSE QUARTZ PEARL — Dreamy pastel blush-pink & lilac holographic fairy-pearl crystal with champagne diamond dust!\n    let gSilk = orcGyroid3(lp * (p0 * 0.95) + vec3<f32>(0.0, t * 0.08, 0.5)) * 0.34 + 0.5;\n    let cosV = clamp(1.0 - pow(clamp(fr, 0.0, 1.0), 0.45), 0.0, 1.0);\n    let holoPastel = mix(vec3<f32>(1.0, 0.84, 0.94), evalThinFilmIrid(cosV, gSilk * 0.52 + t * 0.04), 0.52);\n    // Delicate sparkling champagne diamond-dust micro-glitter specks\n    let gCell = lp * 13.5;\n    let gRnd = orcHash33(floor(gCell));\n    let gDist = length(fract(gCell) - (vec3<f32>(0.22) + gRnd * 0.56));\n    let glitter = (1.0 - smoothstep(0.03, 0.11, gDist)) * step(0.64, gRnd.z) * (0.5 + 0.5 * sin(t * 4.5 + gRnd.x * 28.0 + fr * 8.0));\n    let blushBody = mix(tint * 1.02, accent * 1.04, gSilk * 0.55);\n    res.albedo = mix(blushBody, holoPastel, 0.46 + fr * 0.42);\n    res.roughDelta = -0.02;\n    res.emissive = (holoPastel * (pow(fr, 1.75) * 0.44 + gSilk * 0.18) + vec3<f32>(1.35, 1.22, 1.10) * glitter * 1.15) * intensity * 0.65;\n    res.inkMetalHint = 0.86;\n    res.inkGlowWeight = 0.26;\n  }\n  // @SURF_BODY_END\n\n  return res;\n}\n\n// @RELIEF_FN_START\n// Procedural 3D surface heightfield for physical normal-map relief on matte, carved, & liquid-metal materials\nfn evalSurfaceHeight(layerId: i32, lp: vec3<f32>, ln: vec3<f32>, p0: f32, t: f32) -> f32 {\n  // @RELIEF_BODY_START\n  if (layerId == 9) {\n    let v = evalMagmaBasalt(lp, p0, 0.0);\n    return smoothstep(0.008, 0.095, v.y) * 0.72 + orcFbm2(lp * 7.5) * 0.28;\n  } else if (layerId == 5) {\n    return orcFbm2(vec3<f32>(lp.x * 4.5, lp.y * 9.5, lp.z * 4.5)) * 0.75 + orcNoise3(lp * 11.0) * 0.25;\n  } else if (layerId == 8) {\n    let rustPatch = orcFbm2(lp * (p0 * 0.52) + vec3<f32>(2.4, -1.7, 3.1));\n    let pit = orcVoronoi3(lp * (p0 * 0.65)).x;\n    return rustPatch * 0.60 + pit * 0.40;\n  } else if (layerId == 10) {\n    return orcFbm2(lp * (p0 * 1.2)) * 0.35 + orcNoise3(vec3<f32>(lp.x * 24.0, lp.y * 5.0, lp.z * 24.0)) * 0.12;\n  } else if (layerId == 14) {\n    let vorC = orcVoronoi3(lp * (p0 * 0.58) + vec3<f32>(1.4, -2.2, 0.9));\n    let crack = 1.0 - smoothstep(0.008, 0.042, vorC.y);\n    return orcFbm2(vec3<f32>(lp.x * 4.2, lp.y * 10.0, lp.z * 4.2)) * 0.68 - crack * 0.65;\n  } else if (layerId == 15) {\n    let fg = evalFungalSurface(lp, ln, p0);\n    return fg.x * 0.82 + fg.z * 0.24 - fg.w * 0.22;\n  } else if (layerId == 16) {\n    let wg = evalWoodGrain(lp, ln, p0);\n    return wg.x * 0.42 + wg.y * 0.26 - wg.z * 0.75;\n  } else if (layerId == 20 || layerId == 40) {\n    let w1 = sin(lp.x * p0 * 2.2 + lp.z * p0 * 1.8 - t * 2.2);\n    let w2 = cos(lp.y * p0 * 1.9 - lp.z * p0 * 1.6 + t * 1.7);\n    let w3 = sin((lp.x - lp.y) * p0 * 2.7 + t * 2.5) * 0.45;\n    return (w1 + w2 + w3) * 0.20;\n  } else if (layerId == 29) {\n    return orcFbm2(lp * 8.0) * 0.32;\n  } else if (layerId == 47) {\n    let cw = evalCathedralWindow(lp, ln, p0);\n    return cw.x * 0.78 + cw.w * 0.14;\n  } else if (layerId == 49) {\n    return (0.5 + 0.5 * orcGyroid3(lp * 11.0)) * 0.22;\n  } else if (layerId == 51) {\n    let seam = 1.0 - smoothstep(0.015, 0.055, abs(fract(lp.y * 3.2) - 0.5));\n    return (0.5 + 0.5 * orcGyroid3(lp * 16.0)) * 0.38 - seam * 0.45;\n  } else if (layerId == 53 || layerId == 54) {\n    let gShell = orcGyroid3(lp * (p0 * 0.80));\n    return sin((lp.x * 2.0 + lp.y * 2.6 + lp.z * 1.7 + gShell * 1.4) * p0) * 0.16;\n  }\n  // @RELIEF_BODY_END\n  return 0.0;\n}\n\nfn surfaceReliefStrength(layerId: i32) -> f32 {\n  if (layerId == 9) { return 0.32; }\n  if (layerId == 15) { return 0.28; }\n  if (layerId == 16) { return 0.24; }\n  if (layerId == 8 || layerId == 47) { return 0.22; }\n  if (layerId == 5 || layerId == 14) { return 0.18; }\n  if (layerId == 20 || layerId == 40) { return 0.16; }\n  if (layerId == 51) { return 0.12; }\n  if (layerId == 29 || layerId == 49 || layerId == 53 || layerId == 54) { return 0.07; }\n  if (layerId == 10) { return 0.05; }\n  return 0.0;\n}\n// @RELIEF_FN_END\n\nfn evalLightGGX(\n  N: vec3<f32>,\n  V: vec3<f32>,\n  L: vec3<f32>,\n  radiance: vec3<f32>,\n  albedo: vec3<f32>,\n  metalness: f32,\n  roughness: f32,\n  clearcoat: f32\n) -> vec3<f32> {\n  let NdotL = max(dot(N, L), 0.0);\n  if (NdotL <= 0.0) { return vec3<f32>(0.0); }\n  let NdotV = max(dot(N, V), 0.001);\n  let H = normalize(V + L);\n  let NdotH = max(dot(N, H), 0.0);\n  let VdotH = max(dot(V, H), 0.0);\n\n  let a = roughness * roughness;\n  let a2 = max(a * a, 0.0004);\n  let denom = NdotH * NdotH * (a2 - 1.0) + 1.0;\n  let D = a2 / (3.14159265 * denom * denom);\n\n  let k = (roughness + 1.0) * (roughness + 1.0) * 0.125;\n  let Gv = NdotV / (NdotV * (1.0 - k) + k);\n  let Gl = NdotL / (NdotL * (1.0 - k) + k);\n  let G = Gv * Gl;\n\n  let F0 = mix(vec3<f32>(0.04), albedo, metalness);\n  let F = F0 + (vec3<f32>(1.0) - F0) * pow(clamp(1.0 - VdotH, 0.0, 1.0), 5.0);\n\n  let spec = (D * G * F) / max(4.0 * NdotV * NdotL, 0.001);\n  let kD = (vec3<f32>(1.0) - F) * (1.0 - metalness);\n  var out = (kD * albedo * 0.31830989 + spec) * radiance * NdotL;\n\n  if (clearcoat > 0.01) {\n    let ccRough = max(0.08, roughness * 0.45);\n    let ca2 = ccRough * ccRough * ccRough * ccRough;\n    let cd = NdotH * NdotH * (ca2 - 1.0) + 1.0;\n    let cD = ca2 / (3.14159265 * cd * cd);\n    let cF = 0.04 + 0.96 * pow(clamp(1.0 - VdotH, 0.0, 1.0), 5.0);\n    out = out + vec3<f32>(cD * cF * 0.32 * clearcoat) * radiance * NdotL;\n  }\n  return out;\n}\n\nfn acesToneMap(x: vec3<f32>) -> vec3<f32> {\n  let a = 2.51;\n  let b = 0.03;\n  let c = 2.43;\n  let d = 0.59;\n  let e = 0.14;\n  return clamp((x * (a * x + vec3<f32>(b))) / (x * (c * x + vec3<f32>(d)) + vec3<f32>(e)), vec3<f32>(0.0), vec3<f32>(1.0));\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let nMap = textureSample(normalTex, decalSampler, in.uv).xyz * 2.0 - vec3<f32>(1.0);\n\n  let camDelta = scene.cameraPosTime.xyz - in.worldPos;\n  let camDist = length(camDelta);\n  let V = camDelta / max(camDist, 0.0001);\n  let baseQuality = i32(scene.bgExposure.z + 0.5);\n  let qualityTier = select(select(max(baseQuality - 1i, 0i), baseQuality, camDist < 13.5), 0i, camDist > 21.0);\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  let edgeSoft = clamp(die.params.w, 0.0, 1.0);\n  let edgeBlend = smoothstep(0.42, 1.0, in.edgeMask) * edgeSoft * 0.62;\n  let locRadN = normalize(in.localPos + vec3<f32>(0.0001));\n  let locN = normalize(mix(normalize(in.localNormal), locRadN, edgeBlend));\n  let geoN = normalize(mix(normalize(in.worldNormal), normalize(m3 * locRadN), edgeBlend));\n  let T = normalize(in.worldTangent.xyz - geoN * dot(geoN, in.worldTangent.xyz));\n  let B = cross(geoN, T) * in.worldTangent.w;\n\n  let numDepth = die.numColorDepth.a;\n  // Strictly isolate face decals/carving from bevel edges so bevels NEVER bleed UV edges!\n  let faceMask = 1.0 - smoothstep(0.46, 0.52, in.edgeMask);\n  let nScale = 0.95 * numDepth * faceMask;\n  var N = normalize(T * (nMap.x * nScale) + B * (nMap.y * nScale) + geoN * max(nMap.z, 0.1));\n\n  let layerId = i32(die.accentLayer.a + 0.5);\n  let inkFinish = i32(die.glowFinish.a + 0.5);\n  let interiorMode = i32(die.interiorCtrl.x + 0.5);\n  let labelVfxMode = i32(die.localGravity.w + 0.5);\n  let t = scene.cameraPosTime.w;\n\n  let numFill = smoothstep(0.18, 0.72, decal.r) * faceMask;\n  let cavityAO = decal.g * faceMask;\n  let ornMask = smoothstep(0.2, 0.75, decal.b) * faceMask * (1.0 - numFill);\n  let chiselLip = decal.a * faceMask;\n\n  // @RELIEF_CALL_START\n  // Uniform-guarded 1-tap Mikkelsen surface-gradient bump mapping (3x faster than 3-tap finite diff & 100% WGSL uniformity-safe)\n  let baseRelief = surfaceReliefStrength(layerId);\n  if (baseRelief > 0.001) {\n    let p0Surf = max(die.params.x, 0.25);\n    let hC = evalSurfaceHeight(layerId, in.localPos, locN, p0Surf, t);\n    let dPdx = dpdx(in.worldPos);\n    let dPdy = dpdy(in.worldPos);\n    let dhdx = dpdx(hC);\n    let dhdy = dpdy(hC);\n    let reliefFade = 1.0 - smoothstep(14.0, 26.0, camDist);\n    let reliefStr = baseRelief * (1.0 - numFill * 0.72) * reliefFade;\n    if (reliefStr > 0.008 && (qualityTier > 0i || camDist < 7.2)) {\n      let r1 = cross(dPdy, N);\n      let r2 = cross(N, dPdx);\n      let det = dot(dPdx, r1);\n      let absDet = abs(det);\n      if (absDet > 1e-6) {\n        let surfGrad = (r1 * dhdx + r2 * dhdy) * (sign(det) / absDet);\n        let gLen = length(surfGrad);\n        let clampedGrad = surfGrad * (min(gLen, 2.2) / max(gLen, 1e-5));\n        N = normalize(N - clampedGrad * (reliefStr * 0.52));\n      }\n    }\n  }\n  // @RELIEF_CALL_END\n\n  let fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 2.2);\n\n  let orcRes = evalOrcSurfaceLayer(\n    layerId,\n    in.localPos,\n    locN,\n    in.edgeMask,\n    fresnel,\n    t,\n    die.tintIntensity.rgb,\n    die.accentLayer.rgb,\n    die.glowFinish.rgb,\n    die.tintIntensity.a,\n    die.params\n  );\n\n  // Only sample high-frequency patina grain on engraved ink pixels (~90% pixel ALU skip!)\n  var patina = 0.98;\n  if (numFill > 0.01) {\n    patina = 0.86 + 0.24 * orcNoise3(in.localPos * 28.0);\n  }\n\n  var bodyColor = orcRes.albedo;\n  bodyColor = mix(bodyColor, bodyColor * 1.08 + vec3<f32>(0.012), smoothstep(0.74, 1.0, in.edgeMask) * 0.20);\n\n  let numColor = die.numColorDepth.rgb;\n  let numOutline = die.numOutlineCrit.rgb;\n\n  // Skip Label VFX completely on non-numeral pixels or static labels\n  var vfx: LabelVfxResult;\n  vfx.albedoOverride = numColor;\n  vfx.albedoMix = 0.0;\n  vfx.emissiveAdd = vec3<f32>(0.0);\n  if (labelVfxMode > 0i && (numFill + cavityAO + ornMask + chiselLip) > 0.01) {\n    vfx = evalLabelVfx(\n      labelVfxMode,\n      numFill,\n      cavityAO,\n      ornMask,\n      chiselLip,\n      in.localPos,\n      normalize(die.localGravity.xyz + vec3<f32>(0.0, 0.0001, 0.0)),\n      fresnel,\n      t,\n      numColor,\n      die.glowFinish.rgb,\n      die.tintIntensity.a\n    );\n  }\n\n  let ornColor = mix(bodyColor * 0.65, numColor, 0.36);\n  bodyColor = mix(bodyColor, ornColor, ornMask * (0.28 + 0.32 * numDepth));\n\n  let grooveShade = clamp(cavityAO * (0.45 + 0.55 * numDepth), 0.0, 0.85);\n  bodyColor = mix(bodyColor, mix(bodyColor * 0.32, numOutline * 0.55, 0.5), grooveShade * 0.78);\n\n  let bodyLum = dot(orcRes.albedo, vec3<f32>(0.299, 0.587, 0.114));\n  var organicInk = mix(numColor * patina, vfx.albedoOverride * patina, vfx.albedoMix);\n  organicInk = mix(organicInk, organicInk * (0.76 + 0.38 * bodyLum) + orcRes.albedo * 0.22, 0.20);\n  let wallShadow = clamp(cavityAO * 0.55, 0.0, 0.45);\n  organicInk = organicInk * mix(1.0, 0.82, wallShadow * (1.0 - numFill * 0.55));\n\n  if (inkFinish == 3) {\n    let frosted = mix(bodyColor * 1.28 + vec3<f32>(0.08), numColor, 0.22);\n    bodyColor = mix(bodyColor, frosted * patina, numFill * 0.78);\n  } else {\n    let inkOpacity = mix(0.86, 0.96, numDepth);\n    bodyColor = mix(bodyColor, organicInk, numFill * inkOpacity);\n  }\n\n  bodyColor = bodyColor + (bodyColor * 0.24 + vec3<f32>(0.035)) * chiselLip * numDepth * 0.55;\n\n  var roughness = clamp(die.surfacePbr.y + orcRes.roughDelta, 0.04, 0.98);\n  var targetInkRough = 0.42;\n  if (inkFinish == 2) { targetInkRough = 0.24; }\n  else if (inkFinish == 3) { targetInkRough = 0.84; }\n  else if (inkFinish == 4) { targetInkRough = 0.32; }\n  else if (inkFinish == 0) { targetInkRough = mix(0.44, 0.24, orcRes.inkMetalHint); }\n  roughness = mix(roughness, targetInkRough, numFill * 0.82);\n  roughness = mix(roughness, clamp(roughness + 0.18, 0.1, 0.95), ornMask * 0.5);\n\n  var metalness = clamp(die.surfacePbr.x + orcRes.metalDelta, 0.0, 1.0);\n  var targetInkMetal = 0.12;\n  if (inkFinish == 2) { targetInkMetal = 0.88; }\n  else if (inkFinish == 3) { targetInkMetal = metalness * 0.35; }\n  else if (inkFinish == 0) { targetInkMetal = mix(0.14, 0.84, orcRes.inkMetalHint); }\n  metalness = mix(metalness, targetInkMetal, numFill * 0.82);\n\n  // Strict matte discipline: matte rock/bone/wood/magma/dragon-scales NEVER receive glossy glass clearcoat!\n  let isOpticalGlass = interiorMode > 0 && interiorMode != 6;\n  let glassCoat = select(0.0, die.interiorCtrl.y * 0.82, isOpticalGlass);\n  let matteCoatDamp = select(1.0 - smoothstep(0.44, 0.76, roughness), 1.0, isOpticalGlass);\n  let clearcoat = min(max(die.surfacePbr.z * matteCoatDamp, glassCoat), 0.90) * (1.0 - numFill * 0.72);\n\n  let keyL = vec3<f32>(0.360041, 0.828095, 0.432049);\n  let fillL = vec3<f32>(-0.669534, 0.618031, 0.412021);\n  let rimL = vec3<f32>(-0.435714, 0.532539, -0.726190);\n\n  var lo = evalLightGGX(N, V, keyL, vec3<f32>(2.45, 2.34, 2.16), bodyColor, metalness, roughness, clearcoat);\n  lo = lo + evalLightGGX(N, V, fillL, vec3<f32>(0.78, 0.86, 1.05), bodyColor, metalness, roughness, clearcoat * 0.5);\n  if (qualityTier > 0i) {\n    lo = lo + evalLightGGX(N, V, rimL, vec3<f32>(0.92, 1.04, 1.32), bodyColor, metalness, roughness, clearcoat * 0.6);\n  } else {\n    let rimWrap = max(dot(N, rimL), 0.0);\n    lo = lo + bodyColor * (1.0 - metalness) * vec3<f32>(0.28, 0.32, 0.42) * rimWrap;\n  }\n\n  let trans = die.surfacePbr.w;\n  if (trans > 0.05) {\n    let backScatter = pow(clamp(dot(V, -keyL), 0.0, 1.0), 2.5) * 0.35 + (1.0 - abs(dot(N, V))) * 0.25;\n    lo = lo + bodyColor * backScatter * trans * 0.65;\n  }\n\n  let R = reflect(-V, N);\n  let envSpec = evalStudioEnv(R, roughness);\n  let envDiff = select(\n    mix(vec3<f32>(0.08, 0.085, 0.105), vec3<f32>(0.34, 0.36, 0.42), N.y * 0.5 + 0.5),\n    evalStudioEnv(N, 0.92),\n    qualityTier > 0i\n  );\n  let F0 = mix(vec3<f32>(0.04), bodyColor, metalness);\n  let Fenv = F0 + (max(vec3<f32>(1.0 - roughness), F0) - F0) * pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 5.0);\n  // Rough matte surfaces suppress specular environment sheen so basalt/stone/bone/wood look authentically matte\n  let matteEnvDamp = mix(0.62, 0.08, smoothstep(0.32, 0.88, roughness));\n  let envGain = select(matteEnvDamp, 1.05, metalness > 0.55);\n  let ambient = ((vec3<f32>(1.0) - Fenv) * (1.0 - metalness) * bodyColor * envDiff * 1.05 + Fenv * envSpec * envGain) * (1.0 - cavityAO * 0.42);\n\n  // Volumetric 3D Interior Raymarch — skipped completely on solid dice or opaque numeral ink pixels!\n  var vol: VolumetricResult;\n  vol.radiance = vec3<f32>(0.0);\n  vol.shellMix = 0.0;\n  // @VOL_CALL_START\n  if (interiorMode > 0 && die.interiorCtrl.y > 0.02 && numFill < 0.94) {\n    vol = evalVolumetricInterior(\n      interiorMode,\n      layerId,\n      die.interiorCtrl.y,\n      die.interiorCtrl.z,\n      die.interiorCtrl.w,\n      in.localPos,\n      locN,\n      in.worldPos,\n      geoN,\n      V,\n      m3,\n      die.localGravity.xyz,\n      die.sloshOptics.x,\n      die.sloshOptics.y,\n      die.sloshOptics.z,\n      die.sloshOptics.w,\n      t,\n      in.edgeMask,\n      die.tintIntensity.rgb,\n      die.accentLayer.rgb,\n      die.glowFinish.rgb,\n      die.tintIntensity.a,\n      qualityTier\n    );\n  }\n  // @VOL_CALL_END\n\n  // Keep carved numerals & groove ink sharply legible on top of transparent glass!\n  let glassWindow = vol.shellMix * (1.0 - clamp(numFill * 0.95 + cavityAO * 0.52 + ornMask * 0.45, 0.0, 0.96));\n  var glassSpecShell = vec3<f32>(0.0);\n  if (isOpticalGlass && glassWindow > 0.01) {\n    let ndvGlass = clamp(abs(dot(N, V)), 0.0, 1.0);\n    let glassFres = 0.03 + 0.56 * pow(1.0 - ndvGlass, 4.5);\n    glassSpecShell = envSpec * glassFres + evalLightGGX(N, V, keyL, vec3<f32>(2.1, 2.0, 1.9), vec3<f32>(0.015), 0.0, 0.055, 0.85) * 0.52;\n  }\n  let opaqueLit = ambient + lo;\n  let combinedLit = mix(opaqueLit, vol.radiance + glassSpecShell, glassWindow);\n\n  // Emissive + carved rune glow + Label VFX + crit highlight VFX (suppress outer surface emissive bleed on clear glass windows)\n  let windowSuppress = select(glassWindow * 0.65, glassWindow * 0.92, isOpticalGlass);\n  var emissive = orcRes.emissive * (1.0 - numFill * 0.55) * (1.0 - windowSuppress);\n  var glowStrength = 0.0;\n  if (inkFinish == 4) { glowStrength = 0.92; }\n  else if (inkFinish == 0) { glowStrength = orcRes.inkGlowWeight * 0.48; }\n  else if (inkFinish == 1 || inkFinish == 2) { glowStrength = clamp(die.tintIntensity.a * 0.08, 0.0, 0.12); }\n\n  if (glowStrength > 0.005) {\n    let channelGlow = mix(numColor, die.glowFinish.rgb, 0.42);\n    emissive = emissive + channelGlow * (numFill * 0.85 + cavityAO * 0.25 + ornMask * 0.22) * glowStrength * max(0.35, die.tintIntensity.a * 0.72);\n  }\n  emissive = emissive + vfx.emissiveAdd;\n\n  let critStrength = die.numOutlineCrit.a;\n  if (critStrength > 0.01) {\n    let critPulse = 0.7 + 0.3 * sin(t * 5.2);\n    let critMode = i32(die.critColorMode.a + 0.5);\n    if (critMode == 0) {\n      emissive = emissive + die.critColorMode.rgb * (numFill * 2.0 + cavityAO * 0.75 + ornMask * 0.65 + fresnel * 0.32) * critStrength * critPulse;\n    } else {\n      emissive = emissive + die.critColorMode.rgb * (pow(max(fresnel, 0.0001), 1.5) * 2.0 + in.edgeMask * 0.88 + numFill * 0.68) * critStrength * critPulse;\n    }\n  }\n\n  // AAA Ultra-Fast Gyroid SDF + Dual-Band HDR Phase-Front Appear / Disappear Transition\n  // (~14 ALU ops vs ~240 ALU ops for multi-tap 3D noise; runs strictly after all texture/derivative ops!)\n  let appearVal = clamp(die.appearCtrl.x, 0.0, 1.0);\n  var appearGlow = vec3<f32>(0.0);\n  if (appearVal < 0.998) {\n    if (appearVal <= 0.004) {\n      discard;\n    }\n    let aMode = i32(die.appearCtrl.y + 0.5);\n    let aSeed = die.sloshOptics.w;\n    let lp = in.localPos;\n    let hNorm = clamp(lp.y * 0.56 + 0.5, 0.0, 1.0);\n    // 2-octave analytical 3D Gyroid field normalized cleanly to [0..1]\n    let gCoarse = clamp(orcGyroid3(lp * 4.4 + vec3<f32>(aSeed * 2.1, t * 0.65, -aSeed * 1.4)) * 0.34 + 0.5, 0.0, 1.0);\n    let gFine = clamp(orcGyroid3(lp * 9.8 + vec3<f32>(-t * 1.15, aSeed * 3.1, t * 0.85)) * 0.34 + 0.5, 0.0, 1.0);\n    var metric = hNorm;\n    var bandWidth = 0.15;\n    var edgeCol = mix(die.glowFinish.rgb, vec3<f32>(0.82, 0.94, 1.0), 0.42);\n    var coreHotCol = vec3<f32>(1.95, 2.05, 2.25);\n\n    if (aMode == 0) {\n      // Crystal Condensation: faceted frost-prism crystallization wave + diamond edge flare\n      let facets = abs(sin(lp.x * 7.2 + lp.z * 5.6) * cos(lp.y * 7.2 - lp.x * 4.8));\n      metric = mix(hNorm, facets * 0.58 + gCoarse * 0.42, 0.56);\n      bandWidth = 0.17;\n      edgeCol = mix(vec3<f32>(0.48, 0.88, 1.45), die.glowFinish.rgb, 0.42) * (1.25 + fresnel * 1.5);\n      coreHotCol = vec3<f32>(1.85, 2.35, 2.65);\n    } else if (aMode == 1) {\n      // Volcanic Ember Forge: incandescent tectonic magma crust burning from white-hot fissures\n      metric = gCoarse * 0.58 + gFine * 0.28 + (1.0 - hNorm) * 0.14;\n      bandWidth = 0.20;\n      edgeCol = mix(vec3<f32>(1.65, 0.22, 0.03), vec3<f32>(2.15, 0.95, 0.18), gFine);\n      coreHotCol = vec3<f32>(2.65, 2.20, 1.10);\n    } else if (aMode == 2) {\n      // Molten Anvil Cast: crucible pour-line solidifying bottom-to-top with slag sparks\n      metric = hNorm * 0.80 + gFine * 0.20;\n      bandWidth = 0.14;\n      edgeCol = vec3<f32>(1.95, 1.05, 0.28);\n      coreHotCol = vec3<f32>(2.75, 2.45, 1.75);\n    } else if (aMode == 3) {\n      // Quicksilver Coalesce: mirror-chrome liquid-metal droplet meniscus\n      let radField = 1.0 - clamp(length(lp) * 0.48, 0.0, 0.72);\n      metric = gCoarse * 0.64 + radField * 0.36;\n      bandWidth = 0.15;\n      edgeCol = mix(vec3<f32>(0.85, 0.98, 1.32), die.glowFinish.rgb, 0.45) * (1.2 + fresnel * 1.75);\n      coreHotCol = vec3<f32>(2.40, 2.55, 2.80);\n    } else if (aMode == 4) {\n      // Astral Wisp Phase: swirling spectral nebula vortex + constellation spark fringe\n      let ang = atan2(lp.z, lp.x);\n      let spiral = 0.5 + 0.5 * sin(ang * 3.0 + lp.y * 4.5 - t * 4.2);\n      metric = gCoarse * 0.48 + spiral * 0.30 + hNorm * 0.22;\n      bandWidth = 0.21;\n      edgeCol = mix(vec3<f32>(0.78, 0.36, 1.55), die.glowFinish.rgb, 0.52);\n      coreHotCol = vec3<f32>(2.20, 1.85, 2.70);\n    } else if (aMode == 5) {\n      // Runic Monolith Assemble: polyhedral plates fuse along glowing bevel seams\n      metric = (1.0 - in.edgeMask) * 0.46 + gCoarse * 0.34 + hNorm * 0.20;\n      bandWidth = 0.16;\n      edgeCol = mix(die.glowFinish.rgb, vec3<f32>(0.38, 1.45, 1.05), 0.48) * (1.0 + in.edgeMask * 0.85);\n      coreHotCol = vec3<f32>(1.95, 2.55, 2.25);\n    } else if (aMode == 6) {\n      // Chromatic Prism Shimmer: thin-film spectral dispersion wave\n      let phase = (lp.x + lp.y + lp.z) * 5.2 + t * 5.8;\n      let irid = vec3<f32>(0.5 + 0.5 * cos(phase), 0.5 + 0.5 * cos(phase + 2.094), 0.5 + 0.5 * cos(phase + 4.188));\n      metric = hNorm * 0.52 + gCoarse * 0.48;\n      bandWidth = 0.19;\n      edgeCol = irid * 1.85;\n      coreHotCol = vec3<f32>(2.50, 2.45, 2.65);\n    } else {\n      // Holographic Cyber Scanline: laser scan-plane + crisp bevel wireframe lattice\n      let scanBars = step(0.45, fract(lp.y * 13.0 - t * 7.5));\n      metric = hNorm * 0.86 + scanBars * 0.07 + (1.0 - in.edgeMask) * 0.07;\n      bandWidth = 0.15;\n      edgeCol = mix(vec3<f32>(0.18, 1.62, 1.88), die.glowFinish.rgb, 0.35) * (0.95 + in.edgeMask * 1.65);\n      coreHotCol = vec3<f32>(1.90, 2.65, 2.85);\n    }\n\n    let cutoff = mix(-0.14, 1.14, appearVal);\n    if (metric > cutoff) {\n      discard;\n    }\n    let distToFront = cutoff - metric;\n    let outerBand = 1.0 - smoothstep(0.0, bandWidth, distToFront);\n    let innerCore = exp(-distToFront * 38.0);\n    let sparkMod = 0.72 + 0.56 * gFine;\n    let shieldPulse = (1.0 - smoothstep(0.84, 1.0, appearVal)) * smoothstep(0.0, 0.14, appearVal);\n    let wireAccent = in.edgeMask * in.edgeMask * shieldPulse * 0.72;\n    appearGlow =\n      edgeCol * (outerBand * outerBand * 2.10 * sparkMod + (fresnel * 0.78 + wireAccent) * shieldPulse)\n      + coreHotCol * innerCore * 1.65;\n  }\n\n  let hdr = (combinedLit + emissive + appearGlow) * scene.bgExposure.w;\n  let mapped = acesToneMap(hdr);\n  let srgb = pow(mapped, vec3<f32>(1.0 / 2.2));\n  return vec4<f32>(srgb, 1.0);\n}\n", re = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,    // x: reveal (0..1), y: constellation flash (0..1), z: isTower (0/1), w: pad\n  swarmAppear: vec4<f32>,\n  trayMorph: vec4<f32>,   // x: openFlat (0..1), y: bendCurl (-1..1), z: placeLift (0..1), w: cornerRelax (0..1)\n};\n\nstruct TrayUniforms {\n  colorMetal: vec4<f32>,  // rgb: linear material tint, a: metalness\n  roughUseTex: vec4<f32>, // x: roughness, y: useTex, z: themePatternId (0..5), w: partRole (0=felt, 1=frame, 2=metal)\n  themeGlow: vec4<f32>,   // rgb: linear theme accent glow, a: accentStrength\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> mat: TrayUniforms;\n@group(1) @binding(1) var texSamp: sampler;\n@group(1) @binding(2) var texMap: texture_2d<f32>;\n\nstruct VIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) dPosFlat: vec3<f32>,\n  @location(4) dNormFlat: vec3<f32>,\n  @location(5) dPosCurl: vec3<f32>,\n  @location(6) dNormCurl: vec3<f32>,\n  @location(7) dPosLiftCorner: vec4<f32>, // xyz: dPosLift, w: cornerMask (0..1)\n};\n\nstruct VOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) restPos: vec3<f32>,\n};\n\n// Ultra-fast analytical 3D Gyroid SDF (6 ALU ops vs 120 ALU ops for 3D value noise)\nfn trayGyroid3(p: vec3<f32>) -> f32 {\n  return dot(sin(p), cos(p.yzx));\n}\n\n@vertex\nfn vs_main(v: VIn) -> VOut {\n  var o: VOut;\n  let reveal = clamp(scene.trayAnim.x, 0.0, 1.0);\n  let isTower = scene.trayAnim.z > 0.5;\n  var p = v.pos;\n  var n = normalize(v.normal);\n\n  if (isTower) {\n    if (reveal < 0.999) {\n      let rise = smoothstep(0.0, 0.90, reveal);\n      let snap = sin(rise * 3.1415926) * 0.09 * (1.0 - rise);\n      let sXZ = mix(0.92, 1.0, rise) + snap * 0.35;\n      p = vec3<f32>(p.x * sXZ, p.y - (1.0 - rise) * 0.65 + snap * 0.45, p.z * sXZ);\n    }\n  } else {\n    // True GPU Blend Shapes (Morph Targets) for the hexagonal velvet & leather mat!\n    let wFlat = clamp(scene.trayMorph.x, 0.0, 1.0);\n    let wCurl = clamp(scene.trayMorph.y, -1.0, 1.0);\n    let wLift = clamp(scene.trayMorph.z, 0.0, 1.0);\n    let wCorner = clamp(scene.trayMorph.w, 0.0, 1.0);\n\n    // 1. Open Flat blend shape (exact hex-edge rigid hinge unfolding) + independent corner ear relaxation\n    let cornerMask = clamp(v.dPosLiftCorner.w, 0.0, 1.0);\n    let effFlat = clamp(wFlat + wCorner * cornerMask * 0.72 * (1.0 - wFlat), 0.0, 1.0);\n    p = p + v.dPosFlat * effFlat;\n    n = n + v.dNormFlat * effFlat;\n\n    // 2. Smooth cylindrical bend / scroll curl blend shape (works smoothly both snapped and flat!)\n    let curlSign = select(-1.0, 1.0, wCurl >= 0.0);\n    let curlMag = abs(wCurl);\n    let curlPos = vec3<f32>(v.dPosCurl.x, v.dPosCurl.y * curlSign, v.dPosCurl.z);\n    let curlNrm = vec3<f32>(v.dNormCurl.x * curlSign, v.dNormCurl.y, v.dNormCurl.z);\n    p = p + curlPos * curlMag;\n    n = n + curlNrm * curlMag;\n\n    // 3. Elevated Place-Mat lift & gravity cloth drape blend shape\n    p = p + v.dPosLiftCorner.xyz * wLift;\n\n    // Subtle scale settle during reveal without tearing or transparent hole-punching\n    if (reveal < 0.999) {\n      let sMat = mix(0.86, 1.0, smoothstep(0.0, 0.88, reveal));\n      p = vec3<f32>(p.x * sMat, p.y, p.z * sMat);\n    }\n    n = normalize(n);\n  }\n\n  o.clipPos = scene.viewProj * vec4<f32>(p, 1.0);\n  o.worldPos = p;\n  o.worldNormal = n;\n  o.uv = v.uv;\n  o.restPos = v.pos;\n  return o;\n}\n\n@fragment\nfn fs_main(in: VOut) -> @location(0) vec4<f32> {\n  // Always sample texture in uniform control flow before any reveal discard!\n  let texCol = textureSample(texMap, texSamp, in.uv).rgb;\n  let texLin = pow(texCol, vec3<f32>(2.2));\n  var metal = mat.colorMetal.a;\n  var rough = mat.roughUseTex.x;\n  let themeId = i32(mat.roughUseTex.z + 0.5);\n  let partRole = i32(mat.roughUseTex.w + 0.5); // 0=felt, 1=frame, 2=metal\n  let reveal = clamp(scene.trayAnim.x, 0.0, 1.0);\n  let flash = clamp(scene.trayAnim.y, 0.0, 1.0);\n  let isTower = scene.trayAnim.z > 0.5;\n  let t = scene.cameraPosTime.w;\n  let glowCol = mat.themeGlow.rgb;\n\n  let isVelvet = select(0.0, 1.0, partRole == 0);\n  let texLuma = dot(texCol, vec3<f32>(0.299, 0.587, 0.114));\n  let threadMask = smoothstep(0.36, 0.66, texLuma) * isVelvet;\n\n  // Ultra-fast analytical micro-suede velvet nap (zero 3D hash noise loops -> ~20x faster!)\n  let napA = trayGyroid3(in.restPos * 19.0 + vec3<f32>(1.3, 0.0, 2.7)) * 0.34 + 0.5;\n  let napB = trayGyroid3(in.restPos * 44.0 + vec3<f32>(4.1, 2.9, -1.8)) * 0.34 + 0.5;\n  let napGrain = (napA * 0.58 + napB * 0.42) - 0.5;\n  let brushed = sin(in.restPos.x * 1.45 + in.restPos.z * 0.95 + napA * 1.8) * 0.045;\n  let velvetAlbedoMod = mix(1.0, 1.0 + napGrain * 0.18 + brushed, isVelvet);\n\n  var albedo = mat.colorMetal.rgb;\n  if (partRole == 0) {\n    if (themeId == 0) {\n      // Preserve signature Royal Plum Velvet + champagne ORC constellation directly\n      albedo = texLin * mat.colorMetal.rgb * velvetAlbedoMod;\n    } else {\n      // Clean theme-colored velvet without purple bleed, preserving crisp ORC constellation embroidery!\n      let fabricBase = mat.colorMetal.rgb * (0.58 + 0.72 * texLuma) * velvetAlbedoMod;\n      let threadTint = mix(glowCol, vec3<f32>(0.96, 0.94, 0.90), 0.42);\n      albedo = mix(fabricBase, threadTint, threadMask * 0.85);\n    }\n  } else if (partRole == 1) {\n    // Architectural frame: combine leather/stone texture micro-variation with theme tint\n    let texMod = 0.62 + 0.76 * texLuma;\n    albedo = select(mat.colorMetal.rgb * texMod, texLin * mat.colorMetal.rgb, themeId == 0);\n  }\n\n  // Genre-specific AAA procedural architectural details (fast analytical Gyroid / grid motifs)\n  var themeEmit = vec3<f32>(0.0);\n  let rp = in.restPos;\n  if (partRole == 1) {\n    if (themeId == 1) {\n      // Eldritch Horror: cracked cursed obsidian stone veined with pulsing crimson sigils\n      let crack = 1.0 - smoothstep(0.02, 0.12, abs(trayGyroid3(rp * 1.45 + vec3<f32>(0.0, t * 0.06, 0.0))));\n      let pulse = 0.65 + 0.35 * sin(t * 2.2 + rp.y * 1.4);\n      albedo = mix(albedo, albedo * 0.32, crack * 0.75);\n      themeEmit = glowCol * crack * pulse * 0.72;\n    } else if (themeId == 2) {\n      // Noir Thriller: rain-slick brushed gunmetal titanium with vertical wet specular streaks\n      let rain = smoothstep(0.72, 0.96, 0.5 + 0.5 * sin(rp.x * 11.0 + rp.z * 9.0) * cos(rp.y * 4.5 + t * 1.4));\n      let seam = 1.0 - smoothstep(0.015, 0.045, abs(fract(rp.y * 0.65) - 0.5));\n      rough = clamp(rough - rain * 0.16, 0.10, 0.85);\n      themeEmit = glowCol * seam * 0.18;\n    } else if (themeId == 3) {\n      // High Fantasy: carved pale moonstone marble veining + subtle starlight rune bands\n      let marble = 0.5 + 0.5 * sin((rp.x * 1.2 + rp.y * 0.85 + trayGyroid3(rp * 0.95) * 0.7) * 2.4);\n      let runeBand = (1.0 - smoothstep(0.015, 0.055, abs(fract(rp.y * 0.38) - 0.5))) * smoothstep(0.3, 0.8, sin(rp.x * 4.2 + rp.z * 4.2 + t * 1.2) * 0.5 + 0.5);\n      albedo = mix(albedo * 0.78, albedo * 1.08, smoothstep(0.22, 0.85, marble));\n      themeEmit = glowCol * runeBand * 0.42;\n    } else if (themeId == 4) {\n      // Steampunk Foundry: riveted iron boiler plate seams + warm furnace ember grate glow\n      let plateH = 1.0 - smoothstep(0.018, 0.055, abs(fract(rp.y * 0.72) - 0.5));\n      let plateV = 1.0 - smoothstep(0.018, 0.055, abs(fract((rp.x + rp.z) * 0.62) - 0.5));\n      let seam = max(plateH, plateV);\n      let furnace = (0.72 + 0.28 * sin(t * 2.8 + rp.y * 1.8)) * plateH * smoothstep(0.5, 4.5, rp.y);\n      albedo = mix(albedo, albedo * 0.48, seam * 0.65);\n      themeEmit = glowCol * furnace * 0.52;\n    } else if (themeId == 5) {\n      // Cyber Vault: anodized stealth chassis with electric cyan telemetry conduit traces\n      let cX = 1.0 - smoothstep(0.012, 0.036, abs(fract(rp.x * 0.85) - 0.5));\n      let cY = 1.0 - smoothstep(0.012, 0.036, abs(fract(rp.y * 0.62) - 0.5));\n      let pulse = 0.62 + 0.38 * sin(rp.y * 2.4 - t * 3.6);\n      let conduit = max(cX * smoothstep(0.6, 0.95, sin(rp.y * 1.5)), cY * smoothstep(0.5, 0.92, cos(rp.x * 1.8)));\n      themeEmit = glowCol * conduit * pulse * 0.85;\n    }\n  } else if (partRole == 0 && themeId == 5) {\n    // Cyber Vault carbon-weave micro-hex shimmer on synth-felt bed\n    let hexGrid = 1.0 - smoothstep(0.02, 0.06, abs(sin(rp.x * 7.5) * cos(rp.z * 7.5)));\n    themeEmit = glowCol * hexGrid * 0.06;\n  }\n\n  let microN = vec3<f32>(napB - 0.5, 0.0, napA - 0.5) * mix(0.035, 0.085, isVelvet);\n  let N = normalize(in.worldNormal + microN);\n  let V = normalize(scene.cameraPosTime.xyz - in.worldPos);\n  let keyL = vec3<f32>(0.35969, 0.82729, 0.43163);\n  let rimL = vec3<f32>(-0.43685, 0.53393, -0.72809);\n\n  let NdotV = max(dot(N, V), 0.0);\n  let NdotL1 = max(dot(N, keyL), 0.0);\n  let NdotL2 = max(dot(N, rimL), 0.0);\n  let H1 = normalize(V + keyL);\n  let H2 = normalize(V + rimL);\n  let spec1 = pow(max(dot(N, H1), 0.0), mix(96.0, 8.0, rough)) * mix(0.56, 0.03, rough);\n  let spec2 = pow(max(dot(N, H2), 0.0), mix(64.0, 6.0, rough)) * mix(0.30, 0.02, rough);\n\n  // Authentic seam, tower shaft (synced to widened 4.90 shaft), & hexagonal corner AO\n  let rRest = length(rp.xz);\n  let angRest = atan2(rp.z, rp.x);\n  var ao = 1.0;\n  if (isTower) {\n    let insideShaft = (1.0 - smoothstep(2.15, 2.75, abs(rp.x))) * (1.0 - smoothstep(-1.45, -0.75, rp.z));\n    let floorSeam = mix(0.84, 1.0, smoothstep(0.0, 0.35, rp.y));\n    ao = floorSeam * (1.0 - insideShaft * 0.14);\n  } else {\n    let seamAO = mix(0.76, 1.0, smoothstep(0.0, 0.34, abs(rp.y) + max(0.0, 5.15 - rRest) * 0.55));\n    let cornerCrease = smoothstep(0.78, 0.99, cos(angRest * 6.0)) * smoothstep(4.6, 5.8, rRest) * smoothstep(0.0, 0.6, rp.y + 0.15);\n    ao = seamAO * (1.0 - cornerCrease * 0.24);\n  }\n\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let diff = albedo * (1.0 - metal * 0.85) * (0.28 + NdotL1 * 1.12 + NdotL2 * 0.28) * ao;\n  let spec = F0 * (spec1 * 2.40 * NdotL1 + spec2 * 1.48 * NdotL2);\n  let hemi = mix(vec3<f32>(0.042, 0.032, 0.052), vec3<f32>(0.16, 0.14, 0.19), N.y * 0.5 + 0.5) * albedo * ao;\n\n  // Plush velvet Charlie grazing sheen (adapts cleanly to any of the 6 genre velvet tints)\n  let sheenCurve = pow(1.0 - NdotV, 2.65);\n  let sheenLight = 0.26 + 0.42 * NdotL1 + 0.24 * NdotL2;\n  let velvetTint = albedo * vec3<f32>(1.24, 1.12, 1.28) + glowCol * 0.03;\n  let velvetSheen = velvetTint * sheenCurve * sheenLight * isVelvet * (0.85 + napA * 0.30);\n\n  // Metallic embroidered ORC constellation thread glint\n  let threadSpec = pow(max(dot(N, H1), 0.0), 22.0) * 0.48 + 0.10;\n  let threadPulse = 1.0 + flash * (1.45 + 0.38 * sin(t * 9.0));\n  let threadBaseCol = mix(vec3<f32>(0.90, 0.82, 0.96), glowCol * 1.25, select(0.18, 0.65, themeId > 0));\n  let threadGlint = threadBaseCol * threadSpec * threadMask * threadPulse;\n\n  let metalFresnel = F0 * pow(1.0 - NdotV, 3.2) * metal * 0.68;\n\n  // AAA Pre-Roll Mat / Tower Summon:\n  // Velvet Mat is ALWAYS 100% solid opaque (zero hole-punch discard!) and animates smoothly via GPU blend shapes + constellation shimmer.\n  // Architectural Dice Tower retains the crisp rising holographic blueprint summon sweep.\n  var summonEmit = vec3<f32>(0.0);\n  if (reveal < 0.998) {\n    if (reveal <= 0.002) {\n      discard;\n    }\n    if (isTower) {\n      let trayDist = length(rp.xz - vec2<f32>(0.0, 1.8)) * 0.048;\n      let revealMetric = clamp(rp.y * 0.088 + trayDist, 0.0, 1.08);\n      let weaveNoise = (napA - 0.5) * 0.055;\n      let front = mix(-0.10, 1.16, reveal);\n      if (revealMetric + weaveNoise > front) {\n        discard;\n      }\n      let edgeDist = front - (revealMetric + weaveNoise);\n      let edgeBand = 1.0 - smoothstep(0.0, 0.14, edgeDist);\n      let hotLine = exp(-edgeDist * 42.0);\n      let bpGrid = max(\n        1.0 - smoothstep(0.02, 0.07, abs(fract(rp.x * 1.5) - 0.5)),\n        1.0 - smoothstep(0.02, 0.07, abs(fract(rp.y * 1.5 + rp.z * 1.5) - 0.5))\n      );\n      let phaseFade = 1.0 - smoothstep(0.78, 1.0, reveal);\n      let astralCol = mix(glowCol * 1.35, vec3<f32>(1.55, 1.48, 1.38), edgeBand * 0.65);\n      summonEmit =\n        astralCol * (edgeBand * edgeBand * 1.75 + threadMask * phaseFade * 0.95)\n        + vec3<f32>(2.15, 2.05, 1.95) * hotLine * 1.25\n        + glowCol * bpGrid * phaseFade * 0.42;\n    } else {\n      // Pure opaque champagne-gold constellation & rim shimmer while blend shapes place & snap the velvet mat\n      let shimmerWave = 1.0 - smoothstep(0.0, 0.95, abs(rRest - reveal * 7.6));\n      let phaseEnv = sin(reveal * 3.14159265);\n      summonEmit = mix(glowCol * 1.15, vec3<f32>(1.15, 1.04, 1.28), 0.45) * (shimmerWave * 0.32 + threadMask * phaseEnv * 0.72);\n    }\n  }\n  if (flash > 0.01) {\n    let centerPt = select(vec2<f32>(0.0, 0.0), vec2<f32>(0.0, 2.0), isTower);\n    let flashR = length(rp.xz - centerPt);\n    let ringR = (1.0 - flash) * 8.4;\n    let ringMask = (1.0 - smoothstep(0.0, 0.72, abs(flashR - ringR))) * flash;\n    summonEmit = summonEmit + mix(glowCol * 1.4, vec3<f32>(1.25, 1.18, 1.35), 0.35) * ringMask * (0.55 + threadMask * 1.05);\n  }\n\n  let vig = select(mix(1.0, 0.84, smoothstep(5.4, 8.6, rRest)), mix(1.0, 0.90, smoothstep(7.2, 12.8, rRest)), isTower);\n  let hdr = (diff + spec + hemi + velvetSheen + threadGlint + metalFresnel + themeEmit + summonEmit) * vig * scene.bgExposure.w;\n  let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n  return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);\n}\n", ie = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,\n  swarmAppear: vec4<f32>,\n  trayMorph: vec4<f32>,\n};\n\nstruct ShadowUniforms {\n  posScale: vec4<f32>,\n  alphaPad: vec4<f32>,\n  glowAlpha: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> sh: ShadowUniforms;\n\nstruct VOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) uv: vec2<f32>,\n};\n\n@vertex\nfn vs_main(@location(0) pos: vec3<f32>, @location(2) uv: vec2<f32>) -> VOut {\n  var o: VOut;\n  let wp = vec3<f32>(\n    sh.posScale.x + pos.x * sh.posScale.w * 1.45,\n    sh.posScale.y,\n    sh.posScale.z + pos.z * sh.posScale.w * 1.45\n  );\n  o.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);\n  o.uv = uv;\n  return o;\n}\n\n@fragment\nfn fs_main(in: VOut) -> @location(0) vec4<f32> {\n  let d = length(in.uv - vec2<f32>(0.5)) * 2.0;\n  let coreShadow = 1.0 - smoothstep(0.08, 0.72, d);\n  let darkA = coreShadow * coreShadow * sh.alphaPad.x;\n  let causticRing = (1.0 - smoothstep(0.44, 1.0, d)) * smoothstep(0.18, 0.56, d);\n  let glowA = causticRing * sh.glowAlpha.a;\n  let totalA = clamp(darkA + glowA, 0.0, 0.92);\n  let col = mix(vec3<f32>(0.01, 0.012, 0.02), sh.glowAlpha.rgb, clamp(glowA / max(totalA, 0.001), 0.0, 1.0));\n  return vec4<f32>(col, totalA);\n}\n", ae = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,\n  swarmAppear: vec4<f32>,\n  trayMorph: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,\n  localGravity: vec4<f32>,\n  worldCenterScale: vec4<f32>,\n  sloshOptics: vec4<f32>,\n  appearCtrl: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n\n@vertex\nfn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {\n  let s = mix(0.72, 1.004, clamp(die.appearCtrl.x, 0.0, 1.0));\n  let wp = die.model * vec4<f32>(pos * s, 1.0);\n  return scene.viewProj * wp;\n}\n\n@fragment\nfn fs_main() -> @location(0) vec4<f32> {\n  let a = clamp(die.appearCtrl.x, 0.0, 1.0);\n  if (a <= 0.02) {\n    discard;\n  }\n  return vec4<f32>(0.96, 0.80, 0.36, 0.85 * a);\n}\n", P = [
 	[0, 0],
 	[1, 4],
 	[5, 9],
 	[10, 13],
 	[14, 18]
 ];
-function le(e) {
+function oe(e) {
 	let t = Math.round(e);
 	return t <= 0 ? 0 : t <= 4 ? 1 : t <= 9 ? 2 : t <= 13 ? 3 : 4;
 }
-var ue = /* @__PURE__ */ new Set([
+var se = /* @__PURE__ */ new Set([
 	5,
 	8,
 	10,
@@ -2222,49 +2444,51 @@ var ue = /* @__PURE__ */ new Set([
 	15,
 	16,
 	18,
-	19,
 	20,
 	22,
 	25,
 	27,
 	40,
-	47
-]), de = [
+	47,
+	49,
+	53,
+	54
+]), ce = [
 	[0, 0],
 	[1, 13],
 	[14, 16],
 	[17, 28],
-	[29, 47]
+	[29, 55]
 ];
-function fe(e) {
+function le(e) {
 	let t = Math.round(e);
 	return t <= 0 ? 0 : t <= 13 ? 1 : t <= 16 ? 2 : t <= 28 ? 3 : 4;
 }
-function M(e, t, n, r) {
+function F(e, t, n, r) {
 	let i = e.indexOf(t), a = e.indexOf(n);
 	return i < 0 || a < 0 || a <= i ? e : e.slice(0, i) + r + e.slice(a + n.length);
 }
-function pe(e, t, n) {
+function ue(e, t, n) {
 	let r = e.indexOf(t), i = e.indexOf(n);
 	return r < 0 || i < 0 || i <= r ? "" : e.slice(r + t.length, i);
 }
-function me(e) {
+function de(e) {
 	let t = [], n = /layerId\s*==\s*(\d+)/g, r;
 	for (; (r = n.exec(e)) !== null;) t.push(Number(r[1]));
 	return t;
 }
-function he(e, t) {
+function I(e, t) {
 	let n = e.trim();
 	if (!n) return {
 		code: "",
 		keptCount: 0
 	};
-	let r = n.split(/\n\s*\}\s*else\s+if\s*\(/), i = [];
+	let r = n.split(/\n\s*\}\s*else\s+if\s*\((?=layerId\s*==)/), i = [];
 	for (let e = 0; e < r.length; e++) {
 		let n = r[e].trim(), a;
 		a = e === 0 ? n.replace(/^if\s*\(/, "") : n, e === r.length - 1 && a.endsWith("}") && (a = a.slice(0, -1).trimEnd());
 		let o = a.indexOf(")");
-		o < 0 || me(a.slice(0, o)).some(t) && i.push(`(${a}`);
+		o < 0 || de(a.slice(0, o)).some(t) && i.push(`(${a}`);
 	}
 	return i.length === 0 ? {
 		code: "",
@@ -2274,7 +2498,7 @@ function he(e, t) {
 		keptCount: i.length
 	};
 }
-function ge(e, t, n) {
+function fe(e, t, n) {
 	let r = e.split(/\n\s*if\s*\(mode\s*==\s*(\d+)\)\s*\{/), i = [];
 	for (let e = 1; e + 1 < r.length; e += 2) {
 		let a = Number(r[e]);
@@ -2282,27 +2506,27 @@ function ge(e, t, n) {
 	}
 	return i.join("\n");
 }
-function _e(e, t, n, r) {
-	let i = M(e, n, r, "");
+function L(e, t, n, r) {
+	let i = F(e, n, r, "");
 	return i.includes(`${t}(`) ? e : i;
 }
-var ve = /* @__PURE__ */ new Map();
-function ye(e = 1, t = 18, n = 0, r = 47, i = !1) {
-	let a = `${e}:${t}:${n}:${r}:${+!!i}`, o = ve.get(a);
+var pe = /* @__PURE__ */ new Map();
+function me(e = 1, t = 18, n = 0, r = 55, i = !1) {
+	let a = `${e}:${t}:${n}:${r}:${+!!i}`, o = pe.get(a);
 	if (o) return o;
-	let s = ie;
-	if (!(t >= 1 && e <= t)) s = M(s, "// @VOL_SECTION_START", "// @VOL_SECTION_END", ""), s = M(s, "// @VOL_CALL_START", "// @VOL_CALL_END", "");
+	let s = ne;
+	if (!(t >= 1 && e <= t)) s = F(s, "// @VOL_SECTION_START", "// @VOL_SECTION_END", ""), s = F(s, "// @VOL_CALL_START", "// @VOL_CALL_END", "");
 	else {
-		let n = ge(pe(s, "// @VOL_BODY_START", "// @VOL_BODY_END"), e, t);
-		s = M(s, "// @VOL_BODY_START", "// @VOL_BODY_END", `\n${n}\n`);
+		let n = fe(ue(s, "// @VOL_BODY_START", "// @VOL_BODY_END"), e, t);
+		s = F(s, "// @VOL_BODY_START", "// @VOL_BODY_END", `\n${n}\n`);
 	}
-	let c = (e) => e === 0 ? n <= 0 : !(e < n || e > r || i && ue.has(e)), l = he(pe(s, "// @SURF_BODY_START", "// @SURF_BODY_END"), c);
-	s = M(s, "// @SURF_BODY_START", "// @SURF_BODY_END", `\n${l.code}\n`);
-	let u = he(pe(s, "// @RELIEF_BODY_START", "// @RELIEF_BODY_END"), c);
-	return u.keptCount === 0 ? (s = M(s, "// @RELIEF_FN_START", "// @RELIEF_FN_END", ""), s = M(s, "// @RELIEF_CALL_START", "// @RELIEF_CALL_END", "")) : s = M(s, "// @RELIEF_BODY_START", "// @RELIEF_BODY_END", `\n${u.code}\n`), s = _e(s, "evalMagmaBasalt", "// @HELPER_MAGMA_START", "// @HELPER_MAGMA_END"), s = _e(s, "evalWoodGrain", "// @HELPER_WOOD_START", "// @HELPER_WOOD_END"), s = _e(s, "evalFungalSurface", "// @HELPER_FUNGAL_START", "// @HELPER_FUNGAL_END"), s = _e(s, "orcVoronoi3", "// @HELPER_VORONOI_START", "// @HELPER_VORONOI_END"), ve.set(a, s), s;
+	let c = (e) => e === 0 ? n <= 0 : !(e < n || e > r || i && se.has(e)), l = I(ue(s, "// @SURF_BODY_START", "// @SURF_BODY_END"), c);
+	s = F(s, "// @SURF_BODY_START", "// @SURF_BODY_END", `\n${l.code}\n`);
+	let u = I(ue(s, "// @RELIEF_BODY_START", "// @RELIEF_BODY_END"), c);
+	return u.keptCount === 0 ? (s = F(s, "// @RELIEF_FN_START", "// @RELIEF_FN_END", ""), s = F(s, "// @RELIEF_CALL_START", "// @RELIEF_CALL_END", "")) : s = F(s, "// @RELIEF_BODY_START", "// @RELIEF_BODY_END", `\n${u.code}\n`), s = L(s, "evalMagmaBasalt", "// @HELPER_MAGMA_START", "// @HELPER_MAGMA_END"), s = L(s, "evalWoodGrain", "// @HELPER_WOOD_START", "// @HELPER_WOOD_END"), s = L(s, "evalFungalSurface", "// @HELPER_FUNGAL_START", "// @HELPER_FUNGAL_END"), s = L(s, "orcVoronoi3", "// @HELPER_VORONOI_START", "// @HELPER_VORONOI_END"), pe.set(a, s), s;
 }
-var be = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,\n  localGravity: vec4<f32>,\n  worldCenterScale: vec4<f32>,\n  sloshOptics: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) localNormal: vec3<f32>,\n  @location(5) uv: vec2<f32>,\n  @location(6) edgeMask: f32,\n};\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let wp = die.model * vec4<f32>(v.pos, 1.0);\n  out.clipPos = scene.viewProj * wp;\n  out.worldPos = wp.xyz;\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  out.worldNormal = normalize(m3 * v.normal);\n  out.worldTangent = vec4<f32>(normalize(m3 * v.tangent.xyz), v.tangent.w);\n  out.localPos = v.pos;\n  out.localNormal = v.normal;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  return out;\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let nMap = textureSample(normalTex, decalSampler, in.uv).xyz * 2.0 - vec3<f32>(1.0);\n  let V = normalize(scene.cameraPosTime.xyz - in.worldPos);\n  let geoN = normalize(in.worldNormal);\n  let T = normalize(in.worldTangent.xyz - geoN * dot(geoN, in.worldTangent.xyz));\n  let B = cross(geoN, T) * in.worldTangent.w;\n  let faceMask = 1.0 - smoothstep(0.46, 0.52, in.edgeMask);\n  let nScale = 0.85 * die.numColorDepth.a * faceMask;\n  let N = normalize(T * (nMap.x * nScale) + B * (nMap.y * nScale) + geoN * max(nMap.z, 0.1));\n  let numFill = smoothstep(0.18, 0.72, decal.r) * faceMask;\n  let cavityAO = decal.g * faceMask;\n  let baseCol = mix(die.tintIntensity.rgb, die.accentLayer.rgb, in.edgeMask * 0.25);\n  let albedo = mix(baseCol * (1.0 - cavityAO * 0.45), die.numColorDepth.rgb, numFill * 0.92);\n  let keyL = vec3<f32>(0.360041, 0.828095, 0.432049);\n  let NdotL = max(dot(N, keyL), 0.0);\n  let NdotV = max(dot(N, V), 0.001);\n  let H = normalize(V + keyL);\n  let rough = clamp(die.surfacePbr.y, 0.08, 0.96);\n  let metal = clamp(die.surfacePbr.x, 0.0, 1.0);\n  let spec = pow(max(dot(N, H), 0.0), mix(96.0, 8.0, rough)) * mix(1.0, 0.12, rough);\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let fres = pow(1.0 - NdotV, 4.0);\n  let hemi = mix(vec3<f32>(0.08, 0.09, 0.12), vec3<f32>(0.36, 0.40, 0.48), N.y * 0.5 + 0.5);\n  let lit = albedo * (1.0 - metal * 0.85) * (hemi + vec3<f32>(2.1, 2.0, 1.85) * NdotL * 0.42)\n    + (F0 + (vec3<f32>(1.0) - F0) * fres) * (spec * 1.45 * NdotL + hemi * 0.45)\n    + die.glowFinish.rgb * fres * 0.22 * die.tintIntensity.a;\n  let hdr = lit * scene.bgExposure.w;\n  let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n  return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);\n}\n";
-function xe(e, t, n, r, i, a) {
+var he = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,\n  swarmAppear: vec4<f32>,\n  trayMorph: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,\n  localGravity: vec4<f32>,\n  worldCenterScale: vec4<f32>,\n  sloshOptics: vec4<f32>,\n  appearCtrl: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) localNormal: vec3<f32>,\n  @location(5) uv: vec2<f32>,\n  @location(6) edgeMask: f32,\n};\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let wp = die.model * vec4<f32>(v.pos, 1.0);\n  out.clipPos = scene.viewProj * wp;\n  out.worldPos = wp.xyz;\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  out.worldNormal = normalize(m3 * v.normal);\n  out.worldTangent = vec4<f32>(normalize(m3 * v.tangent.xyz), v.tangent.w);\n  out.localPos = v.pos;\n  out.localNormal = v.normal;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  return out;\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let nMap = textureSample(normalTex, decalSampler, in.uv).xyz * 2.0 - vec3<f32>(1.0);\n  let V = normalize(scene.cameraPosTime.xyz - in.worldPos);\n  let geoN = normalize(in.worldNormal);\n  let T = normalize(in.worldTangent.xyz - geoN * dot(geoN, in.worldTangent.xyz));\n  let B = cross(geoN, T) * in.worldTangent.w;\n  let faceMask = 1.0 - smoothstep(0.46, 0.52, in.edgeMask);\n  let nScale = 0.85 * die.numColorDepth.a * faceMask;\n  let N = normalize(T * (nMap.x * nScale) + B * (nMap.y * nScale) + geoN * max(nMap.z, 0.1));\n  let numFill = smoothstep(0.18, 0.72, decal.r) * faceMask;\n  let cavityAO = decal.g * faceMask;\n  let baseCol = mix(die.tintIntensity.rgb, die.accentLayer.rgb, in.edgeMask * 0.25);\n  let albedo = mix(baseCol * (1.0 - cavityAO * 0.45), die.numColorDepth.rgb, numFill * 0.92);\n  let keyL = vec3<f32>(0.360041, 0.828095, 0.432049);\n  let NdotL = max(dot(N, keyL), 0.0);\n  let NdotV = max(dot(N, V), 0.001);\n  let H = normalize(V + keyL);\n  let rough = clamp(die.surfacePbr.y, 0.08, 0.96);\n  let metal = clamp(die.surfacePbr.x, 0.0, 1.0);\n  let spec = pow(max(dot(N, H), 0.0), mix(96.0, 8.0, rough)) * mix(1.0, 0.12, rough);\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let fres = pow(1.0 - NdotV, 4.0);\n  let hemi = mix(vec3<f32>(0.08, 0.09, 0.12), vec3<f32>(0.36, 0.40, 0.48), N.y * 0.5 + 0.5);\n  let lit = albedo * (1.0 - metal * 0.85) * (hemi + vec3<f32>(2.1, 2.0, 1.85) * NdotL * 0.42)\n    + (F0 + (vec3<f32>(1.0) - F0) * fres) * (spec * 1.45 * NdotL + hemi * 0.45)\n    + die.glowFinish.rgb * fres * 0.22 * die.tintIntensity.a;\n  let hdr = lit * scene.bgExposure.w;\n  let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n  return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);\n}\n";
+function ge(e, t, n, r, i, a) {
 	let o = e.layer || "art";
 	return `// OpenRollClient (ORC) Surface + Volumetric Interior Shader — surface:${o}
 // Pure Direct WebGPU (WGSL) — @orc/dice-foundry
@@ -2310,7 +2534,7 @@ export const ORC_SHADER_ENTRY = {
   id: '${e.id}',
   name: '${e.name}',
   layer: '${o}',
-  layerIndex: ${j[e.layer] ?? 0},
+  layerIndex: ${N[e.layer] ?? 0},
   sound: '${e.sound}',
   animated: true,
   tint: '${t}',
@@ -2325,7 +2549,7 @@ export const ORC_SHADER_ENTRY = {
 //   struct DieUniforms {
 //     model:            mat4x4<f32>,
 //     tintIntensity:    vec4<f32>, // (${t}, ${i.toFixed(2)})
-//     accentLayer:      vec4<f32>, // (${n}, ${j[e.layer] ?? 0})
+//     accentLayer:      vec4<f32>, // (${n}, ${N[e.layer] ?? 0})
 //     glowFinish:       vec4<f32>, // (${r}, inkFinish)
 //     params:           vec4<f32>, // (${a.map((e) => Number(e.toFixed(2))).join(", ")})
 //     numColorDepth:    vec4<f32>, // (numeralColor, carveDepth)
@@ -2340,7 +2564,7 @@ export const ORC_SHADER_ENTRY = {
 `;
 }
 // src/orc-dice-foundry/data/recipes.ts
-function Se(e, t, n) {
+function _e(e, t, n) {
 	if (e === "solid") return n === "iridescent-prism" || n === "liquid-metal" ? 10 : n === "forged-metal" ? 8 : t ? 6 : 4;
 	switch (e) {
 		case "dragon-heart":
@@ -2364,8 +2588,8 @@ function Se(e, t, n) {
 		default: return 12;
 	}
 }
-var N = o.map((e) => {
-	let t = A(e.layer), n = _(e.layer), r = v(e.layer), i = le(ne[n.mode] ?? 0), a = Se(n.mode, e.animated, t.id);
+var ve = o.map((e) => {
+	let t = A(e.layer), n = _(e.layer), r = v(e.layer), i = oe(j[n.mode] ?? 0), a = _e(n.mode, e.animated, t.id);
 	return {
 		id: `surface.${e.id}`,
 		presetId: e.id,
@@ -2401,7 +2625,7 @@ var N = o.map((e) => {
 		cost: a,
 		recommendedSound: e.sound
 	};
-}), P = new Map(N.map((e) => [e.id, e])), Ce = new Map(N.map((e) => [e.presetId, e])), F = e, we = {
+}), ye = new Map(ve.map((e) => [e.id, e])), be = new Map(ve.map((e) => [e.presetId, e])), R = e, xe = {
 	"blood-glass": {
 		name: {
 			en: "Blood Glass",
@@ -2419,7 +2643,7 @@ var N = o.map((e) => {
 			zh: "晶莹剔透的光学玻璃，内蕴流动的红宝石鲜血与升腾气泡。",
 			jp: "揺らめく深紅の液体と微細な気泡を封じた透明ガラス。"
 		},
-		flags: F.Shadow | F.Volumetric
+		flags: R.Shadow | R.Volumetric
 	},
 	crystal: {
 		name: {
@@ -2438,7 +2662,7 @@ var N = o.map((e) => {
 			zh: "深邃紫晶棱体，悬浮八面体晶核与环绕符文光环。",
 			jp: "浮遊する八面体コアとルーンの環を宿す深紫の水晶。"
 		},
-		flags: F.Arcane | F.Shadow | F.Volumetric
+		flags: R.Arcane | R.Shadow | R.Volumetric
 	},
 	magma: {
 		name: {
@@ -2457,7 +2681,7 @@ var N = o.map((e) => {
 			zh: "深色多孔火山玄武岩，裂隙深处透出炽热熔岩微光。",
 			jp: "暗い火山玄武岩の深い亀裂から熾火が覗く溶岩ダイス。"
 		},
-		flags: F.Fire | F.Stone | F.Volumetric
+		flags: R.Fire | R.Stone | R.Volumetric
 	},
 	runestone: {
 		name: {
@@ -2476,7 +2700,7 @@ var N = o.map((e) => {
 			zh: "神殿雕琢灰石板，饰以凹刻纹框与幽蓝发光符文。",
 			jp: "幾何学模様と青白く光るルーンを刻んだ神殿のスレート石。"
 		},
-		flags: F.Arcane | F.Stone
+		flags: R.Arcane | R.Stone
 	},
 	gilded: {
 		name: {
@@ -2495,7 +2719,7 @@ var N = o.map((e) => {
 			zh: "拉丝24K纯金质感，缝隙点缀古铜包浆与深漆数字。",
 			jp: "サテン仕上げの24金塊に古銅の風合いと黒漆の数字を配したダイス。"
 		},
-		flags: F.Light | F.Metal
+		flags: R.Light | R.Metal
 	},
 	clockwork: {
 		name: {
@@ -2514,7 +2738,7 @@ var N = o.map((e) => {
 			zh: "镂空陀飞轮机芯置于平晶之下，配金色摆轮与红宝石轴心。",
 			jp: "平面クリスタル越しに金のテンプとルビー軸受けが動くスケルトン機構。"
 		},
-		flags: F.Metal | F.Light | F.Volumetric
+		flags: R.Metal | R.Light | R.Volumetric
 	},
 	frost: {
 		name: {
@@ -2533,7 +2757,7 @@ var N = o.map((e) => {
 			zh: "极地冰川晶核，棱边凝霜并泛出幽冷冰蓝微光。",
 			jp: "凍てつく縁と冷たい青の光を宿す氷河のクリスタル。"
 		},
-		flags: F.Frost | F.Volumetric
+		flags: R.Frost | R.Volumetric
 	},
 	spectral: {
 		name: {
@@ -2552,7 +2776,7 @@ var N = o.map((e) => {
 			zh: "半透明青绿灵质薄雾，内部飘荡幽幽魂火微缕。",
 			jp: "淡い青緑の霊気が揺蕩う半透明のスペクトルダイス。"
 		},
-		flags: F.Shadow | F.Arcane | F.Volumetric
+		flags: R.Shadow | R.Arcane | R.Volumetric
 	},
 	"spectral-dagger": {
 		name: {
@@ -2571,7 +2795,7 @@ var N = o.map((e) => {
 			zh: "淬火星界大马士革钢，刃缘泛起锐利冷冽的灵光。",
 			jp: "ダマスカス波紋と鋭いエッジ光を宿す星界鋼。"
 		},
-		flags: F.Metal | F.Arcane | F.Volumetric
+		flags: R.Metal | R.Arcane | R.Volumetric
 	},
 	abyssal: {
 		name: {
@@ -2590,7 +2814,7 @@ var N = o.map((e) => {
 			zh: "深邃宇宙靛蓝玻璃，内含旋转的三维多面体星图脉络。",
 			jp: "回転する多面体の星座フィラメントを封じた深藍の虚空ガラス。"
 		},
-		flags: F.Shadow | F.Arcane | F.Volumetric
+		flags: R.Shadow | R.Arcane | R.Volumetric
 	},
 	"black-dice": {
 		name: {
@@ -2609,7 +2833,7 @@ var N = o.map((e) => {
 			zh: "深黑隐秘黑曜石质感，泛起低调炭影与冷银数字。",
 			jp: "漆黒の黒曜石に控えめな銀数字を刻んだステルス仕上げ。"
 		},
-		flags: F.Shadow | F.Stone | F.Volumetric
+		flags: R.Shadow | R.Stone | R.Volumetric
 	},
 	shadow: {
 		name: {
@@ -2628,7 +2852,7 @@ var N = o.map((e) => {
 			zh: "烟熏玻璃中翻涌盘旋的暗影墨烟与飘零灰烬。",
 			jp: "スモークガラスの奥でうねる暗黒の墨煙と舞い散る灰。"
 		},
-		flags: F.Shadow | F.Volumetric
+		flags: R.Shadow | R.Volumetric
 	},
 	rust: {
 		name: {
@@ -2647,7 +2871,7 @@ var N = o.map((e) => {
 			zh: "厚重枪灰锻钢表面与凹陷处哑光铁锈形成鲜明质感反差。",
 			jp: "無骨なガンメタル鋼と窪みに広がる赤錆の質感。"
 		},
-		flags: F.Metal
+		flags: R.Metal
 	},
 	ooze: {
 		name: {
@@ -2666,7 +2890,7 @@ var N = o.map((e) => {
 			zh: "吹制玻璃半盛半透明翠绿死灵黏液与翻涌毒孢。",
 			jp: "半透明の深緑スライムと胞子が揺れる吹きガラス容器。"
 		},
-		flags: F.Nature | F.Shadow | F.Volumetric
+		flags: R.Nature | R.Shadow | R.Volumetric
 	},
 	bone: {
 		name: {
@@ -2685,7 +2909,7 @@ var N = o.map((e) => {
 			zh: "雕琢泛白古骨，棱缝沉淀暗褐髓垢并带细密风化裂纹。",
 			jp: "深褐色の古色と微細なひび割れが刻まれた彫刻骨ダイス。"
 		},
-		flags: F.Stone | F.Shadow
+		flags: R.Stone | R.Shadow
 	},
 	fungal: {
 		name: {
@@ -2704,7 +2928,7 @@ var N = o.map((e) => {
 			zh: "覆满翠绿绒苔的暗色林木，滋生发光青绿蘑菇与菌丝脉络。",
 			jp: "苔むした樹皮に青緑の発光キノコと菌糸が這う森のダイス。"
 		},
-		flags: F.Nature
+		flags: R.Nature
 	},
 	wood: {
 		name: {
@@ -2723,7 +2947,7 @@ var N = o.map((e) => {
 			zh: "无缝三维焦黑橡木年轮，裂隙间渗出幽紫奥术腐光。",
 			jp: "炭化した樫の年輪に紫の魔力枯れが走る古木ダイス。"
 		},
-		flags: F.Nature | F.Shadow
+		flags: R.Nature | R.Shadow
 	},
 	art: {
 		name: {
@@ -2742,7 +2966,7 @@ var N = o.map((e) => {
 			zh: "纯净标准ORC物理树脂基底，适合定制面纹与徽记。",
 			jp: "カスタム模様やデカールに適したクリーンな標準PBRレジン。"
 		},
-		flags: F.None
+		flags: R.None
 	},
 	starforged: {
 		name: {
@@ -2761,7 +2985,7 @@ var N = o.map((e) => {
 			zh: "抛光星辰玻璃中悬浮视差深空星云，缀以描金数字。",
 			jp: "磨かれた星界ガラスに奥行きある星雲と金象嵌を封じたダイス。"
 		},
-		flags: F.Arcane | F.Light | F.Volumetric
+		flags: R.Arcane | R.Light | R.Volumetric
 	},
 	"obsidian-gold": {
 		name: {
@@ -2780,7 +3004,7 @@ var N = o.map((e) => {
 			zh: "漆黑火山黑曜石以凸起流动金缮纹路匠心修补。",
 			jp: "漆黒の黒曜石を艶やかな金の継ぎ目で修復した金継ぎ意匠。"
 		},
-		flags: F.Stone | F.Metal | F.Light
+		flags: R.Stone | R.Metal | R.Light
 	},
 	"opal-prism": {
 		name: {
@@ -2799,7 +3023,7 @@ var N = o.map((e) => {
 			zh: "珍稀澳洲水晶欧泊，任意视角皆呈现灵动游彩火光。",
 			jp: "あらゆる角度から鮮烈な遊色効果が煌めく結晶オパール。"
 		},
-		flags: F.Light | F.Arcane
+		flags: R.Light | R.Arcane
 	},
 	"liquid-mercury": {
 		name: {
@@ -2818,7 +3042,7 @@ var N = o.map((e) => {
 			zh: "镜面液态水银泛起柔波，配以深黑激光蚀刻数字。",
 			jp: "波打つ鏡面クロームの液体水銀に漆黒の刻印数字。"
 		},
-		flags: F.Metal
+		flags: R.Metal
 	},
 	"jade-dragon": {
 		name: {
@@ -2837,7 +3061,7 @@ var N = o.map((e) => {
 			zh: "温润青白和田翡翠，玉脉如雾并饰描金精雕。",
 			jp: "柔らかな雲脈と金彫りを備えた半透明の翡翠ダイス。"
 		},
-		flags: F.Nature | F.Stone | F.Volumetric
+		flags: R.Nature | R.Stone | R.Volumetric
 	},
 	"damascus-steel": {
 		name: {
@@ -2856,7 +3080,7 @@ var N = o.map((e) => {
 			zh: "折叠锻打碳镍大马士革钢，棱角带回火蓝钢光泽。",
 			jp: "折り重ね鍛造の波紋と焼き入れ青光りが映えるダマスカス鋼。"
 		},
-		flags: F.Metal
+		flags: R.Metal
 	},
 	"biolum-coral": {
 		name: {
@@ -2875,7 +3099,7 @@ var N = o.map((e) => {
 			zh: "深海玄武岩覆满脉动洋红与青蓝荧光珊瑚。",
 			jp: "深海の玄武岩に鮮やかな発光珊瑚が息づくダイス。"
 		},
-		flags: F.Nature | F.Volumetric
+		flags: R.Nature | R.Volumetric
 	},
 	"amber-fossil": {
 		name: {
@@ -2894,7 +3118,7 @@ var N = o.map((e) => {
 			zh: "温润澄澈波罗的海琥珀，封存远古自然内含物。",
 			jp: "温かな透明感と古代の内包物を閉じ込めたバルト琥珀。"
 		},
-		flags: F.Nature | F.Light | F.Volumetric
+		flags: R.Nature | R.Light | R.Volumetric
 	},
 	"porcelain-cobalt": {
 		name: {
@@ -2913,7 +3137,7 @@ var N = o.map((e) => {
 			zh: "窑烧骨瓷釉面，绘以青花钴蓝笔意与开片冰裂纹。",
 			jp: "白磁に呉須の筆致と繊細な貫入を焼き付けた染付意匠。"
 		},
-		flags: F.Light | F.Stone
+		flags: R.Light | R.Stone
 	},
 	"cyber-circuit": {
 		name: {
@@ -2932,7 +3156,7 @@ var N = o.map((e) => {
 			zh: "精密碳钛外壳，嵌刻律动发光的正交魔导电路。",
 			jp: "カーボンチタン筐体に脈打つ回路パターンを刻んだ魔導工学ダイス。"
 		},
-		flags: F.Arcane | F.Metal | F.Storm | F.Volumetric
+		flags: R.Arcane | R.Metal | R.Storm | R.Volumetric
 	},
 	"blood-marble": {
 		name: {
@@ -2951,7 +3175,7 @@ var N = o.map((e) => {
 			zh: "温润象牙白卡拉拉大理石，交织烟灰与深绯纹理。",
 			jp: "象牙色のカラーラ大理石に煙灰と深紅の脈が走る石材。"
 		},
-		flags: F.Stone
+		flags: R.Stone
 	},
 	"solar-eclipse": {
 		name: {
@@ -2970,7 +3194,7 @@ var N = o.map((e) => {
 			zh: "哑光本影黑核，外缘环绕炽烈鎏金日冕光环。",
 			jp: "漆黒の本影を黄金のコロナ光輪が縁取る日食ダイス。"
 		},
-		flags: F.Fire | F.Light | F.Shadow | F.Volumetric
+		flags: R.Fire | R.Light | R.Shadow | R.Volumetric
 	},
 	"sauron-eye": {
 		name: {
@@ -2989,7 +3213,7 @@ var N = o.map((e) => {
 			zh: "焦黑黑曜石中悬嵌追随视线的三维炽焰竖瞳。",
 			jp: "見る者を追う瞼なき立体炎眼を封じた黒曜石ダイス。"
 		},
-		flags: F.Fire | F.Shadow | F.Volumetric
+		flags: R.Fire | R.Shadow | R.Volumetric
 	},
 	"black-hole": {
 		name: {
@@ -3008,7 +3232,7 @@ var N = o.map((e) => {
 			zh: "深空棱镜封存三维黑洞视界与引力弯折金色吸积盘。",
 			jp: "重力で歪む黄金の降着円盤と事象の地平面を宿す光学プリズム。"
 		},
-		flags: F.Shadow | F.Arcane | F.Light | F.Volumetric
+		flags: R.Shadow | R.Arcane | R.Light | R.Volumetric
 	},
 	"storm-core": {
 		name: {
@@ -3027,7 +3251,7 @@ var N = o.map((e) => {
 			zh: "烟灰风暴玻璃封存翻滚雷云与紫白电弧闪光。",
 			jp: "スモークガラスの中で雷雲と紫白の稲妻が渦巻く嵐の瓶。"
 		},
-		flags: F.Storm | F.Volumetric
+		flags: R.Storm | R.Volumetric
 	},
 	"dragon-heart": {
 		name: {
@@ -3046,7 +3270,7 @@ var N = o.map((e) => {
 			zh: "火山黑曜玻璃中悬跳着脉动熔火动脉的三维龙心。",
 			jp: "溶岩の脈を打つ生きた立体竜心を封じた火山黒曜ガラス。"
 		},
-		flags: F.Fire | F.Volumetric
+		flags: R.Fire | R.Volumetric
 	},
 	"mana-elixir": {
 		name: {
@@ -3065,7 +3289,7 @@ var N = o.map((e) => {
 			zh: "清澈水晶中轻盈晃动的湛蓝魔力药剂与细密灵泡。",
 			jp: "透明結晶の中で軽やかに揺らぐ蒼いマナポーション。"
 		},
-		flags: F.Arcane | F.Volumetric
+		flags: R.Arcane | R.Volumetric
 	},
 	"venom-vial": {
 		name: {
@@ -3084,7 +3308,7 @@ var N = o.map((e) => {
 			zh: "粘稠炼金毒液缓缓翻涌，伴随厚重液面与悬浮毒珠。",
 			jp: "重く粘性のある錬金毒液と毒の雫がゆっくり揺れる小瓶。"
 		},
-		flags: F.Nature | F.Shadow | F.Volumetric
+		flags: R.Nature | R.Shadow | R.Volumetric
 	},
 	"faewild-spore": {
 		name: {
@@ -3103,7 +3327,7 @@ var N = o.map((e) => {
 			zh: "翠青玻璃中悬浮闪烁薄荷荧光的妖境孢子与纤丝。",
 			jp: "翠緑のガラスに発光ミント胞子と光の蔓が漂う妖精ダイス。"
 		},
-		flags: F.Nature | F.Arcane | F.Volumetric
+		flags: R.Nature | R.Arcane | R.Volumetric
 	},
 	"spider-web": {
 		name: {
@@ -3122,7 +3346,7 @@ var N = o.map((e) => {
 			zh: "午夜黑曜玻璃内悬织精致三维银色蛛网与晶莹露珠。",
 			jp: "漆黒ガラスの中に繊細な立体銀糸の蜘蛛の巣と露を封じたダイス。"
 		},
-		flags: F.Shadow | F.Volumetric
+		flags: R.Shadow | R.Volumetric
 	},
 	"clockwork-atelier": {
 		name: {
@@ -3141,7 +3365,7 @@ var N = o.map((e) => {
 			zh: "双层景深玫瑰金与黄铜啮合齿轮组，配午夜蓝玑镂表盘。",
 			jp: "二重深度のローズゴールドと真鍮歯車が噛み合う高級時計機構。"
 		},
-		flags: F.Metal | F.Light | F.Volumetric
+		flags: R.Metal | R.Light | R.Volumetric
 	},
 	"abyssal-veil": {
 		name: {
@@ -3160,7 +3384,7 @@ var N = o.map((e) => {
 			zh: "深渊虚空雅致变体，银紫星丝纤细柔和且读数清晰。",
 			jp: "銀紫の極細星座フィラメントが静かに瞬く深淵の繊細版。"
 		},
-		flags: F.Shadow | F.Arcane | F.Volumetric
+		flags: R.Shadow | R.Arcane | R.Volumetric
 	},
 	"mercury-cyber": {
 		name: {
@@ -3179,7 +3403,7 @@ var N = o.map((e) => {
 			zh: "镜面流银融合电光冰蓝发光蚀刻数字，科幻感十足。",
 			jp: "鏡面の液体水銀に電光シアンの発光数字を組み合わせた変種。"
 		},
-		flags: F.Metal | F.Storm
+		flags: R.Metal | R.Storm
 	},
 	"widow-crimson": {
 		name: {
@@ -3198,7 +3422,7 @@ var N = o.map((e) => {
 			zh: "寡妇银丝绯红变体，三维银网搭配灼亮血红沙漏数字。",
 			jp: "立体の銀蜘蛛の巣に灼熱の深紅数字を合わせた特別変種。"
 		},
-		flags: F.Shadow | F.Fire | F.Volumetric
+		flags: R.Shadow | R.Fire | R.Volumetric
 	},
 	"deep-space": {
 		name: {
@@ -3217,7 +3441,7 @@ var N = o.map((e) => {
 			zh: "多景深浩瀚深空，紫青星系尘带与流金星屑璀璨闪烁。",
 			jp: "紫青の銀河塵と黄金の星屑が奥深く煌めく深宇宙ガラス。"
 		},
-		flags: F.Arcane | F.Shadow | F.Light | F.Volumetric
+		flags: R.Arcane | R.Shadow | R.Light | R.Volumetric
 	},
 	"sakura-glass": {
 		name: {
@@ -3236,7 +3460,7 @@ var N = o.map((e) => {
 			zh: "澄澈粉晶玻璃内悬浮轻舞的三维樱花花瓣与点点金粉。",
 			jp: "淡紅の水晶ガラスに舞う立体桜花びらと金色の花粉。"
 		},
-		flags: F.Nature | F.Light | F.Volumetric
+		flags: R.Nature | R.Light | R.Volumetric
 	},
 	"aurora-borealis": {
 		name: {
@@ -3255,7 +3479,7 @@ var N = o.map((e) => {
 			zh: "极夜水晶中流转着三维翡翠、青蓝与紫罗兰极光帷幕。",
 			jp: "極夜の結晶に揺らめく翠と紫の立体オーロラカーテン。"
 		},
-		flags: F.Frost | F.Light | F.Storm | F.Volumetric
+		flags: R.Frost | R.Light | R.Storm | R.Volumetric
 	},
 	"phoenix-feather": {
 		name: {
@@ -3274,7 +3498,7 @@ var N = o.map((e) => {
 			zh: "烟琥珀水晶中轻曳着流光赤金三维凤凰火羽与余烬。",
 			jp: "燻し琥珀の中に揺れる金紅の不死鳥の炎羽と舞う火の粉。"
 		},
-		flags: F.Fire | F.Light | F.Volumetric
+		flags: R.Fire | R.Light | R.Volumetric
 	},
 	"abyssal-jelly": {
 		name: {
@@ -3293,7 +3517,7 @@ var N = o.map((e) => {
 			zh: "午夜深海玻璃中游弋着脉动青紫荧光触须的水母。",
 			jp: "漆黒の海ガラスに青紫の発光クラゲが脈打つ幻想ダイス。"
 		},
-		flags: F.Nature | F.Arcane | F.Volumetric
+		flags: R.Nature | R.Arcane | R.Volumetric
 	},
 	"stained-cathedral": {
 		name: {
@@ -3312,14 +3536,166 @@ var N = o.map((e) => {
 			zh: "锻造铅框镶嵌红蓝绿金瑰丽圣堂彩绘宝石玻璃。",
 			jp: "鉛枠に紅・蒼・翠・金の宝石ガラスを嵌めた大聖堂のステンドグラス。"
 		},
-		flags: F.Light | F.Metal
+		flags: R.Light | R.Metal
+	},
+	"eldritch-grimoire": {
+		name: {
+			en: "Eldritch Grimoire",
+			es: "Grimorio Arcano",
+			de: "Eldritch-Grimoire",
+			fr: "Grimoire Indicible",
+			zh: "古神魔典",
+			jp: "邪神の魔導書"
+		},
+		desc: {
+			en: "Cursed obsidian seams pulsing with crimson-violet eldritch sigils and swirling abyssal miasma.",
+			es: "Obsidiana maldita recorrida por sigilos carmesí-violeta y miasma abisal arremolinado.",
+			de: "Verfluchte Obsidianrisse mit pulsierenden karminroten Sigillen und wirbelndem Abgrundnebel.",
+			fr: "Obsidienne maudite parcourue de sceaux pourpres pulsants et de miasmes abyssaux.",
+			zh: "诅咒黑曜裂隙涌动暗红古神秘纹，内蕴翻涌深渊黑雾。",
+			jp: "呪われた黒曜の裂け目に深紅の禁忌紋が脈打ち深淵の霧が渦巻く。"
+		},
+		flags: R.Shadow | R.Arcane | R.Volumetric
+	},
+	"noir-cipher": {
+		name: {
+			en: "Noir Cipher",
+			es: "Cifrado Noir",
+			de: "Noir-Chiffre",
+			fr: "Chiffre Noir",
+			zh: "暗夜密纹",
+			jp: "ノワール暗号"
+		},
+		desc: {
+			en: "Rain-slick brushed gunmetal titanium etched with amber detective cipher traces and crimson edge glints.",
+			es: "Titanio gris cañón mojado por la lluvia con trazos ámbar de cifrado y destellos carmesí.",
+			de: "Regennasses gebürstetes Gunmetal-Titan mit bernsteinfarbenen Chiffre-Linien und kühlem Glanz.",
+			fr: "Titane gris canon luisant de pluie, gravé de lignes chiffrées ambre aux reflets cramoisis.",
+			zh: "雨夜拉丝枪灰钛金，蚀刻琥珀侦探密纹与暗红微芒。",
+			jp: "雨に濡れたガンメタルチタンに琥珀の暗号線と紅の縁光が走る。"
+		},
+		flags: R.Metal | R.Shadow
+	},
+	"aether-paladin": {
+		name: {
+			en: "Elven Sanctum",
+			es: "Santuario Élfico",
+			de: "Elfenheiligtum",
+			fr: "Sanctuaire Elfique",
+			zh: "精灵圣殿",
+			jp: "エルフの聖域"
+		},
+		desc: {
+			en: "Carved pale moonstone inlaid with emerald-gold elven filigree and a radiant starlight arcane core.",
+			es: "Piedra lunar tallada con filigrana élfica en esmeralda y oro y un núcleo estelar radiante.",
+			de: "Behauener Mondstein mit smaragdgoldener Elfenfiligranarbeit und strahlendem Sternenkern.",
+			fr: "Pierre de lune sculptée incrustée de filigranes émeraude et or au cœur stellaire rayonnant.",
+			zh: "雕琢月光白玉镶嵌翡翠鎏金精灵纹饰，内含星辉奥术晶核。",
+			jp: "月長石の彫刻に翠金のエルフ細工と星光の魔力核を宿す聖域ダイス。"
+		},
+		flags: R.Light | R.Arcane | R.Stone | R.Volumetric
+	},
+	"aether-boiler": {
+		name: {
+			en: "Aether Boiler",
+			es: "Caldera de Éter",
+			de: "Ätherkessel",
+			fr: "Chaudière d’Éther",
+			zh: "以太锅炉",
+			jp: "エーテル機関"
+		},
+		desc: {
+			en: "Riveted burnished brass and copper boiler hull revealing glowing furnace-lit clockwork gears.",
+			es: "Casco remachado de latón y cobre bruñido que revela engranajes iluminados por el horno.",
+			de: "Genietetes Messing- und Kupferkesselgehäuse mit glühendem Uhrwerk im Ofenlicht.",
+			fr: "Coque rivetée en laiton et cuivre bruni dévoilant des rouages embrasés par la fournaise.",
+			zh: "铆接古铜与黄铜蒸汽锅炉壳体，透出熔炉暖光照耀的发条齿轮。",
+			jp: "リベット留めの真鍮と銅の機関殻に炉火で輝く歯車機構を内蔵。"
+		},
+		flags: R.Metal | R.Fire | R.Volumetric
+	},
+	"ethereal-wisp": {
+		name: {
+			en: "Ethereal",
+			es: "Etéreo",
+			de: "Ätherisch",
+			fr: "Éthéré",
+			zh: "空灵幽雾",
+			jp: "エーテリアル"
+		},
+		desc: {
+			en: "Billowing indigo-silver spirit smoke writhing inside smoked glass with drifting astral motes and an eclipse rim.",
+			es: "Humo espiritual índigo-plata arremolinado en vidrio ahumado con motas astrales y halo eclipse.",
+			de: "Wogender indigosilberner Geisterrauch in Rauchglas mit schwebenden Astralpartikeln und Finsternisrand.",
+			fr: "Fumée spirituelle indigo-argent tournoyant dans un verre fumé aux poussières astrales et halo d’éclipse.",
+			zh: "烟晶中翻涌靛蓝银辉灵雾，点缀星尘微粒与日蚀流光边缘。",
+			jp: "燻しガラスの中で藍銀の霊煙が揺らめき星屑と蝕の縁光が輝く。"
+		},
+		flags: R.Arcane | R.Shadow | R.Light | R.Volumetric
+	},
+	"mother-of-pearl": {
+		name: {
+			en: "Mother of Pearl",
+			es: "Nácar Perlado",
+			de: "Perlmutt",
+			fr: "Nacre de Perle",
+			zh: "瑰丽贝母",
+			jp: "マザーオブパール"
+		},
+		desc: {
+			en: "Warm ivory-blush nacre shell with flowing lamellar bands, pastel rose-aqua-gold iridescence, and rose-gold numerals.",
+			es: "Concha de nácar marfil rosado con bandas iridiscentes pastel rosa-agua-oro y números en oro rosa.",
+			de: "Warmes elfenbein-roséfarbenes Perlmutt mit fließenden Bändern, Pastell-Irisieren und Roségold-Ziffern.",
+			fr: "Nacre ivoire-rosé aux ondes nacrées irisées pastel rose-aqua-or et chiffres en or rose.",
+			zh: "温润象牙粉白贝母，流转柔粉青金珠光虹彩与玫瑰金雕字。",
+			jp: "淡い象牙と薔薇色の真珠層にパステル虹彩とローズゴールド数字が映える。"
+		},
+		flags: R.Light | R.Nature
+	},
+	"abalone-shell": {
+		name: {
+			en: "Abalone Shell",
+			es: "Concha de Abulón",
+			de: "Abalone-Muschel",
+			fr: "Coquille d’Ormeau",
+			zh: "孔雀鲍鱼贝",
+			jp: "アバロンシェル"
+		},
+		desc: {
+			en: "Polished Paua abalone shell with dark organic growth veins framing vivid peacock-teal, violet, and magenta iridescence.",
+			es: "Concha Paua pulida con vetas oscuras que enmarcan ondas iridiscentes turquesa pavo real, violeta y magenta.",
+			de: "Polierte Paua-Abalone mit dunklen Wachstumslinien und leuchtendem Pfauen-Türkis, Violett und Magenta.",
+			fr: "Ormeau Paua poli aux veines sombres encadrant des reflets paon sarcelle, violet et magenta éclatants.",
+			zh: "抛光新西兰孔雀鲍鱼贝，深色生长纹映衬孔雀青、皇紫与洋红炫彩。",
+			jp: "磨かれたパウア貝の縞模様に孔雀青・紫・マゼンタの極彩虹光が渦巻く。"
+		},
+		flags: R.Light | R.Nature | R.Arcane
+	},
+	"sakura-pearl": {
+		name: {
+			en: "Rose Quartz Pearl",
+			es: "Perla Cuarzo Rosa",
+			de: "Rosenquarz-Perle",
+			fr: "Perle Quartz Rose",
+			zh: "星砂粉晶珠",
+			jp: "ローズクォーツパール"
+		},
+		desc: {
+			en: "Translucent pastel blush-pink and lilac fairy-pearl crystal with gossamer rainbow holographic sheen and diamond dust.",
+			es: "Cristal perla rosa pastel y lila translúcido con brillo holográfico arcoíris y destellos de polvo de diamante.",
+			de: "Durchscheinender pastellrosafarbener und fliederfarbener Feenperlen-Kristall mit holografischem Regenbogen-Schimmer.",
+			fr: "Cristal perle rose pastel et lilas translucide au reflet holographique arc-en-ciel et poussière de diamant.",
+			zh: "通透樱粉淡紫仙女珠晶，流淌梦幻彩虹幻彩光晕与香槟碎钻微闪。",
+			jp: "透き通る桜ピンクと藤色の真珠結晶に虹色ホログラムと星屑が煌めく。"
+		},
+		flags: R.Light | R.Arcane | R.Volumetric
 	}
 };
-function Te(e, t) {
+function Se(e, t) {
 	return t === "solid" ? `Original procedural WGSL PBR surface (${e} archetype, solid pass).` : `Original procedural WGSL PBR + volumetric interior (${e} archetype, core: ${t}).`;
 }
-var I = N.map((e) => {
-	let t = we[e.presetId];
+var Ce = ve.map((e) => {
+	let t = xe[e.presetId];
 	if (!t) throw Error(`Missing localized entry copy for preset "${e.presetId}"`);
 	let n = e.featured ? 80 : e.category === "orc-official" ? 65 : 50;
 	return {
@@ -3331,7 +3707,7 @@ var I = N.map((e) => {
 		category: e.category,
 		name: t.name,
 		desc: t.desc,
-		contents: Te(e.archetype, e.interiorMode),
+		contents: Se(e.archetype, e.interiorMode),
 		archetype: e.archetype,
 		interiorMode: e.interiorMode,
 		labelVfx: e.labelVfx,
@@ -3341,7 +3717,7 @@ var I = N.map((e) => {
 		flags: t.flags,
 		recommendedSound: e.recommendedSound
 	};
-}), Ee = new Map(I.map((e) => [e.slug, e])), De = [
+}), we = new Map(Ce.map((e) => [e.slug, e])), Te = [
 	{
 		legacySlug: "blood-glass",
 		recommendedRecipeId: "surface.blood-glass",
@@ -3455,11 +3831,11 @@ var I = N.map((e) => {
 		notes: "Clean ORC baseline PBR resin finish ready for custom face art and decals."
 	}
 ];
-function Oe(e) {
-	return De.find((t) => t.legacySlug === e);
+function Ee(e) {
+	return Te.find((t) => t.legacySlug === e);
 }
 // src/orc-dice-foundry/shaders/instancedShaders.ts
-var ke = 64, Ae = 6, je = 24, Me = 1536, Ne = 12, Pe = 48, Fe = 8192, Ie = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct PaletteUniforms {\n  entries: array<vec4<f32>, 384>, // 64 presets * 6 vec4\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> palette: PaletteUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n  @location(5) iPosScale: vec4<f32>, // xyz: world pos, w: uniform scale\n  @location(6) iQuat: vec4<f32>,     // xyzw: unit quaternion\n  @location(7) iMeta: vec4<f32>,     // x: presetIdx, y: seed, z: highlight (0..1), w: edgeSoftness\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) uv: vec2<f32>,\n  @location(5) edgeMask: f32,\n  @location(6) instMeta: vec4<f32>,\n};\n\nfn rotateByQuat(v: vec3<f32>, q: vec4<f32>) -> vec3<f32> {\n  let t = 2.0 * cross(q.xyz, v);\n  return v + q.w * t + cross(q.xyz, t);\n}\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let wp = rotateByQuat(v.pos * v.iPosScale.w, v.iQuat) + v.iPosScale.xyz;\n  out.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);\n  out.worldPos = wp;\n  out.worldNormal = normalize(rotateByQuat(v.normal, v.iQuat));\n  out.worldTangent = vec4<f32>(normalize(rotateByQuat(v.tangent.xyz, v.iQuat)), v.tangent.w);\n  out.localPos = v.pos;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  out.instMeta = v.iMeta;\n  return out;\n}\n\nfn fastHash31(p: vec3<f32>) -> f32 {\n  var q = fract(p * 0.1031);\n  q = q + vec3<f32>(dot(q, q.yzx + vec3<f32>(33.33)));\n  return fract((q.x + q.y) * q.z);\n}\n\nfn fastNoise3(p: vec3<f32>) -> f32 {\n  let i = floor(p);\n  let f = fract(p);\n  let u = f * f * (3.0 - 2.0 * f);\n  let n00 = mix(fastHash31(i), fastHash31(i + vec3<f32>(1.0, 0.0, 0.0)), u.x);\n  let n10 = mix(fastHash31(i + vec3<f32>(0.0, 1.0, 0.0)), fastHash31(i + vec3<f32>(1.0, 1.0, 0.0)), u.x);\n  let n01 = mix(fastHash31(i + vec3<f32>(0.0, 0.0, 1.0)), fastHash31(i + vec3<f32>(1.0, 0.0, 1.0)), u.x);\n  let n11 = mix(fastHash31(i + vec3<f32>(0.0, 1.0, 1.0)), fastHash31(i + vec3<f32>(1.0, 1.0, 1.0)), u.x);\n  return mix(mix(n00, n10, u.y), mix(n01, n11, u.y), u.z);\n}\n\nfn acesFast(x: vec3<f32>) -> vec3<f32> {\n  return clamp((x * (2.51 * x + vec3<f32>(0.03))) / (x * (2.43 * x + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let pid = clamp(i32(in.instMeta.x + 0.5), 0, 63);\n  let baseIdx = pid * 6;\n  let v0 = palette.entries[baseIdx + 0]; // tint.rgb, intensity\n  let v1 = palette.entries[baseIdx + 1]; // accent.rgb, archetypeId\n  let v2 = palette.entries[baseIdx + 2]; // glow.rgb, inkFinish\n  let v3 = palette.entries[baseIdx + 3]; // numColor.rgb, interiorMode\n  let v4 = palette.entries[baseIdx + 4]; // metal, rough, clearcoat, clarity\n  let v5 = palette.entries[baseIdx + 5]; // p0, p1, labelVfxMode, emissiveStr\n\n  let tint = v0.rgb;\n  let intensity = v0.a;\n  let accent = v1.rgb;\n  let archetype = i32(v1.a + 0.5);\n  let glow = v2.rgb;\n  let numColor = v3.rgb;\n  let metalBase = v4.x;\n  let roughBase = v4.y;\n  let clearcoat = v4.z;\n  let clarity = v4.w;\n  let p0 = v5.x;\n  let p1 = v5.y;\n  let labelVfx = i32(v5.z + 0.5);\n  let emissiveStr = v5.w;\n  let t = scene.cameraPosTime.w;\n  let seed = in.instMeta.y;\n\n  let toCam = scene.cameraPosTime.xyz - in.worldPos;\n  let camDist = length(toCam);\n  let V = toCam / max(camDist, 1e-4);\n\n  var N = normalize(in.worldNormal);\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let inkMask = decal.r;\n  let cavityMask = decal.g;\n  let lipMask = decal.a;\n\n  // Distance-adaptive normal mapping: crisp V-carve bevel normals up close, zero texture tap far away\n  if (camDist < 24.0 && (cavityMask > 0.02 || lipMask > 0.02)) {\n    let nMap = textureSampleLevel(normalTex, decalSampler, in.uv, 0.0).xyz * 2.0 - vec3<f32>(1.0);\n    let T = normalize(in.worldTangent.xyz);\n    let B = cross(N, T) * in.worldTangent.w;\n    let fade = 1.0 - smoothstep(16.0, 24.0, camDist);\n    N = normalize(mix(N, normalize(T * nMap.x + B * nMap.y + N * nMap.z), fade * 0.85));\n  }\n\n  let NdotV = max(dot(N, V), 0.001);\n  let invNdotV = 1.0 - NdotV;\n  let inv2 = invNdotV * invNdotV;\n  let fr = inv2 * invNdotV;\n  let edgeSoft = in.instMeta.w;\n  let rim = smoothstep(0.32, 0.92, in.edgeMask) * (1.0 - edgeSoft * 0.45);\n  let lp = in.localPos;\n  let nearDetail = camDist < 26.0;\n\n  var albedo = tint;\n  var metal = metalBase;\n  var rough = roughBase;\n  var emissive = vec3<f32>(0.0);\n\n  // 8 Reusable Modular Shader Archetypes (zero 48-way branch explosion, distance-LOD noise skip)\n  switch archetype {\n    case 0: {\n      let coreDot = NdotV * sqrt(NdotV);\n      let swirl = 0.5 + 0.5 * sin(lp.y * 5.2 + lp.x * 3.1 + t * 1.4 + seed);\n      albedo = mix(accent * 0.42, tint * 0.88, 0.35 + coreDot * 0.65);\n      let innerCore = mix(tint, glow * 1.35, 0.45 + 0.45 * swirl) * coreDot * (0.42 + clarity * 0.52);\n      emissive = innerCore * (0.55 + intensity * 0.48) + glow * (fr * 0.68 + rim * 0.25) * intensity;\n      rough = min(rough, 0.14);\n    }\n    case 1: {\n      var n = 0.5 + 0.35 * sin(lp.x * 4.5 + lp.y * 3.8 + seed);\n      if (nearDetail) {\n        n = fastNoise3(lp * max(2.2, p0) + vec3<f32>(seed * 0.13));\n      }\n      let seam = 1.0 - smoothstep(0.0, 0.22 + p1 * 0.12, abs(n - 0.5));\n      albedo = mix(accent, tint, smoothstep(0.2, 0.8, n));\n      albedo = mix(albedo, glow * 0.85, seam * 0.55);\n      emissive = glow * seam * (0.55 + emissiveStr * 0.95) * intensity;\n      rough = mix(rough, max(0.18, rough * 0.55), seam);\n    }\n    case 2: {\n      var grain = 0.52;\n      if (nearDetail) {\n        grain = fastNoise3(vec3<f32>(lp.x * 9.0, lp.y * 2.4, lp.z * 9.0) + vec3<f32>(seed * 0.17));\n      }\n      albedo = mix(accent, tint, 0.45 + grain * 0.55);\n      albedo = mix(albedo, tint * 1.18, rim * 0.4);\n      emissive = glow * (rim * 0.18 + fr * 0.12) * emissiveStr * intensity;\n      rough = clamp(rough + (grain - 0.5) * 0.18, 0.12, 0.85);\n    }\n    case 3: {\n      let wave = 0.5 + 0.5 * sin(lp.x * 6.5 + lp.z * 5.2 + t * 2.0 + seed);\n      albedo = mix(accent, tint, 0.5 + 0.5 * wave);\n      metal = max(metal, 0.94);\n      rough = clamp(0.08 + wave * 0.08, 0.06, 0.22);\n      emissive = glow * (fr * 0.26 + wave * 0.08) * emissiveStr * intensity;\n    }\n    case 4: {\n      var smoke = 0.5 + 0.35 * sin(lp.y * 3.2 - t * 0.9 + seed);\n      if (nearDetail) {\n        smoke = fastNoise3(lp * 2.8 + vec3<f32>(t * 0.45, -t * 0.35, seed * 0.2));\n      }\n      albedo = mix(accent * 0.35, tint, smoke * 0.72);\n      emissive = glow * (inv2 * 0.85 + smoke * 0.22) * intensity;\n    }\n    case 5: {\n      var warp = 0.5;\n      if (nearDetail) {\n        warp = fastNoise3(lp * max(2.0, p0 * 0.75) + vec3<f32>(seed * 0.21));\n      }\n      let band = 0.5 + 0.5 * sin((lp.x + lp.y * 0.7 + warp * 2.4) * 5.0);\n      albedo = mix(accent, tint, smoothstep(0.18, 0.82, band));\n      emissive = glow * smoothstep(0.75, 0.96, band) * emissiveStr * 0.45 * intensity;\n    }\n    case 6: {\n      let phase = NdotV * 5.5 + lp.y * 2.2 + seed * 0.3;\n      let irid = vec3<f32>(0.5 + 0.5 * cos(phase), 0.5 + 0.5 * cos(phase + 2.094), 0.5 + 0.5 * cos(phase + 4.188));\n      albedo = mix(tint, mix(accent, irid, 0.65), 0.42 + fr * 0.48);\n      emissive = mix(glow, irid, 0.55) * (fr * 0.52 + 0.14) * intensity;\n      rough = min(rough, 0.16);\n    }\n    default: {\n      let g = abs(fract(lp * 3.2) - vec3<f32>(0.5));\n      let line = 1.0 - smoothstep(0.03, 0.10, min(min(g.x, g.y), g.z));\n      let pulse = 0.72 + 0.28 * sin(t * 2.4 + seed);\n      albedo = mix(accent, tint, 0.45 + 0.55 * NdotV);\n      emissive = glow * (line * 0.78 * pulse + fr * 0.42) * intensity;\n    }\n  }\n\n  // Carved numeral ink & optional animated label VFX\n  var finalInk = numColor;\n  var inkEmit = vec3<f32>(0.0);\n  if (inkMask > 0.02) {\n    if (labelVfx > 0) {\n      let pulse = 0.72 + 0.28 * sin(t * 2.6 + seed);\n      inkEmit = mix(numColor, glow, 0.55) * (0.75 * pulse);\n    }\n    albedo = mix(albedo, finalInk, inkMask * 0.92);\n    metal = mix(metal, 0.35, inkMask * 0.6);\n    rough = mix(rough, 0.28, inkMask * 0.7);\n    emissive = mix(emissive, inkEmit, inkMask * 0.85);\n  }\n  albedo = albedo * (1.0 - cavityMask * 0.32);\n\n  // Fast pre-normalized 2-light Studio PBR + analytical softbox reflection\n  let keyL = vec3<f32>(0.37139, 0.81706, 0.44567);\n  let rimL = vec3<f32>(-0.46424, 0.52614, -0.71183);\n\n  let NdotL1 = max(dot(N, keyL), 0.0);\n  let NdotL2 = max(dot(N, rimL), 0.0);\n  let H1 = normalize(V + keyL);\n  let NdotH1 = max(dot(N, H1), 0.0);\n  let specPow = mix(96.0, 10.0, rough);\n  let spec1 = pow(NdotH1, specPow) * mix(1.15, 0.12, rough);\n\n  let R = reflect(-V, N);\n  let softbox = smoothstep(0.55, 0.92, R.y) * 0.65 + smoothstep(0.65, 0.96, dot(R, keyL)) * 0.95;\n  let envCol = mix(vec3<f32>(0.08, 0.09, 0.12), vec3<f32>(0.38, 0.42, 0.50), R.y * 0.5 + 0.5) + vec3<f32>(softbox);\n\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let F = F0 + (vec3<f32>(1.0) - F0) * (inv2 * inv2);\n  let kD = (vec3<f32>(1.0) - F) * (1.0 - metal);\n\n  let hemi = mix(vec3<f32>(0.08, 0.09, 0.11), vec3<f32>(0.34, 0.37, 0.44), N.y * 0.5 + 0.5);\n  let diff = kD * albedo * (hemi + vec3<f32>(1.08, 1.04, 0.98) * NdotL1 * 1.12 + vec3<f32>(0.68, 0.78, 0.95) * NdotL2 * 0.42);\n  let spec = F * (spec1 * 1.65 * NdotL1 + envCol * mix(0.95, 0.22, rough));\n  let coatDot = NdotH1 * NdotH1;\n  let coat4 = coatDot * coatDot;\n  let coat16 = coat4 * coat4 * coat4 * coat4;\n  let coat = vec3<f32>(1.0) * clearcoat * (coat16 * coat16 * coat4) * 0.65 * NdotL1;\n\n  // Pick / hover gold highlight rim\n  let pickHl = in.instMeta.z;\n  let pickRim = vec3<f32>(1.0, 0.84, 0.36) * (fr * 1.35 + 0.18) * pickHl;\n\n  let hdr = (diff + spec + coat + emissive + pickRim) * scene.bgExposure.w;\n  let mapped = acesFast(hdr);\n  return vec4<f32>(sqrt(mapped), 1.0);\n}\n", Le = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n\nstruct VOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) uv: vec2<f32>,\n  @location(1) alpha: f32,\n};\n\n@vertex\nfn vs_main(\n  @location(0) pos: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(5) iPosScale: vec4<f32>,\n) -> VOut {\n  var o: VOut;\n  let hFade = clamp(1.0 - max(0.0, iPosScale.y - 0.55) * 0.16, 0.12, 1.0);\n  let s = iPosScale.w * (1.38 + max(0.0, iPosScale.y - 0.55) * 0.14);\n  let wp = vec3<f32>(iPosScale.x + pos.x * s, 0.014, iPosScale.z + pos.z * s);\n  o.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);\n  o.uv = uv;\n  o.alpha = 0.42 * hFade;\n  return o;\n}\n\n@fragment\nfn fs_main(in: VOut) -> @location(0) vec4<f32> {\n  let d = length(in.uv - vec2<f32>(0.5)) * 2.0;\n  let a = (1.0 - smoothstep(0.10, 0.82, d));\n  return vec4<f32>(0.01, 0.012, 0.02, a * a * in.alpha);\n}\n", L = [
+var De = 64, Oe = 6, ke = 24, Ae = 1536, je = 12, Me = 48, Ne = 8192, Pe = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,\n  swarmAppear: vec4<f32>, // x: global appear (0..1), y: modeOverride (-1 auto, 0..7), z: dir (+1/-1), w: stagger\n  trayMorph: vec4<f32>,   // x: openFlat, y: bendCurl, z: placeLift, w: cornerRelax\n};\n\nstruct PaletteUniforms {\n  entries: array<vec4<f32>, 384>, // 64 presets * 6 vec4\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> palette: PaletteUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n  @location(5) iPosScale: vec4<f32>, // xyz: world pos, w: uniform scale\n  @location(6) iQuat: vec4<f32>,     // xyzw: unit quaternion\n  @location(7) iMeta: vec4<f32>,     // x: presetIdx, y: seed, z: highlight (0..1), w: edgeSoftness\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) uv: vec2<f32>,\n  @location(5) edgeMask: f32,\n  @location(6) instMeta: vec4<f32>,\n};\n\nfn rotateByQuat(v: vec3<f32>, q: vec4<f32>) -> vec3<f32> {\n  let t = 2.0 * cross(q.xyz, v);\n  return v + q.w * t + cross(q.xyz, t);\n}\n\nfn evalInstAppear(seed: f32) -> f32 {\n  let g = clamp(scene.swarmAppear.x, 0.0, 1.0);\n  if (g >= 0.999) { return 1.0; }\n  if (g <= 0.001) { return 0.0; }\n  let stag = clamp(scene.swarmAppear.w, 0.0, 0.65);\n  let off = fract(seed * 0.6180339) * stag;\n  return clamp((g * (1.0 + stag) - off), 0.0, 1.0);\n}\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let a = evalInstAppear(v.iMeta.y);\n  let ease = a * a * (3.0 - 2.0 * a);\n  let invA = 1.0 - ease;\n  let spring = 1.0 + sin(ease * 3.14159265) * 0.085 * invA;\n  let pid = clamp(i32(v.iMeta.x + 0.5), 0, 63);\n  let arch = i32(palette.entries[pid * 6 + 1].a + 0.5);\n  let explodeOff = select(0.0, invA * invA * 0.30, arch == 5 || arch == 1);\n  let pLocal = select(\n    v.pos * (mix(0.68, 1.0, ease) * spring) + v.normal * explodeOff,\n    v.pos,\n    a >= 0.999\n  );\n  let lift = select(invA * invA * 0.38 * v.iPosScale.w, 0.0, a >= 0.999);\n  let wpBase = rotateByQuat(pLocal * v.iPosScale.w, v.iQuat) + v.iPosScale.xyz;\n  let wp = vec3<f32>(wpBase.x, wpBase.y + lift, wpBase.z);\n  out.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);\n  out.worldPos = wp;\n  out.worldNormal = normalize(rotateByQuat(v.normal, v.iQuat));\n  out.worldTangent = vec4<f32>(normalize(rotateByQuat(v.tangent.xyz, v.iQuat)), v.tangent.w);\n  out.localPos = v.pos;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  out.instMeta = v.iMeta;\n  return out;\n}\n\n// Analytical 3D Gyroid SDF (~6 ALU ops vs ~120 ALU ops for 3D hash lattice noise)\nfn instGyroid3(p: vec3<f32>) -> f32 {\n  return dot(sin(p), cos(p.yzx)) * 0.333333 + 0.5;\n}\n\nfn fastNoise3(p: vec3<f32>) -> f32 {\n  let g1 = instGyroid3(p * 1.45);\n  let g2 = instGyroid3(p * 2.95 + vec3<f32>(1.7, -2.3, 0.9));\n  return g1 * 0.68 + g2 * 0.32;\n}\n\nfn acesFast(x: vec3<f32>) -> vec3<f32> {\n  return clamp((x * (2.51 * x + vec3<f32>(0.03))) / (x * (2.43 * x + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let pid = clamp(i32(in.instMeta.x + 0.5), 0, 63);\n  let baseIdx = pid * 6;\n  let v0 = palette.entries[baseIdx + 0]; // tint.rgb, intensity\n  let v1 = palette.entries[baseIdx + 1]; // accent.rgb, archetypeId\n  let v2 = palette.entries[baseIdx + 2]; // glow.rgb, inkFinish\n  let v3 = palette.entries[baseIdx + 3]; // numColor.rgb, interiorMode\n  let v4 = palette.entries[baseIdx + 4]; // metal, rough, clearcoat, clarity\n  let v5 = palette.entries[baseIdx + 5]; // p0, p1, labelVfxMode, emissiveStr\n\n  let tint = v0.rgb;\n  let intensity = v0.a;\n  let accent = v1.rgb;\n  let archetype = i32(v1.a + 0.5);\n  let glow = v2.rgb;\n  let numColor = v3.rgb;\n  let metalBase = v4.x;\n  let roughBase = v4.y;\n  let clearcoat = v4.z;\n  let clarity = v4.w;\n  let p0 = v5.x;\n  let p1 = v5.y;\n  let labelVfx = i32(v5.z + 0.5);\n  let emissiveStr = v5.w;\n  let t = scene.cameraPosTime.w;\n  let seed = in.instMeta.y;\n\n  let toCam = scene.cameraPosTime.xyz - in.worldPos;\n  let camDist = length(toCam);\n  let V = toCam / max(camDist, 1e-4);\n\n  var N = normalize(in.worldNormal);\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let inkMask = decal.r;\n  let cavityMask = decal.g;\n  let lipMask = decal.a;\n\n  // Distance-adaptive normal mapping: crisp V-carve bevel normals up close, zero texture tap far away\n  if (camDist < 24.0 && (cavityMask > 0.02 || lipMask > 0.02)) {\n    let nMap = textureSampleLevel(normalTex, decalSampler, in.uv, 0.0).xyz * 2.0 - vec3<f32>(1.0);\n    let T = normalize(in.worldTangent.xyz);\n    let B = cross(N, T) * in.worldTangent.w;\n    let fade = 1.0 - smoothstep(16.0, 24.0, camDist);\n    N = normalize(mix(N, normalize(T * nMap.x + B * nMap.y + N * nMap.z), fade * 0.85));\n  }\n\n  let NdotV = max(dot(N, V), 0.001);\n  let invNdotV = 1.0 - NdotV;\n  let inv2 = invNdotV * invNdotV;\n  let fr = inv2 * invNdotV;\n  let edgeSoft = in.instMeta.w;\n  let rim = smoothstep(0.32, 0.92, in.edgeMask) * (1.0 - edgeSoft * 0.45);\n  let lp = in.localPos;\n  let nearDetail = camDist < 26.0;\n\n  var albedo = tint;\n  var metal = metalBase;\n  var rough = roughBase;\n  var emissive = vec3<f32>(0.0);\n\n  // 8 Reusable Modular Shader Archetypes (zero 48-way branch explosion, distance-LOD noise skip)\n  switch archetype {\n    case 0: {\n      let coreDot = NdotV * sqrt(NdotV);\n      let swirl = 0.5 + 0.5 * sin(lp.y * 5.2 + lp.x * 3.1 + t * 1.4 + seed);\n      albedo = mix(accent * 0.42, tint * 0.88, 0.35 + coreDot * 0.65);\n      let innerCore = mix(tint, glow * 1.35, 0.45 + 0.45 * swirl) * coreDot * (0.42 + clarity * 0.52);\n      emissive = innerCore * (0.55 + intensity * 0.48) + glow * (fr * 0.68 + rim * 0.25) * intensity;\n      rough = min(rough, 0.14);\n    }\n    case 1: {\n      var n = 0.5 + 0.35 * sin(lp.x * 4.5 + lp.y * 3.8 + seed);\n      if (nearDetail) {\n        n = fastNoise3(lp * max(2.2, p0) + vec3<f32>(seed * 0.13));\n      }\n      let seam = 1.0 - smoothstep(0.0, 0.22 + p1 * 0.12, abs(n - 0.5));\n      albedo = mix(accent, tint, smoothstep(0.2, 0.8, n));\n      albedo = mix(albedo, glow * 0.85, seam * 0.55);\n      emissive = glow * seam * (0.55 + emissiveStr * 0.95) * intensity;\n      rough = mix(rough, max(0.18, rough * 0.55), seam);\n    }\n    case 2: {\n      var grain = 0.52;\n      if (nearDetail) {\n        grain = fastNoise3(vec3<f32>(lp.x * 9.0, lp.y * 2.4, lp.z * 9.0) + vec3<f32>(seed * 0.17));\n      }\n      albedo = mix(accent, tint, 0.45 + grain * 0.55);\n      albedo = mix(albedo, tint * 1.18, rim * 0.4);\n      emissive = glow * (rim * 0.18 + fr * 0.12) * emissiveStr * intensity;\n      rough = clamp(rough + (grain - 0.5) * 0.18, 0.12, 0.85);\n    }\n    case 3: {\n      let wave = 0.5 + 0.5 * sin(lp.x * 6.5 + lp.z * 5.2 + t * 2.0 + seed);\n      albedo = mix(accent, tint, 0.5 + 0.5 * wave);\n      metal = max(metal, 0.94);\n      rough = clamp(0.08 + wave * 0.08, 0.06, 0.22);\n      emissive = glow * (fr * 0.26 + wave * 0.08) * emissiveStr * intensity;\n    }\n    case 4: {\n      var smoke = 0.5 + 0.35 * sin(lp.y * 3.2 - t * 0.9 + seed);\n      if (nearDetail) {\n        smoke = fastNoise3(lp * 2.8 + vec3<f32>(t * 0.45, -t * 0.35, seed * 0.2));\n      }\n      albedo = mix(accent * 0.35, tint, smoke * 0.72);\n      emissive = glow * (inv2 * 0.85 + smoke * 0.22) * intensity;\n    }\n    case 5: {\n      var warp = 0.5;\n      if (nearDetail) {\n        warp = fastNoise3(lp * max(2.0, p0 * 0.75) + vec3<f32>(seed * 0.21));\n      }\n      let band = 0.5 + 0.5 * sin((lp.x + lp.y * 0.7 + warp * 2.4) * 5.0);\n      albedo = mix(accent, tint, smoothstep(0.18, 0.82, band));\n      emissive = glow * smoothstep(0.75, 0.96, band) * emissiveStr * 0.45 * intensity;\n    }\n    case 6: {\n      let phase = NdotV * 5.5 + lp.y * 2.2 + seed * 0.3;\n      let irid = vec3<f32>(0.5 + 0.5 * cos(phase), 0.5 + 0.5 * cos(phase + 2.094), 0.5 + 0.5 * cos(phase + 4.188));\n      albedo = mix(tint, mix(accent, irid, 0.65), 0.42 + fr * 0.48);\n      emissive = mix(glow, irid, 0.55) * (fr * 0.52 + 0.14) * intensity;\n      rough = min(rough, 0.16);\n    }\n    default: {\n      let g = abs(fract(lp * 3.2) - vec3<f32>(0.5));\n      let line = 1.0 - smoothstep(0.03, 0.10, min(min(g.x, g.y), g.z));\n      let pulse = 0.72 + 0.28 * sin(t * 2.4 + seed);\n      albedo = mix(accent, tint, 0.45 + 0.55 * NdotV);\n      emissive = glow * (line * 0.78 * pulse + fr * 0.42) * intensity;\n    }\n  }\n\n  // Carved numeral ink & optional animated label VFX\n  var finalInk = numColor;\n  var inkEmit = vec3<f32>(0.0);\n  if (inkMask > 0.02) {\n    if (labelVfx > 0) {\n      let pulse = 0.72 + 0.28 * sin(t * 2.6 + seed);\n      inkEmit = mix(numColor, glow, 0.55) * (0.75 * pulse);\n    }\n    albedo = mix(albedo, finalInk, inkMask * 0.92);\n    metal = mix(metal, 0.35, inkMask * 0.6);\n    rough = mix(rough, 0.28, inkMask * 0.7);\n    emissive = mix(emissive, inkEmit, inkMask * 0.85);\n  }\n  albedo = albedo * (1.0 - cavityMask * 0.32);\n\n  // Fast pre-normalized 2-light Studio PBR + analytical softbox reflection\n  let keyL = vec3<f32>(0.37139, 0.81706, 0.44567);\n  let rimL = vec3<f32>(-0.46424, 0.52614, -0.71183);\n\n  let NdotL1 = max(dot(N, keyL), 0.0);\n  let NdotL2 = max(dot(N, rimL), 0.0);\n  let H1 = normalize(V + keyL);\n  let NdotH1 = max(dot(N, H1), 0.0);\n  let specPow = mix(96.0, 10.0, rough);\n  let spec1 = pow(NdotH1, specPow) * mix(1.15, 0.12, rough);\n\n  let R = reflect(-V, N);\n  let softbox = smoothstep(0.55, 0.92, R.y) * 0.65 + smoothstep(0.65, 0.96, dot(R, keyL)) * 0.95;\n  let envCol = mix(vec3<f32>(0.08, 0.09, 0.12), vec3<f32>(0.38, 0.42, 0.50), R.y * 0.5 + 0.5) + vec3<f32>(softbox);\n\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let F = F0 + (vec3<f32>(1.0) - F0) * (inv2 * inv2);\n  let kD = (vec3<f32>(1.0) - F) * (1.0 - metal);\n\n  let hemi = mix(vec3<f32>(0.08, 0.09, 0.11), vec3<f32>(0.34, 0.37, 0.44), N.y * 0.5 + 0.5);\n  let diff = kD * albedo * (hemi + vec3<f32>(1.08, 1.04, 0.98) * NdotL1 * 1.12 + vec3<f32>(0.68, 0.78, 0.95) * NdotL2 * 0.42);\n  let spec = F * (spec1 * 1.65 * NdotL1 + envCol * mix(0.95, 0.22, rough));\n  let coatDot = NdotH1 * NdotH1;\n  let coat4 = coatDot * coatDot;\n  let coat16 = coat4 * coat4 * coat4 * coat4;\n  let coat = vec3<f32>(1.0) * clearcoat * (coat16 * coat16 * coat4) * 0.65 * NdotL1;\n\n  // Pick / hover gold highlight rim\n  let pickHl = in.instMeta.z;\n  let pickRim = vec3<f32>(1.0, 0.84, 0.36) * (fr * 1.35 + 0.18) * pickHl;\n\n  // AAA analytical Gyroid SDF + Dual-Band HDR phase-front appear/disappear for 5,000+ instanced dice\n  let instA = evalInstAppear(seed);\n  var appearEmit = vec3<f32>(0.0);\n  if (instA < 0.998) {\n    if (instA <= 0.004) {\n      discard;\n    }\n    let modeSel = select(i32(scene.swarmAppear.y + 0.5), archetype, scene.swarmAppear.y < -0.5);\n    let hNorm = clamp(lp.y * 0.56 + 0.5, 0.0, 1.0);\n    let gBase = instGyroid3(lp * 4.4 + vec3<f32>(seed * 1.3, t * 0.65, -seed));\n    let gFine = instGyroid3(lp * 9.2 + vec3<f32>(-t * 1.1, seed * 0.7, t * 0.5));\n    let nv = gBase * 0.72 + gFine * 0.28;\n    let metric = select(mix(hNorm, nv, 0.52), hNorm * 0.84 + nv * 0.16, modeSel == 2 || modeSel == 7);\n    let cutoff = mix(-0.16, 1.16, instA);\n    let distFront = cutoff - metric;\n    if (distFront < 0.0) {\n      discard;\n    }\n    let innerCore = exp(-distFront * 36.0);\n    let outerBand = 1.0 - smoothstep(0.0, 0.18, distFront);\n    let phaseEnv = sin(instA * 3.14159265);\n    let isMolten = modeSel == 1 || modeSel == 2;\n    let edgeCol = select(mix(glow, vec3<f32>(0.68, 0.94, 1.15), 0.35), vec3<f32>(1.75, 0.68, 0.16), isMolten);\n    let hotCore = select(vec3<f32>(1.95, 2.25, 2.60), vec3<f32>(2.75, 2.05, 1.05), isMolten);\n    let shield = (fr * 0.72 + rim * 0.42) * phaseEnv;\n    appearEmit = edgeCol * (outerBand * outerBand * 1.55 + shield * 0.85) + hotCore * innerCore * 1.35;\n  }\n\n  let hdr = (diff + spec + coat + emissive + pickRim + appearEmit) * scene.bgExposure.w;\n  let mapped = acesFast(hdr);\n  return vec4<f32>(sqrt(mapped), 1.0);\n}\n", Fe = "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,\n  swarmAppear: vec4<f32>,\n  trayMorph: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n\nstruct VOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) uv: vec2<f32>,\n  @location(1) alpha: f32,\n};\n\n@vertex\nfn vs_main(\n  @location(0) pos: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(5) iPosScale: vec4<f32>,\n) -> VOut {\n  var o: VOut;\n  let hFade = clamp(1.0 - max(0.0, iPosScale.y - 0.55) * 0.16, 0.12, 1.0);\n  let s = iPosScale.w * (1.38 + max(0.0, iPosScale.y - 0.55) * 0.14);\n  let wp = vec3<f32>(iPosScale.x + pos.x * s, 0.014, iPosScale.z + pos.z * s);\n  o.clipPos = scene.viewProj * vec4<f32>(wp, 1.0);\n  o.uv = uv;\n  o.alpha = 0.42 * hFade * clamp(scene.swarmAppear.x, 0.0, 1.0);\n  return o;\n}\n\n@fragment\nfn fs_main(in: VOut) -> @location(0) vec4<f32> {\n  let d = length(in.uv - vec2<f32>(0.5)) * 2.0;\n  let a = (1.0 - smoothstep(0.10, 0.82, d));\n  return vec4<f32>(0.01, 0.012, 0.02, a * a * in.alpha);\n}\n", Ie = [
 	{
 		slug: "blood-glass",
 		pack: "orc-official",
@@ -3622,44 +3998,44 @@ var ke = 64, Ae = 6, je = 24, Me = 1536, Ne = 12, Pe = 48, Fe = 8192, Ie = "\nst
 		animated: !1,
 		description: "Clean ORC baseline PBR resin finish ready for custom painted layers and decals."
 	}
-], Re = "orc-dice-foundry", ze = "@orc/dice-foundry", R = "1.0.0", Be = L, Ve = {
+], Le = "orc-dice-foundry", Re = "@orc/dice-foundry", ze = "1.0.0", Be = Ie, Ve = {
 	maxHeroCost: 1440,
 	maxHeroInstances: 256,
 	maxInstancedDice: 5e3,
 	paletteCapacity: 64,
-	paletteBytes: Me * 4
+	paletteBytes: Ae * 4
 };
-function z(e) {
-	return Ee.get(e);
-}
 function He(e) {
-	return P.get(e);
+	return we.get(e);
+}
+function z(e) {
+	return ye.get(e);
 }
 function Ue(e) {
-	let t = Ee.get(e);
-	return t ? P.get(t.recipeId) : P.get(e) || Ce.get(e);
+	let t = we.get(e);
+	return t ? ye.get(t.recipeId) : ye.get(e) || be.get(e);
 }
 function We(e) {
 	let t = Ue(e)?.presetId ?? e;
 	return o.find((e) => e.id === t) ?? o[0];
 }
 function Ge(e) {
-	return I.filter((t) => t.archetype === e);
+	return Ce.filter((t) => t.archetype === e);
 }
 function Ke(e) {
-	return e === 0 ? [...I] : I.filter((t) => (t.flags & e) !== 0);
+	return e === 0 ? [...Ce] : Ce.filter((t) => (t.flags & e) !== 0);
 }
 function qe() {
-	return I.filter((e) => e.interiorMode !== "solid");
+	return Ce.filter((e) => e.interiorMode !== "solid");
 }
 function Je() {
-	return N.filter((e) => e.featured);
+	return ve.filter((e) => e.featured);
 }
 function Ye() {
 	let e = [], t = /* @__PURE__ */ new Set(), n = /* @__PURE__ */ new Set(), r = /* @__PURE__ */ new Set();
-	for (let t of N) n.has(t.id) && e.push(`Duplicate recipe id: ${t.id}`), n.add(t.id), r.has(t.layer) && e.push(`Duplicate shader layer: ${t.layer}`), r.add(t.layer), t.cost <= 0 && e.push(`Non-positive visual cost for ${t.id}`);
-	for (let n of I) {
-		t.has(n.slug) && e.push(`Duplicate entry slug: ${n.slug}`), t.add(n.slug), P.has(n.recipeId) || e.push(`Entry ${n.slug} references missing recipe ${n.recipeId}`), n.pack !== "orc-dice-foundry" && e.push(`Entry ${n.slug} has wrong pack "${n.pack}"`);
+	for (let t of ve) n.has(t.id) && e.push(`Duplicate recipe id: ${t.id}`), n.add(t.id), r.has(t.layer) && e.push(`Duplicate shader layer: ${t.layer}`), r.add(t.layer), t.cost <= 0 && e.push(`Non-positive visual cost for ${t.id}`);
+	for (let n of Ce) {
+		t.has(n.slug) && e.push(`Duplicate entry slug: ${n.slug}`), t.add(n.slug), ye.has(n.recipeId) || e.push(`Entry ${n.slug} references missing recipe ${n.recipeId}`), n.pack !== "orc-dice-foundry" && e.push(`Entry ${n.slug} has wrong pack "${n.pack}"`);
 		for (let t of [
 			"en",
 			"es",
@@ -3669,9 +4045,9 @@ function Ye() {
 			"jp"
 		]) n.name[t]?.trim() || e.push(`Entry ${n.slug} missing name.${t}`), n.desc[t]?.trim() || e.push(`Entry ${n.slug} missing desc.${t}`);
 	}
-	for (let t of De) {
-		P.has(t.recommendedRecipeId) || e.push(`Compatibility mapping ${t.legacySlug} points to missing recipe ${t.recommendedRecipeId}`);
-		for (let n of t.variantRecipeIds) P.has(n) || e.push(`Compatibility mapping ${t.legacySlug} variant ${n} not found`);
+	for (let t of Te) {
+		ye.has(t.recommendedRecipeId) || e.push(`Compatibility mapping ${t.legacySlug} points to missing recipe ${t.recommendedRecipeId}`);
+		for (let n of t.variantRecipeIds) ye.has(n) || e.push(`Compatibility mapping ${t.legacySlug} variant ${n} not found`);
 	}
 	return {
 		valid: e.length === 0,
@@ -3680,21 +4056,21 @@ function Ye() {
 }
 function Xe() {
 	return {
-		packId: Re,
-		packageName: ze,
-		version: R,
+		packId: Le,
+		packageName: Re,
+		version: ze,
 		engine: "webgpu-wasm",
 		counts: {
 			polyhedra: r.length,
 			modelProfiles: l.length,
 			presets: o.length,
-			entries: I.length,
-			recipes: N.length,
+			entries: Ce.length,
+			recipes: ve.length,
 			officialSnapshotEntries: Be.length,
-			compatibilityMappings: De.length,
+			compatibilityMappings: Te.length,
 			archetypes: O.length,
 			volumetricInteriors: p.filter((e) => e.id !== "auto").length,
-			volumetricShaderBuckets: ce.length,
+			volumetricShaderBuckets: P.length,
 			labelVfxPresets: m.filter((e) => e.id !== "auto").length,
 			decalStyles: u.length,
 			inkFinishes: d.length,
@@ -3710,11 +4086,167 @@ function Xe() {
 			"Prismatic / Glass (for Opal Prism, Cathedral Glass, Sakura Blossom)",
 			"Necrotic / Acid (for Necrotic Ooze, Venom Vial)"
 		],
-		recipes: N.map((e) => e.id)
+		recipes: ve.map((e) => e.id)
 	};
 }
+// src/orc-dice-foundry/data/towerThemes.ts
+var Ze = [
+	{
+		id: "royal-velvet",
+		patternId: 0,
+		name: "Royal Arcane",
+		shortLabel: "Royal",
+		genre: "Classic VTT",
+		description: "Plush royal plum velvet woven with the champagne ORC constellation, stitched obsidian leather, and brushed nickel hardware.",
+		feltHex: "#7d387a",
+		frameHex: "#25262e",
+		metalHex: "#d2d8e2",
+		glowHex: "#f0d8a8",
+		feltRoughness: .94,
+		frameMetalness: .06,
+		frameRoughness: .56,
+		metalMetalness: .92,
+		metalRoughness: .22,
+		recommendedDiceIds: [
+			"abyssal",
+			"crystal",
+			"gilded",
+			"starforged"
+		],
+		recommendedSound: "resin",
+		badgeHex: "#c084fc"
+	},
+	{
+		id: "eldritch-horror",
+		patternId: 1,
+		name: "Eldritch Sanctum",
+		shortLabel: "Horror",
+		genre: "Horror",
+		description: "Blood-crimson occult velvet, cracked cursed obsidian stone veined with pulsing eldritch sigils, and tarnished coffin-iron trim.",
+		feltHex: "#6b1424",
+		frameHex: "#18131a",
+		metalHex: "#6e5c64",
+		glowHex: "#ff2448",
+		feltRoughness: .95,
+		frameMetalness: .14,
+		frameRoughness: .72,
+		metalMetalness: .76,
+		metalRoughness: .44,
+		recommendedDiceIds: [
+			"eldritch-grimoire",
+			"blood-glass",
+			"widow-crimson",
+			"sauron-eye"
+		],
+		recommendedSound: "obsidian",
+		badgeHex: "#f43f5e"
+	},
+	{
+		id: "noir-thriller",
+		patternId: 2,
+		name: "Noir Precinct",
+		shortLabel: "Thriller",
+		genre: "Thriller",
+		description: "Rain-dark midnight slate felt, brushed gunmetal titanium vault walls with wet specular sheen, and cold surgical steel with amber noir light.",
+		feltHex: "#253142",
+		frameHex: "#1f252e",
+		metalHex: "#9ba8b8",
+		glowHex: "#ffb042",
+		feltRoughness: .86,
+		frameMetalness: .52,
+		frameRoughness: .34,
+		metalMetalness: .94,
+		metalRoughness: .2,
+		recommendedDiceIds: [
+			"noir-cipher",
+			"black-dice",
+			"damascus-steel",
+			"shadow"
+		],
+		recommendedSound: "metal",
+		badgeHex: "#fbbf24"
+	},
+	{
+		id: "high-fantasy",
+		patternId: 3,
+		name: "Elven Citadel",
+		shortLabel: "Fantasy",
+		genre: "High Fantasy",
+		description: "Deep emerald sanctum velvet, carved moonstone marble masonry etched with starlight runes, and luminous antique 24k gold filigree.",
+		feltHex: "#175945",
+		frameHex: "#cfd6dc",
+		metalHex: "#e8c468",
+		glowHex: "#6ce8ff",
+		feltRoughness: .92,
+		frameMetalness: .08,
+		frameRoughness: .4,
+		metalMetalness: .95,
+		metalRoughness: .18,
+		recommendedDiceIds: [
+			"aether-paladin",
+			"jade-dragon",
+			"stained-cathedral",
+			"aurora-borealis"
+		],
+		recommendedSound: "stone",
+		badgeHex: "#34d399"
+	},
+	{
+		id: "steampunk-brass",
+		patternId: 4,
+		name: "Aether Foundry",
+		shortLabel: "Steampunk",
+		genre: "Steampunk",
+		description: "Burnished oxblood-mahogany felt, riveted cast-iron boiler hull with glowing furnace grates, and hand-buffed brass & copper fittings.",
+		feltHex: "#6e2c1c",
+		frameHex: "#2a221d",
+		metalHex: "#d99a44",
+		glowHex: "#ff8a24",
+		feltRoughness: .9,
+		frameMetalness: .68,
+		frameRoughness: .42,
+		metalMetalness: .96,
+		metalRoughness: .24,
+		recommendedDiceIds: [
+			"aether-boiler",
+			"clockwork-atelier",
+			"clockwork",
+			"amber-fossil"
+		],
+		recommendedSound: "clockwork",
+		badgeHex: "#fb923c"
+	},
+	{
+		id: "cyber-vault",
+		patternId: 5,
+		name: "Neon Cyber Vault",
+		shortLabel: "Sci-Fi",
+		genre: "Cyberpunk",
+		description: "Carbon-weave stealth synth-felt, anodized graphite chassis routed with electric cyan telemetry conduits, and mirror-chrome rails.",
+		feltHex: "#142d3e",
+		frameHex: "#161a24",
+		metalHex: "#b8d4e8",
+		glowHex: "#28f0ff",
+		feltRoughness: .78,
+		frameMetalness: .46,
+		frameRoughness: .28,
+		metalMetalness: .96,
+		metalRoughness: .14,
+		recommendedDiceIds: [
+			"cyber-circuit",
+			"mercury-cyber",
+			"deep-space",
+			"black-hole"
+		],
+		recommendedSound: "arcane",
+		badgeHex: "#22d3ee"
+	}
+], Qe = new Map(Ze.map((e) => [e.id, e]));
+function $e(e) {
+	return e && Qe.has(e) ? Qe.get(e) : Ze[0];
+}
 // src/orc-dice-foundry/math/mat4.ts
-function Ze(e, t, n, r, i, a) {
+function B(e, t, n, r, i, a) {
 	let o = 1 / Math.tan(t * .5);
 	if (e.fill(0), e[0] = o / n, e[5] = o, e[11] = -1, a) {
 		let t = 1 / (r - i);
@@ -3725,7 +4257,7 @@ function Ze(e, t, n, r, i, a) {
 	}
 	return e;
 }
-function Qe(e, t, n, r, i, a, o, s = 0, c = 1, l = 0) {
+function et(e, t, n, r, i, a, o, s = 0, c = 1, l = 0) {
 	let u = t - i, d = n - a, f = r - o, p = Math.hypot(u, d, f) || 1;
 	u /= p, d /= p, f /= p;
 	let m = c * f - l * d, h = l * u - s * f, g = s * d - c * u;
@@ -3733,7 +4265,7 @@ function Qe(e, t, n, r, i, a, o, s = 0, c = 1, l = 0) {
 	let _ = d * g - f * h, v = f * m - u * g, y = u * h - d * m;
 	return e[0] = m, e[1] = _, e[2] = u, e[3] = 0, e[4] = h, e[5] = v, e[6] = d, e[7] = 0, e[8] = g, e[9] = y, e[10] = f, e[11] = 0, e[12] = -(m * t + h * n + g * r), e[13] = -(_ * t + v * n + y * r), e[14] = -(u * t + d * n + f * r), e[15] = 1, e;
 }
-function $e(e, t, n) {
+function tt(e, t, n) {
 	let r = t[0], i = t[1], a = t[2], o = t[3], s = t[4], c = t[5], l = t[6], u = t[7], d = t[8], f = t[9], p = t[10], m = t[11], h = t[12], g = t[13], _ = t[14], v = t[15];
 	for (let t = 0; t < 4; t++) {
 		let y = t * 4, b = n[y], x = n[y + 1], S = n[y + 2], C = n[y + 3];
@@ -3741,7 +4273,7 @@ function $e(e, t, n) {
 	}
 	return e;
 }
-function B(e) {
+function V(e) {
 	let t = Math.hypot(e.x, e.y, e.z, e.w) || 1;
 	return {
 		x: e.x / t,
@@ -3750,7 +4282,7 @@ function B(e) {
 		w: e.w / t
 	};
 }
-function et(e, t) {
+function nt(e, t) {
 	return {
 		x: e.w * t.x + e.x * t.w + e.y * t.z - e.z * t.y,
 		y: e.w * t.y - e.x * t.z + e.y * t.w + e.z * t.x,
@@ -3758,7 +4290,7 @@ function et(e, t) {
 		w: e.w * t.w - e.x * t.x - e.y * t.y - e.z * t.z
 	};
 }
-function tt(e, t, n, r) {
+function rt(e, t, n, r) {
 	let i = r * .5, a = Math.sin(i), o = Math.hypot(e, t, n) || 1;
 	return {
 		x: e / o * a,
@@ -3767,7 +4299,7 @@ function tt(e, t, n, r) {
 		w: Math.cos(i)
 	};
 }
-function nt(e, t, n) {
+function it(e, t, n) {
 	let r = Math.cos(e * .5), i = Math.sin(e * .5), a = Math.cos(t * .5), o = Math.sin(t * .5), s = Math.cos(n * .5), c = Math.sin(n * .5);
 	return {
 		x: i * a * s + r * o * c,
@@ -3776,26 +4308,26 @@ function nt(e, t, n) {
 		w: r * a * s - i * o * c
 	};
 }
-function V(e, t) {
+function at(e, t) {
 	let n = e[0] * t[0] + e[1] * t[1] + e[2] * t[2] + 1;
-	return n < 1e-6 ? Math.abs(e[0]) > Math.abs(e[2]) ? B({
+	return n < 1e-6 ? Math.abs(e[0]) > Math.abs(e[2]) ? V({
 		x: -e[1],
 		y: e[0],
 		z: 0,
 		w: 0
-	}) : B({
+	}) : V({
 		x: 0,
 		y: -e[2],
 		z: e[1],
 		w: 0
-	}) : B({
+	}) : V({
 		x: e[1] * t[2] - e[2] * t[1],
 		y: e[2] * t[0] - e[0] * t[2],
 		z: e[0] * t[1] - e[1] * t[0],
 		w: n
 	});
 }
-function H(e, t) {
+function ot(e, t) {
 	let n = t[0], r = t[1], i = t[2], a = e.x, o = e.y, s = e.z, c = e.w, l = c * n + o * i - s * r, u = c * r + s * n - a * i, d = c * i + a * r - o * n, f = -a * n - o * r - s * i;
 	return [
 		l * c + f * -a + u * -s - d * -o,
@@ -3803,9 +4335,9 @@ function H(e, t) {
 		d * c + f * -s + l * -o - u * -a
 	];
 }
-function rt(e, t, n) {
+function st(e, t, n) {
 	let r = t.x, i = t.y, a = t.z, o = t.w, s = e.x * r + e.y * i + e.z * a + e.w * o;
-	if (s < 0 && (s = -s, r = -r, i = -i, a = -a, o = -o), s >= .9995) return B({
+	if (s < 0 && (s = -s, r = -r, i = -i, a = -a, o = -o), s >= .9995) return V({
 		x: e.x + (r - e.x) * n,
 		y: e.y + (i - e.y) * n,
 		z: e.z + (a - e.z) * n,
@@ -3819,7 +4351,7 @@ function rt(e, t, n) {
 		w: e.w * u + o * d
 	};
 }
-function it(e) {
+function ct(e) {
 	let t = e.replace("#", ""), n = t.length === 3 ? t[0] + t[0] + t[1] + t[1] + t[2] + t[2] : t.padEnd(6, "0"), r = parseInt(n.slice(0, 2), 16) / 255, i = parseInt(n.slice(2, 4), 16) / 255, a = parseInt(n.slice(4, 6), 16) / 255, o = (e) => e <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4;
 	return [
 		o(r),
@@ -3827,15 +4359,15 @@ function it(e) {
 		o(a)
 	];
 }
-function at(e, t) {
+function lt(e, t) {
 	let n = t[0], r = t[1], i = t[2], a = t[3], o = t[4], s = t[5], c = t[6], l = t[7], u = t[8], d = t[9], f = t[10], p = t[11], m = t[12], h = t[13], g = t[14], _ = t[15], v = n * s - r * o, y = n * c - i * o, b = n * l - a * o, x = r * c - i * s, S = r * l - a * s, C = i * l - a * c, w = u * h - d * m, T = u * g - f * m, E = u * _ - p * m, D = d * g - f * h, O = d * _ - p * h, k = f * _ - p * g, A = v * k - y * O + b * D + x * E - S * T + C * w;
 	return Math.abs(A) < 1e-12 ? !1 : (A = 1 / A, e[0] = (s * k - c * O + l * D) * A, e[1] = (i * O - r * k - a * D) * A, e[2] = (h * C - g * S + _ * x) * A, e[3] = (f * S - d * C - p * x) * A, e[4] = (c * E - o * k - l * T) * A, e[5] = (n * k - i * E + a * T) * A, e[6] = (g * b - m * C - _ * y) * A, e[7] = (u * C - f * b + p * y) * A, e[8] = (o * O - s * E + l * w) * A, e[9] = (r * E - n * O - a * w) * A, e[10] = (m * S - h * b + _ * v) * A, e[11] = (d * b - u * S - p * v) * A, e[12] = (s * T - o * D - c * w) * A, e[13] = (n * D - r * T + i * w) * A, e[14] = (h * y - m * x - g * v) * A, e[15] = (u * x - d * y + f * v) * A, !0);
 }
-function ot(e, t, n, r, i, a) {
+function ut(e, t, n, r, i, a) {
 	let o = r ? 0 : -1, s = e, c = s[0] * t + s[4] * n + s[8] * o + s[12], l = s[1] * t + s[5] * n + s[9] * o + s[13], u = s[2] * t + s[6] * n + s[10] * o + s[14], d = s[3] * t + s[7] * n + s[11] * o + s[15] || 1, f = s[0] * t + s[4] * n + s[8] * 1 + s[12], p = s[1] * t + s[5] * n + s[9] * 1 + s[13], m = s[2] * t + s[6] * n + s[10] * 1 + s[14], h = s[3] * t + s[7] * n + s[11] * 1 + s[15] || 1, g = c / d, _ = l / d, v = u / d, y = f / h - g, b = p / h - _, x = m / h - v, S = Math.hypot(y, b, x) || 1;
 	y /= S, b /= S, x /= S, i[0] = g, i[1] = _, i[2] = v, a[0] = y, a[1] = b, a[2] = x;
 }
-function st(e, t, n, r, i, a, o, s, c, l) {
+function dt(e, t, n, r, i, a, o, s, c, l) {
 	let u = e - o, d = t - s, f = n - c, p = u * r + d * i + f * a, m = u * u + d * d + f * f - l * l, h = p * p - m;
 	if (h < 0) return -1;
 	let g = Math.sqrt(h), _ = -p - g;
@@ -3843,19 +4375,19 @@ function st(e, t, n, r, i, a, o, s, c, l) {
 	let v = -p + g;
 	return v >= 0 ? v : -1;
 }
-function ct(e, t, n, r, i, a, o, s) {
+function ft(e, t, n, r, i, a, o, s) {
 	if (Math.abs(i) < 1e-5) return !1;
 	let c = (o - t) / i;
 	return c <= 0 || c > 400 ? !1 : (s[0] = e + r * c, s[1] = o, s[2] = n + a * c, !0);
 }
-function lt(e, t, n) {
+function pt(e, t, n) {
 	let r = (e, t, r, i, a) => {
 		let o = 1 / (Math.hypot(t, r, i) || 1), s = e * 4;
 		n[s] = t * o, n[s + 1] = r * o, n[s + 2] = i * o, n[s + 3] = a * o;
 	}, i = e[0], a = e[4], o = e[8], s = e[12], c = e[1], l = e[5], u = e[9], d = e[13], f = e[2], p = e[6], m = e[10], h = e[14], g = e[3], _ = e[7], v = e[11], y = e[15];
 	r(0, g + i, _ + a, v + o, y + s), r(1, g - i, _ - a, v - o, y - s), r(2, g + c, _ + l, v + u, y + d), r(3, g - c, _ - l, v - u, y - d), t ? r(4, f, p, m, h) : r(4, g + f, _ + p, v + m, y + h), r(5, g - f, _ - p, v - m, y - h);
 }
-function ut(e, t, n, r, i) {
+function mt(e, t, n, r, i) {
 	for (let a = 0; a < 6; a++) {
 		let o = a * 4;
 		if (e[o] * t + e[o + 1] * n + e[o + 2] * r + e[o + 3] < -i) return !1;
@@ -3863,53 +4395,53 @@ function ut(e, t, n, r, i) {
 	return !0;
 }
 // src/orc-dice-foundry/geometry/polyhedra.ts
-var dt = 13, ft = 52;
-function U(e, t) {
+var ht = 13, gt = 52;
+function H(e, t) {
 	return [
 		e[0] - t[0],
 		e[1] - t[1],
 		e[2] - t[2]
 	];
 }
-function W(e, t) {
+function U(e, t) {
 	return [
 		e[0] + t[0],
 		e[1] + t[1],
 		e[2] + t[2]
 	];
 }
-function G(e, t) {
+function W(e, t) {
 	return [
 		e[0] * t,
 		e[1] * t,
 		e[2] * t
 	];
 }
-function K(e, t) {
+function G(e, t) {
 	return e[0] * t[0] + e[1] * t[1] + e[2] * t[2];
 }
-function q(e, t) {
+function K(e, t) {
 	return [
 		e[1] * t[2] - e[2] * t[1],
 		e[2] * t[0] - e[0] * t[2],
 		e[0] * t[1] - e[1] * t[0]
 	];
 }
-function pt(e) {
+function _t(e) {
 	return Math.hypot(e[0], e[1], e[2]);
 }
-function J(e) {
-	let t = pt(e) || 1;
+function q(e) {
+	let t = _t(e) || 1;
 	return [
 		e[0] / t,
 		e[1] / t,
 		e[2] / t
 	];
 }
-function mt(e, t) {
-	return e.map((e) => G(J(e), t));
+function vt(e, t) {
+	return e.map((e) => W(q(e), t));
 }
-function ht(e, t) {
+function yt(e, t) {
 	let n = new Float32Array(t.length * 3);
 	for (let e = 0; e < t.length; e++) n[e * 3] = t[e].normal[0], n[e * 3 + 1] = t[e].normal[1], n[e * 3 + 2] = t[e].normal[2];
 	let r = new Float32Array(e.length * 3);
@@ -3919,16 +4451,16 @@ function ht(e, t) {
 		convexHullVertices: r
 	};
 }
-function gt(e, t, n, r) {
+function bt(e, t, n, r) {
 	let i = 0, a = 0, o = 0;
 	for (let n of t) i += e[n][0], a += e[n][1], o += e[n][2];
 	let s = [
 		i / t.length,
 		a / t.length,
 		o / t.length
-	], c = e[t[0]], l = e[t[1]], u = e[t[2]], d = J(q(U(l, c), U(u, c))), f = [...t];
-	K(d, s) < 0 && (f = [...t].reverse(), d = G(d, -1));
-	let p = U(e[f[0]], s), m = J(U(p, G(d, K(p, d))));
+	], c = e[t[0]], l = e[t[1]], u = e[t[2]], d = q(K(H(l, c), H(u, c))), f = [...t];
+	G(d, s) < 0 && (f = [...t].reverse(), d = W(d, -1));
+	let p = H(e[f[0]], s), m = q(H(p, W(d, G(p, d))));
 	return {
 		vertices: f,
 		value: n,
@@ -3938,8 +4470,8 @@ function gt(e, t, n, r) {
 		up: m
 	};
 }
-function _t(e) {
-	let t = mt([
+function xt(e) {
+	let t = vt([
 		[
 			1,
 			1,
@@ -3986,7 +4518,7 @@ function _t(e) {
 		2,
 		3,
 		4
-	], i = n.map((e, n) => gt(t, e, r[n], String(r[n])));
+	], i = n.map((e, n) => bt(t, e, r[n], String(r[n])));
 	return {
 		dieType: "d4",
 		sides: 4,
@@ -3994,10 +4526,10 @@ function _t(e) {
 		readMode: "apex-up",
 		vertices: t,
 		faces: i,
-		...ht(t, i)
+		...yt(t, i)
 	};
 }
-function vt(e) {
+function St(e) {
 	let t = e * .72, n = [
 		[
 			-t,
@@ -4076,7 +4608,7 @@ function vt(e) {
 			7,
 			4
 		], 4]
-	].map(([e, t]) => gt(n, e, t, String(t)));
+	].map(([e, t]) => bt(n, e, t, String(t)));
 	return {
 		dieType: "d6",
 		sides: 6,
@@ -4084,11 +4616,11 @@ function vt(e) {
 		readMode: "top-face",
 		vertices: n,
 		faces: r,
-		...ht(n, r)
+		...yt(n, r)
 	};
 }
-function yt(e) {
-	let t = mt([
+function Ct(e) {
+	let t = vt([
 		[
 			1,
 			0,
@@ -4160,7 +4692,7 @@ function yt(e) {
 			5,
 			0
 		], 2]
-	].map(([e, n]) => gt(t, e, n, String(n)));
+	].map(([e, n]) => bt(t, e, n, String(n)));
 	return {
 		dieType: "d8",
 		sides: 8,
@@ -4168,10 +4700,10 @@ function yt(e) {
 		readMode: "top-face",
 		vertices: t,
 		faces: n,
-		...ht(t, n)
+		...yt(t, n)
 	};
 }
-function bt(e, t) {
+function wt(e, t) {
 	let n = t * .98, r = n * 1.06, i = Math.cos(Math.PI / 5), a = r * ((1 - i) / (1 + i)), o = n * .98, s = [[
 		0,
 		r,
@@ -4212,7 +4744,7 @@ function bt(e, t) {
 	], u = [];
 	for (let t = 0; t < 5; t++) {
 		let n = 2 + t, r = 2 + (t + 1) % 5, i = 7 + t, a = c[t], o = e === "d100" ? a * 10 : a === 0 ? 10 : a, l = e === "d100" ? String(a * 10).padStart(2, "0") : String(a);
-		u.push(gt(s, [
+		u.push(bt(s, [
 			0,
 			r,
 			i,
@@ -4221,7 +4753,7 @@ function bt(e, t) {
 	}
 	for (let t = 0; t < 5; t++) {
 		let n = 7 + t, r = 7 + (t + 1) % 5, i = 2 + (t + 1) % 5, a = l[t], o = e === "d100" ? a * 10 : a === 0 ? 10 : a, c = e === "d100" ? String(a * 10).padStart(2, "0") : String(a);
-		u.push(gt(s, [
+		u.push(bt(s, [
 			1,
 			n,
 			i,
@@ -4235,11 +4767,11 @@ function bt(e, t) {
 		readMode: "top-face",
 		vertices: s,
 		faces: u,
-		...ht(s, u)
+		...yt(s, u)
 	};
 }
-function xt(e) {
-	let t = (1 + Math.sqrt(5)) / 2, n = 1 / t, r = mt([
+function Tt(e) {
+	let t = (1 + Math.sqrt(5)) / 2, n = 1 / t, r = vt([
 		[
 			-1,
 			-1,
@@ -4401,7 +4933,7 @@ function xt(e) {
 			0,
 			-t
 		]
-	].map(J), a = [
+	].map(q), a = [
 		1,
 		12,
 		2,
@@ -4417,14 +4949,14 @@ function xt(e) {
 	], o = i.map((e, t) => {
 		let n = r.map((t, n) => ({
 			idx: n,
-			d: K(t, e)
+			d: G(t, e)
 		})).sort((e, t) => t.d - e.d).slice(0, 5).map((e) => e.idx), i = 0, o = 0, s = 0;
 		for (let e of n) i += r[e][0], o += r[e][1], s += r[e][2];
 		let c = [
 			i / 5,
 			o / 5,
 			s / 5
-		], l = J(q(Math.abs(e[1]) < .9 ? [
+		], l = q(K(Math.abs(e[1]) < .9 ? [
 			0,
 			1,
 			0
@@ -4432,13 +4964,13 @@ function xt(e) {
 			1,
 			0,
 			0
-		], e)), u = J(q(e, l));
+		], e)), u = q(K(e, l));
 		n.sort((e, t) => {
-			let n = U(r[e], c), i = U(r[t], c);
-			return Math.atan2(K(n, u), K(n, l)) - Math.atan2(K(i, u), K(i, l));
+			let n = H(r[e], c), i = H(r[t], c);
+			return Math.atan2(G(n, u), G(n, l)) - Math.atan2(G(i, u), G(i, l));
 		});
 		let d = a[t];
-		return gt(r, n, d, String(d));
+		return bt(r, n, d, String(d));
 	});
 	return {
 		dieType: "d12",
@@ -4447,11 +4979,11 @@ function xt(e) {
 		readMode: "top-face",
 		vertices: r,
 		faces: o,
-		...ht(r, o)
+		...yt(r, o)
 	};
 }
-function St(e) {
-	let t = (1 + Math.sqrt(5)) / 2, n = mt([
+function Et(e) {
+	let t = (1 + Math.sqrt(5)) / 2, n = vt([
 		[
 			-1,
 			t,
@@ -4634,7 +5166,7 @@ function St(e) {
 		17,
 		10,
 		11
-	], a = r.map((e, t) => gt(n, e, i[t], String(i[t])));
+	], a = r.map((e, t) => bt(n, e, i[t], String(i[t])));
 	return {
 		dieType: "d20",
 		sides: 20,
@@ -4642,39 +5174,39 @@ function St(e) {
 		readMode: "top-face",
 		vertices: n,
 		faces: a,
-		...ht(n, a)
+		...yt(n, a)
 	};
 }
-var Ct = /* @__PURE__ */ new Map();
-function Y(e, t = 1) {
-	let n = `${e}:${t.toFixed(3)}`, r = Ct.get(n);
+var Dt = /* @__PURE__ */ new Map();
+function Ot(e, t = 1) {
+	let n = `${e}:${t.toFixed(3)}`, r = Dt.get(n);
 	if (r) return r;
 	let i;
 	switch (e) {
 		case "d4":
-			i = _t(t);
-			break;
-		case "d6":
-			i = vt(t);
-			break;
-		case "d8":
-			i = yt(t);
-			break;
-		case "d10":
-			i = bt("d10", t);
-			break;
-		case "d100":
-			i = bt("d100", t);
-			break;
-		case "d12":
 			i = xt(t);
 			break;
-		case "d20": i = St(t);
+		case "d6":
+			i = St(t);
+			break;
+		case "d8":
+			i = Ct(t);
+			break;
+		case "d10":
+			i = wt("d10", t);
+			break;
+		case "d100":
+			i = wt("d100", t);
+			break;
+		case "d12":
+			i = Tt(t);
+			break;
+		case "d20": i = Et(t);
 	}
-	return Ct.set(n, i), i;
+	return Dt.set(n, i), i;
 }
-function wt(e, t = "standard", n = 1) {
-	let r = Y(e, n), i = r.faces.map((e, t) => ({
+function kt(e, t = "standard", n = 1) {
+	let r = Ot(e, n), i = r.faces.map((e, t) => ({
 		index: t,
 		value: e.value,
 		label: e.label,
@@ -4704,10 +5236,10 @@ function wt(e, t = "standard", n = 1) {
 		faces: i
 	};
 }
-function Tt(e, t) {
-	let n = Y(e), r = 0, i = -1e400;
+function At(e, t) {
+	let n = Ot(e), r = 0, i = -1e400;
 	for (let e = 0; e < n.faces.length; e++) {
-		let a = H(t, n.faces[e].normal), o = n.readMode === "apex-up" ? -a[1] : a[1];
+		let a = ot(t, n.faces[e].normal), o = n.readMode === "apex-up" ? -a[1] : a[1];
 		o > i && (i = o, r = e);
 	}
 	return {
@@ -4716,8 +5248,8 @@ function Tt(e, t) {
 		faceIndex: r
 	};
 }
-function Et(e, t) {
-	let n = Y(e), r = Math.max(0, Math.min(n.faces.length - 1, t)), i = n.faces[r], a = V(J(i.normal), n.readMode === "apex-up" ? [
+function jt(e, t) {
+	let n = Ot(e), r = Math.max(0, Math.min(n.faces.length - 1, t)), i = n.faces[r], a = at(q(i.normal), n.readMode === "apex-up" ? [
 		0,
 		-1,
 		0
@@ -4725,8 +5257,8 @@ function Et(e, t) {
 		0,
 		1,
 		0
-	]), o = H(a, i.up), s = Math.hypot(o[0], o[2]);
-	return s > 1e-4 && (a = et(V([
+	]), o = ot(a, i.up), s = Math.hypot(o[0], o[2]);
+	return s > 1e-4 && (a = nt(at([
 		o[0] / s,
 		0,
 		o[2] / s
@@ -4736,12 +5268,12 @@ function Et(e, t) {
 		-1
 	]), a)), a;
 }
-var Dt = 5, Ot = 4;
-function kt(e, t = "standard", n = 1) {
-	let r = Y(e, n), i = l.find((e) => e.id === t) ?? l[0], a = i.bevelInset, o = i.edgeDrop, s = i.faceRecess, c = [], u = 1e400, d = 1e400, f = 1e400, p = -1e400, m = -1e400, h = -1e400, g = (e, t, n, r, i) => {
+var Mt = 5, Nt = 4;
+function Pt(e, t = "standard", n = 1) {
+	let r = Ot(e, n), i = l.find((e) => e.id === t) ?? l[0], a = i.bevelInset, o = i.edgeDrop, s = i.faceRecess, c = [], u = 1e400, d = 1e400, f = 1e400, p = -1e400, m = -1e400, h = -1e400, g = (e, t, n, r, i) => {
 		c.push(e[0], e[1], e[2], t[0], t[1], t[2], n[0], n[1], r, i[0], i[1], i[2], i[3]), e[0] < u && (u = e[0]), e[1] < d && (d = e[1]), e[2] < f && (f = e[2]), e[0] > p && (p = e[0]), e[1] > m && (m = e[1]), e[2] > h && (h = e[2]);
 	}, _ = (e) => {
-		let t = J(q(Math.abs(e[1]) < .9 ? [
+		let t = q(K(Math.abs(e[1]) < .9 ? [
 			0,
 			1,
 			0
@@ -4761,7 +5293,7 @@ function kt(e, t = "standard", n = 1) {
 		g(e, r, o, l, p), g(t, i, s, u, m), g(n, a, c, d, h);
 	}, y = [], b = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map();
 	for (let e = 0; e < r.faces.length; e++) {
-		let t = r.faces[e], n = t.vertices, i = n.map((e) => G(W(G(r.vertices[e], 1 - a), G(t.center, a)), 1 - o * .25));
+		let t = r.faces[e], n = t.vertices, i = n.map((e) => W(U(W(r.vertices[e], 1 - a), W(t.center, a)), 1 - o * .25));
 		y.push(i);
 		for (let e = 0; e < n.length; e++) {
 			let r = n[e];
@@ -4784,28 +5316,28 @@ function kt(e, t = "standard", n = 1) {
 	}
 	let S = [.002, .002], C = Math.max(1, Math.min(3, i.bevelSteps ?? 1)), w = i.faceDome ?? 0, T = (e, t) => {
 		if (i.splitBevelNormals) return t;
-		let n = J(e), r = w > 0 ? .26 : C >= 3 ? .16 : .08;
-		return J(W(G(t, 1 - r), G(n, r)));
+		let n = q(e), r = w > 0 ? .26 : C >= 3 ? .16 : .08;
+		return q(U(W(t, 1 - r), W(n, r)));
 	};
 	for (let e = 0; e < r.faces.length; e++) {
-		let t = r.faces[e], n = y[e], i = t.normal, a = t.up, c = J(q(a, i)), l = [
+		let t = r.faces[e], n = y[e], i = t.normal, a = t.up, c = q(K(a, i)), l = [
 			c[0],
 			c[1],
 			c[2],
 			-1
-		], u = e % 5, d = Math.floor(e / 5), f = u / 5, p = d / 4, m = G(t.center, 1 - o * .25), h = s > 0 ? n.map((e) => U(W(G(e, .86), G(m, .14)), G(i, s))) : n, g = s > 0 ? U(m, G(i, s)) : w > 0 ? W(m, G(i, w)) : m, _ = .001;
+		], u = e % 5, d = Math.floor(e / 5), f = u / 5, p = d / 4, m = W(t.center, 1 - o * .25), h = s > 0 ? n.map((e) => H(U(W(e, .86), W(m, .14)), W(i, s))) : n, g = s > 0 ? H(m, W(i, s)) : w > 0 ? U(m, W(i, w)) : m, _ = .001;
 		for (let e of h) {
-			let t = U(e, g);
-			_ = Math.max(_, Math.hypot(K(t, c), K(t, a)));
+			let t = H(e, g);
+			_ = Math.max(_, Math.hypot(G(t, c), G(t, a)));
 		}
 		let b = h.length === 3 ? .36 : h.length === 4 ? .41 : .43, x = (e) => {
-			let t = U(e, g), n = b / _, r = .5 + K(t, c) * n, i = .5 - K(t, a) * n;
+			let t = H(e, g), n = b / _, r = .5 + G(t, c) * n, i = .5 - G(t, a) * n;
 			return [f + r * .2, p + i * .25];
 		}, S = x(g), C = s > 0 ? .34 : .5;
 		if (w > 0 && s === 0) {
-			let e = h.map((e) => W(W(G(g, .46), G(e, .54)), G(i, w * .48)));
+			let e = h.map((e) => U(U(W(g, .46), W(e, .54)), W(i, w * .48)));
 			for (let t = 0; t < h.length; t++) {
-				let n = (t + 1) % h.length, r = e[t], a = e[n], o = h[t], s = h[n], c = J(W(G(i, .9), G(J(r), .1))), u = J(W(G(i, .9), G(J(a), .1))), d = T(o, i), f = T(s, i);
+				let n = (t + 1) % h.length, r = e[t], a = e[n], o = h[t], s = h[n], c = q(U(W(i, .9), W(q(r), .1))), u = q(U(W(i, .9), W(q(a), .1))), d = T(o, i), f = T(s, i);
 				v(g, r, a, i, c, u, S, x(r), x(a), 0, .24, .24, l), v(r, o, s, c, d, f, x(r), x(o), x(s), .24, C, C, l), v(r, s, a, c, f, u, x(r), x(s), x(a), .24, C, .24, l);
 			}
 		} else for (let e = 0; e < h.length; e++) {
@@ -4815,24 +5347,24 @@ function kt(e, t = "standard", n = 1) {
 	}
 	let E = c.length / 13;
 	if (s > 0) for (let e = 0; e < r.faces.length; e++) {
-		let t = r.faces[e], n = y[e], i = t.normal, a = G(t.center, 1 - o * .25), c = n.map((e) => U(W(G(e, .86), G(a, .14)), G(i, s)));
+		let t = r.faces[e], n = y[e], i = t.normal, a = W(t.center, 1 - o * .25), c = n.map((e) => H(U(W(e, .86), W(a, .14)), W(i, s)));
 		for (let e = 0; e < n.length; e++) {
-			let t = (e + 1) % n.length, r = n[e], a = n[t], o = c[e], s = c[t], l = J(q(U(a, r), U(o, r))), u = K(l, i) >= 0 ? l : G(l, -1);
+			let t = (e + 1) % n.length, r = n[e], a = n[t], o = c[e], s = c[t], l = q(K(H(a, r), H(o, r))), u = G(l, i) >= 0 ? l : W(l, -1);
 			v(r, a, s, u, u, u, S, S, S, .88, .88, .66), v(r, s, o, u, u, u, S, S, S, .88, .66, .66);
 		}
 	}
 	for (let e of b.values()) {
 		if (e.length !== 2) continue;
-		let t = e[0], n = e[1], r = t.insetA, a = t.insetB, s = n.vA === t.vA ? n.insetA : n.insetB, c = n.vB === t.vB ? n.insetB : n.insetA, l = J(W(t.normal, n.normal)), u = q(U(s, r), U(c, r)), d = K(u, G(W(W(r, a), W(s, c)), .25)) >= 0;
+		let t = e[0], n = e[1], r = t.insetA, a = t.insetB, s = n.vA === t.vA ? n.insetA : n.insetB, c = n.vB === t.vB ? n.insetB : n.insetA, l = q(U(t.normal, n.normal)), u = K(H(s, r), H(c, r)), d = G(u, W(U(U(r, a), U(s, c)), .25)) >= 0;
 		if (i.splitBevelNormals || C === 1) {
-			let e = i.splitBevelNormals ? d ? J(u) : G(J(u), -1) : l, o = i.splitBevelNormals ? e : T(r, t.normal), f = i.splitBevelNormals ? e : T(a, t.normal), p = i.splitBevelNormals ? e : T(s, n.normal), m = i.splitBevelNormals ? e : T(c, n.normal), h = i.splitBevelNormals ? .96 : .5;
+			let e = i.splitBevelNormals ? d ? q(u) : W(q(u), -1) : l, o = i.splitBevelNormals ? e : T(r, t.normal), f = i.splitBevelNormals ? e : T(a, t.normal), p = i.splitBevelNormals ? e : T(s, n.normal), m = i.splitBevelNormals ? e : T(c, n.normal), h = i.splitBevelNormals ? .96 : .5;
 			d ? (v(r, s, c, o, p, m, S, S, S, h, h, h), v(r, c, a, o, m, f, S, S, S, h, h, h)) : (v(r, c, s, o, m, p, S, S, S, h, h, h), v(r, a, c, o, f, m, S, S, S, h, h, h));
 		} else {
 			let e = o * (C >= 3 ? .42 : .24), i = T(r, t.normal), u = T(a, t.normal), f = T(s, n.normal), p = T(c, n.normal), m = [], h = [], g = [], _ = [], y = [];
 			for (let t = 0; t <= C; t++) {
-				let n = t / C, o = Math.sin(n * Math.PI), d = W(G(r, 1 - n), G(s, n)), v = W(G(a, 1 - n), G(c, n)), b = W(d, G(l, o * e)), x = W(v, G(l, o * e));
+				let n = t / C, o = Math.sin(n * Math.PI), d = U(W(r, 1 - n), W(s, n)), v = U(W(a, 1 - n), W(c, n)), b = U(d, W(l, o * e)), x = U(v, W(l, o * e));
 				m.push(b), h.push(x);
-				let S = J(W(G(i, 1 - n), G(f, n))), w = J(W(G(u, 1 - n), G(p, n)));
+				let S = q(U(W(i, 1 - n), W(f, n))), w = q(U(W(u, 1 - n), W(p, n)));
 				g.push(S), _.push(w), y.push(.5 + o * .5);
 			}
 			for (let e = 0; e < C; e++) {
@@ -4843,7 +5375,7 @@ function kt(e, t = "standard", n = 1) {
 	}
 	for (let [e, n] of x.entries()) {
 		if (n.length < 3) continue;
-		let a = r.vertices[e], s = J(a), c = J(q(Math.abs(s[1]) < .9 ? [
+		let a = r.vertices[e], s = q(a), c = q(K(Math.abs(s[1]) < .9 ? [
 			0,
 			1,
 			0
@@ -4851,31 +5383,31 @@ function kt(e, t = "standard", n = 1) {
 			1,
 			0,
 			0
-		], s)), l = J(q(s, c)), u = [...n].sort((e, t) => {
-			let n = U(e.pt, a), r = U(t.pt, a);
-			return Math.atan2(K(n, l), K(n, c)) - Math.atan2(K(r, l), K(r, c));
+		], s)), l = q(K(s, c)), u = [...n].sort((e, t) => {
+			let n = H(e.pt, a), r = H(t.pt, a);
+			return Math.atan2(G(n, l), G(n, c)) - Math.atan2(G(r, l), G(r, c));
 		}), d = 0, f = 0, p = 0;
 		for (let e of u) d += e.pt[0], f += e.pt[1], p += e.pt[2];
 		let m = [
 			d / u.length,
 			f / u.length,
 			p / u.length
-		], h = !i.splitBevelNormals && C > 1, g = o * (C >= 3 ? .42 : .24), _ = h ? W(m, G(s, g * 1.18)) : G(m, 1 + o * (t === "tumbled" ? .24 : .14)), y = (e) => i.splitBevelNormals ? s : T(e.pt, e.normal);
+		], h = !i.splitBevelNormals && C > 1, g = o * (C >= 3 ? .42 : .24), _ = h ? U(m, W(s, g * 1.18)) : W(m, 1 + o * (t === "tumbled" ? .24 : .14)), y = (e) => i.splitBevelNormals ? s : T(e.pt, e.normal);
 		for (let e = 0; e < u.length; e++) {
 			let t = (e + 1) % u.length, n = u[e], r = u[t], a = n.pt, o = r.pt, c = y(n), l = y(r);
 			if (h) {
-				let e = J(W(n.normal, r.normal)), t = [], i = [], u = [];
+				let e = q(U(n.normal, r.normal)), t = [], i = [], u = [];
 				for (let n = 0; n <= C; n++) {
-					let r = n / C, s = Math.sin(r * Math.PI), d = W(G(a, 1 - r), G(o, r));
-					t.push(W(d, G(e, s * g))), i.push(J(W(G(c, 1 - r), G(l, r)))), u.push(.5 + s * .5);
+					let r = n / C, s = Math.sin(r * Math.PI), d = U(W(a, 1 - r), W(o, r));
+					t.push(U(d, W(e, s * g))), i.push(q(U(W(c, 1 - r), W(l, r)))), u.push(.5 + s * .5);
 				}
 				for (let e = 0; e < C; e++) {
 					let n = t[e], r = t[e + 1], a = i[e], o = i[e + 1], c = u[e], l = u[e + 1];
-					K(q(U(n, _), U(r, _)), _) >= 0 ? v(_, n, r, s, a, o, S, S, S, 1, c, l) : v(_, r, n, s, o, a, S, S, S, 1, l, c);
+					G(K(H(n, _), H(r, _)), _) >= 0 ? v(_, n, r, s, a, o, S, S, S, 1, c, l) : v(_, r, n, s, o, a, S, S, S, 1, l, c);
 				}
 			} else {
 				let e = i.splitBevelNormals ? .96 : .5;
-				K(q(U(a, _), U(o, _)), _) >= 0 ? v(_, a, o, s, c, l, S, S, S, 1, e, e) : v(_, o, a, s, l, c, S, S, S, 1, e, e);
+				G(K(H(a, _), H(o, _)), _) >= 0 ? v(_, a, o, s, c, l, S, S, S, 1, e, e) : v(_, o, a, s, l, c, S, S, S, 1, e, e);
 			}
 		}
 	}
@@ -4904,27 +5436,27 @@ function kt(e, t = "standard", n = 1) {
 		]
 	};
 }
-function At(e, t = 1) {
-	let n = Y(e, t), r = [], i = 1e400, a = 1e400, o = 1e400, s = -1e400, c = -1e400, l = -1e400, u = (e, t, n, u, d) => {
+function Ft(e, t = 1) {
+	let n = Ot(e, t), r = [], i = 1e400, a = 1e400, o = 1e400, s = -1e400, c = -1e400, l = -1e400, u = (e, t, n, u, d) => {
 		r.push(e[0], e[1], e[2], t[0], t[1], t[2], n[0], n[1], u, d[0], d[1], d[2], d[3]), e[0] < i && (i = e[0]), e[1] < a && (a = e[1]), e[2] < o && (o = e[2]), e[0] > s && (s = e[0]), e[1] > c && (c = e[1]), e[2] > l && (l = e[2]);
 	};
 	for (let e = 0; e < n.faces.length; e++) {
-		let t = n.faces[e], r = t.normal, i = t.up, a = J(q(i, r)), o = [
+		let t = n.faces[e], r = t.normal, i = t.up, a = q(K(i, r)), o = [
 			a[0],
 			a[1],
 			a[2],
 			-1
 		], s = e % 5, c = Math.floor(e / 5), l = s / 5, d = c / 4, f = t.vertices.map((e) => n.vertices[e]), p = .001;
 		for (let e of f) {
-			let n = U(e, t.center);
-			p = Math.max(p, Math.hypot(K(n, a), K(n, i)));
+			let n = H(e, t.center);
+			p = Math.max(p, Math.hypot(G(n, a), G(n, i)));
 		}
 		let m = f.length === 3 ? .36 : f.length === 4 ? .41 : .43, h = (e) => {
-			let n = U(e, t.center), r = m / p, o = .5 + K(n, a) * r, s = .5 - K(n, i) * r;
+			let n = H(e, t.center), r = m / p, o = .5 + G(n, a) * r, s = .5 - G(n, i) * r;
 			return [l + o * .2, d + s * .25];
 		}, g = (e) => {
-			let t = J(e);
-			return J(W(G(r, .84), G(t, .16)));
+			let t = q(e);
+			return q(U(W(r, .84), W(t, .16)));
 		}, _ = f[0], v = g(_), y = h(_);
 		for (let e = 1; e < f.length - 1; e++) {
 			let t = f[e], n = f[e + 1];
@@ -4957,99 +5489,535 @@ function At(e, t = 1) {
 	};
 }
 // src/orc-dice-foundry/geometry/tray.ts
-var jt = 5.4, Mt = 1.65, Nt = 8, Pt = 8, Ft = 32;
-function It(e, t, n, r, i, a, o = 1, s = 1) {
-	e.push(t[0], t[1], t[2], a[0], a[1], a[2], 0, 0), e.push(n[0], n[1], n[2], a[0], a[1], a[2], o, 0), e.push(r[0], r[1], r[2], a[0], a[1], a[2], o, s), e.push(t[0], t[1], t[2], a[0], a[1], a[2], 0, 0), e.push(r[0], r[1], r[2], a[0], a[1], a[2], o, s), e.push(i[0], i[1], i[2], a[0], a[1], a[2], 0, s);
-}
-function Lt(e, t, n, r, i, a, o, s) {
-	let c = t * .5, l = n * .5, u = r * .5, d = Math.cos(s), f = Math.sin(s), p = (e, t, n) => [
-		i + e * d + n * f,
-		a + t,
-		o - e * f + n * d
-	], m = (e, t, n) => [
-		e * d + n * f,
-		t,
-		-e * f + n * d
+var It = 5.75, Lt = 1.62, Rt = 6, zt = Math.PI / 6, Bt = 8, Vt = 32, Ht = 16, Ut = 64, Wt = {
+	openFlat: 0,
+	bendCurl: 0,
+	placeLift: 0,
+	cornerRelax: 0
+};
+function Gt(e, t) {
+	return [
+		e[0] - t[0],
+		e[1] - t[1],
+		e[2] - t[2]
 	];
-	It(e, p(-c, l, u), p(c, l, u), p(c, l, -u), p(-c, l, -u), m(0, 1, 0), t * .3, r * .3), It(e, p(-c, -l, -u), p(c, -l, -u), p(c, -l, u), p(-c, -l, u), m(0, -1, 0)), It(e, p(-c, -l, u), p(c, -l, u), p(c, l, u), p(-c, l, u), m(0, 0, 1), t * .3, n * .3), It(e, p(c, -l, -u), p(-c, -l, -u), p(-c, l, -u), p(c, l, -u), m(0, 0, -1), t * .3, n * .3), It(e, p(c, -l, u), p(c, -l, -u), p(c, l, -u), p(c, l, u), m(1, 0, 0)), It(e, p(-c, -l, -u), p(-c, -l, u), p(-c, l, u), p(-c, l, -u), m(-1, 0, 0));
 }
-function Rt() {
-	let e = document.createElement("canvas");
-	e.width = 512, e.height = 512;
-	let t = e.getContext("2d", { willReadFrequently: !0 }), n = t.createRadialGradient(256, 256, 25.6, 256, 256, 266.24);
-	n.addColorStop(0, "#2a2e38"), n.addColorStop(.55, "#1d2028"), n.addColorStop(1, "#12141a"), t.fillStyle = n, t.fillRect(0, 0, 512, 512);
-	let r = t.getImageData(0, 0, 512, 512), i = r.data, a = 1337;
-	for (let e = 0; e < i.length; e += 4) {
-		a = a * 1664525 + 0x3c6ef35f >>> 0;
-		let t = ((a >>> 24) / 255 - .5) * 16;
-		i[e] = Math.max(0, Math.min(255, i[e] + t)), i[e + 1] = Math.max(0, Math.min(255, i[e + 1] + t)), i[e + 2] = Math.max(0, Math.min(255, i[e + 2] + t));
+function Kt(e, t) {
+	return [
+		e[1] * t[2] - e[2] * t[1],
+		e[2] * t[0] - e[0] * t[2],
+		e[0] * t[1] - e[1] * t[0]
+	];
+}
+function qt(e, t) {
+	return e[0] * t[0] + e[1] * t[1] + e[2] * t[2];
+}
+function Jt(e) {
+	let t = Math.hypot(e[0], e[1], e[2]);
+	return t < 1e-8 ? [
+		0,
+		1,
+		0
+	] : [
+		e[0] / t,
+		e[1] / t,
+		e[2] / t
+	];
+}
+function Yt(e, t, n, r, i, a, o, s) {
+	e.push(t[0], t[1], t[2], i[0], i[1], i[2], a[0], a[1]), e.push(n[0], n[1], n[2], i[0], i[1], i[2], o[0], o[1]), e.push(r[0], r[1], r[2], i[0], i[1], i[2], s[0], s[1]);
+}
+function Xt(e, t, n, r, i, a, o = [0, 0], s = [1, 0], c = [1, 1], l = [0, 1]) {
+	let u = Kt(Gt(n, t), Gt(r, t)), d = Math.hypot(u[0], u[1], u[2]), f = Jt(a), p, m = !1;
+	if (d < 1e-8) p = f;
+	else {
+		let e = [
+			u[0] / d,
+			u[1] / d,
+			u[2] / d
+		];
+		qt(e, f) < 0 ? (m = !0, p = [
+			-e[0],
+			-e[1],
+			-e[2]
+		]) : p = e;
 	}
-	t.putImageData(r, 0, 0), t.strokeStyle = "rgba(217, 178, 99, 0.24)", t.lineWidth = 1.5;
-	for (let e of [
-		.18,
-		.34,
-		.45
-	]) t.beginPath(), t.arc(256, 256, 512 * e, 0, Math.PI * 2), t.stroke();
-	t.strokeStyle = "rgba(217, 178, 99, 0.16)", t.lineWidth = 1;
-	for (let e = 0; e < 8; e++) {
-		let n = e * Math.PI / 4;
-		t.beginPath(), t.moveTo(256 + Math.cos(n) * 512 * .18, 256 + Math.sin(n) * 512 * .18), t.lineTo(256 + Math.cos(n) * 512 * .46, 256 + Math.sin(n) * 512 * .46), t.stroke();
+	m ? (Yt(e, t, r, n, p, o, c, s), Yt(e, t, i, r, p, o, l, c)) : (Yt(e, t, n, r, p, o, s, c), Yt(e, t, r, i, p, o, c, l));
+}
+function Zt(e, t, n, r, i, a = 14) {
+	let o = Jt(n), s = Jt(Kt(Math.abs(o[1]) < .92 ? [
+		0,
+		1,
+		0
+	] : [
+		1,
+		0,
+		0
+	], o)), c = Jt(Kt(o, s)), l = (e, n, r) => {
+		let i = Math.cos(e) * n, a = Math.sin(e) * n;
+		return [
+			t[0] + s[0] * i + c[0] * a + o[0] * r,
+			t[1] + s[1] * i + c[1] * a + o[1] * r,
+			t[2] + s[2] * i + c[2] * a + o[2] * r
+		];
+	}, u = r * .78, d = i * .65, f = l(0, 0, i + .006), p = r * .44;
+	for (let t = 0; t < a; t++) {
+		let n = t * Math.PI * 2 / a, m = (t + 1) * Math.PI * 2 / a, h = (n + m) * .5, g = Jt([
+			s[0] * Math.cos(h) + c[0] * Math.sin(h),
+			s[1] * Math.cos(h) + c[1] * Math.sin(h),
+			s[2] * Math.cos(h) + c[2] * Math.sin(h)
+		]), _ = l(n, r, 0), v = l(m, r, 0), y = l(n, r, d), b = l(m, r, d), x = l(n, u, i), S = l(m, u, i), C = l(n, p, i + .005), w = l(m, p, i + .005);
+		Xt(e, _, v, b, y, g), Xt(e, y, b, S, x, [
+			g[0] * .68 + o[0] * .73,
+			g[1] * .68 + o[1] * .73,
+			g[2] * .68 + o[2] * .73
+		]), Xt(e, x, S, w, C, o), qt(Kt(Gt(C, f), Gt(w, f)), o) >= 0 ? Yt(e, f, C, w, o, [.5, .5], [1, 0], [1, 1]) : Yt(e, f, w, C, o, [.5, .5], [1, 1], [1, 0]);
 	}
-	t.strokeStyle = "rgba(217, 178, 99, 0.28)", t.lineWidth = 2, t.beginPath();
-	for (let e = 0; e < 8; e++) {
-		let n = e * Math.PI / 4 + Math.PI / 8, r = 256 + Math.cos(n) * 512 * .44, i = 256 + Math.sin(n) * 512 * .44;
-		e === 0 ? t.moveTo(r, i) : t.lineTo(r, i);
+}
+function Qt(e, t, n, r, i, a = !1) {
+	let o = e.createRadialGradient(t, n, 0, t, n, r * 2.1);
+	a ? (o.addColorStop(0, `rgba(238, 222, 198, ${i * .68})`), o.addColorStop(.42, `rgba(192, 162, 206, ${i * .24})`), o.addColorStop(1, "rgba(130, 88, 150, 0)")) : (o.addColorStop(0, `rgba(232, 222, 242, ${i * .62})`), o.addColorStop(.42, `rgba(182, 154, 204, ${i * .22})`), o.addColorStop(1, "rgba(120, 82, 148, 0)")), e.fillStyle = o, e.beginPath(), e.arc(t, n, r * 2.1, 0, Math.PI * 2), e.fill();
+	let s = r * 1.78, c = r * .3;
+	e.fillStyle = a ? `rgba(242, 228, 206, ${Math.min(.95, i * .96)})` : `rgba(234, 226, 244, ${Math.min(.92, i * .92)})`, e.beginPath(), e.moveTo(t, n - s), e.lineTo(t + c, n - c), e.lineTo(t + s, n), e.lineTo(t + c, n + c), e.lineTo(t, n + s), e.lineTo(t - c, n + c), e.lineTo(t - s, n), e.lineTo(t - c, n - c), e.closePath(), e.fill();
+}
+function $t(e, t, n, r, i, a, o = !0) {
+	if (!(t.length < 2)) {
+		e.save(), e.lineCap = "round", e.lineJoin = "round", e.strokeStyle = "rgba(22, 7, 28, 0.45)", e.lineWidth = r * 1.9, e.beginPath(), e.moveTo(t[0][0] + 1.2, t[0][1] + 1.4);
+		for (let n = 1; n < t.length; n++) e.lineTo(t[n][0] + 1.2, t[n][1] + 1.4);
+		n && e.closePath(), e.stroke(), e.strokeStyle = "rgba(202, 174, 222, 0.22)", e.lineWidth = r * 2.1, e.beginPath(), e.moveTo(t[0][0], t[0][1]);
+		for (let n = 1; n < t.length; n++) e.lineTo(t[n][0], t[n][1]);
+		n && e.closePath(), e.stroke(), e.strokeStyle = a, e.lineWidth = r, e.beginPath(), e.moveTo(t[0][0], t[0][1]);
+		for (let n = 1; n < t.length; n++) e.lineTo(t[n][0], t[n][1]);
+		n && e.closePath(), e.stroke(), e.restore();
+		for (let n = 0; n < t.length; n++) Qt(e, t[n][0], t[n][1], i, .84, o);
 	}
-	t.closePath(), t.stroke();
-	let o = t.getImageData(0, 0, 512, 512).data;
+}
+function en() {
+	let e = 1024, t = 1024, n = 1280;
+	if (typeof document > "u") {
+		let t = new Uint8Array(e * n * 4);
+		for (let e = 0; e < t.length; e += 4) t[e] = 68, t[e + 1] = 31, t[e + 2] = 74, t[e + 3] = 255;
+		return {
+			width: e,
+			height: n,
+			rgba: t
+		};
+	}
+	let r = document.createElement("canvas");
+	r.width = e, r.height = n;
+	let i = r.getContext("2d", { willReadFrequently: !0 }), a = i.createRadialGradient(512, 492, e * .04, 512, 512, e * .54);
+	a.addColorStop(0, "#4a2450"), a.addColorStop(.44, "#3d1c43"), a.addColorStop(.78, "#2f1435"), a.addColorStop(1, "#210c26"), i.fillStyle = a, i.fillRect(0, 0, e, t), i.save();
+	for (let t = 0; t < 10; t++) {
+		let n = t * 2.399963 + .6, r = (.14 + t * 41 % 100 * .0031) * e, a = 512 + Math.cos(n) * r, o = 512 + Math.sin(n) * r, s = 150 + t * 47 % 120, c = t % 2 == 0, l = i.createRadialGradient(a, o, 0, a, o, s);
+		l.addColorStop(0, c ? "rgba(104, 60, 112, 0.055)" : "rgba(20, 7, 26, 0.08)"), l.addColorStop(1, "rgba(54, 24, 62, 0)"), i.fillStyle = l, i.beginPath(), i.arc(a, o, s, 0, Math.PI * 2), i.fill();
+	}
+	i.restore();
+	let o = i.createLinearGradient(0, t, 0, n);
+	o.addColorStop(0, "#46214c"), o.addColorStop(.16, "#3d1c43"), o.addColorStop(.72, "#321638"), o.addColorStop(.9, "#230d28"), o.addColorStop(1, "#18071c"), i.fillStyle = o, i.fillRect(0, t, e, 256);
+	let s = i.createLinearGradient(0, t, e * .16, t);
+	s.addColorStop(0, "rgba(16, 5, 22, 0.42)"), s.addColorStop(.5, "rgba(16, 5, 22, 0.12)"), s.addColorStop(1, "rgba(16, 5, 22, 0)"), i.fillStyle = s, i.fillRect(0, t, e * .17, 256);
+	let c = i.createLinearGradient(e, t, e * .84, t);
+	c.addColorStop(0, "rgba(16, 5, 22, 0.42)"), c.addColorStop(.5, "rgba(16, 5, 22, 0.12)"), c.addColorStop(1, "rgba(16, 5, 22, 0)"), i.fillStyle = c, i.fillRect(e * .83, t, e * .17, 256), i.save(), i.strokeStyle = "rgba(20, 6, 26, 0.56)", i.lineWidth = 2.6, i.beginPath(), i.moveTo(0, 1044), i.lineTo(e, 1044), i.stroke(), i.strokeStyle = "rgba(132, 86, 146, 0.30)", i.lineWidth = 1.4, i.setLineDash([7, 5]), i.beginPath(), i.moveTo(0, 1048), i.lineTo(e, 1048), i.stroke(), i.restore();
+	let l = i.getImageData(0, 0, e, n), u = l.data, d = 918273;
+	for (let r = 0; r < n; r++) {
+		let n = r >= t ? 1.6 : 2.6, i = Math.sin(r * .55) * 1.1;
+		for (let t = 0; t < e; t++) {
+			d = d * 1664525 + 0x3c6ef35f >>> 0;
+			let a = ((d >>> 24) / 255 - .5) * 17.5, o = Math.cos(t * .55) * .9 + i, s = a + Math.sin(t * .026 + r * .019 + Math.cos(t * .009 - r * .014) * 2) * n + o * .55, c = (r * e + t) * 4;
+			u[c] = Math.max(0, Math.min(255, u[c] + s * .92)), u[c + 1] = Math.max(0, Math.min(255, u[c + 1] + s * .56)), u[c + 2] = Math.max(0, Math.min(255, u[c + 2] + s * .96));
+		}
+	}
+	i.putImageData(l, 0, 0);
+	let f = e * .435;
+	i.save(), i.strokeStyle = "rgba(14, 4, 20, 0.52)", i.lineWidth = 22, i.beginPath();
+	for (let t = 0; t < 6; t++) {
+		let n = t * Math.PI / 3, r = 512 + e * .472 * Math.cos(n), a = 512 + e * .472 * Math.sin(n);
+		t === 0 ? i.moveTo(r, a) : i.lineTo(r, a);
+	}
+	i.closePath(), i.stroke(), i.strokeStyle = "rgba(206, 184, 224, 0.24)", i.lineWidth = 1.5, i.setLineDash([6, 6]), i.beginPath();
+	for (let e = 0; e < 6; e++) {
+		let t = e * Math.PI / 3, n = 512 + Math.cos(t) * f, r = 512 + Math.sin(t) * f;
+		e === 0 ? i.moveTo(n, r) : i.lineTo(n, r);
+	}
+	i.closePath(), i.stroke(), i.setLineDash([]);
+	let p = e * .398;
+	i.strokeStyle = "rgba(216, 196, 232, 0.16)", i.lineWidth = 1.05, i.beginPath();
+	for (let e = 0; e < 6; e++) {
+		let t = e * Math.PI / 3, n = 512 + Math.cos(t) * p, r = 512 + Math.sin(t) * p;
+		e === 0 ? i.moveTo(n, r) : i.lineTo(n, r);
+	}
+	i.closePath(), i.stroke();
+	for (let e = 0; e < 6; e++) {
+		let t = e * Math.PI / 3;
+		Qt(i, 512 + Math.cos(t) * p, 512 + Math.sin(t) * p, 4, .56, e % 2 == 0);
+	}
+	i.strokeStyle = "rgba(214, 194, 230, 0.20)", i.lineWidth = 1.3, i.beginPath(), i.arc(512, 512, 306, 0, Math.PI * 2), i.stroke(), i.strokeStyle = "rgba(222, 204, 236, 0.16)", i.lineWidth = 1.1, i.setLineDash([4, 8]), i.beginPath(), i.arc(512, 512, 268, 0, Math.PI * 2), i.stroke(), i.setLineDash([]), i.strokeStyle = "rgba(216, 196, 232, 0.21)", i.lineWidth = 1.15;
+	for (let e = 0; e < 36; e++) {
+		let t = e * Math.PI * 2 / 36, n = e % 6 == 0, r = n ? 292 : 299, a = n ? 318 : 310;
+		i.beginPath(), i.moveTo(512 + Math.cos(t) * r, 512 + Math.sin(t) * r), i.lineTo(512 + Math.cos(t) * a, 512 + Math.sin(t) * a), i.stroke();
+	}
+	let m = [], h = [];
+	for (let e = 0; e < 6; e++) {
+		let t = e * Math.PI / 3 - Math.PI / 2;
+		m.push([512 + Math.cos(t) * 246, 512 + Math.sin(t) * 246]);
+	}
+	for (let e = 0; e < 3; e++) {
+		let t = e * Math.PI * 2 / 3 - Math.PI / 2;
+		h.push([512 + Math.cos(t) * 128, 512 + Math.sin(t) * 128]);
+	}
+	i.strokeStyle = "rgba(218, 198, 234, 0.26)", i.lineWidth = 1.5, i.beginPath();
+	for (let e = 0; e < 6; e++) e === 0 ? i.moveTo(m[e][0], m[e][1]) : i.lineTo(m[e][0], m[e][1]);
+	i.closePath(), i.stroke(), i.strokeStyle = "rgba(228, 212, 240, 0.22)", i.lineWidth = 1.35, i.beginPath(), i.moveTo(h[0][0], h[0][1]), i.lineTo(h[1][0], h[1][1]), i.lineTo(h[2][0], h[2][1]), i.closePath(), i.stroke(), i.strokeStyle = "rgba(210, 190, 228, 0.20)", i.lineWidth = 1.2;
+	let g = [
+		[h[0], m[0]],
+		[h[0], m[1]],
+		[h[0], m[5]],
+		[h[1], m[1]],
+		[h[1], m[2]],
+		[h[1], m[3]],
+		[h[2], m[3]],
+		[h[2], m[4]],
+		[h[2], m[5]]
+	];
+	for (let [e, t] of g) i.beginPath(), i.moveTo(e[0], e[1]), i.lineTo(t[0], t[1]), i.stroke();
+	for (let e = 0; e < 6; e++) Qt(i, m[e][0], m[e][1], e % 2 == 0 ? 5.6 : 4.2, .74, e % 2 == 0);
+	for (let e = 0; e < 3; e++) Qt(i, h[e][0], h[e][1], 5, .72, !0);
+	let _ = "rgba(236, 224, 240, 0.78)", v = [
+		[394, 459],
+		[428, 483.44],
+		[428, 528.56],
+		[394, 553],
+		[360, 528.56],
+		[360, 483.44]
+	];
+	$t(i, v, !0, 2.7, 4.6, _, !0), i.strokeStyle = "rgba(222, 206, 236, 0.26)", i.lineWidth = 1.15, i.beginPath(), i.moveTo(v[0][0], v[0][1]), i.lineTo(394, 506), i.lineTo(v[3][0], v[3][1]), i.stroke(), Qt(i, 394, 506, 3.2, .62, !1);
+	let y = [
+		[485, 553],
+		[485, 510],
+		[485, 459]
+	], b = [
+		[485, 459],
+		[528, 459],
+		[547, 483.44],
+		[528, 510],
+		[485, 510]
+	], x = [[518, 510], [549, 553]];
+	$t(i, y, !1, 2.7, 4.6, _, !0), $t(i, b, !1, 2.7, 4.4, _, !0), $t(i, x, !1, 2.7, 4.8, _, !0);
+	let S = [
+		[663, 474.04],
+		[636, 459],
+		[601, 484.38],
+		[601, 527.62],
+		[636, 553],
+		[663, 537.96]
+	];
+	$t(i, S, !1, 2.7, 4.6, _, !0), i.strokeStyle = "rgba(218, 198, 236, 0.27)", i.lineWidth = 1.15, i.setLineDash([4, 5]);
+	let C = [
+		[v[1], y[2]],
+		[v[2], y[0]],
+		[b[2], S[2]],
+		[x[1], S[3]],
+		[v[0], h[0]],
+		[S[1], h[0]],
+		[v[4], h[2]],
+		[S[4], h[1]]
+	];
+	for (let [e, t] of C) i.beginPath(), i.moveTo(e[0], e[1]), i.lineTo(t[0], t[1]), i.stroke();
+	i.setLineDash([]), i.font = "600 17px \"Cinzel\", Georgia, serif", i.textAlign = "center", i.textBaseline = "middle", i.fillStyle = "rgba(228, 214, 238, 0.46)", i.fillText("O P E N   R O L L   C L I E N T", 512, 670), Qt(i, 362, 670, 3.4, .66, !0), Qt(i, 662, 670, 3.4, .66, !0);
+	let w = 424242, T = () => (w = w * 1664525 + 0x3c6ef35f >>> 0, (w >>> 8) / 16777216);
+	for (let t = 0; t < 58; t++) {
+		let n = T() * Math.PI * 2, r = 150 + T() * 260, a = 512 + Math.cos(n) * r, o = 512 + Math.sin(n) * r;
+		if (!(Math.hypot(a - 512, o - 512) > e * .415)) {
+			if (t % 10 == 0) Qt(i, a, o, 2.4 + T() * 1.2, .46, t % 20 == 0);
+			else {
+				let e = .9 + T() * 1.2;
+				i.fillStyle = `rgba(226, 210, 240, ${.2 + T() * .28})`, i.beginPath(), i.arc(a, o, e, 0, Math.PI * 2), i.fill();
+			}
+		}
+	}
+	i.globalCompositeOperation = "source-atop", i.fillStyle = "rgba(60, 26, 68, 0.09)";
+	for (let n = 0; n < t; n += 3) i.fillRect(0, n, e, 1);
+	i.restore();
+	let E = i.getImageData(0, 0, e, n).data;
 	return {
-		width: 512,
-		height: 512,
-		rgba: new Uint8Array(o)
+		width: e,
+		height: n,
+		rgba: new Uint8Array(E)
 	};
 }
-function zt() {
+function tn() {
+	if (typeof document > "u") {
+		let e = /* @__PURE__ */ new Uint8Array(262144);
+		for (let t = 0; t < e.length; t += 4) e[t] = 28, e[t + 1] = 27, e[t + 2] = 33, e[t + 3] = 255;
+		return {
+			width: 256,
+			height: 256,
+			rgba: e
+		};
+	}
 	let e = document.createElement("canvas");
 	e.width = 256, e.height = 256;
 	let t = e.getContext("2d", { willReadFrequently: !0 });
-	t.fillStyle = "#332017", t.fillRect(0, 0, 256, 256);
-	for (let e = 0; e < 256; e++) {
-		let n = Math.sin(e * .22) * .5 + .5, r = Math.sin(e * .65 + n * 3) * 14;
-		t.fillStyle = `rgb(${Math.max(0, Math.min(255, Math.round(58 + r)))},${Math.max(0, Math.min(255, Math.round(36 + r * .65)))},${Math.max(0, Math.min(255, Math.round(26 + r * .45)))})`, t.fillRect(0, e, 256, 1);
+	t.fillStyle = "#1b1b20", t.fillRect(0, 0, 256, 256);
+	let n = t.getImageData(0, 0, 256, 256), r = n.data, i = 77113;
+	for (let e = 0; e < 256; e++) for (let t = 0; t < 256; t++) {
+		i = i * 1664525 + 0x3c6ef35f >>> 0;
+		let n = ((i >>> 24) / 255 - .5) * 14, a = Math.sin(t * .68 + Math.cos(e * .58) * 1.4) * Math.cos(e * .68 + Math.sin(t * .58) * 1.4) * 7.8, o = Math.max(12, Math.min(54, Math.round(26 + a + n * .6))), s = (e * 256 + t) * 4;
+		r[s] = o, r[s + 1] = o, r[s + 2] = Math.min(62, o + 3), r[s + 3] = 255;
 	}
-	let n = t.getImageData(0, 0, 256, 256).data;
+	t.putImageData(n, 0, 0), t.strokeStyle = "rgba(90, 88, 100, 0.54)", t.lineWidth = 1.6, t.setLineDash([7, 5]), t.beginPath(), t.moveTo(0, 14), t.lineTo(256, 14), t.moveTo(0, 242), t.lineTo(256, 242), t.stroke();
+	let a = t.getImageData(0, 0, 256, 256).data;
 	return {
 		width: 256,
 		height: 256,
-		rgba: new Uint8Array(n)
+		rgba: new Uint8Array(a)
 	};
 }
-function Bt() {
-	let e = [], t = jt * 1.12;
-	for (let n = 0; n < 8; n++) {
-		let r = n * Math.PI * 2 / 8 + Math.PI / 8, i = (n + 1) * Math.PI * 2 / 8 + Math.PI / 8, a = Math.cos(r) * t, o = Math.sin(r) * t, s = Math.cos(i) * t, c = Math.sin(i) * t;
-		e.push(0, 0, 0, 0, 1, 0, .5, .5), e.push(s, 0, c, 0, 1, 0, .5 + Math.cos(i) * .48, .5 + Math.sin(i) * .48), e.push(a, 0, o, 0, 1, 0, .5 + Math.cos(r) * .48, .5 + Math.sin(r) * .48);
+function nn(e, t, n, r, i) {
+	let a = e.length / 8, o = new Float32Array(a * 16), s = Math.cos(Math.PI / 6), c = Math.PI / 3, l = t * s, u = Math.atan2(r, n - t), d = Math.cos(u), f = Math.sin(u);
+	for (let t = 0; t < a; t++) {
+		let r = t * 8, a = t * 16, s = e[r], u = e[r + 1], p = e[r + 2], m = e[r + 3], h = e[r + 4], g = e[r + 5], _ = Math.hypot(s, p), v = _ > 1e-6 ? s / _ : 1, y = _ > 1e-6 ? p / _ : 0, b = Math.atan2(p, s), x = (b % c + c) % c - c * .5, S = l / Math.max(.5, Math.cos(x)), C = _ - S, w = u, T = 0;
+		u > .002 ? T = 1 : C > .01 && u > i + .015 && (T = Math.max(0, Math.min(1, (u - i) / Math.max(.01, -i))));
+		let E = 0, D = 0, O = 0, k = 0, A = 0, ee = 0;
+		if (T > 1e-4) {
+			let e = C * d + w * f, t = -C * f + w * d, n = S + e, r = v * n, a = y * n, o = Math.max(i - .07, t);
+			E = (r - s) * T, D = (o - u) * T, O = (a - p) * T;
+			let c = m * v + g * y, l = m - v * c, _ = g - y * c, b = c * d + h * f, x = -c * f + h * d, te = l + v * b, j = x, M = _ + y * b;
+			k = (te - m) * T, A = (j - h) * T, ee = (M - g) * T;
+		}
+		let te = s / 9, j = Math.cos(te), M = Math.sin(te), N = 9 - u, ne = M * N, re = 9 - j * N, ie = m * j - h * M, ae = m * M + h * j, P = Math.min(1.25, _ / (n + .5)), oe = 2.15 - P * P * .68 + Math.sin(b * 3) * .06 * P, se = -.055 * P, ce = Math.abs(x) / (c * .5), le = Math.max(0, Math.min(1, (ce - .56) / .44)), F = Math.max(0, Math.min(1, u / .55)), ue = le * le * (3 - 2 * le) * F;
+		o[a] = E, o[a + 1] = D, o[a + 2] = O, o[a + 3] = k, o[a + 4] = A, o[a + 5] = ee, o[a + 6] = ne - s, o[a + 7] = re - u, o[a + 8] = 0, o[a + 9] = ie - m, o[a + 10] = ae - h, o[a + 11] = 0, o[a + 12] = v * se, o[a + 13] = oe, o[a + 14] = y * se, o[a + 15] = ue;
 	}
-	let n = [], r = [], i = jt * Math.cos(Math.PI / 8), a = 2 * jt * Math.sin(Math.PI / 8), o = .72;
-	for (let e = 0; e < 8; e++) {
-		let t = e * Math.PI * 2 / 8, s = Math.cos(t), c = Math.sin(t), l = -t + Math.PI / 2, u = i + o * .48;
-		Lt(n, a + o * .96, Mt, o, s * u, Mt * .48, c * u, l);
-		let d = i + o * .48;
-		Lt(r, a + o * .55, .045, .11, s * d, Mt * .985, c * d, l);
-		let f = t + Math.PI / 8, p = 5.8464;
-		Lt(r, .26, .08, .26, Math.cos(f) * p, Mt * .99, Math.sin(f) * p, -f);
+	return o;
+}
+function rn() {
+	let e = [], t = [], n = [], r = It, i = 6.43, a = Lt, o = 5.96, s = 6.6 + .05, c = -.15, l = (e) => e % 6 * Math.PI * 2 / 6, u = (e, t, n) => e + (t - e) * n, d = (e, t, n) => [
+		u(e[0], t[0], n),
+		u(e[1], t[1], n),
+		u(e[2], t[2], n)
+	], f = (e, t, n) => [u(e[0], t[0], n), u(e[1], t[1], n)], p = (e, t, n, r, i, a, o, s, c, l, u, p) => {
+		let m = (e, a) => d(d(t, n, e), d(i, r, e), a), h = (e, t) => f(f(o, s, e), f(l, c, e), t);
+		for (let t = 0; t < p; t++) {
+			let n = t / p, r = (t + 1) / p;
+			for (let t = 0; t < u; t++) {
+				let i = t / u, o = (t + 1) / u;
+				Xt(e, m(i, n), m(o, n), m(o, r), m(i, r), a, h(i, n), h(o, n), h(o, r), h(i, r));
+			}
+		}
+	}, m = r * 1.008, h = .475;
+	for (let n = 0; n < 6; n++) {
+		let r = l(n), i = l(n + 1), a = [
+			0,
+			0,
+			0
+		], s = [
+			Math.cos(r) * m,
+			0,
+			Math.sin(r) * m
+		], u = [
+			Math.cos(i) * m,
+			0,
+			Math.sin(i) * m
+		], p = [.5, .4], g = [.5 + Math.cos(r) * h, (.5 + Math.sin(r) * h) * .8], _ = [.5 + Math.cos(i) * h, (.5 + Math.sin(i) * h) * .8], v = [
+			0,
+			c,
+			0
+		], y = [
+			Math.cos(r) * o,
+			c,
+			Math.sin(r) * o
+		], b = [
+			Math.cos(i) * o,
+			c,
+			Math.sin(i) * o
+		], x = (e, t, n, r, i, a, o, s) => {
+			let c = Kt(Gt(n, t), Gt(r, t)), l = [
+				0,
+				s,
+				0
+			];
+			c[1] * s >= 0 ? Yt(e, t, n, r, l, i, a, o) : Yt(e, t, r, n, l, i, o, a);
+		}, S = (e, t, n, r, i) => {
+			if (r === 0) return n;
+			let a = r / 6, o = i / r, s = d(n, e, a), c = d(n, t, a);
+			return d(s, c, o);
+		}, C = (e, t) => {
+			if (e === 0) return p;
+			let n = e / 6, r = t / e, i = f(p, g, n), a = f(p, _, n);
+			return f(i, a, r);
+		};
+		for (let n = 0; n < 6; n++) for (let r = 0; r <= n; r++) {
+			let i = S(s, u, a, n, r), o = S(s, u, a, n + 1, r), c = S(s, u, a, n + 1, r + 1);
+			x(e, i, o, c, C(n, r), C(n + 1, r), C(n + 1, r + 1), 1);
+			let l = S(y, b, v, n, r), d = S(y, b, v, n + 1, r), f = S(y, b, v, n + 1, r + 1);
+			x(t, l, d, f, [.5, .5], [1, 0], [1, 1], -1), r < n && (x(e, i, c, S(s, u, a, n, r + 1), C(n, r), C(n + 1, r + 1), C(n, r + 1), 1), x(t, l, f, S(y, b, v, n, r + 1), [.5, .5], [1, 1], [0, 1], -1));
+		}
 	}
-	let s = [], c = 1.15;
-	return It(s, [
+	for (let n = 0; n < 6; n++) {
+		let u = l(n), d = l(n + 1), f = n * Math.PI * 2 / 6 + zt, m = Math.cos(f), h = Math.sin(f), g = [
+			Math.cos(u) * r,
+			0,
+			Math.sin(u) * r
+		], _ = [
+			Math.cos(d) * r,
+			0,
+			Math.sin(d) * r
+		], v = [
+			Math.cos(u) * i,
+			a,
+			Math.sin(u) * i
+		], y = [
+			Math.cos(d) * i,
+			a,
+			Math.sin(d) * i
+		];
+		p(e, v, y, _, g, [
+			-m,
+			.36,
+			-h
+		], [.02, .818], [.98, .818], [.98, .99], [.02, .99], 8, 3);
+		let b = 6.505, x = 1.6560000000000001, S = [
+			Math.cos(u) * b,
+			x,
+			Math.sin(u) * b
+		], C = [
+			Math.cos(d) * b,
+			x,
+			Math.sin(d) * b
+		];
+		p(e, v, y, C, S, [
+			-m * .28,
+			.96,
+			-h * .28
+		], [.04, .814], [.96, .814], [.96, .832], [.04, .832], 8, 1);
+		let w = 6.614999999999999, T = [
+			Math.cos(u) * w,
+			1.6620000000000001,
+			Math.sin(u) * w
+		], E = [
+			Math.cos(d) * w,
+			1.6620000000000001,
+			Math.sin(d) * w
+		], D = [
+			Math.cos(u) * s,
+			1.6280000000000001,
+			Math.sin(u) * s
+		], O = [
+			Math.cos(d) * s,
+			1.6280000000000001,
+			Math.sin(d) * s
+		];
+		p(t, S, C, E, T, [
+			m * .08,
+			.99,
+			h * .08
+		], [0, .04], [2.4, .04], [2.4, .14], [0, .14], 8, 1), p(t, T, E, O, D, [
+			m * .65,
+			.76,
+			h * .65
+		], [0, .14], [2.4, .14], [2.4, .22], [0, .22], 8, 1);
+		let k = [
+			Math.cos(u) * o,
+			0,
+			Math.sin(u) * o
+		], A = [
+			Math.cos(d) * o,
+			0,
+			Math.sin(d) * o
+		];
+		p(t, D, O, A, k, [
+			m,
+			-.34,
+			h
+		], [0, .05], [2.2, .05], [2.2, .95], [0, .95], 8, 3);
+		let ee = [
+			Math.cos(u) * o,
+			c,
+			Math.sin(u) * o
+		];
+		p(t, k, A, [
+			Math.cos(d) * o,
+			c,
+			Math.sin(d) * o
+		], ee, [
+			m,
+			-.15,
+			h
+		], [0, .84], [2.2, .84], [2.2, .98], [0, .98], 8, 1);
+	}
+	for (let r = 0; r < 6; r++) {
+		let i = l(r), o = Math.cos(i), s = Math.sin(i), c = -s, u = o, d = (e, t, n) => [
+			o * e + c * n,
+			t,
+			s * e + u * n
+		], f = 5.92, p = 6.18, m = 7.109999999999999, h = .04, g = .24, _ = .155, v = .102, y = .088, b = .046;
+		for (let e of [-1, 1]) {
+			let n = e, r = d(f, h, n * g), i = d(6.59, 1.6640000000000001, n * g), a = d(6.08, .08, n * _), l = d(6.93, 1.6760000000000002, n * _), x = d(p, .12, n * v), S = d(m, 1.6820000000000002, n * v), C = [
+				c * n * .92 + o * .34,
+				.08,
+				u * n * .92 + s * .34
+			], w = [
+				c * n * .84 + o * .52,
+				.08,
+				u * n * .84 + s * .52
+			];
+			Xt(t, i, l, a, r, C, [.04, .08], [.34, .08], [.34, .92], [.04, .92]), Xt(t, l, S, x, a, w, [.34, .08], [.62, .08], [.62, .92], [.34, .92]);
+			let T = d(6.56, 1.6680000000000001, g * .56 * n), E = d(6.91, 1.6800000000000002, n * y), D = d(7.0649999999999995, 1.6860000000000002, n * b);
+			Xt(t, i, l, E, T, [
+				0,
+				1,
+				0
+			], [.08, .04], [.35, .04], [.35, .16], [.08, .16]), Xt(t, l, S, D, E, [
+				0,
+				1,
+				0
+			], [.35, .04], [.62, .04], [.62, .16], [.35, .16]);
+		}
+		let x = d(m, 1.6820000000000002, -.102), S = d(m, 1.6820000000000002, v), C = d(p, .12, -.102), w = d(p, .12, v);
+		Xt(t, x, S, w, C, [
+			o,
+			-.18,
+			s
+		], [.42, .08], [.58, .08], [.58, .92], [.42, .92]), Xt(t, d(7.0649999999999995, 1.6860000000000002, -.046), d(7.0649999999999995, 1.6860000000000002, b), S, x, [
+			0,
+			1,
+			0
+		], [.2, .04], [.8, .04], [.8, .16], [.2, .16]), Xt(t, d(f, h, -.24), d(f, h, g), w, C, [
+			0,
+			-1,
+			0
+		]);
+		let T = d(6.41, 1.6520000000000001, -.13), E = d(6.41, 1.6520000000000001, .13), D = d(6.91, 1.681, -.088), O = d(6.91, 1.681, y), k = d(7.061999999999999, 1.687, -.046), A = d(7.061999999999999, 1.687, b);
+		Xt(e, T, E, O, D, [
+			0,
+			1,
+			0
+		], [.1, .822], [.9, .822], [.76, .86], [.24, .86]), Xt(e, D, O, A, k, [
+			0,
+			1,
+			0
+		], [.24, .86], [.76, .86], [.64, .9], [.36, .9]);
+		let ee = a * .72;
+		for (let e of [-1, 1]) {
+			let t = e;
+			Zt(n, d(7.0304, ee, t * .19355), Jt([
+				c * t * .92 + o * .34,
+				.06,
+				u * t * .92 + s * .34
+			]), .145, .042, 14);
+		}
+	}
+	let g = [], _ = 1.15;
+	Xt(g, [
 		-1.15,
 		0,
-		c
+		_
 	], [
-		c,
+		_,
 		0,
-		c
+		_
 	], [
-		c,
+		_,
 		0,
 		-1.15
 	], [
@@ -5060,10 +6028,965 @@ function Bt() {
 		0,
 		1,
 		0
-	], 1, 1), {
+	], [0, 0], [1, 0], [1, 1], [0, 1]);
+	let v = new Float32Array(e), y = new Float32Array(t), b = new Float32Array(n);
+	return {
 		feltMesh: {
-			vertices: new Float32Array(e),
-			vertexCount: e.length / 8
+			vertices: v,
+			vertexCount: v.length / 8,
+			morphDeltas: nn(v, r, i, a, c)
+		},
+		woodMesh: {
+			vertices: y,
+			vertexCount: y.length / 8,
+			morphDeltas: nn(y, r, i, a, c)
+		},
+		brassMesh: {
+			vertices: b,
+			vertexCount: b.length / 8,
+			morphDeltas: nn(b, r, i, a, c)
+		},
+		shadowDiscMesh: {
+			vertices: new Float32Array(g),
+			vertexCount: g.length / 8
+		},
+		feltTexture: en(),
+		woodTexture: tn()
+	};
+}
+// src/orc-dice-foundry/geometry/tower.ts
+var an = {
+	shaftHalfW: 2.45,
+	shaftZBack: -5.65,
+	shaftZFront: -1.45,
+	wallThick: .36,
+	towerHeight: 9.2,
+	battlementHeight: 9.88,
+	exitArchHeight: 3.05,
+	exitArchHalfW: 2.28,
+	windowBottomY: 3.68,
+	windowTopY: 7.92,
+	windowHalfW: 1.72,
+	catchHalfW: 4.9,
+	catchZBack: -1.45,
+	catchZFront: 5.85,
+	catchChamfer: 1.28,
+	catchWallH: 1.52,
+	dropCenterX: 0,
+	dropCenterZ: -3.55,
+	dropStartY: 10.2,
+	baffles: [
+		{
+			z0: -5.65,
+			y0: 8.35,
+			z1: -3.85,
+			y1: 6.8,
+			thickness: .2,
+			anchor: "back"
+		},
+		{
+			z0: -1.45,
+			y0: 6.05,
+			z1: -3.25,
+			y1: 4.5,
+			thickness: .2,
+			anchor: "front"
+		},
+		{
+			z0: -5.65,
+			y0: 3.55,
+			z1: -1.35,
+			y1: .04,
+			thickness: .22,
+			anchor: "back"
+		}
+	]
+};
+function on(e, t) {
+	return [
+		e[0] - t[0],
+		e[1] - t[1],
+		e[2] - t[2]
+	];
+}
+function sn(e, t) {
+	return [
+		e[1] * t[2] - e[2] * t[1],
+		e[2] * t[0] - e[0] * t[2],
+		e[0] * t[1] - e[1] * t[0]
+	];
+}
+function cn(e, t) {
+	return e[0] * t[0] + e[1] * t[1] + e[2] * t[2];
+}
+function ln(e) {
+	let t = Math.hypot(e[0], e[1], e[2]);
+	return t < 1e-8 ? [
+		0,
+		1,
+		0
+	] : [
+		e[0] / t,
+		e[1] / t,
+		e[2] / t
+	];
+}
+function un(e, t, n, r, i, a, o, s) {
+	e.push(t[0], t[1], t[2], i[0], i[1], i[2], a[0], a[1]), e.push(n[0], n[1], n[2], i[0], i[1], i[2], o[0], o[1]), e.push(r[0], r[1], r[2], i[0], i[1], i[2], s[0], s[1]);
+}
+function J(e, t, n, r, i, a, o = [0, 0], s = [1, 0], c = [1, 1], l = [0, 1]) {
+	let u = sn(on(n, t), on(r, t)), d = Math.hypot(u[0], u[1], u[2]), f = ln(a), p, m = !1;
+	if (d < 1e-8) p = f;
+	else {
+		let e = [
+			u[0] / d,
+			u[1] / d,
+			u[2] / d
+		];
+		cn(e, f) < 0 ? (m = !0, p = [
+			-e[0],
+			-e[1],
+			-e[2]
+		]) : p = e;
+	}
+	m ? (un(e, t, r, n, p, o, c, s), un(e, t, i, r, p, o, l, c)) : (un(e, t, n, r, p, o, s, c), un(e, t, r, i, p, o, c, l));
+}
+function Y(e, t, n, r, i, a, o, s = .45, c) {
+	let l = Math.min(t, i), u = Math.max(t, i), d = Math.min(n, a), f = Math.max(n, a), p = Math.min(r, o), m = Math.max(r, o), h = u - l, g = f - d, _ = m - p, v = (e, t) => {
+		if (c) return [
+			[c[0], c[1]],
+			[c[2], c[1]],
+			[c[2], c[3]],
+			[c[0], c[3]]
+		];
+		let n = Math.max(.15, e * s), r = Math.max(.15, t * s);
+		return [
+			[0, 0],
+			[n, 0],
+			[n, r],
+			[0, r]
+		];
+	}, y = v(h, _);
+	J(e, [
+		l,
+		f,
+		p
+	], [
+		u,
+		f,
+		p
+	], [
+		u,
+		f,
+		m
+	], [
+		l,
+		f,
+		m
+	], [
+		0,
+		1,
+		0
+	], ...y), J(e, [
+		l,
+		d,
+		m
+	], [
+		u,
+		d,
+		m
+	], [
+		u,
+		d,
+		p
+	], [
+		l,
+		d,
+		p
+	], [
+		0,
+		-1,
+		0
+	], ...y);
+	let b = v(h, g);
+	J(e, [
+		l,
+		f,
+		m
+	], [
+		u,
+		f,
+		m
+	], [
+		u,
+		d,
+		m
+	], [
+		l,
+		d,
+		m
+	], [
+		0,
+		0,
+		1
+	], ...b), J(e, [
+		u,
+		f,
+		p
+	], [
+		l,
+		f,
+		p
+	], [
+		l,
+		d,
+		p
+	], [
+		u,
+		d,
+		p
+	], [
+		0,
+		0,
+		-1
+	], ...b);
+	let x = v(_, g);
+	J(e, [
+		u,
+		f,
+		m
+	], [
+		u,
+		f,
+		p
+	], [
+		u,
+		d,
+		p
+	], [
+		u,
+		d,
+		m
+	], [
+		1,
+		0,
+		0
+	], ...x), J(e, [
+		l,
+		f,
+		p
+	], [
+		l,
+		f,
+		m
+	], [
+		l,
+		d,
+		m
+	], [
+		l,
+		d,
+		p
+	], [
+		-1,
+		0,
+		0
+	], ...x);
+}
+function dn(e, t, n, r, i, a = 10) {
+	let o = ln(n), s = ln(sn(Math.abs(o[1]) < .92 ? [
+		0,
+		1,
+		0
+	] : [
+		1,
+		0,
+		0
+	], o)), c = ln(sn(o, s)), l = (e, n, r) => {
+		let i = Math.cos(e) * n, a = Math.sin(e) * n;
+		return [
+			t[0] + s[0] * i + c[0] * a + o[0] * r,
+			t[1] + s[1] * i + c[1] * a + o[1] * r,
+			t[2] + s[2] * i + c[2] * a + o[2] * r
+		];
+	}, u = l(0, 0, i + .008), d = r * .72;
+	for (let t = 0; t < a; t++) {
+		let n = t * Math.PI * 2 / a, f = (t + 1) * Math.PI * 2 / a, p = (n + f) * .5, m = ln([
+			s[0] * Math.cos(p) + c[0] * Math.sin(p),
+			s[1] * Math.cos(p) + c[1] * Math.sin(p),
+			s[2] * Math.cos(p) + c[2] * Math.sin(p)
+		]), h = l(n, r, 0), g = l(f, r, 0), _ = l(n, d, i), v = l(f, d, i);
+		J(e, h, g, v, _, [
+			m[0] * .8 + o[0] * .6,
+			m[1] * .8 + o[1] * .6,
+			m[2] * .8 + o[2] * .6
+		]), cn(sn(on(_, u), on(v, u)), o) >= 0 ? un(e, u, _, v, o, [.5, .5], [1, 0], [1, 1]) : un(e, u, v, _, o, [.5, .5], [1, 1], [1, 0]);
+	}
+}
+function fn(e, t, n, r, i, a, o, s, c = 7) {
+	let l = i - r;
+	for (let i of [-1, 1]) for (let u = 0; u < c; u++) {
+		let d = u / c, f = (u + 1) / c, p = i * n * (1 - d), m = i * n * (1 - f), h = r + l * Math.sin(d * Math.PI * .5) ** .78, g = r + l * Math.sin(f * Math.PI * .5) ** .78, _ = Math.min(p, m), v = Math.max(p, m), y = p < m ? h : g, b = p < m ? g : h;
+		J(e, [
+			_,
+			a,
+			s
+		], [
+			v,
+			a,
+			s
+		], [
+			v,
+			b,
+			s
+		], [
+			_,
+			y,
+			s
+		], [
+			0,
+			0,
+			1
+		], [0, 0], [.45, 0], [.45, .5], [0, .5]), J(e, [
+			v,
+			a,
+			o
+		], [
+			_,
+			a,
+			o
+		], [
+			_,
+			y,
+			o
+		], [
+			v,
+			b,
+			o
+		], [
+			0,
+			0,
+			-1
+		], [0, 0], [.45, 0], [.45, .5], [0, .5]);
+		let x = v - _, S = ln([
+			b - y,
+			-x,
+			0
+		]);
+		J(e, [
+			_,
+			y,
+			s
+		], [
+			v,
+			b,
+			s
+		], [
+			v,
+			b,
+			o
+		], [
+			_,
+			y,
+			o
+		], S, [0, 0], [.45, 0], [.45, .3], [0, .3]);
+		let C = (p + m) * .5, w = (h + g) * .5;
+		u % 2 == 1 && dn(t, [
+			C,
+			w + .14,
+			s + .01
+		], [
+			0,
+			0,
+			1
+		], .068, .036, 10);
+	}
+	let u = .28, d = s + .055;
+	Y(t, -.22 * .72, i - .04, s - .01, .22 * .72, i + u, d), dn(t, [
+		0,
+		i + u * .5,
+		d
+	], [
+		0,
+		0,
+		1
+	], .095, .042, 12);
+}
+function pn(e, t, n, r, i) {
+	let { z0: a, y0: o, z1: s, y1: c, thickness: l } = r, u = s - a, d = c - o, f = Math.hypot(u, d), p = u >= 0 ? 1 : -1, m = ln([
+		0,
+		Math.abs(u) / f,
+		-d * p / f
+	]), h = [
+		-m[0],
+		-m[1],
+		-m[2]
+	], g = -m[1] * l, _ = -m[2] * l, v = .042, y = m[1] * v, b = m[2] * v, x = [
+		-i,
+		o + y,
+		a + b
+	], S = [
+		i,
+		o + y,
+		a + b
+	], C = [
+		i,
+		c + y,
+		s + b
+	], w = [
+		-i,
+		c + y,
+		s + b
+	];
+	J(e, x, S, C, w, m, [.06, .825], [.94, .825], [.94, .965], [.06, .965]);
+	let T = [
+		-i,
+		o + g,
+		a + _
+	], E = [
+		i,
+		o + g,
+		a + _
+	], D = [
+		i,
+		c + g,
+		s + _
+	], O = [
+		-i,
+		c + g,
+		s + _
+	];
+	J(t, O, D, E, T, h, [0, 0], [1.4, 0], [1.4, 1.2], [0, 1.2]), J(t, w, C, D, O, ln([
+		0,
+		d,
+		u
+	]), [0, 0], [1.4, 0], [1.4, .2], [0, .2]);
+	let k = .032, A = c + y * .4, ee = s + b * .4;
+	Y(n, -i + .04, A - k, ee - k, i - .04, A + k, ee + k);
+}
+function mn(e) {
+	let t = [], n = [], r = [], i = an, a = i.shaftHalfW, o = a + i.wallThick, s = i.shaftZBack, c = i.shaftZFront, l = s - i.wallThick, u = c + i.wallThick, d = i.towerHeight, f = -.18, p = i.catchHalfW;
+	p + .24;
+	let m = i.catchZBack, h = i.catchZFront;
+	h + .24;
+	let g = i.catchChamfer, _ = i.catchWallH, v = (m + h) * .5, y = (h - m) * .5, b = [
+		[-p, m],
+		[p, m],
+		[p, h - g],
+		[p - g, h],
+		[-(p - g), h],
+		[-p, h - g]
+	], x = (e, t) => [.5 + e / (p * 1.12) * .455, (.5 + (t - v) / (y * 1.14) * .455) * .8], S = [
+		0,
+		0,
+		v
+	], C = x(0, v);
+	for (let e = 0; e < b.length; e++) {
+		let n = b[e], r = b[(e + 1) % b.length], i = [
+			n[0],
+			0,
+			n[1]
+		], a = [
+			r[0],
+			0,
+			r[1]
+		];
+		sn(on(a, S), on(i, S))[1] >= 0 ? un(t, S, a, i, [
+			0,
+			1,
+			0
+		], C, x(r[0], r[1]), x(n[0], n[1])) : un(t, S, i, a, [
+			0,
+			1,
+			0
+		], C, x(n[0], n[1]), x(r[0], r[1]));
+	}
+	J(t, [
+		-a,
+		0,
+		s
+	], [
+		a,
+		0,
+		s
+	], [
+		a,
+		0,
+		m + .05
+	], [
+		-a,
+		0,
+		m + .05
+	], [
+		0,
+		1,
+		0
+	], [.08, .86], [.92, .86], [.92, .96], [.08, .96]);
+	let w = -.045;
+	Y(n, -(o + .34), f, l - .32, o + .34, w, u + .1, .35);
+	let T = .24, E = [
+		[-(p + T), m - T * .45],
+		[p + T, m - T * .45],
+		[p + T, h - g + .1],
+		[p - g + .1, h + T],
+		[-(p - g + .1), h + T],
+		[-(p + T), h - g + .1]
+	], D = [
+		0,
+		w,
+		v
+	], O = [
+		0,
+		f,
+		v
+	];
+	for (let e = 0; e < E.length; e++) {
+		let t = E[e], r = E[(e + 1) % E.length], i = [
+			t[0],
+			w,
+			t[1]
+		], a = [
+			r[0],
+			w,
+			r[1]
+		], o = [
+			t[0],
+			f,
+			t[1]
+		], s = [
+			r[0],
+			f,
+			r[1]
+		];
+		sn(on(a, D), on(i, D))[1] >= 0 ? (un(n, D, a, i, [
+			0,
+			1,
+			0
+		], [.5, .5], [.6, .5], [.5, .6]), un(n, O, o, s, [
+			0,
+			-1,
+			0
+		], [.5, .5], [.5, .6], [.6, .5])) : (un(n, D, i, a, [
+			0,
+			1,
+			0
+		], [.5, .5], [.5, .6], [.6, .5]), un(n, O, s, o, [
+			0,
+			-1,
+			0
+		], [.5, .5], [.6, .5], [.5, .6]));
+		let c = r[0] - t[0], l = r[1] - t[1], u = Math.hypot(c, l) || 1, d = l / u, p = -c / u;
+		d * ((t[0] + r[0]) * .5) + p * ((t[1] + r[1]) * .5 - v) < 0 && (d = -d, p = -p), J(n, i, a, s, o, [
+			d,
+			0,
+			p
+		], [0, .1], [u * .4, .1], [u * .4, .9], [0, .9]);
+	}
+	let k = [
+		{
+			a: [-p, m],
+			b: [-o, m],
+			flare: .16
+		},
+		{
+			a: [o, m],
+			b: [p, m],
+			flare: .16
+		},
+		{
+			a: [p, m],
+			b: [p, h - g],
+			flare: .24
+		},
+		{
+			a: [p, h - g],
+			b: [p - g, h],
+			flare: .24
+		},
+		{
+			a: [p - g, h],
+			b: [-(p - g), h],
+			flare: .24
+		},
+		{
+			a: [-(p - g), h],
+			b: [-p, h - g],
+			flare: .24
+		},
+		{
+			a: [-p, h - g],
+			b: [-p, m],
+			flare: .24
+		}
+	], A = .22;
+	for (let e of k) {
+		let r = e.b[0] - e.a[0], i = e.b[1] - e.a[1], a = Math.hypot(r, i);
+		if (a < 1e-4) continue;
+		let o = i / a, s = -r / a, c = (e.a[0] + e.b[0]) * .5, l = (e.a[1] + e.b[1]) * .5;
+		o * c + s * (l - v) < 0 && (o = -o, s = -s);
+		let u = [
+			e.a[0],
+			0,
+			e.a[1]
+		], d = [
+			e.b[0],
+			0,
+			e.b[1]
+		], p = [
+			e.a[0] + o * e.flare,
+			_,
+			e.a[1] + s * e.flare
+		], m = [
+			e.b[0] + o * e.flare,
+			_,
+			e.b[1] + s * e.flare
+		];
+		J(t, p, m, d, u, [
+			-o,
+			.28,
+			-s
+		], [.03, .818], [.97, .818], [.97, .99], [.03, .99]);
+		let h = [
+			p[0] + o * .08,
+			_ + .04,
+			p[2] + s * .08
+		], g = [
+			m[0] + o * .08,
+			_ + .04,
+			m[2] + s * .08
+		];
+		J(t, p, m, g, h, [
+			-o * .2,
+			.98,
+			-s * .2
+		], [.05, .816], [.95, .816], [.95, .835], [.05, .835]);
+		let y = [
+			h[0] + o * A,
+			_ + .02,
+			h[2] + s * A
+		], b = [
+			g[0] + o * A,
+			_ + .02,
+			g[2] + s * A
+		], x = [
+			e.a[0] + o * .28,
+			f,
+			e.a[1] + s * .28
+		], S = [
+			e.b[0] + o * .28,
+			f,
+			e.b[1] + s * .28
+		];
+		J(n, h, g, b, y, [
+			o * .15,
+			.98,
+			s * .15
+		], [0, .04], [a * .5, .04], [a * .5, .18], [0, .18]), J(n, y, b, S, x, [
+			o,
+			-.22,
+			s
+		], [0, .06], [a * .5, .06], [a * .5, .94], [0, .94]);
+	}
+	let ee = [
+		[
+			p + .14,
+			h - g + .02,
+			.85,
+			.52
+		],
+		[
+			p - g + .02,
+			h + .14,
+			.52,
+			.85
+		],
+		[
+			-(p - g + .02),
+			h + .14,
+			-.52,
+			.85
+		],
+		[
+			-(p + .14),
+			h - g + .02,
+			-.85,
+			.52
+		],
+		[
+			p + .14,
+			m + .08,
+			.85,
+			-.52
+		],
+		[
+			-(p + .14),
+			m + .08,
+			-.85,
+			-.52
+		]
+	];
+	for (let [e, t, i, a] of ee) Y(n, e - .18, f, t - .18, e + .18, _ + .06, t + .18, .6), dn(r, [
+		e + i * .18,
+		_ * .72,
+		t + a * .18
+	], [
+		i,
+		.15,
+		a
+	], .115, .044, 12), dn(r, [
+		e,
+		_ + .065,
+		t
+	], [
+		0,
+		1,
+		0
+	], .095, .036, 12);
+	Y(n, -o, f, l, o, d, s, .42), J(t, [
+		-a,
+		d - .04,
+		s + .015
+	], [
+		a,
+		d - .04,
+		s + .015
+	], [
+		a,
+		.02,
+		s + .015
+	], [
+		-a,
+		.02,
+		s + .015
+	], [
+		0,
+		0,
+		1
+	], [.06, .825], [.94, .825], [.94, .985], [.06, .985]);
+	let te = (s + c) * .5, j = te - .56, M = te + .56, N = i.exitArchHeight + .18, ne = i.windowTopY - .28;
+	for (let e of [-1, 1]) {
+		let i = e * a, l = e * o, u = Math.min(i, l), p = Math.max(i, l);
+		Y(n, u, f, s, p, d, j, .42), Y(n, u, f, M, p, d, c, .42), Y(n, u, f, j, p, N, M, .42), Y(n, u, ne, j, p, d, M, .42);
+		let m = i - e * .012, h = [
+			-e,
+			0,
+			0
+		];
+		J(t, [
+			m,
+			d - .04,
+			s
+		], [
+			m,
+			d - .04,
+			j
+		], [
+			m,
+			.02,
+			j
+		], [
+			m,
+			.02,
+			s
+		], h, [.06, .825], [.46, .825], [.46, .985], [.06, .985]), J(t, [
+			m,
+			d - .04,
+			M
+		], [
+			m,
+			d - .04,
+			c
+		], [
+			m,
+			.02,
+			c
+		], [
+			m,
+			.02,
+			M
+		], h, [.54, .825], [.94, .825], [.94, .985], [.54, .985]), J(t, [
+			m,
+			N,
+			j
+		], [
+			m,
+			N,
+			M
+		], [
+			m,
+			.02,
+			M
+		], [
+			m,
+			.02,
+			j
+		], h, [.35, .86], [.65, .86], [.65, .985], [.35, .985]), Y(r, l - e * .02, N - .06, j - .1, l + e * .07, N + .06, M + .1), Y(r, l - e * .02, ne - .05, j - .1, l + e * .07, ne + .07, M + .1), Y(r, l - e * .01, N, j - .05, l + e * .05, ne, j + .04), Y(r, l - e * .01, N, M - .04, l + e * .05, ne, M + .05);
+	}
+	Y(n, -o, f, c, -i.exitArchHalfW, d, u, .42), Y(n, i.exitArchHalfW, f, c, o, d, u, .42);
+	let re = i.exitArchHeight - .62;
+	Y(n, -i.exitArchHalfW, re, c, -i.windowHalfW, d, u, .42), Y(n, i.windowHalfW, re, c, i.exitArchHalfW, d, u, .42), fn(n, r, i.exitArchHalfW, re, i.exitArchHeight, i.windowBottomY, c, u, 8), Y(n, -i.exitArchHalfW - .16, i.windowBottomY - .12, c, i.exitArchHalfW + .16, i.windowBottomY + .06, u + .16, .45), Y(r, -i.windowHalfW - .2, i.windowBottomY - .03, u + .11, i.windowHalfW + .2, i.windowBottomY + .06, u + .2);
+	let ie = i.windowTopY - .72;
+	fn(n, r, i.windowHalfW, ie, i.windowTopY, d, c, u, 8), J(t, [
+		-a,
+		i.windowBottomY,
+		c - .012
+	], [
+		a,
+		i.windowBottomY,
+		c - .012
+	], [
+		a,
+		i.exitArchHeight,
+		c - .012
+	], [
+		-a,
+		i.exitArchHeight,
+		c - .012
+	], [
+		0,
+		0,
+		-1
+	], [.1, .84], [.9, .84], [.9, .94], [.1, .94]);
+	let ae = [
+		[-o, l],
+		[o, l],
+		[-o, u],
+		[o, u]
+	];
+	for (let [e, t] of ae) {
+		let a = e < 0 ? -1 : 1, o = t < 0 ? -1 : 1;
+		Y(n, e - .26, f, t - .26, e + .26 + a * .16, 2.35, t + .26 + o * .16, .45), Y(n, e - .24, 2.35, t - .24, e + .24 + a * .08, 5.2, t + .24 + o * .08, .45), Y(n, e - .23, 0, t - .23, e + .23, i.battlementHeight + .1, t + .23, .45), Y(r, e - .27, i.battlementHeight + .06, t - .27, e + .27, i.battlementHeight + .18, t + .27), dn(r, [
+			e,
+			i.battlementHeight + .18,
+			t
+		], [
+			0,
+			1,
+			0
+		], .14, .12, 12), Y(r, e - .27, 2.32, t - .27, e + .27, 2.45, t + .27), Y(r, e - .26, 5.18, t - .26, e + .26, 5.31, t + .26), Y(r, e - .26, d - 1.35, t - .26, e + .26, d - 1.22, t + .26);
+	}
+	let P = o + .16, oe = l - .16, se = u + .16;
+	Y(n, -P, d - .24, oe, P, d + .06, s + .02, .5), Y(n, -P, d - .24, c - .02, P, d + .06, se, .5), Y(n, -P, d - .24, s, -a + .02, d + .06, c, .5), Y(n, a - .02, d - .24, s, P, d + .06, c, .5), Y(r, -P - .03, d - .16, oe - .03, P + .03, d - .07, oe + .04), Y(r, -P - .03, d - .16, se - .04, P + .03, d - .07, se + .03), Y(r, -P - .03, d - .16, oe, -P + .04, d - .07, se), Y(r, P - .04, d - .16, oe, P + .03, d - .07, se);
+	let ce = .72, le = .38, F = a * .62;
+	for (let e of [l + .14, u - .14]) for (let t of [
+		-F,
+		0,
+		F
+	]) Y(n, t - ce * .5, d, e - le * .5, t + ce * .5, i.battlementHeight, e + le * .5, .55), Y(r, t - ce * .5 - .02, i.battlementHeight - .03, e - le * .5 - .02, t + ce * .5 + .02, i.battlementHeight + .03, e + le * .5 + .02);
+	let ue = (s + c) * .5, de = (c - s) * .31;
+	for (let e of [-o + .14, o - .14]) for (let t of [
+		ue - de,
+		ue,
+		ue + de
+	]) Y(n, e - le * .5, d, t - ce * .48, e + le * .5, i.battlementHeight, t + ce * .48, .55), Y(r, e - le * .5 - .02, i.battlementHeight - .03, t - ce * .48 - .02, e + le * .5 + .02, i.battlementHeight + .03, t + ce * .48 + .02);
+	let I = d + .1, fe = d - .52, L = .3;
+	J(t, [
+		-a - L,
+		I,
+		s - L
+	], [
+		a + L,
+		I,
+		s - L
+	], [
+		a,
+		fe,
+		s + .02
+	], [
+		-a,
+		fe,
+		s + .02
+	], [
+		0,
+		.72,
+		.7
+	], [.06, .82], [.94, .82], [.94, .92], [.06, .92]), J(t, [
+		a + L,
+		I,
+		c + L
+	], [
+		-a - L,
+		I,
+		c + L
+	], [
+		-a,
+		fe,
+		c - .02
+	], [
+		a,
+		fe,
+		c - .02
+	], [
+		0,
+		.72,
+		-.7
+	], [.06, .82], [.94, .82], [.94, .92], [.06, .92]), J(t, [
+		-a - L,
+		I,
+		c + L
+	], [
+		-a - L,
+		I,
+		s - L
+	], [
+		-a + .02,
+		fe,
+		s
+	], [
+		-a + .02,
+		fe,
+		c
+	], [
+		.7,
+		.72,
+		0
+	], [.06, .82], [.94, .82], [.94, .92], [.06, .92]), J(t, [
+		a + L,
+		I,
+		s - L
+	], [
+		a + L,
+		I,
+		c + L
+	], [
+		a - .02,
+		fe,
+		c
+	], [
+		a - .02,
+		fe,
+		s
+	], [
+		-.7,
+		.72,
+		0
+	], [.06, .82], [.94, .82], [.94, .92], [.06, .92]);
+	for (let e of i.baffles) pn(t, n, r, e, a - .015);
+	let pe = [], me = 1.15;
+	return J(pe, [
+		-1.15,
+		0,
+		me
+	], [
+		me,
+		0,
+		me
+	], [
+		me,
+		0,
+		-1.15
+	], [
+		-1.15,
+		0,
+		-1.15
+	], [
+		0,
+		1,
+		0
+	], [0, 0], [1, 0], [1, 1], [0, 1]), {
+		feltMesh: {
+			vertices: new Float32Array(t),
+			vertexCount: t.length / 8
 		},
 		woodMesh: {
 			vertices: new Float32Array(n),
@@ -5074,27 +6997,36 @@ function Bt() {
 			vertexCount: r.length / 8
 		},
 		shadowDiscMesh: {
-			vertices: new Float32Array(s),
-			vertexCount: s.length / 8
+			vertices: new Float32Array(pe),
+			vertexCount: pe.length / 8
 		},
-		feltTexture: Rt(),
-		woodTexture: zt()
+		feltTexture: e?.feltTexture ?? en(),
+		woodTexture: e?.woodTexture ?? {
+			width: 1,
+			height: 1,
+			rgba: new Uint8Array([
+				28,
+				27,
+				33,
+				255
+			])
+		}
 	};
 }
 // src/orc-dice-foundry/geometry/numeralAtlas.ts
-var X = 160, Vt = null, Ht = null, Ut = null;
-function Wt(e, t, n) {
+var X = 160, hn = null, gn = null, _n = null;
+function vn(e, t, n) {
 	if (e) return e.width !== t && (e.width = t), e.height !== n && (e.height = n), e;
 	if (typeof OffscreenCanvas < "u") return new OffscreenCanvas(t, n);
 	let r = document.createElement("canvas");
 	return r.width = t, r.height = n, r;
 }
-function Gt(e) {
+function yn(e) {
 	let t = e.getContext("2d", { willReadFrequently: !0 });
 	if (!t) throw Error("ORC Dice Foundry failed to acquire 2D canvas context for numeral atlas baking.");
 	return t;
 }
-function Kt(e, t, n, r, i, a) {
+function bn(e, t, n, r, i, a) {
 	e.beginPath();
 	for (let o = 0; o < r; o++) {
 		let s = a + o * Math.PI * 2 / r, c = t + Math.cos(s) * i, l = n + Math.sin(s) * i;
@@ -5102,17 +7034,17 @@ function Kt(e, t, n, r, i, a) {
 	}
 	e.closePath();
 }
-function qt(e, t, n, r, i, a, o, s, c) {
+function xn(e, t, n, r, i, a, o, s, c) {
 	if (o === "minimal") return;
 	e.save(), e.strokeStyle = s, e.fillStyle = s, e.lineWidth = c, e.lineJoin = "round", e.lineCap = "round";
 	let l = i === 3 ? X * .36 : i === 4 ? X * .38 : X * .39, u = -Math.PI / 2;
 	if (o === "runic") {
-		Kt(e, t, n, i, l, u), e.setLineDash([8, 10]), e.stroke(), e.setLineDash([]);
+		bn(e, t, n, i, l, u), e.setLineDash([8, 10]), e.stroke(), e.setLineDash([]);
 		for (let r = 0; r < i; r++) {
 			let a = u + r * Math.PI * 2 / i, o = t + Math.cos(a) * (l - 5), s = n + Math.sin(a) * (l - 5);
 			e.beginPath(), e.arc(o, s, c * .85, 0, Math.PI * 2), e.fill();
 		}
-	} else o === "deco" && (Kt(e, t, n, i, l * .96, u), e.stroke());
+	} else o === "deco" && (bn(e, t, n, i, l * .96, u), e.stroke());
 	if (a && r !== "d4") {
 		let r = i === 3 ? X * .27 : X * .305;
 		e.lineWidth = c * .85;
@@ -5123,7 +7055,7 @@ function qt(e, t, n, r, i, a, o, s, c) {
 	}
 	e.restore();
 }
-function Jt(e, t, n, r, i, a) {
+function Sn(e, t, n, r, i, a) {
 	let o = t.replace(/\uFE0F/g, ""), s = () => {
 		a === "stroke" ? e.stroke() : e.fill();
 	};
@@ -5179,8 +7111,8 @@ function Jt(e, t, n, r, i, a) {
 	}
 	return e.restore(), !1;
 }
-function Yt(e, t, n, r, i, a, o, s, c) {
-	if (n && Jt(e, t, r, i, a * .62, c)) return;
+function Cn(e, t, n, r, i, a, o, s, c) {
+	if (n && Sn(e, t, r, i, a * .62, c)) return;
 	let l = s === "serif" || s === "runic" ? 2 : 1;
 	if (c === "stroke" ? e.strokeText(t, r, i + l) : e.fillText(t, r, i + l), o && !n) {
 		let t = i + a * .49;
@@ -5196,7 +7128,7 @@ function Yt(e, t, n, r, i, a, o, s, c) {
 		}
 	}
 }
-function Xt(e, t, n) {
+function wn(e, t, n) {
 	if (n) return `700 ${Math.round(t * 1.04)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Cinzel", sans-serif`;
 	switch (e) {
 		case "serif": return `700 ${t}px "Cinzel", Georgia, "Times New Roman", serif`;
@@ -5205,17 +7137,17 @@ function Xt(e, t, n) {
 		case "minimal": return `700 ${t}px "Outfit", system-ui, sans-serif`;
 	}
 }
-function Zt(e, t, n, r, i = "numerals", a) {
-	let o = Y(t), s = l.find((e) => e.id === n) ?? l[0], c = 5 * X, u = 4 * X;
-	Vt = Wt(Vt, c, u), Ht = Wt(Ht, c, u), Ut = Wt(Ut, c, u);
-	let d = Gt(Vt), f = Gt(Ht), p = Gt(Ut);
+function Tn(e, t, n, r, i = "numerals", a) {
+	let o = Ot(t), s = l.find((e) => e.id === n) ?? l[0], c = 5 * X, u = 4 * X;
+	hn = vn(hn, c, u), gn = vn(gn, c, u), _n = vn(_n, c, u);
+	let d = yn(hn), f = yn(gn), p = yn(_n);
 	d.filter = "none", d.fillStyle = "#e0e0e0", d.fillRect(0, 0, c, u), f.fillStyle = "#000000", f.fillRect(0, 0, c, u), p.fillStyle = "#000000", p.fillRect(0, 0, c, u);
 	let m = Math.round((t === "d20" ? 42 : t === "d100" ? 36 : t === "d12" ? 52 : t === "d10" ? 45 : t === "d8" ? 48 : t === "d4" ? 46 : 66) * (s.numeralScale / .62)), h = t === "d100" ? 0 : Math.max(...o.faces.map((e) => e.value));
 	for (let e = 0; e < o.faces.length; e++) {
-		let n = o.faces[e], s = e % 5, c = Math.floor(e / 5), l = s * X + X * .5, u = c * X + X * .5, g = x(t, e, n.value, n.label, h, i, a), _ = g.symbol, v = g.isCustomDecal, y = !v && (t === "d10" || t === "d12" || t === "d20") && (_ === "6" || _ === "9"), b = t === "d100" ? n.label === "00" : n.value === h, S = v && _.length > 2 ? Math.round(m * .72) : m, C = Xt(r, S, v);
-		qt(d, l, u, t, n.vertices.length, b, r, "#a8a8a8", 2), qt(f, l, u, t, n.vertices.length, b, r, "#ffffff", 2);
+		let n = o.faces[e], s = e % 5, c = Math.floor(e / 5), l = s * X + X * .5, u = c * X + X * .5, g = x(t, e, n.value, n.label, h, i, a), _ = g.symbol, v = g.isCustomDecal, y = !v && (t === "d10" || t === "d12" || t === "d20") && (_ === "6" || _ === "9"), b = t === "d100" ? n.label === "00" : n.value === h, S = v && _.length > 2 ? Math.round(m * .72) : m, C = wn(r, S, v);
+		xn(d, l, u, t, n.vertices.length, b, r, "#a8a8a8", 2), xn(f, l, u, t, n.vertices.length, b, r, "#ffffff", 2);
 		let w = s * X, T = c * X;
-		d.save(), d.beginPath(), d.rect(w, T, X, X), d.clip(), d.font = C, d.textAlign = "center", d.textBaseline = "middle", d.lineJoin = "round", d.lineCap = "round", d.filter = "blur(2.2px)", d.strokeStyle = "#929292", d.lineWidth = Math.max(4.5, Math.round(S * .13)), Yt(d, _, v, l, u, S, y, r, "stroke"), d.filter = "blur(0.9px)", d.strokeStyle = "#4e4e4e", d.lineWidth = Math.max(2, Math.round(S * .05)), Yt(d, _, v, l, u, S, y, r, "stroke"), d.fillStyle = "#404040", Yt(d, _, v, l, u, S, y, r, "fill"), d.filter = "none", d.fillStyle = "#181818", Yt(d, _, v, l, u, S, y, r, "fill"), d.restore(), p.save(), p.beginPath(), p.rect(w, T, X, X), p.clip(), p.font = C, p.textAlign = "center", p.textBaseline = "middle", p.lineJoin = "round", p.lineCap = "round", p.fillStyle = "#ffffff", Yt(p, _, v, l, u, S, y, r, "fill"), p.restore();
+		d.save(), d.beginPath(), d.rect(w, T, X, X), d.clip(), d.font = C, d.textAlign = "center", d.textBaseline = "middle", d.lineJoin = "round", d.lineCap = "round", d.filter = "blur(2.2px)", d.strokeStyle = "#929292", d.lineWidth = Math.max(4.5, Math.round(S * .13)), Cn(d, _, v, l, u, S, y, r, "stroke"), d.filter = "blur(0.9px)", d.strokeStyle = "#4e4e4e", d.lineWidth = Math.max(2, Math.round(S * .05)), Cn(d, _, v, l, u, S, y, r, "stroke"), d.fillStyle = "#404040", Cn(d, _, v, l, u, S, y, r, "fill"), d.filter = "none", d.fillStyle = "#181818", Cn(d, _, v, l, u, S, y, r, "fill"), d.restore(), p.save(), p.beginPath(), p.rect(w, T, X, X), p.clip(), p.font = C, p.textAlign = "center", p.textBaseline = "middle", p.lineJoin = "round", p.lineCap = "round", p.fillStyle = "#ffffff", Cn(p, _, v, l, u, S, y, r, "fill"), p.restore();
 	}
 	let g = d.getImageData(0, 0, c, u).data, _ = p.getImageData(0, 0, c, u).data, v = f.getImageData(0, 0, c, u).data;
 	for (let e = 0; e < g.length; e += 4) {
@@ -5234,7 +7166,7 @@ function Zt(e, t, n, r, i = "numerals", a) {
 	};
 }
 // src/orc-dice-foundry/geometry/glbExporter.ts
-function Qt(e, t) {
+function En(e, t) {
 	let n = e.vertexCount, r = new Float32Array(n * 3), i = new Float32Array(n * 3), a = new Float32Array(n * 2), o = new Float32Array(n * 4), s = e.vertices;
 	for (let e = 0; e < n; e++) {
 		let t = e * 13;
@@ -5347,7 +7279,7 @@ function Qt(e, t) {
 	return w.setUint32(E, f, !0), w.setUint32(E + 4, 5130562, !0), T.set(p, E + 8), C;
 }
 // src/orc-dice-foundry/math/orientation.ts
-function $t(e, t, n, r) {
+function Dn(e, t, n, r) {
 	let i = 2 * (r.y * n - r.z * t), a = 2 * (r.z * e - r.x * n), o = 2 * (r.x * t - r.y * e);
 	return [
 		e + r.w * i + (r.y * o - r.z * a),
@@ -5355,7 +7287,7 @@ function $t(e, t, n, r) {
 		n + r.w * o + (r.x * a - r.y * i)
 	];
 }
-function en(e) {
+function On(e) {
 	let t = Math.hypot(e[0], e[1], e[2]);
 	return t < 1e-8 ? [
 		0,
@@ -5367,8 +7299,8 @@ function en(e) {
 		e[2] / t
 	];
 }
-function tn(e, t) {
-	let n = Y(e, 1), r = Math.max(0, Math.min(n.faces.length - 1, t)), i = n.faces[r].normal;
+function kn(e, t) {
+	let n = Ot(e, 1), r = Math.max(0, Math.min(n.faces.length - 1, t)), i = n.faces[r].normal;
 	return n.readMode === "apex-up" ? [
 		-i[0],
 		-i[1],
@@ -5379,33 +7311,33 @@ function tn(e, t) {
 		i[2]
 	];
 }
-function nn(e, t) {
-	let n = Y(e, 1), r = e === "d100" && t === 100 ? 0 : e === "d10" && t === 0 ? 10 : t;
+function An(e, t) {
+	let n = Ot(e, 1), r = e === "d100" && t === 100 ? 0 : e === "d10" && t === 0 ? 10 : t;
 	return n.faces.findIndex((e) => e.value === r);
 }
-function rn(e, t, n = 0) {
-	let r = Et(e, t);
-	return Math.abs(n) < 1e-6 ? r : B(et(tt(0, 1, 0, n), r));
+function jn(e, t, n = 0) {
+	let r = jt(e, t);
+	return Math.abs(n) < 1e-6 ? r : V(nt(rt(0, 1, 0, n), r));
 }
-function an(e, t, n = 0) {
-	let r = nn(e, t);
-	return rn(e, r >= 0 ? r : 0, n);
+function Mn(e, t, n = 0) {
+	let r = An(e, t);
+	return jn(e, r >= 0 ? r : 0, n);
 }
-function on(e, t, n) {
-	return B(V(tn(e, t), en(n)));
+function Nn(e, t, n) {
+	return V(at(kn(e, t), On(n)));
 }
-function sn(e, t, n) {
-	let r = nn(e, t);
-	return on(e, r >= 0 ? r : 0, n);
+function Pn(e, t, n) {
+	let r = An(e, t);
+	return Nn(e, r >= 0 ? r : 0, n);
 }
-function cn(e, t, n = [
+function Fn(e, t, n = [
 	0,
 	1,
 	0
 ]) {
-	let r = Y(e, 1), i = en(n), a = B(t), o = r.readMode === "apex-up" ? -1 : 1, s = 0, c = -1e400;
+	let r = Ot(e, 1), i = On(n), a = V(t), o = r.readMode === "apex-up" ? -1 : 1, s = 0, c = -1e400;
 	for (let e = 0; e < r.faces.length; e++) {
-		let t = r.faces[e].normal, [n, l, u] = $t(t[0] * o, t[1] * o, t[2] * o, a), d = n * i[0] + l * i[1] + u * i[2];
+		let t = r.faces[e].normal, [n, l, u] = Dn(t[0] * o, t[1] * o, t[2] * o, a), d = n * i[0] + l * i[1] + u * i[2];
 		d > c && (c = d, s = e);
 	}
 	let l = r.faces[s];
@@ -5416,23 +7348,23 @@ function cn(e, t, n = [
 		alignmentDot: c
 	};
 }
-function ln(e, t) {
-	return cn(e, t, [
+function In(e, t) {
+	return Fn(e, t, [
 		0,
 		1,
 		0
 	]);
 }
-function un(e, t, n, r = [
+function Ln(e, t, n, r = [
 	0,
 	1,
 	0
 ]) {
-	let i = nn(e, n), a = i >= 0 ? i : 0, o = B(t), s = tn(e, a), [c, l, u] = $t(s[0], s[1], s[2], o), d = en(r), f = B(V([
+	let i = An(e, n), a = i >= 0 ? i : 0, o = V(t), s = kn(e, a), [c, l, u] = Dn(s[0], s[1], s[2], o), d = On(r), f = V(at([
 		c,
 		l,
 		u
-	], d)), p = B(et(f, o)), m = Math.max(-1, Math.min(1, c * d[0] + l * d[1] + u * d[2]));
+	], d)), p = V(nt(f, o)), m = Math.max(-1, Math.min(1, c * d[0] + l * d[1] + u * d[2]));
 	return {
 		faceIndex: a,
 		correctionQuat: f,
@@ -5440,17 +7372,17 @@ function un(e, t, n, r = [
 		angleRadians: Math.acos(m)
 	};
 }
-function dn(e, t, n, r, i = [
+function Rn(e, t, n, r, i = [
 	0,
 	1,
 	0
 ]) {
 	let a = Math.max(0, Math.min(1, r));
-	if (a <= 0) return B(t);
-	let { targetQuat: o } = un(e, t, n, i);
-	return a >= 1 ? o : rt(B(t), o, a);
+	if (a <= 0) return V(t);
+	let { targetQuat: o } = Ln(e, t, n, i);
+	return a >= 1 ? o : st(V(t), o, a);
 }
-function fn(e, t, n, r = /* @__PURE__ */ new Float32Array(16)) {
+function zn(e, t, n, r = /* @__PURE__ */ new Float32Array(16)) {
 	let i = t.x, a = t.y, o = t.z, s = t.w, c = i + i, l = a + a, u = o + o, d = i * c, f = i * l, p = i * u, m = a * l, h = a * u, g = o * u, _ = s * c, v = s * l, y = s * u;
 	return r[0] = (1 - (m + g)) * n, r[1] = (f + y) * n, r[2] = (p - v) * n, r[3] = 0, r[4] = (f - y) * n, r[5] = (1 - (d + g)) * n, r[6] = (h + _) * n, r[7] = 0, r[8] = (p + v) * n, r[9] = (h - _) * n, r[10] = (1 - (d + m)) * n, r[11] = 0, r[12] = e[0], r[13] = e[1], r[14] = e[2], r[15] = 1, r;
 }
@@ -5510,7 +7442,7 @@ function $(e) {
 	} while (n !== 0);
 	return t;
 }
-function pn(e) {
+function Bn(e) {
 	let t = [], n = e | 0, r = !0;
 	for (; r;) {
 		let e = n & 127;
@@ -5518,33 +7450,33 @@ function pn(e) {
 	}
 	return t;
 }
-var mn = /* @__PURE__ */ new ArrayBuffer(4), hn = new Float32Array(mn), gn = new Uint8Array(mn);
-function _n(e) {
-	return hn[0] = e, [
-		gn[0],
-		gn[1],
-		gn[2],
-		gn[3]
+var Vn = /* @__PURE__ */ new ArrayBuffer(4), Hn = new Float32Array(Vn), Un = new Uint8Array(Vn);
+function Wn(e) {
+	return Hn[0] = e, [
+		Un[0],
+		Un[1],
+		Un[2],
+		Un[3]
 	];
 }
-function vn(e) {
+function Gn(e) {
 	let t = [];
 	for (let n = 0; n < e.length; n++) t.push(e.charCodeAt(n));
 	return [...$(t.length), ...t];
 }
-function yn(e, t) {
+function Kn(e, t) {
 	return [
 		e,
 		...$(t.length),
 		...t
 	];
 }
-function bn(e) {
+function qn(e) {
 	let t = $(e.length);
 	for (let n of e) for (let e = 0; e < n.length; e++) t.push(n[e]);
 	return t;
 }
-function xn(e, t) {
+function Jn(e, t) {
 	return [
 		96,
 		...$(e.length),
@@ -5553,13 +7485,13 @@ function xn(e, t) {
 		...t
 	];
 }
-function Sn(e, t) {
+function Yn(e, t) {
 	let n = [...$(e.length)];
 	for (let [t, r] of e) n.push(...$(t), r);
 	for (let e = 0; e < t.length; e++) n.push(t[e]);
 	return n.push(Z.end), [...$(n.length), ...n];
 }
-var Cn = class {
+var Xn = class {
 	constructor() {
 		this.b = [];
 	}
@@ -5567,10 +7499,10 @@ var Cn = class {
 		this.b.push(e);
 	}
 	i32(e) {
-		this.b.push(Z.i32_const, ...pn(e));
+		this.b.push(Z.i32_const, ...Bn(e));
 	}
 	f32(e) {
-		this.b.push(Z.f32_const, ..._n(e));
+		this.b.push(Z.f32_const, ...Wn(e));
 	}
 	get(e) {
 		this.b.push(Z.local_get, ...$(e));
@@ -5618,8 +7550,8 @@ var Cn = class {
 		this.b.push(Z.f32_store, 2, ...$(e));
 	}
 };
-function wn() {
-	let e = new Cn(), t = {
+function Zn() {
+	let e = new Xn(), t = {
 		px: 0,
 		py: 1,
 		pz: 2,
@@ -5671,10 +7603,10 @@ function wn() {
 		e.get(n.yz), e.get(n.wx), e.op(Z.f32_sub), e.get(t.s), e.op(Z.f32_mul);
 	}), a(10, () => {
 		e.f32(1), e.get(n.xx), e.get(n.yy), e.op(Z.f32_add), e.op(Z.f32_sub), e.get(t.s), e.op(Z.f32_mul);
-	}), a(11, () => e.f32(0)), a(12, () => e.get(t.px)), a(13, () => e.get(t.py)), a(14, () => e.get(t.pz)), a(15, () => e.f32(1)), Sn([[12, Q.f32]], e.b);
+	}), a(11, () => e.f32(0)), a(12, () => e.get(t.px)), a(13, () => e.get(t.py)), a(14, () => e.get(t.pz)), a(15, () => e.f32(1)), Yn([[12, Q.f32]], e.b);
 }
-function Tn() {
-	let e = new Cn(), t = {
+function Qn() {
+	let e = new Xn(), t = {
 		count: 0,
 		ptr: 1,
 		qx: 2,
@@ -5692,10 +7624,10 @@ function Tn() {
 		bestScore: 13,
 		score: 14
 	};
-	return e.f32(2), e.get(t.qx), e.get(t.qy), e.op(Z.f32_mul), e.get(t.qw), e.get(t.qz), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_mul), e.set(n.r1x), e.f32(1), e.f32(2), e.get(t.qx), e.get(t.qx), e.op(Z.f32_mul), e.get(t.qz), e.get(t.qz), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_mul), e.op(Z.f32_sub), e.set(n.r1y), e.f32(2), e.get(t.qy), e.get(t.qz), e.op(Z.f32_mul), e.get(t.qw), e.get(t.qx), e.op(Z.f32_mul), e.op(Z.f32_sub), e.op(Z.f32_mul), e.set(n.r1z), e.get(t.apexUp), e.ifVoid(), e.get(n.r1x), e.op(Z.f32_neg), e.set(n.r1x), e.get(n.r1y), e.op(Z.f32_neg), e.set(n.r1y), e.get(n.r1z), e.op(Z.f32_neg), e.set(n.r1z), e.end(), e.f32(-1e9), e.set(n.bestScore), e.i32(0), e.set(n.bestIdx), e.i32(0), e.set(n.i), e.block(), e.loop(), e.get(n.i), e.get(t.count), e.op(Z.i32_ge_s), e.brIf(1), e.get(t.ptr), e.get(n.i), e.i32(12), e.op(Z.i32_mul), e.op(Z.i32_add), e.set(n.addr), e.get(n.r1x), e.get(n.addr), e.loadF32(0), e.op(Z.f32_mul), e.get(n.r1y), e.get(n.addr), e.loadF32(4), e.op(Z.f32_mul), e.op(Z.f32_add), e.get(n.r1z), e.get(n.addr), e.loadF32(8), e.op(Z.f32_mul), e.op(Z.f32_add), e.tee(n.score), e.get(n.bestScore), e.op(Z.f32_gt), e.ifVoid(), e.get(n.score), e.set(n.bestScore), e.get(n.i), e.set(n.bestIdx), e.end(), e.get(n.i), e.i32(1), e.op(Z.i32_add), e.set(n.i), e.br(0), e.end(), e.end(), e.get(n.bestIdx), Sn([[3, Q.i32], [5, Q.f32]], e.b);
+	return e.f32(2), e.get(t.qx), e.get(t.qy), e.op(Z.f32_mul), e.get(t.qw), e.get(t.qz), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_mul), e.set(n.r1x), e.f32(1), e.f32(2), e.get(t.qx), e.get(t.qx), e.op(Z.f32_mul), e.get(t.qz), e.get(t.qz), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_mul), e.op(Z.f32_sub), e.set(n.r1y), e.f32(2), e.get(t.qy), e.get(t.qz), e.op(Z.f32_mul), e.get(t.qw), e.get(t.qx), e.op(Z.f32_mul), e.op(Z.f32_sub), e.op(Z.f32_mul), e.set(n.r1z), e.get(t.apexUp), e.ifVoid(), e.get(n.r1x), e.op(Z.f32_neg), e.set(n.r1x), e.get(n.r1y), e.op(Z.f32_neg), e.set(n.r1y), e.get(n.r1z), e.op(Z.f32_neg), e.set(n.r1z), e.end(), e.f32(-1e9), e.set(n.bestScore), e.i32(0), e.set(n.bestIdx), e.i32(0), e.set(n.i), e.block(), e.loop(), e.get(n.i), e.get(t.count), e.op(Z.i32_ge_s), e.brIf(1), e.get(t.ptr), e.get(n.i), e.i32(12), e.op(Z.i32_mul), e.op(Z.i32_add), e.set(n.addr), e.get(n.r1x), e.get(n.addr), e.loadF32(0), e.op(Z.f32_mul), e.get(n.r1y), e.get(n.addr), e.loadF32(4), e.op(Z.f32_mul), e.op(Z.f32_add), e.get(n.r1z), e.get(n.addr), e.loadF32(8), e.op(Z.f32_mul), e.op(Z.f32_add), e.tee(n.score), e.get(n.bestScore), e.op(Z.f32_gt), e.ifVoid(), e.get(n.score), e.set(n.bestScore), e.get(n.i), e.set(n.bestIdx), e.end(), e.get(n.i), e.i32(1), e.op(Z.i32_add), e.set(n.i), e.br(0), e.end(), e.end(), e.get(n.bestIdx), Yn([[3, Q.i32], [5, Q.f32]], e.b);
 }
-function En() {
-	let e = new Cn(), t = {
+function $n() {
+	let e = new Xn(), t = {
 		w: 0,
 		h: 1,
 		hPtr: 2,
@@ -5738,10 +7670,10 @@ function En() {
 	}, i = () => {
 		e.f32(0), e.op(Z.f32_max), e.f32(255), e.op(Z.f32_min), e.op(Z.f32_nearest), e.op(Z.i32_trunc_f32_s);
 	};
-	return e.i32(0), e.set(n.y), e.block(), e.loop(), e.get(n.y), e.get(t.h), e.op(Z.i32_ge_s), e.brIf(1), e.get(n.y), e.i32(0), e.op(Z.i32_gt_s), e.ifVoid(), e.get(n.y), e.i32(1), e.op(Z.i32_sub), e.set(n.ym1), e.elseOp(), e.i32(0), e.set(n.ym1), e.end(), e.get(n.y), e.get(t.h), e.i32(1), e.op(Z.i32_sub), e.tee(n.tmpI), e.op(Z.i32_lt_s), e.ifVoid(), e.get(n.y), e.i32(1), e.op(Z.i32_add), e.set(n.yp1), e.elseOp(), e.get(n.tmpI), e.set(n.yp1), e.end(), e.get(n.y), e.get(t.w), e.op(Z.i32_mul), e.set(n.rowOff), e.get(n.ym1), e.get(t.w), e.op(Z.i32_mul), e.set(n.rowUp), e.get(n.yp1), e.get(t.w), e.op(Z.i32_mul), e.set(n.rowDn), e.i32(0), e.set(n.x), e.block(), e.loop(), e.get(n.x), e.get(t.w), e.op(Z.i32_ge_s), e.brIf(1), e.get(n.rowOff), e.get(n.x), e.op(Z.i32_add), e.i32(2), e.op(Z.i32_shl), e.set(n.idx4), e.get(n.x), e.i32(0), e.op(Z.i32_gt_s), e.ifVoid(), e.get(n.x), e.i32(1), e.op(Z.i32_sub), e.set(n.xm1), e.elseOp(), e.i32(0), e.set(n.xm1), e.end(), e.get(n.x), e.get(t.w), e.i32(1), e.op(Z.i32_sub), e.tee(n.tmpI), e.op(Z.i32_lt_s), e.ifVoid(), e.get(n.x), e.i32(1), e.op(Z.i32_add), e.set(n.xp1), e.elseOp(), e.get(n.tmpI), e.set(n.xp1), e.end(), e.get(t.hPtr), e.get(n.idx4), e.op(Z.i32_add), e.loadU8(0), e.set(n.hC), r(n.rowUp, n.x), e.set(n.hT), r(n.rowDn, n.x), e.set(n.hB), r(n.rowOff, n.xm1), e.set(n.hL), r(n.rowOff, n.xp1), e.set(n.hR), e.get(t.iPtr), e.get(n.idx4), e.op(Z.i32_add), e.loadU8(0), e.set(n.ink), e.get(t.oPtr), e.get(n.idx4), e.op(Z.i32_add), e.loadU8(0), e.set(n.orn), e.get(n.hC), e.i32(224), e.op(Z.i32_eq), e.get(n.hT), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.hB), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.hL), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.hR), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.ink), e.i32(0), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.orn), e.i32(0), e.op(Z.i32_eq), e.op(Z.i32_and), e.ifVoid(), e.get(t.nOut), e.get(n.idx4), e.op(Z.i32_add), e.i32(-32640), e.storeI32(0), e.get(t.dOut), e.get(n.idx4), e.op(Z.i32_add), e.i32(0), e.storeI32(0), e.elseOp(), r(n.rowUp, n.xp1), e.get(n.hR), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowDn, n.xp1), e.op(Z.i32_add), r(n.rowUp, n.xm1), e.get(n.hL), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowDn, n.xm1), e.op(Z.i32_add), e.op(Z.i32_sub), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.set(n.gx), r(n.rowDn, n.xm1), e.get(n.hB), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowDn, n.xp1), e.op(Z.i32_add), r(n.rowUp, n.xm1), e.get(n.hT), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowUp, n.xp1), e.op(Z.i32_add), e.op(Z.i32_sub), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.set(n.gy), e.get(n.gx), e.op(Z.f32_neg), e.get(t.str), e.op(Z.f32_mul), e.set(n.nx), e.get(n.gy), e.get(t.str), e.op(Z.f32_mul), e.set(n.ny), e.f32(1), e.get(n.nx), e.get(n.nx), e.op(Z.f32_mul), e.get(n.ny), e.get(n.ny), e.op(Z.f32_mul), e.op(Z.f32_add), e.f32(1), e.op(Z.f32_add), e.op(Z.f32_sqrt), e.op(Z.f32_div), e.set(n.invLen), e.get(t.nOut), e.get(n.idx4), e.op(Z.i32_add), e.set(n.tmpI), e.get(n.tmpI), e.get(n.nx), e.get(n.invLen), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_add), e.f32(255), e.op(Z.f32_mul), i(), e.storeU8(0), e.get(n.tmpI), e.get(n.ny), e.get(n.invLen), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_add), e.f32(255), e.op(Z.f32_mul), i(), e.storeU8(1), e.get(n.tmpI), e.get(n.invLen), e.f32(.5), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_add), e.f32(255), e.op(Z.f32_mul), i(), e.storeU8(2), e.get(n.tmpI), e.i32(255), e.storeU8(3), e.get(t.dOut), e.get(n.idx4), e.op(Z.i32_add), e.set(n.tmpI), e.get(n.tmpI), e.get(n.ink), e.storeU8(0), e.get(n.tmpI), e.f32(.875), e.get(n.hC), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.op(Z.f32_sub), e.f32(326.923065), e.op(Z.f32_mul), i(), e.storeU8(1), e.get(n.tmpI), e.get(n.orn), e.storeU8(2), e.get(n.gx), e.get(n.gx), e.op(Z.f32_mul), e.get(n.gy), e.get(n.gy), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_sqrt), e.set(n.gradMag), e.get(n.tmpI), e.get(n.gradMag), e.f32(195), e.op(Z.f32_mul), e.f32(1), e.get(n.ink), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.op(Z.f32_sub), e.op(Z.f32_mul), i(), e.storeU8(3), e.end(), e.get(n.x), e.i32(1), e.op(Z.i32_add), e.set(n.x), e.br(0), e.end(), e.end(), e.get(n.y), e.i32(1), e.op(Z.i32_add), e.set(n.y), e.br(0), e.end(), e.end(), Sn([[18, Q.i32], [8, Q.f32]], e.b);
+	return e.i32(0), e.set(n.y), e.block(), e.loop(), e.get(n.y), e.get(t.h), e.op(Z.i32_ge_s), e.brIf(1), e.get(n.y), e.i32(0), e.op(Z.i32_gt_s), e.ifVoid(), e.get(n.y), e.i32(1), e.op(Z.i32_sub), e.set(n.ym1), e.elseOp(), e.i32(0), e.set(n.ym1), e.end(), e.get(n.y), e.get(t.h), e.i32(1), e.op(Z.i32_sub), e.tee(n.tmpI), e.op(Z.i32_lt_s), e.ifVoid(), e.get(n.y), e.i32(1), e.op(Z.i32_add), e.set(n.yp1), e.elseOp(), e.get(n.tmpI), e.set(n.yp1), e.end(), e.get(n.y), e.get(t.w), e.op(Z.i32_mul), e.set(n.rowOff), e.get(n.ym1), e.get(t.w), e.op(Z.i32_mul), e.set(n.rowUp), e.get(n.yp1), e.get(t.w), e.op(Z.i32_mul), e.set(n.rowDn), e.i32(0), e.set(n.x), e.block(), e.loop(), e.get(n.x), e.get(t.w), e.op(Z.i32_ge_s), e.brIf(1), e.get(n.rowOff), e.get(n.x), e.op(Z.i32_add), e.i32(2), e.op(Z.i32_shl), e.set(n.idx4), e.get(n.x), e.i32(0), e.op(Z.i32_gt_s), e.ifVoid(), e.get(n.x), e.i32(1), e.op(Z.i32_sub), e.set(n.xm1), e.elseOp(), e.i32(0), e.set(n.xm1), e.end(), e.get(n.x), e.get(t.w), e.i32(1), e.op(Z.i32_sub), e.tee(n.tmpI), e.op(Z.i32_lt_s), e.ifVoid(), e.get(n.x), e.i32(1), e.op(Z.i32_add), e.set(n.xp1), e.elseOp(), e.get(n.tmpI), e.set(n.xp1), e.end(), e.get(t.hPtr), e.get(n.idx4), e.op(Z.i32_add), e.loadU8(0), e.set(n.hC), r(n.rowUp, n.x), e.set(n.hT), r(n.rowDn, n.x), e.set(n.hB), r(n.rowOff, n.xm1), e.set(n.hL), r(n.rowOff, n.xp1), e.set(n.hR), e.get(t.iPtr), e.get(n.idx4), e.op(Z.i32_add), e.loadU8(0), e.set(n.ink), e.get(t.oPtr), e.get(n.idx4), e.op(Z.i32_add), e.loadU8(0), e.set(n.orn), e.get(n.hC), e.i32(224), e.op(Z.i32_eq), e.get(n.hT), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.hB), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.hL), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.hR), e.i32(224), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.ink), e.i32(0), e.op(Z.i32_eq), e.op(Z.i32_and), e.get(n.orn), e.i32(0), e.op(Z.i32_eq), e.op(Z.i32_and), e.ifVoid(), e.get(t.nOut), e.get(n.idx4), e.op(Z.i32_add), e.i32(-32640), e.storeI32(0), e.get(t.dOut), e.get(n.idx4), e.op(Z.i32_add), e.i32(0), e.storeI32(0), e.elseOp(), r(n.rowUp, n.xp1), e.get(n.hR), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowDn, n.xp1), e.op(Z.i32_add), r(n.rowUp, n.xm1), e.get(n.hL), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowDn, n.xm1), e.op(Z.i32_add), e.op(Z.i32_sub), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.set(n.gx), r(n.rowDn, n.xm1), e.get(n.hB), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowDn, n.xp1), e.op(Z.i32_add), r(n.rowUp, n.xm1), e.get(n.hT), e.i32(1), e.op(Z.i32_shl), e.op(Z.i32_add), r(n.rowUp, n.xp1), e.op(Z.i32_add), e.op(Z.i32_sub), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.set(n.gy), e.get(n.gx), e.op(Z.f32_neg), e.get(t.str), e.op(Z.f32_mul), e.set(n.nx), e.get(n.gy), e.get(t.str), e.op(Z.f32_mul), e.set(n.ny), e.f32(1), e.get(n.nx), e.get(n.nx), e.op(Z.f32_mul), e.get(n.ny), e.get(n.ny), e.op(Z.f32_mul), e.op(Z.f32_add), e.f32(1), e.op(Z.f32_add), e.op(Z.f32_sqrt), e.op(Z.f32_div), e.set(n.invLen), e.get(t.nOut), e.get(n.idx4), e.op(Z.i32_add), e.set(n.tmpI), e.get(n.tmpI), e.get(n.nx), e.get(n.invLen), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_add), e.f32(255), e.op(Z.f32_mul), i(), e.storeU8(0), e.get(n.tmpI), e.get(n.ny), e.get(n.invLen), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_add), e.f32(255), e.op(Z.f32_mul), i(), e.storeU8(1), e.get(n.tmpI), e.get(n.invLen), e.f32(.5), e.op(Z.f32_mul), e.f32(.5), e.op(Z.f32_add), e.f32(255), e.op(Z.f32_mul), i(), e.storeU8(2), e.get(n.tmpI), e.i32(255), e.storeU8(3), e.get(t.dOut), e.get(n.idx4), e.op(Z.i32_add), e.set(n.tmpI), e.get(n.tmpI), e.get(n.ink), e.storeU8(0), e.get(n.tmpI), e.f32(.875), e.get(n.hC), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.op(Z.f32_sub), e.f32(326.923065), e.op(Z.f32_mul), i(), e.storeU8(1), e.get(n.tmpI), e.get(n.orn), e.storeU8(2), e.get(n.gx), e.get(n.gx), e.op(Z.f32_mul), e.get(n.gy), e.get(n.gy), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_sqrt), e.set(n.gradMag), e.get(n.tmpI), e.get(n.gradMag), e.f32(195), e.op(Z.f32_mul), e.f32(1), e.get(n.ink), e.op(Z.f32_convert_i32_s), e.get(n.inv255), e.op(Z.f32_mul), e.op(Z.f32_sub), e.op(Z.f32_mul), i(), e.storeU8(3), e.end(), e.get(n.x), e.i32(1), e.op(Z.i32_add), e.set(n.x), e.br(0), e.end(), e.end(), e.get(n.y), e.i32(1), e.op(Z.i32_add), e.set(n.y), e.br(0), e.end(), e.end(), Yn([[18, Q.i32], [8, Q.f32]], e.b);
 }
-function Dn() {
-	let e = new Cn(), t = {
+function er() {
+	let e = new Xn(), t = {
 		count: 0,
 		ptr: 1,
 		dt: 2,
@@ -5805,11 +7737,11 @@ function Dn() {
 		[n.nqz, n.qz],
 		[n.nqw, n.qw]
 	]) e.get(t), e.get(n.invQ), e.op(Z.f32_mul), e.set(r);
-	return e.get(n.py), e.get(n.minY), e.f32(.03), e.op(Z.f32_add), e.op(Z.f32_le), e.ifVoid(), e.get(n.vx), e.get(n.vx), e.op(Z.f32_mul), e.get(n.vy), e.get(n.vy), e.op(Z.f32_mul), e.op(Z.f32_add), e.get(n.vz), e.get(n.vz), e.op(Z.f32_mul), e.op(Z.f32_add), e.f32(.25), e.get(n.wx), e.get(n.wx), e.op(Z.f32_mul), e.get(n.wy), e.get(n.wy), e.op(Z.f32_mul), e.op(Z.f32_add), e.get(n.wz), e.get(n.wz), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_mul), e.op(Z.f32_add), e.f32(.045), e.op(Z.f32_lt), e.ifVoid(), e.f32(0), e.set(n.vx), e.f32(0), e.set(n.vy), e.f32(0), e.set(n.vz), e.f32(0), e.set(n.wx), e.f32(0), e.set(n.wy), e.f32(0), e.set(n.wz), e.get(n.addr), e.f32(0), e.storeF32(60), e.elseOp(), e.get(n.awakeCount), e.i32(1), e.op(Z.i32_add), e.set(n.awakeCount), e.end(), e.elseOp(), e.get(n.awakeCount), e.i32(1), e.op(Z.i32_add), e.set(n.awakeCount), e.end(), i(0, n.px), i(4, n.py), i(8, n.pz), i(16, n.qx), i(20, n.qy), i(24, n.qz), i(28, n.qw), i(32, n.vx), i(36, n.vy), i(40, n.vz), i(48, n.wx), i(52, n.wy), i(56, n.wz), e.end(), e.get(n.i), e.i32(1), e.op(Z.i32_add), e.set(n.i), e.br(0), e.end(), e.end(), e.get(n.awakeCount), Sn([[3, Q.i32], [24, Q.f32]], e.b);
+	return e.get(n.py), e.get(n.minY), e.f32(.03), e.op(Z.f32_add), e.op(Z.f32_le), e.ifVoid(), e.get(n.vx), e.get(n.vx), e.op(Z.f32_mul), e.get(n.vy), e.get(n.vy), e.op(Z.f32_mul), e.op(Z.f32_add), e.get(n.vz), e.get(n.vz), e.op(Z.f32_mul), e.op(Z.f32_add), e.f32(.25), e.get(n.wx), e.get(n.wx), e.op(Z.f32_mul), e.get(n.wy), e.get(n.wy), e.op(Z.f32_mul), e.op(Z.f32_add), e.get(n.wz), e.get(n.wz), e.op(Z.f32_mul), e.op(Z.f32_add), e.op(Z.f32_mul), e.op(Z.f32_add), e.f32(.045), e.op(Z.f32_lt), e.ifVoid(), e.f32(0), e.set(n.vx), e.f32(0), e.set(n.vy), e.f32(0), e.set(n.vz), e.f32(0), e.set(n.wx), e.f32(0), e.set(n.wy), e.f32(0), e.set(n.wz), e.get(n.addr), e.f32(0), e.storeF32(60), e.elseOp(), e.get(n.awakeCount), e.i32(1), e.op(Z.i32_add), e.set(n.awakeCount), e.end(), e.elseOp(), e.get(n.awakeCount), e.i32(1), e.op(Z.i32_add), e.set(n.awakeCount), e.end(), i(0, n.px), i(4, n.py), i(8, n.pz), i(16, n.qx), i(20, n.qy), i(24, n.qz), i(28, n.qw), i(32, n.vx), i(36, n.vy), i(40, n.vz), i(48, n.wx), i(52, n.wy), i(56, n.wz), e.end(), e.get(n.i), e.i32(1), e.op(Z.i32_add), e.set(n.i), e.br(0), e.end(), e.end(), e.get(n.awakeCount), Yn([[3, Q.i32], [24, Q.f32]], e.b);
 }
-function On() {
-	let e = bn([
-		xn([
+function tr() {
+	let e = qn([
+		Jn([
 			Q.f32,
 			Q.f32,
 			Q.f32,
@@ -5820,7 +7752,7 @@ function On() {
 			Q.f32,
 			Q.i32
 		], []),
-		xn([
+		Jn([
 			Q.i32,
 			Q.i32,
 			Q.f32,
@@ -5829,7 +7761,7 @@ function On() {
 			Q.f32,
 			Q.i32
 		], [Q.i32]),
-		xn([
+		Jn([
 			Q.i32,
 			Q.i32,
 			Q.i32,
@@ -5839,7 +7771,7 @@ function On() {
 			Q.i32,
 			Q.f32
 		], []),
-		xn([
+		Jn([
 			Q.i32,
 			Q.i32,
 			Q.f32,
@@ -5848,46 +7780,46 @@ function On() {
 			Q.f32,
 			Q.f32
 		], [Q.i32])
-	]), t = bn([
+	]), t = qn([
 		[0],
 		[1],
 		[2],
 		[3]
-	]), n = bn([[
+	]), n = qn([[
 		1,
 		...$(192),
 		...$(256)
-	]]), r = bn([
+	]]), r = qn([
 		[
-			...vn("memory"),
+			...Gn("memory"),
 			2,
 			0
 		],
 		[
-			...vn("quatToMat4"),
+			...Gn("quatToMat4"),
 			0,
 			0
 		],
 		[
-			...vn("findBestFace"),
+			...Gn("findBestFace"),
 			0,
 			1
 		],
 		[
-			...vn("bakeVCarveAtlas"),
+			...Gn("bakeVCarveAtlas"),
 			0,
 			2
 		],
 		[
-			...vn("stepSwarmBodies"),
+			...Gn("stepSwarmBodies"),
 			0,
 			3
 		]
-	]), i = bn([
-		wn(),
-		Tn(),
-		En(),
-		Dn()
+	]), i = qn([
+		Zn(),
+		Qn(),
+		$n(),
+		er()
 	]), a = [
 		0,
 		97,
@@ -5897,51 +7829,202 @@ function On() {
 		0,
 		0,
 		0,
-		...yn(1, e),
-		...yn(3, t),
-		...yn(5, n),
-		...yn(7, r),
-		...yn(10, i)
+		...Kn(1, e),
+		...Kn(3, t),
+		...Kn(5, n),
+		...Kn(7, r),
+		...Kn(10, i)
 	];
 	return new Uint8Array(a);
 }
-var kn = 0, An = 256, jn = 65536, Mn = 16, Nn = 8192, Pn = 0xa00000, Fn = null;
-function In(e) {
+var nr = 0, rr = 256, ir = 65536, ar = 16, or = 8192, sr = 0xa00000, cr = null;
+function lr(e) {
 	return e.memory instanceof WebAssembly.Memory && typeof e.quatToMat4 == "function" && typeof e.findBestFace == "function" && typeof e.bakeVCarveAtlas == "function" && typeof e.stepSwarmBodies == "function";
 }
-function Ln() {
-	return Fn ||= (async () => {
-		let e = On(), t = new ArrayBuffer(e.byteLength);
+function ur() {
+	return cr ||= (async () => {
+		let e = tr(), t = new ArrayBuffer(e.byteLength);
 		new Uint8Array(t).set(e);
 		let n = await WebAssembly.compile(t), r = await WebAssembly.instantiate(n);
-		if (!In(r.exports)) throw Error("ORC Dice Foundry WASM kernel exports failed validation.");
-		let i = r.exports, a = i.memory, o = new Uint8Array(a.buffer), s = new Float32Array(a.buffer), c = new Float32Array(a.buffer, Pn, Nn * 16);
+		if (!lr(r.exports)) throw Error("ORC Dice Foundry WASM kernel exports failed validation.");
+		let i = r.exports, a = i.memory, o = new Uint8Array(a.buffer), s = new Float32Array(a.buffer), c = new Float32Array(a.buffer, sr, or * 16);
 		return {
 			memoryBytes: a.buffer.byteLength,
 			swarmBodies: c,
 			writeModelMatrix(e, t, n, r, a, o, c, l, u, d = 0) {
-				i.quatToMat4(e, t, n, r, a, o, c, l, kn);
+				i.quatToMat4(e, t, n, r, a, o, c, l, nr);
 				for (let e = 0; e < 16; e++) u[d + e] = s[e];
 			},
 			findBestFaceIndex(e, t, n, r, a, o, c) {
-				return s.set(e, 64), i.findBestFace(t, An, n, r, a, o, +!!c);
+				return s.set(e, 64), i.findBestFace(t, rr, n, r, a, o, +!!c);
 			},
 			bakeVCarveAtlas(e, t, n, r, a, s = 2.35) {
-				let c = e * t * 4, l = jn, u = l + c, d = u + c, f = d + c, p = f + c;
+				let c = e * t * 4, l = ir, u = l + c, d = u + c, f = d + c, p = f + c;
 				return o.set(n, l), o.set(r, u), o.set(a, d), i.bakeVCarveAtlas(e, t, l, u, d, f, p, s), {
 					decalRgba: o.slice(f, f + c),
 					normalRgba: o.slice(p, p + c)
 				};
 			},
 			stepSwarmBodies(e, t, n, r, a, o) {
-				let s = Math.min(e, Nn);
-				return i.stepSwarmBodies(s, Pn, t, n, r, a, o);
+				let s = Math.min(e, or);
+				return i.stepSwarmBodies(s, sr, t, n, r, a, o);
 			}
 		};
 	})();
 }
+// src/orc-dice-foundry/shaders/appearEffects.ts
+var dr = [
+	{
+		id: "crystal-condense",
+		shaderMode: 0,
+		name: "Crystal Condensation",
+		shortLabel: "Crystal",
+		description: "Faceted crystalline frost-prism sweep condensing glass & gem dice out of refracted light.",
+		appearDurationSec: .72,
+		disappearDurationSec: .56,
+		edgeTintHex: "#bfe6ff"
+	},
+	{
+		id: "ember-forge",
+		shaderMode: 1,
+		name: "Volcanic Ember Forge",
+		shortLabel: "Ember",
+		description: "Incandescent magma crust burning from white-hot fissures into cooled volcanic stone & dragon relics.",
+		appearDurationSec: .8,
+		disappearDurationSec: .62,
+		edgeTintHex: "#ff7a1c"
+	},
+	{
+		id: "metallic-cast",
+		shaderMode: 2,
+		name: "Molten Anvil Cast",
+		shortLabel: "Forge Cast",
+		description: "Crucible pour-line solidifying white-hot molten metal into forged steel, brass & gilded dice.",
+		appearDurationSec: .68,
+		disappearDurationSec: .52,
+		edgeTintHex: "#ffd17a"
+	},
+	{
+		id: "mercury-coalesce",
+		shaderMode: 3,
+		name: "Quicksilver Coalesce",
+		shortLabel: "Mercury",
+		description: "Organic liquid-metal droplets pulling together with mirror-chrome meniscus surface tension.",
+		appearDurationSec: .74,
+		disappearDurationSec: .58,
+		edgeTintHex: "#b9e3ff"
+	},
+	{
+		id: "spectral-mist",
+		shaderMode: 4,
+		name: "Astral Wisp Phase",
+		shortLabel: "Spectral",
+		description: "Swirling ethereal mist and constellation motes phasing spectral, shadow & cosmic dice into reality.",
+		appearDurationSec: .82,
+		disappearDurationSec: .64,
+		edgeTintHex: "#c699ff"
+	},
+	{
+		id: "stone-assemble",
+		shaderMode: 5,
+		name: "Runic Monolith Assemble",
+		shortLabel: "Monolith",
+		description: "Faceted faces slide inward along their normals and fuse along glowing carved runic seams.",
+		appearDurationSec: .76,
+		disappearDurationSec: .58,
+		edgeTintHex: "#8ce6c2"
+	},
+	{
+		id: "prism-shimmer",
+		shaderMode: 6,
+		name: "Chromatic Prism Shimmer",
+		shortLabel: "Prism",
+		description: "Spectral rainbow dispersion wave crystallizing iridescent opal, aurora & stained-glass dice.",
+		appearDurationSec: .78,
+		disappearDurationSec: .6,
+		edgeTintHex: "#f6b8ff"
+	},
+	{
+		id: "cyber-scan",
+		shaderMode: 7,
+		name: "Holographic Scanline",
+		shortLabel: "Cyber Scan",
+		description: "Precision laser scan-plane materializing cyber-circuit, storm & arcane lattice dice from wireframe.",
+		appearDurationSec: .64,
+		disappearDurationSec: .48,
+		edgeTintHex: "#5ef2ff"
+	}
+], fr = {
+	"crystal-condense": 0,
+	"ember-forge": 1,
+	"metallic-cast": 2,
+	"mercury-coalesce": 3,
+	"spectral-mist": 4,
+	"stone-assemble": 5,
+	"prism-shimmer": 6,
+	"cyber-scan": 7
+};
+function pr(e) {
+	switch (e) {
+		case "magma":
+		case "dragon-heart":
+		case "sauron-eye":
+		case "solar-eclipse":
+		case "phoenix-feather": return "ember-forge";
+		case "gilded":
+		case "clockwork":
+		case "clockwork-atelier":
+		case "aether-boiler":
+		case "damascus-steel":
+		case "rust":
+		case "starforged":
+		case "obsidian-gold": return "metallic-cast";
+		case "liquid-mercury":
+		case "ooze":
+		case "venom-vial":
+		case "mana-elixir":
+		case "abyssal-jelly": return "mercury-coalesce";
+		case "spectral":
+		case "spectral-dagger":
+		case "shadow":
+		case "ethereal-wisp":
+		case "abyssal":
+		case "abyssal-veil":
+		case "deep-space":
+		case "black-hole":
+		case "black-dice":
+		case "eldritch-grimoire": return "spectral-mist";
+		case "runestone":
+		case "bone":
+		case "wood":
+		case "fungal":
+		case "jade-dragon":
+		case "blood-marble":
+		case "porcelain-cobalt":
+		case "biolum-coral":
+		case "amber-fossil":
+		case "aether-paladin": return "stone-assemble";
+		case "opal-prism":
+		case "mother-of-pearl":
+		case "abalone-shell":
+		case "sakura-pearl":
+		case "stained-cathedral":
+		case "aurora-borealis":
+		case "faewild-spore":
+		case "sakura-glass": return "prism-shimmer";
+		case "cyber-circuit":
+		case "mercury-cyber":
+		case "storm-core":
+		case "spider-web":
+		case "noir-cipher": return "cyber-scan";
+		default: return "crystal-condense";
+	}
+}
+function mr(e, t = "") {
+	return dr[fr[e === "auto" ? pr(t) : e in fr ? e : pr(e)]] ?? dr[0];
+}
 // src/orc-dice-foundry/shaders/palette.ts
-function Rn(e, t) {
+function hr(e, t) {
 	let n = typeof e == "string" ? o.find((t) => t.id === e) ?? o[0] : e;
 	return {
 		...n,
@@ -5953,16 +8036,16 @@ function Rn(e, t) {
 		}
 	};
 }
-function zn(e, t = {}) {
-	let n = _(e.layer), r = t.materialOverride?.surface ?? e.surface, i = t.interiorCoreOverride && t.interiorCoreOverride !== "auto", a = i ? t.interiorCoreOverride : n.mode, o = ne[a] ?? 0, s = a === "solid" ? 0 : i && t.glassClarityOverride !== void 0 ? t.glassClarityOverride : n.clarity, c = re[t.labelVfxOverride && t.labelVfxOverride !== "auto" ? t.labelVfxOverride : v(e.layer)] ?? 0, l = te[t.inkFinish ?? "auto"] ?? 0;
+function gr(e, t = {}) {
+	let n = _(e.layer), r = t.materialOverride?.surface ?? e.surface, i = t.interiorCoreOverride && t.interiorCoreOverride !== "auto", a = i ? t.interiorCoreOverride : n.mode, o = j[a] ?? 0, s = a === "solid" ? 0 : i && t.glassClarityOverride !== void 0 ? t.glassClarityOverride : n.clarity, c = M[t.labelVfxOverride && t.labelVfxOverride !== "auto" ? t.labelVfxOverride : v(e.layer)] ?? 0, l = te[t.inkFinish ?? "auto"] ?? 0;
 	return {
-		layerId: j[e.layer] ?? 0,
+		layerId: N[e.layer] ?? 0,
 		archetypeIndex: ee(e.layer),
-		tintLinear: it(e.tint),
-		accentLinear: it(e.accent),
-		glowLinear: it(e.glow),
-		numeralColorLinear: it(e.numeralColor),
-		numeralOutlineLinear: it(e.numeralOutline),
+		tintLinear: ct(e.tint),
+		accentLinear: ct(e.accent),
+		glowLinear: ct(e.glow),
+		numeralColorLinear: ct(e.numeralColor),
+		numeralOutlineLinear: ct(e.numeralOutline),
 		surface: r,
 		interiorModeId: o,
 		glassClarity: s,
@@ -5979,24 +8062,24 @@ function zn(e, t = {}) {
 		intensity: e.intensity * (t.intensityScale ?? 1)
 	};
 }
-function Bn(e = o, t = new Float32Array(Me), n = {}) {
+function _r(e = o, t = new Float32Array(Ae), n = {}) {
 	let r = Math.min(e.length, 64);
 	for (let i = 0; i < r; i++) {
-		let r = zn(e[i], n), a = i * 24;
+		let r = gr(e[i], n), a = i * 24;
 		t[a + 0] = r.tintLinear[0], t[a + 1] = r.tintLinear[1], t[a + 2] = r.tintLinear[2], t[a + 3] = r.intensity, t[a + 4] = r.accentLinear[0], t[a + 5] = r.accentLinear[1], t[a + 6] = r.accentLinear[2], t[a + 7] = r.archetypeIndex, t[a + 8] = r.glowLinear[0], t[a + 9] = r.glowLinear[1], t[a + 10] = r.glowLinear[2], t[a + 11] = r.inkFinishId, t[a + 12] = r.numeralColorLinear[0], t[a + 13] = r.numeralColorLinear[1], t[a + 14] = r.numeralColorLinear[2], t[a + 15] = r.interiorModeId, t[a + 16] = r.surface.metalness, t[a + 17] = r.surface.roughness, t[a + 18] = r.surface.clearcoat, t[a + 19] = r.glassClarity, t[a + 20] = r.params[0], t[a + 21] = r.params[1], t[a + 22] = r.labelVfxId, t[a + 23] = r.surface.emissiveStrength;
 	}
 	return t;
 }
 // src/orc-dice-foundry/runtime/budget.ts
-var Vn = {
+var vr = {
 	maxHeroCost: Ve.maxHeroCost,
 	maxHeroInstances: Ve.maxHeroInstances,
 	maxTotalInstances: Ve.maxInstancedDice,
 	stealLowestPriority: !0
-}, Hn = class {
+}, yr = class {
 	constructor(e = {}) {
 		this.stealCount = 0, this.policy = {
-			...Vn,
+			...vr,
 			...e
 		};
 	}
@@ -6080,7 +8163,7 @@ var Vn = {
 	}
 };
 // src/orc-dice-foundry/runtime/pool.ts
-function Un() {
+function br() {
 	return {
 		meshKey: "",
 		atlasKey: "",
@@ -6164,9 +8247,9 @@ function Un() {
 		wireframe: !1
 	};
 }
-var Wn = class {
+var xr = class {
 	constructor(e = 256, t = 5e3) {
-		this.activeHeroCount = 0, this.activeInstanceCount = 0, this.capacity = Math.max(1, e), this.commands = Array.from({ length: this.capacity }, Un), this.instanceCapacity = Math.max(1, t), this.instanceBuffer = new Float32Array(this.instanceCapacity * 12);
+		this.activeHeroCount = 0, this.activeInstanceCount = 0, this.capacity = Math.max(1, e), this.commands = Array.from({ length: this.capacity }, br), this.instanceCapacity = Math.max(1, t), this.instanceBuffer = new Float32Array(this.instanceCapacity * 12);
 	}
 	beginFrame() {
 		this.activeHeroCount = 0, this.activeInstanceCount = 0;
@@ -6192,18 +8275,18 @@ var Wn = class {
 	}
 };
 // src/orc-dice-foundry/runtime/driver.ts
-function Gn(e) {
+function Sr(e) {
 	let t = Math.imul(e | 0, 747796405) + 0xac564b05 | 0;
 	return t = Math.imul(t >>> (t >>> 28) + 4 ^ t, 277803737), t = t >>> 22 ^ t, (t >>> 0) / 4294967296;
 }
-function Kn(e, t, n) {
-	return t + (n - t) * Gn(e);
+function Cr(e, t, n) {
+	return t + (n - t) * Sr(e);
 }
-function qn(e, t) {
+function wr(e, t) {
 	let n = -e.x, r = -e.y, i = -e.z, a = e.w, o = 2 * -i, s = 2 * n;
 	return t[0] = a * o + (r * s - i * 0), t[1] = 1 + a * 0 + (i * o - n * s), t[2] = a * s + (n * 0 - r * o), t;
 }
-var Jn = class {
+var Tr = class {
 	constructor() {
 		this.visualSeconds = 0, this.quality = t.Balanced, this.motion = 1;
 	}
@@ -6222,56 +8305,56 @@ var Jn = class {
 	tick(e, t) {
 		let n = Math.max(0, Math.min(4, t.motion)), r = Math.max(0, Math.min(.1, t.dt));
 		if (this.motion = n, this.quality = t.quality, n === 0) {
-			for (let t of e) qn(t.quaternion, t.localGravity);
+			for (let t of e) wr(t.quaternion, t.localGravity);
 			return;
 		}
 		this.visualSeconds = Math.max(0, t.seconds * n);
 		let i = Math.exp(-r * 1.65 * n);
 		for (let t of e) {
-			qn(t.quaternion, t.localGravity);
-			let e = .14 + Gn(t.seed ^ 5370206) * .06;
-			t.agitation = e + Math.max(0, t.agitation - e) * i, t.sloshPhase = (t.sloshPhase + r * n * (2.6 + t.agitation * 3.8)) % (Math.PI * 200);
+			wr(t.quaternion, t.localGravity);
+			let e = .14 + Sr(t.seed ^ 5370206) * .06;
+			t.agitation = e + Math.max(0, t.agitation - e) * i, t.sloshPhase = (t.sloshPhase + r * n * (1.35 + Math.min(t.agitation, 1) * 1.05)) % (Math.PI * 200);
 		}
 	}
-}, Yn = class extends Error {
+}, Er = class extends Error {
 	constructor(e) {
 		super(e), this.name = "WebGPURequiredError";
 	}
-}, Xn = 256, Zn = 256, Qn = 256;
-function $n(e, t) {
+}, Dr = 512, Or = 512, kr = 256;
+function Ar(e, t) {
 	if (t || e.isFallbackAdapter === !0) return !0;
 	let n = e.info;
 	if (!n) return !1;
 	let r = `${n.vendor ?? ""} ${n.architecture ?? ""} ${n.device ?? ""} ${n.description ?? ""}`.toLowerCase();
 	return /swiftshader|llvmpipe|softpipe|lavapipe|warp|microsoft basic render|cpu|software/.test(r);
 }
-async function er(e, t) {
-	if (typeof navigator > "u" || !navigator.gpu) throw new Yn("WebGPU is required to run ORC Dice Foundry. Please open this app in a WebGPU-enabled browser (Chrome 113+, Edge 113+, Safari 18+, or Firefox Nightly with WebGPU enabled).");
-	let n = null, r = !1;
+async function jr(e, t, n) {
+	if (typeof navigator > "u" || !navigator.gpu) throw new Er("WebGPU is required to run ORC Dice Foundry. Please open this app in a WebGPU-enabled browser (Chrome 113+, Edge 113+, Safari 18+, or Firefox Nightly with WebGPU enabled).");
+	let r = null, i = !1;
 	try {
-		n = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" }), n ||= await navigator.gpu.requestAdapter(), n || (n = await navigator.gpu.requestAdapter({ forceFallbackAdapter: !0 }), r = !!n);
+		r = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" }), r ||= await navigator.gpu.requestAdapter(), r || (r = await navigator.gpu.requestAdapter({ forceFallbackAdapter: !0 }), i = !!r);
 	} catch (e) {
-		throw new Yn(`WebGPU adapter negotiation failed: ${e instanceof Error ? e.message : String(e)}`);
+		throw new Er(`WebGPU adapter negotiation failed: ${e instanceof Error ? e.message : String(e)}`);
 	}
-	if (!n) throw new Yn("No WebGPU GPU adapter is available on this device or browser session. Enable hardware acceleration or switch to a WebGPU-capable browser.");
-	let i = $n(n, r), a;
+	if (!r) throw new Er("No WebGPU GPU adapter is available on this device or browser session. Enable hardware acceleration or switch to a WebGPU-capable browser.");
+	let a = Ar(r, i), o;
 	try {
-		a = await n.requestDevice();
+		o = await r.requestDevice();
 	} catch (e) {
-		throw new Yn(`Failed to initialize WebGPU device: ${e instanceof Error ? e.message : String(e)}`);
+		throw new Er(`Failed to initialize WebGPU device: ${e instanceof Error ? e.message : String(e)}`);
 	}
-	let o = navigator.gpu.getPreferredCanvasFormat(), s = i ? 1 : 4, c = a.createBindGroupLayout({ entries: [{
+	let s = navigator.gpu.getPreferredCanvasFormat(), c = a ? 1 : 4, l = o.createBindGroupLayout({ entries: [{
 		binding: 0,
 		visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
 		buffer: { type: "uniform" }
-	}] }), l = a.createBindGroupLayout({ entries: [{
+	}] }), u = o.createBindGroupLayout({ entries: [{
 		binding: 0,
 		visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
 		buffer: {
 			type: "uniform",
 			hasDynamicOffset: !0
 		}
-	}] }), u = a.createBindGroupLayout({ entries: [
+	}] }), d = o.createBindGroupLayout({ entries: [
 		{
 			binding: 0,
 			visibility: GPUShaderStage.FRAGMENT,
@@ -6287,7 +8370,7 @@ async function er(e, t) {
 			visibility: GPUShaderStage.FRAGMENT,
 			texture: { sampleType: "float" }
 		}
-	] }), d = a.createBindGroupLayout({ entries: [
+	] }), f = o.createBindGroupLayout({ entries: [
 		{
 			binding: 0,
 			visibility: GPUShaderStage.FRAGMENT,
@@ -6303,22 +8386,22 @@ async function er(e, t) {
 			visibility: GPUShaderStage.FRAGMENT,
 			texture: { sampleType: "float" }
 		}
-	] }), f = a.createBindGroupLayout({ entries: [{
+	] }), p = o.createBindGroupLayout({ entries: [{
 		binding: 0,
 		visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
 		buffer: {
 			type: "uniform",
 			hasDynamicOffset: !0
 		}
-	}] }), p = a.createBindGroupLayout({ entries: [{
+	}] }), m = o.createBindGroupLayout({ entries: [{
 		binding: 0,
-		visibility: GPUShaderStage.FRAGMENT,
+		visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
 		buffer: { type: "uniform" }
-	}] }), m = a.createPipelineLayout({ bindGroupLayouts: [
-		c,
+	}] }), h = o.createPipelineLayout({ bindGroupLayouts: [
 		l,
-		u
-	] }), h = {
+		u,
+		d
+	] }), g = {
 		arrayStride: 52,
 		attributes: [
 			{
@@ -6347,7 +8430,7 @@ async function er(e, t) {
 				format: "float32x4"
 			}
 		]
-	}, g = {
+	}, _ = {
 		arrayStride: 48,
 		stepMode: "instance",
 		attributes: [
@@ -6367,7 +8450,7 @@ async function er(e, t) {
 				format: "float32x4"
 			}
 		]
-	}, _ = {
+	}, v = {
 		arrayStride: 48,
 		stepMode: "instance",
 		attributes: [{
@@ -6375,7 +8458,7 @@ async function er(e, t) {
 			offset: 0,
 			format: "float32x4"
 		}]
-	}, v = {
+	}, y = {
 		arrayStride: 32,
 		attributes: [
 			{
@@ -6394,26 +8477,55 @@ async function er(e, t) {
 				format: "float32x2"
 			}
 		]
-	}, y = async (e, t, n) => {
-		a.pushErrorScope("validation");
+	}, b = {
+		arrayStride: 64,
+		attributes: [
+			{
+				shaderLocation: 3,
+				offset: 0,
+				format: "float32x3"
+			},
+			{
+				shaderLocation: 4,
+				offset: 12,
+				format: "float32x3"
+			},
+			{
+				shaderLocation: 5,
+				offset: 24,
+				format: "float32x3"
+			},
+			{
+				shaderLocation: 6,
+				offset: 36,
+				format: "float32x3"
+			},
+			{
+				shaderLocation: 7,
+				offset: 48,
+				format: "float32x4"
+			}
+		]
+	}, x = async (e, t, n) => {
+		o.pushErrorScope("validation");
 		try {
-			let r = a.createShaderModule({
+			let r = o.createShaderModule({
 				label: e,
 				code: t
 			}), i = (await r.getCompilationInfo()).messages.find((e) => e.type === "error");
-			if (i) return console.warn(`[ORC Foundry WebGPU] ${e} WGSL error (${i.lineNum}:${i.linePos}): ${i.message}`), await a.popErrorScope(), null;
-			let s = await a.createRenderPipelineAsync({
+			if (i) return console.warn(`[ORC Foundry WebGPU] ${e} WGSL error (${i.lineNum}:${i.linePos}): ${i.message}`), await o.popErrorScope(), null;
+			let a = await o.createRenderPipelineAsync({
 				label: e,
-				layout: m,
+				layout: h,
 				vertex: {
 					module: r,
 					entryPoint: "vs_main",
-					buffers: [h]
+					buffers: [g]
 				},
 				fragment: {
 					module: r,
 					entryPoint: "fs_main",
-					targets: [{ format: o }]
+					targets: [{ format: s }]
 				},
 				primitive: {
 					topology: "triangle-list",
@@ -6426,46 +8538,46 @@ async function er(e, t) {
 					depthCompare: "less"
 				},
 				multisample: { count: n }
-			}), c = await a.popErrorScope();
-			return c ? (console.warn(`[ORC Foundry WebGPU] ${e} pipeline validation error: ${c.message}`), null) : s;
+			}), c = await o.popErrorScope();
+			return c ? (console.warn(`[ORC Foundry WebGPU] ${e} pipeline validation error: ${c.message}`), null) : a;
 		} catch (t) {
-			return await a.popErrorScope().catch(() => null), console.warn(`[ORC Foundry WebGPU] ${e} pipeline build failed:`, t), null;
+			return await o.popErrorScope().catch(() => null), console.warn(`[ORC Foundry WebGPU] ${e} pipeline build failed:`, t), null;
 		}
-	}, b = a.createShaderModule({
+	}, S = o.createShaderModule({
 		label: "tray-wgsl",
-		code: ae
-	}), x = a.createShaderModule({
+		code: re
+	}), C = o.createShaderModule({
 		label: "shadow-wgsl",
-		code: oe
-	}), S = a.createShaderModule({
+		code: ie
+	}), w = o.createShaderModule({
 		label: "wire-wgsl",
-		code: se
-	}), C = a.createShaderModule({
+		code: ae
+	}), T = o.createShaderModule({
 		label: "instanced-dice-wgsl",
-		code: Ie
-	}), w = a.createShaderModule({
+		code: Pe
+	}), E = o.createShaderModule({
 		label: "instanced-shadow-wgsl",
-		code: Le
-	}), T = [
-		["tray-wgsl", b],
-		["shadow-wgsl", x],
-		["wire-wgsl", S],
-		["instanced-dice-wgsl", C],
-		["instanced-shadow-wgsl", w]
-	], E = await Promise.all(T.map(([, e]) => e.getCompilationInfo()));
-	for (let e = 0; e < E.length; e++) {
-		let t = E[e].messages.find((e) => e.type === "error");
-		if (t) throw Error(`WebGPU ${T[e][0]} WGSL compile error (${t.lineNum}:${t.linePos}): ${t.message}`);
+		code: Fe
+	}), D = [
+		["tray-wgsl", S],
+		["shadow-wgsl", C],
+		["wire-wgsl", w],
+		["instanced-dice-wgsl", T],
+		["instanced-shadow-wgsl", E]
+	], O = await Promise.all(D.map(([, e]) => e.getCompilationInfo()));
+	for (let e = 0; e < O.length; e++) {
+		let t = O[e].messages.find((e) => e.type === "error");
+		if (t) throw Error(`WebGPU ${D[e][0]} WGSL compile error (${t.lineNum}:${t.linePos}): ${t.message}`);
 	}
-	let D = async (e) => {
-		a.pushErrorScope("validation");
-		let [t, n, r, i, s, m] = await Promise.all([
-			y("dice-solid-base", ye(0, 0, 0, 0, !1), e).then((t) => t ?? y("dice-minimal-fallback", "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,\n  localGravity: vec4<f32>,\n  worldCenterScale: vec4<f32>,\n  sloshOptics: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) localNormal: vec3<f32>,\n  @location(5) uv: vec2<f32>,\n  @location(6) edgeMask: f32,\n};\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let wp = die.model * vec4<f32>(v.pos, 1.0);\n  out.clipPos = scene.viewProj * wp;\n  out.worldPos = wp.xyz;\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  out.worldNormal = normalize(m3 * v.normal);\n  out.worldTangent = vec4<f32>(normalize(m3 * v.tangent.xyz), v.tangent.w);\n  out.localPos = v.pos;\n  out.localNormal = v.normal;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  return out;\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let nMap = textureSample(normalTex, decalSampler, in.uv).xyz * 2.0 - vec3<f32>(1.0);\n  let V = normalize(scene.cameraPosTime.xyz - in.worldPos);\n  let geoN = normalize(in.worldNormal);\n  let T = normalize(in.worldTangent.xyz - geoN * dot(geoN, in.worldTangent.xyz));\n  let B = cross(geoN, T) * in.worldTangent.w;\n  let faceMask = 1.0 - smoothstep(0.46, 0.52, in.edgeMask);\n  let nScale = 0.85 * die.numColorDepth.a * faceMask;\n  let N = normalize(T * (nMap.x * nScale) + B * (nMap.y * nScale) + geoN * max(nMap.z, 0.1));\n  let numFill = smoothstep(0.18, 0.72, decal.r) * faceMask;\n  let cavityAO = decal.g * faceMask;\n  let baseCol = mix(die.tintIntensity.rgb, die.accentLayer.rgb, in.edgeMask * 0.25);\n  let albedo = mix(baseCol * (1.0 - cavityAO * 0.45), die.numColorDepth.rgb, numFill * 0.92);\n  let keyL = vec3<f32>(0.360041, 0.828095, 0.432049);\n  let NdotL = max(dot(N, keyL), 0.0);\n  let NdotV = max(dot(N, V), 0.001);\n  let H = normalize(V + keyL);\n  let rough = clamp(die.surfacePbr.y, 0.08, 0.96);\n  let metal = clamp(die.surfacePbr.x, 0.0, 1.0);\n  let spec = pow(max(dot(N, H), 0.0), mix(96.0, 8.0, rough)) * mix(1.0, 0.12, rough);\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let fres = pow(1.0 - NdotV, 4.0);\n  let hemi = mix(vec3<f32>(0.08, 0.09, 0.12), vec3<f32>(0.36, 0.40, 0.48), N.y * 0.5 + 0.5);\n  let lit = albedo * (1.0 - metal * 0.85) * (hemi + vec3<f32>(2.1, 2.0, 1.85) * NdotL * 0.42)\n    + (F0 + (vec3<f32>(1.0) - F0) * fres) * (spec * 1.45 * NdotL + hemi * 0.45)\n    + die.glowFinish.rgb * fres * 0.22 * die.tintIntensity.a;\n  let hdr = lit * scene.bgExposure.w;\n  let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n  return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);\n}\n", e)),
-			a.createRenderPipelineAsync({
+	let k = async (e) => {
+		o.pushErrorScope("validation");
+		let [t, n, r, i, a, c] = await Promise.all([
+			x("dice-solid-base", me(0, 0, 0, 0, !1), e).then((t) => t ?? x("dice-minimal-fallback", "\nstruct SceneUniforms {\n  viewProj: mat4x4<f32>,\n  cameraPosTime: vec4<f32>,\n  bgExposure: vec4<f32>,\n  trayAnim: vec4<f32>,\n  swarmAppear: vec4<f32>,\n  trayMorph: vec4<f32>,\n};\n\nstruct DieUniforms {\n  model: mat4x4<f32>,\n  tintIntensity: vec4<f32>,\n  accentLayer: vec4<f32>,\n  glowFinish: vec4<f32>,\n  params: vec4<f32>,\n  numColorDepth: vec4<f32>,\n  numOutlineCrit: vec4<f32>,\n  critColorMode: vec4<f32>,\n  surfacePbr: vec4<f32>,\n  interiorCtrl: vec4<f32>,\n  localGravity: vec4<f32>,\n  worldCenterScale: vec4<f32>,\n  sloshOptics: vec4<f32>,\n  appearCtrl: vec4<f32>,\n};\n\n@group(0) @binding(0) var<uniform> scene: SceneUniforms;\n@group(1) @binding(0) var<uniform> die: DieUniforms;\n@group(2) @binding(0) var decalSampler: sampler;\n@group(2) @binding(1) var decalTex: texture_2d<f32>;\n@group(2) @binding(2) var normalTex: texture_2d<f32>;\n\nstruct VertexIn {\n  @location(0) pos: vec3<f32>,\n  @location(1) normal: vec3<f32>,\n  @location(2) uv: vec2<f32>,\n  @location(3) edgeMask: f32,\n  @location(4) tangent: vec4<f32>,\n};\n\nstruct VertexOut {\n  @builtin(position) clipPos: vec4<f32>,\n  @location(0) worldPos: vec3<f32>,\n  @location(1) worldNormal: vec3<f32>,\n  @location(2) worldTangent: vec4<f32>,\n  @location(3) localPos: vec3<f32>,\n  @location(4) localNormal: vec3<f32>,\n  @location(5) uv: vec2<f32>,\n  @location(6) edgeMask: f32,\n};\n\n@vertex\nfn vs_main(v: VertexIn) -> VertexOut {\n  var out: VertexOut;\n  let wp = die.model * vec4<f32>(v.pos, 1.0);\n  out.clipPos = scene.viewProj * wp;\n  out.worldPos = wp.xyz;\n  let m3 = mat3x3<f32>(die.model[0].xyz, die.model[1].xyz, die.model[2].xyz);\n  out.worldNormal = normalize(m3 * v.normal);\n  out.worldTangent = vec4<f32>(normalize(m3 * v.tangent.xyz), v.tangent.w);\n  out.localPos = v.pos;\n  out.localNormal = v.normal;\n  out.uv = v.uv;\n  out.edgeMask = v.edgeMask;\n  return out;\n}\n\n@fragment\nfn fs_main(in: VertexOut) -> @location(0) vec4<f32> {\n  let decal = textureSample(decalTex, decalSampler, in.uv);\n  let nMap = textureSample(normalTex, decalSampler, in.uv).xyz * 2.0 - vec3<f32>(1.0);\n  let V = normalize(scene.cameraPosTime.xyz - in.worldPos);\n  let geoN = normalize(in.worldNormal);\n  let T = normalize(in.worldTangent.xyz - geoN * dot(geoN, in.worldTangent.xyz));\n  let B = cross(geoN, T) * in.worldTangent.w;\n  let faceMask = 1.0 - smoothstep(0.46, 0.52, in.edgeMask);\n  let nScale = 0.85 * die.numColorDepth.a * faceMask;\n  let N = normalize(T * (nMap.x * nScale) + B * (nMap.y * nScale) + geoN * max(nMap.z, 0.1));\n  let numFill = smoothstep(0.18, 0.72, decal.r) * faceMask;\n  let cavityAO = decal.g * faceMask;\n  let baseCol = mix(die.tintIntensity.rgb, die.accentLayer.rgb, in.edgeMask * 0.25);\n  let albedo = mix(baseCol * (1.0 - cavityAO * 0.45), die.numColorDepth.rgb, numFill * 0.92);\n  let keyL = vec3<f32>(0.360041, 0.828095, 0.432049);\n  let NdotL = max(dot(N, keyL), 0.0);\n  let NdotV = max(dot(N, V), 0.001);\n  let H = normalize(V + keyL);\n  let rough = clamp(die.surfacePbr.y, 0.08, 0.96);\n  let metal = clamp(die.surfacePbr.x, 0.0, 1.0);\n  let spec = pow(max(dot(N, H), 0.0), mix(96.0, 8.0, rough)) * mix(1.0, 0.12, rough);\n  let F0 = mix(vec3<f32>(0.04), albedo, metal);\n  let fres = pow(1.0 - NdotV, 4.0);\n  let hemi = mix(vec3<f32>(0.08, 0.09, 0.12), vec3<f32>(0.36, 0.40, 0.48), N.y * 0.5 + 0.5);\n  let lit = albedo * (1.0 - metal * 0.85) * (hemi + vec3<f32>(2.1, 2.0, 1.85) * NdotL * 0.42)\n    + (F0 + (vec3<f32>(1.0) - F0) * fres) * (spec * 1.45 * NdotL + hemi * 0.45)\n    + die.glowFinish.rgb * fres * 0.22 * die.tintIntensity.a;\n  let hdr = lit * scene.bgExposure.w;\n  let mapped = clamp((hdr * (2.51 * hdr + vec3<f32>(0.03))) / (hdr * (2.43 * hdr + vec3<f32>(0.59)) + vec3<f32>(0.14)), vec3<f32>(0.0), vec3<f32>(1.0));\n  return vec4<f32>(pow(mapped, vec3<f32>(1.0 / 2.2)), 1.0);\n}\n", e)),
+			o.createRenderPipelineAsync({
 				label: "wire-pipeline",
-				layout: a.createPipelineLayout({ bindGroupLayouts: [c, l] }),
+				layout: o.createPipelineLayout({ bindGroupLayouts: [l, u] }),
 				vertex: {
-					module: S,
+					module: w,
 					entryPoint: "vs_main",
 					buffers: [{
 						arrayStride: 52,
@@ -6477,10 +8589,10 @@ async function er(e, t) {
 					}]
 				},
 				fragment: {
-					module: S,
+					module: w,
 					entryPoint: "fs_main",
 					targets: [{
-						format: o,
+						format: s,
 						blend: {
 							color: {
 								srcFactor: "src-alpha",
@@ -6503,18 +8615,18 @@ async function er(e, t) {
 				},
 				multisample: { count: e }
 			}),
-			a.createRenderPipelineAsync({
+			o.createRenderPipelineAsync({
 				label: "tray-pipeline",
-				layout: a.createPipelineLayout({ bindGroupLayouts: [c, d] }),
+				layout: o.createPipelineLayout({ bindGroupLayouts: [l, f] }),
 				vertex: {
-					module: b,
+					module: S,
 					entryPoint: "vs_main",
-					buffers: [v]
+					buffers: [y, b]
 				},
 				fragment: {
-					module: b,
+					module: S,
 					entryPoint: "fs_main",
-					targets: [{ format: o }]
+					targets: [{ format: s }]
 				},
 				primitive: {
 					topology: "triangle-list",
@@ -6528,19 +8640,19 @@ async function er(e, t) {
 				},
 				multisample: { count: e }
 			}),
-			a.createRenderPipelineAsync({
+			o.createRenderPipelineAsync({
 				label: "shadow-pipeline",
-				layout: a.createPipelineLayout({ bindGroupLayouts: [c, f] }),
+				layout: o.createPipelineLayout({ bindGroupLayouts: [l, p] }),
 				vertex: {
-					module: x,
+					module: C,
 					entryPoint: "vs_main",
-					buffers: [v]
+					buffers: [y]
 				},
 				fragment: {
-					module: x,
+					module: C,
 					entryPoint: "fs_main",
 					targets: [{
-						format: o,
+						format: s,
 						blend: {
 							color: {
 								srcFactor: "src-alpha",
@@ -6567,22 +8679,22 @@ async function er(e, t) {
 				},
 				multisample: { count: e }
 			}),
-			a.createRenderPipelineAsync({
+			o.createRenderPipelineAsync({
 				label: "instanced-dice-pipeline",
-				layout: a.createPipelineLayout({ bindGroupLayouts: [
-					c,
-					p,
-					u
+				layout: o.createPipelineLayout({ bindGroupLayouts: [
+					l,
+					m,
+					d
 				] }),
 				vertex: {
-					module: C,
+					module: T,
 					entryPoint: "vs_main",
-					buffers: [h, g]
+					buffers: [g, _]
 				},
 				fragment: {
-					module: C,
+					module: T,
 					entryPoint: "fs_main",
-					targets: [{ format: o }]
+					targets: [{ format: s }]
 				},
 				primitive: {
 					topology: "triangle-list",
@@ -6596,19 +8708,19 @@ async function er(e, t) {
 				},
 				multisample: { count: e }
 			}),
-			a.createRenderPipelineAsync({
+			o.createRenderPipelineAsync({
 				label: "instanced-shadow-pipeline",
-				layout: a.createPipelineLayout({ bindGroupLayouts: [c] }),
+				layout: o.createPipelineLayout({ bindGroupLayouts: [l] }),
 				vertex: {
-					module: w,
+					module: E,
 					entryPoint: "vs_main",
-					buffers: [v, _]
+					buffers: [y, v]
 				},
 				fragment: {
-					module: w,
+					module: E,
 					entryPoint: "fs_main",
 					targets: [{
-						format: o,
+						format: s,
 						blend: {
 							color: {
 								srcFactor: "src-alpha",
@@ -6635,84 +8747,84 @@ async function er(e, t) {
 				},
 				multisample: { count: e }
 			})
-		]), T = await a.popErrorScope();
-		return T || !t ? {
+		]), h = await o.popErrorScope();
+		return h || !t ? {
 			ok: !1,
-			error: T?.message ?? "baseSolid pipeline creation failed"
+			error: h?.message ?? "baseSolid pipeline creation failed"
 		} : {
 			ok: !0,
 			baseSolid: t,
 			wirePipeline: n,
 			trayPipeline: r,
 			shadowPipeline: i,
-			instancedDicePipeline: s,
-			instancedShadowPipeline: m
+			instancedDicePipeline: a,
+			instancedShadowPipeline: c
 		};
-	}, O = await D(s);
-	if (!O.ok && s > 1 && (s = 1, O = await D(1)), !O.ok) throw Error(`WebGPU pipeline initialization failed: ${O.error}`);
-	let { baseSolid: k, wirePipeline: A, trayPipeline: ee, shadowPipeline: te, instancedDicePipeline: ne, instancedShadowPipeline: re } = O, j = /* @__PURE__ */ new Map(), ie = /* @__PURE__ */ new Set(), M = 1, pe = !1, me = (e, t) => {
-		let n = j.get(e);
+	}, A = await k(c);
+	if (!A.ok && c > 1 && (c = 1, A = await k(1)), !A.ok) throw Error(`WebGPU pipeline initialization failed: ${A.error}`);
+	let { baseSolid: ee, wirePipeline: te, trayPipeline: j, shadowPipeline: M, instancedDicePipeline: N, instancedShadowPipeline: ne } = A, F = /* @__PURE__ */ new Map(), ue = /* @__PURE__ */ new Set(), de = 1, I = !1, fe = (e, t) => {
+		let n = F.get(e);
 		if (n) return n.id;
-		let r = M++;
-		return j.set(e, {
+		let r = de++;
+		return F.set(e, {
 			pipeline: t,
 			id: r
 		}), r;
-	}, he = me("s:0", k), ge = (e, t, n, r, i, a) => {
-		pe || ie.has(e) || j.has(e) || (ie.add(e), (async () => {
+	}, L = fe("s:0", ee), pe = (e, t, n, r, i, a) => {
+		I || ue.has(e) || F.has(e) || (ue.add(e), (async () => {
 			try {
 				let o = null;
 				if (i === 0) {
-					let [e, t] = de[r];
-					o = await y(`dice-solid-b${r}`, ye(0, 0, e, t, !1), s);
+					let [e, t] = ce[r];
+					o = await x(`dice-solid-b${r}`, me(0, 0, e, t, !1), c);
 				} else if (a) {
-					let [e, n] = ce[i];
-					o = await y(`dice-vol-b${i}-l${t}`, ye(e, n, t, t, !1), s);
+					let [e, n] = P[i];
+					o = await x(`dice-vol-b${i}-l${t}`, me(e, n, t, t, !1), c);
 				} else {
-					let [e, t] = ce[i];
-					o = await y(`dice-vol-b${i}`, ye(e, t, 0, 47, !0), s);
+					let [e, t] = P[i];
+					o = await x(`dice-vol-b${i}`, me(e, t, 0, 55, !0), c);
 				}
-				!o && !pe && (o = await y(`dice-exact-l${t}-m${n}`, ye(n, n, t, t, !1), s)), !o && !pe && n > 0 && (o = await y(`dice-surf-only-l${t}`, ye(0, 0, t, t, !1), s)), pe || me(e, o ?? k);
+				!o && !I && (o = await x(`dice-exact-l${t}-m${n}`, me(n, n, t, t, !1), c)), !o && !I && n > 0 && (o = await x(`dice-surf-only-l${t}`, me(0, 0, t, t, !1), c)), I || fe(e, o ?? ee);
 			} finally {
-				ie.delete(e);
+				ue.delete(e);
 			}
 		})());
-	}, _e = (e, t) => {
-		let n = Math.max(0, Math.min(47, Math.round(e))), r = Math.max(0, Math.min(18, Math.round(t))), i = le(r);
+	}, he = (e, t) => {
+		let n = Math.max(0, Math.min(55, Math.round(e))), r = Math.max(0, Math.min(18, Math.round(t))), i = oe(r);
 		if (i === 0) {
-			let e = fe(n), t = `s:${e}`;
-			return j.get(t) || (ge(t, n, 0, e, 0, !1), {
-				pipeline: k,
-				id: he
+			let e = le(n), t = `s:${e}`;
+			return F.get(t) || (pe(t, n, 0, e, 0, !1), {
+				pipeline: ee,
+				id: L
 			});
 		}
-		let a = ue.has(n), o = a ? `v:${i}:l:${n}` : `v:${i}`;
-		return j.get(o) || (ge(o, n, r, 0, i, a), {
-			pipeline: k,
-			id: he
+		let a = se.has(n), o = a ? `v:${i}:l:${n}` : `v:${i}`;
+		return F.get(o) || (pe(o, n, r, 0, i, a), {
+			pipeline: ee,
+			id: L
 		});
-	}, ve = e.getContext("webgpu");
-	if (!ve) throw new Yn("Failed to acquire WebGPU canvas rendering context.");
-	ve.configure({
-		device: a,
-		format: o,
+	}, ge = e.getContext("webgpu");
+	if (!ge) throw new Er("Failed to acquire WebGPU canvas rendering context.");
+	ge.configure({
+		device: o,
+		format: s,
 		alphaMode: "opaque"
 	});
-	let be = a.createSampler({
+	let _e = o.createSampler({
 		magFilter: "linear",
 		minFilter: "linear",
 		addressModeU: "clamp-to-edge",
 		addressModeV: "clamp-to-edge"
-	}), xe = a.createSampler({
+	}), ve = o.createSampler({
 		magFilter: "linear",
 		minFilter: "linear",
 		addressModeU: "repeat",
 		addressModeV: "repeat"
-	}), Se = /* @__PURE__ */ new Uint8Array(), N = (e, t, n, r = 0, i) => {
-		let o = "BYTES_PER_ELEMENT" in n && typeof n.BYTES_PER_ELEMENT == "number" ? n.BYTES_PER_ELEMENT : 1, s = n.byteOffset + r * o, c = i === void 0 ? Math.max(0, n.byteLength - r * o) : Math.min(i * o, Math.max(0, n.byteLength - r * o));
-		c <= 0 || (n.buffer instanceof ArrayBuffer ? a.queue.writeBuffer(e, t, n.buffer, s, c) : (Se.byteLength < c && (Se = new Uint8Array(c)), Se.set(new Uint8Array(n.buffer, s, c), 0), a.queue.writeBuffer(e, t, Se.buffer, 0, c)));
-	}, P = (e, t, n) => {
-		let r = a.createTexture({
+	}), ye = /* @__PURE__ */ new Uint8Array(), be = (e, t, n, r = 0, i) => {
+		let a = "BYTES_PER_ELEMENT" in n && typeof n.BYTES_PER_ELEMENT == "number" ? n.BYTES_PER_ELEMENT : 1, s = n.byteOffset + r * a, c = i === void 0 ? Math.max(0, n.byteLength - r * a) : Math.min(i * a, Math.max(0, n.byteLength - r * a));
+		c <= 0 || (n.buffer instanceof ArrayBuffer ? o.queue.writeBuffer(e, t, n.buffer, s, c) : (ye.byteLength < c && (ye = new Uint8Array(c)), ye.set(new Uint8Array(n.buffer, s, c), 0), o.queue.writeBuffer(e, t, ye.buffer, 0, c)));
+	}, R = (e, t, n) => {
+		let r = o.createTexture({
 			size: [
 				e,
 				t,
@@ -6721,7 +8833,7 @@ async function er(e, t) {
 			format: "rgba8unorm",
 			usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST
 		}), i = n.buffer instanceof ArrayBuffer ? new Uint8Array(n.buffer, n.byteOffset, n.byteLength) : new Uint8Array(n);
-		return a.queue.writeTexture({ texture: r }, i, {
+		return o.queue.writeTexture({ texture: r }, i, {
 			bytesPerRow: e * 4,
 			rowsPerImage: t
 		}, [
@@ -6729,162 +8841,168 @@ async function er(e, t) {
 			t,
 			1
 		]), r;
-	}, Ce = (e) => {
-		let t = a.createBuffer({
+	}, xe = (e) => {
+		let t = o.createBuffer({
 			size: Math.max(16, e.byteLength + 3 & -4),
 			usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST
 		});
-		return N(t, 0, e), t;
-	}, F = Ce(t.feltMesh.vertices), we = Ce(t.woodMesh.vertices), Te = Ce(t.brassMesh.vertices), I = Ce(t.shadowDiscMesh.vertices), Ee = P(t.feltTexture.width, t.feltTexture.height, t.feltTexture.rgba), De = P(t.woodTexture.width, t.woodTexture.height, t.woodTexture.rgba), Oe = P(1, 1, new Uint8Array([
+		return be(t, 0, e), t;
+	}, Se = (e) => {
+		let t = e.morphDeltas ?? new Float32Array(e.vertexCount * 16);
+		return xe(t);
+	}, Ce = xe(t.feltMesh.vertices), we = xe(t.woodMesh.vertices), Te = xe(t.brassMesh.vertices), Ee = Se(t.feltMesh), De = Se(t.woodMesh), Oe = Se(t.brassMesh), ke = xe(t.shadowDiscMesh.vertices), je = n ? xe(n.feltMesh.vertices) : null, Me = n ? xe(n.woodMesh.vertices) : null, Ie = n ? xe(n.brassMesh.vertices) : null, Le = n ? Se(n.feltMesh) : null, Re = n ? Se(n.woodMesh) : null, ze = n ? Se(n.brassMesh) : null, Be = R(t.feltTexture.width, t.feltTexture.height, t.feltTexture.rgba), Ve = R(t.woodTexture.width, t.woodTexture.height, t.woodTexture.rgba), He = R(1, 1, new Uint8Array([
 		255,
 		255,
 		255,
 		255
-	])), ke = (e, t, n, r, i, o) => {
-		let s = a.createBuffer({
-			size: 32,
+	])), z = /* @__PURE__ */ new Float32Array(12), Ue = (e, t, n, r, i, a, s, c) => {
+		z[0] = t[0], z[1] = t[1], z[2] = t[2], z[3] = n, z[4] = r, z[5] = i, z[6] = a, z[7] = s, z[8] = c[0], z[9] = c[1], z[10] = c[2], z[11] = 1, o.queue.writeBuffer(e, 0, z.buffer, 0, z.byteLength);
+	}, We = (e, t, n, r, i, a, s, c) => {
+		let l = o.createBuffer({
+			size: 48,
 			usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
 		});
-		return a.queue.writeBuffer(s, 0, new Float32Array([
-			e[0],
-			e[1],
-			e[2],
-			t,
-			n,
-			r,
-			0,
-			0
-		])), {
-			ub: s,
-			bg: a.createBindGroup({
-				layout: d,
+		return Ue(l, e, t, n, r, 0, i, a), {
+			ub: l,
+			bg: o.createBindGroup({
+				layout: f,
 				entries: [
 					{
 						binding: 0,
-						resource: { buffer: s }
+						resource: { buffer: l }
 					},
 					{
 						binding: 1,
-						resource: o
+						resource: c
 					},
 					{
 						binding: 2,
-						resource: i.createView()
+						resource: s.createView()
 					}
 				]
 			})
 		};
-	}, Ae = ke([
+	}, Ge = $e("royal-velvet"), Ke = ct(Ge.glowHex), qe = We([
 		1,
 		1,
 		1
-	], .02, .92, 1, Ee, be), je = ke([
+	], 0, Ge.feltRoughness, 1, 0, Ke, Be, _e), Je = We([
 		1,
 		1,
 		1
-	], .05, .56, 1, De, xe), Ne = ke([
-		.74,
-		.52,
-		.22
-	], .9, .26, 0, Oe, be), Pe = a.createBuffer({
-		size: 128,
+	], Ge.frameMetalness, Ge.frameRoughness, 1, 1, Ke, Ve, ve), Ye = We(ct(Ge.metalHex), Ge.metalMetalness, Ge.metalRoughness, 0, 2, Ke, He, _e), Xe = Ge.id, Ze = (e) => {
+		let t = $e(e);
+		if (t.id === Xe) return;
+		Xe = t.id;
+		let n = ct(t.glowHex), r = t.patternId === 0, i = r ? [
+			1,
+			1,
+			1
+		] : ct(t.feltHex), a = r ? [
+			1,
+			1,
+			1
+		] : ct(t.frameHex), o = ct(t.metalHex);
+		Ue(qe.ub, i, 0, t.feltRoughness, 1, t.patternId, 0, n), Ue(Je.ub, a, t.frameMetalness, t.frameRoughness, 1, t.patternId, 1, n), Ue(Ye.ub, o, t.metalMetalness, t.metalRoughness, 0, t.patternId, 2, n);
+	}, Qe = o.createBuffer({
+		size: 144,
 		usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
-	}), L = /* @__PURE__ */ new Float32Array(24), Re = a.createBindGroup({
-		layout: c,
-		entries: [{
-			binding: 0,
-			resource: { buffer: Pe }
-		}]
-	}), ze = a.createBuffer({
-		size: Xn * Zn,
-		usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
-	}), R = new Float32Array(Xn * Zn / 4), Be = a.createBindGroup({
+	}), B = /* @__PURE__ */ new Float32Array(36), et = o.createBindGroup({
 		layout: l,
 		entries: [{
 			binding: 0,
-			resource: {
-				buffer: ze,
-				size: Zn
-			}
+			resource: { buffer: Qe }
 		}]
-	}), Ve = a.createBuffer({
-		size: Xn * Qn,
+	}), tt = o.createBuffer({
+		size: Dr * Or,
 		usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
-	}), z = new Float32Array(Xn * Qn / 4), He = a.createBindGroup({
-		layout: f,
+	}), V = new Float32Array(Dr * Or / 4), nt = o.createBindGroup({
+		layout: u,
 		entries: [{
 			binding: 0,
 			resource: {
-				buffer: Ve,
-				size: Qn
+				buffer: tt,
+				size: Or
 			}
 		}]
-	}), Ue = a.createBuffer({
-		size: Me * 4,
+	}), rt = o.createBuffer({
+		size: Dr * kr,
 		usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
-	}), We = a.createBindGroup({
+	}), it = new Float32Array(Dr * kr / 4), at = o.createBindGroup({
 		layout: p,
 		entries: [{
 			binding: 0,
-			resource: { buffer: Ue }
+			resource: {
+				buffer: rt,
+				size: kr
+			}
 		}]
-	}), Ge = a.createBuffer({
-		size: Fe * 48,
+	}), ot = o.createBuffer({
+		size: Ae * 4,
+		usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
+	}), st = o.createBindGroup({
+		layout: m,
+		entries: [{
+			binding: 0,
+			resource: { buffer: ot }
+		}]
+	}), lt = o.createBuffer({
+		size: Ne * 48,
 		usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST
-	}), Ke = /* @__PURE__ */ new Int32Array(8), qe = /* @__PURE__ */ new Int32Array(8), Je = new Uint16Array(Xn), Ye = new Int32Array(Xn), Xe = Array(Xn).fill(null), Ze = null, Qe = null, $e = null, B = null, et = 0, tt = 0, nt = (e, t) => {
+	}), ut = /* @__PURE__ */ new Int32Array(8), dt = /* @__PURE__ */ new Int32Array(8), ft = new Uint16Array(Dr), pt = new Int32Array(Dr), mt = Array(Dr).fill(null), ht = null, gt = null, H = null, U = null, W = 0, G = 0, K = (e, t) => {
 		let n = Math.max(1, e), r = Math.max(1, t);
-		(!$e || et !== n || tt !== r || s !== 1 && !Ze) && (Ze?.destroy(), $e?.destroy(), Ze = null, Qe = null, et = n, tt = r, s > 1 && (Ze = a.createTexture({
+		(!H || W !== n || G !== r || c !== 1 && !ht) && (ht?.destroy(), H?.destroy(), ht = null, gt = null, W = n, G = r, c > 1 && (ht = o.createTexture({
 			size: [
 				n,
 				r,
 				1
 			],
-			sampleCount: s,
-			format: o,
+			sampleCount: c,
+			format: s,
 			usage: GPUTextureUsage.RENDER_ATTACHMENT
-		}), Qe = Ze.createView()), $e = a.createTexture({
+		}), gt = ht.createView()), H = o.createTexture({
 			size: [
 				n,
 				r,
 				1
 			],
-			sampleCount: s,
+			sampleCount: c,
 			format: "depth24plus",
 			usage: GPUTextureUsage.RENDER_ATTACHMENT
-		}), B = $e.createView());
-	}, V = /* @__PURE__ */ new Map(), H = /* @__PURE__ */ new Map(), rt = 0;
+		}), U = H.createView());
+	}, _t = /* @__PURE__ */ new Map(), q = /* @__PURE__ */ new Map(), vt = 0;
 	return {
 		kind: "WebGPU",
 		zeroToOneDepth: !0,
-		isSoftware: i,
-		sampleCount: s,
+		isSoftware: a,
+		sampleCount: c,
 		resize(t, n, r) {
-			let a = Math.max(.5, Math.min(r, i ? 1 : 1.75)), o = Math.max(1, Math.floor(t * a)), s = Math.max(1, Math.floor(n * a));
-			e.width !== o && (e.width = o), e.height !== s && (e.height = s), nt(o, s);
+			let i = Math.max(.5, Math.min(r, a ? 1 : 1.75)), o = Math.max(1, Math.floor(t * i)), s = Math.max(1, Math.floor(n * i));
+			e.width !== o && (e.width = o), e.height !== s && (e.height = s), K(o, s);
 		},
 		uploadDieMesh(e, t) {
-			let n = V.get(e);
+			let n = _t.get(e);
 			n && (n.vb.destroy(), n.wireIb.destroy());
-			let r = Ce(t.vertices), i = Math.max(4, t.wireIndices.byteLength + 3 & -4), o = a.createBuffer({
+			let r = xe(t.vertices), i = Math.max(4, t.wireIndices.byteLength + 3 & -4), a = o.createBuffer({
 				size: i,
 				usage: GPUBufferUsage.INDEX | GPUBufferUsage.COPY_DST
 			});
-			N(o, 0, t.wireIndices), V.set(e, {
+			be(a, 0, t.wireIndices), _t.set(e, {
 				vb: r,
 				vertexCount: t.vertexCount,
-				wireIb: o,
+				wireIb: a,
 				wireCount: t.wireIndices.length
 			});
 		},
 		uploadAtlas(e, t) {
-			let n = H.get(e);
+			let n = q.get(e);
 			n && (n.decalTex.destroy(), n.normalTex.destroy());
-			let r = P(t.width, t.height, t.decalRgba), i = P(t.width, t.height, t.normalRgba), o = a.createBindGroup({
-				layout: u,
+			let r = R(t.width, t.height, t.decalRgba), i = R(t.width, t.height, t.normalRgba), a = o.createBindGroup({
+				layout: d,
 				entries: [
 					{
 						binding: 0,
-						resource: be
+						resource: _e
 					},
 					{
 						binding: 1,
@@ -6896,55 +9014,61 @@ async function er(e, t) {
 					}
 				]
 			});
-			H.set(e, {
+			q.set(e, {
 				decalTex: r,
 				normalTex: i,
-				bg: o
+				bg: a
 			});
 		},
 		uploadShaderPalette(e) {
-			let t = Math.min(e.length, Me);
-			N(Ue, 0, e, 0, t);
+			let t = Math.min(e.length, Ae);
+			be(ot, 0, e, 0, t);
 		},
-		hasMesh: (e) => V.has(e),
-		hasAtlas: (e) => H.has(e),
-		isFramePending: () => rt >= (i ? 1 : 2),
-		hasPendingShaders: () => ie.size > 0,
-		render(n) {
-			if (pe) return;
-			nt(e.width, e.height), L.set(n.viewProj, 0), L[16] = n.cameraPos[0], L[17] = n.cameraPos[1], L[18] = n.cameraPos[2], L[19] = n.time, L[20] = .055, L[21] = .058, L[22] = n.qualityTier, L[23] = n.exposure, a.queue.writeBuffer(Pe, 0, L.buffer, 0, L.byteLength);
-			let r = Math.min(n.diceCount ?? n.dice.length, Xn), i = !1;
-			for (let e = 0; e < r; e++) {
-				let t = n.dice[e], r = e * Zn / 4;
-				R.set(t.modelMatrix, r), R[r + 16] = t.tint[0], R[r + 17] = t.tint[1], R[r + 18] = t.tint[2], R[r + 19] = t.intensity, R[r + 20] = t.accent[0], R[r + 21] = t.accent[1], R[r + 22] = t.accent[2], R[r + 23] = t.layerId, R[r + 24] = t.glow[0], R[r + 25] = t.glow[1], R[r + 26] = t.glow[2], R[r + 27] = t.inkFinish, R[r + 28] = t.params[0], R[r + 29] = t.params[1], R[r + 30] = t.params[2], R[r + 31] = t.params[3], R[r + 32] = t.numColor[0], R[r + 33] = t.numColor[1], R[r + 34] = t.numColor[2], R[r + 35] = t.numDepth, R[r + 36] = t.numOutline[0], R[r + 37] = t.numOutline[1], R[r + 38] = t.numOutline[2], R[r + 39] = t.critStrength, R[r + 40] = t.critColor[0], R[r + 41] = t.critColor[1], R[r + 42] = t.critColor[2], R[r + 43] = t.critMode, R[r + 44] = t.metalness, R[r + 45] = t.roughness, R[r + 46] = t.clearcoat, R[r + 47] = t.transmission, R[r + 48] = t.interiorMode, R[r + 49] = t.glassClarity, R[r + 50] = t.interiorFill, R[r + 51] = t.agitation, R[r + 52] = t.localGravity[0], R[r + 53] = t.localGravity[1], R[r + 54] = t.localGravity[2], R[r + 55] = t.labelVfxMode, R[r + 56] = t.worldCenter[0], R[r + 57] = t.worldCenter[1], R[r + 58] = t.worldCenter[2], R[r + 59] = t.dieScale, R[r + 60] = t.sloshPhase, R[r + 61] = t.viscosity, R[r + 62] = t.ior, R[r + 63] = t.dieSeed;
-				let a = _e(t.layerId, t.interiorMode);
-				if (Je[e] = e, Ye[e] = a.id, Xe[e] = a.pipeline, t.wireframe && (i = !0), n.showShadows) {
-					let n = e * Qn / 4;
-					z[n] = t.shadowX, z[n + 1] = .015, z[n + 2] = t.shadowZ, z[n + 3] = t.shadowScale, z[n + 4] = t.shadowAlpha, z[n + 8] = t.shadowGlow[0], z[n + 9] = t.shadowGlow[1], z[n + 10] = t.shadowGlow[2], z[n + 11] = t.shadowGlowAlpha;
+		hasMesh: (e) => _t.has(e),
+		hasAtlas: (e) => q.has(e),
+		isFramePending: () => vt >= (a ? 1 : 2),
+		hasPendingShaders: () => ue.size > 0,
+		render(r) {
+			if (I) return;
+			K(e.width, e.height), B.set(r.viewProj, 0), B[16] = r.cameraPos[0], B[17] = r.cameraPos[1], B[18] = r.cameraPos[2], B[19] = r.time, B[20] = .055, B[21] = .058, B[22] = r.qualityTier, B[23] = r.exposure;
+			let i = !!(r.showTower && n && je && Me && Ie), a = r.trayReveal ?? 1;
+			B[24] = a, B[25] = r.trayFlash ?? 0, B[26] = +!!i, B[27] = 0, B[28] = r.swarmAppear ?? 1, B[29] = r.swarmAppearMode ?? -1, B[30] = 1, B[31] = .35;
+			let s = r.trayMorph;
+			B[32] = s ? s[0] : 0, B[33] = s ? s[1] : 0, B[34] = s ? s[2] : 0, B[35] = s ? s[3] : 0, o.queue.writeBuffer(Qe, 0, B.buffer, 0, B.byteLength), Ze(r.towerTheme);
+			let l = Math.min(r.diceCount ?? r.dice.length, Dr), u = !1;
+			for (let e = 0; e < l; e++) {
+				let t = r.dice[e], n = e * Or / 4;
+				V.set(t.modelMatrix, n), V[n + 16] = t.tint[0], V[n + 17] = t.tint[1], V[n + 18] = t.tint[2], V[n + 19] = t.intensity, V[n + 20] = t.accent[0], V[n + 21] = t.accent[1], V[n + 22] = t.accent[2], V[n + 23] = t.layerId, V[n + 24] = t.glow[0], V[n + 25] = t.glow[1], V[n + 26] = t.glow[2], V[n + 27] = t.inkFinish, V[n + 28] = t.params[0], V[n + 29] = t.params[1], V[n + 30] = t.params[2], V[n + 31] = t.params[3], V[n + 32] = t.numColor[0], V[n + 33] = t.numColor[1], V[n + 34] = t.numColor[2], V[n + 35] = t.numDepth, V[n + 36] = t.numOutline[0], V[n + 37] = t.numOutline[1], V[n + 38] = t.numOutline[2], V[n + 39] = t.critStrength, V[n + 40] = t.critColor[0], V[n + 41] = t.critColor[1], V[n + 42] = t.critColor[2], V[n + 43] = t.critMode, V[n + 44] = t.metalness, V[n + 45] = t.roughness, V[n + 46] = t.clearcoat, V[n + 47] = t.transmission, V[n + 48] = t.interiorMode, V[n + 49] = t.glassClarity, V[n + 50] = t.interiorFill, V[n + 51] = t.agitation, V[n + 52] = t.localGravity[0], V[n + 53] = t.localGravity[1], V[n + 54] = t.localGravity[2], V[n + 55] = t.labelVfxMode, V[n + 56] = t.worldCenter[0], V[n + 57] = t.worldCenter[1], V[n + 58] = t.worldCenter[2], V[n + 59] = t.dieScale, V[n + 60] = t.sloshPhase, V[n + 61] = t.viscosity, V[n + 62] = t.ior, V[n + 63] = t.dieSeed;
+				let o = t.appear ?? 1;
+				V[n + 64] = o, V[n + 65] = t.appearMode ?? 0, V[n + 66] = t.appearDir ?? 1, V[n + 67] = 0;
+				let s = he(t.layerId, t.interiorMode);
+				if (ft[e] = e, pt[e] = s.id, mt[e] = s.pipeline, t.wireframe && (u = !0), r.showShadows) {
+					let n = e * kr / 4, s = r.showTray || i ? a : 1, c = o * Math.min(1, s * 1.25);
+					it[n] = t.shadowX, it[n + 1] = .015, it[n + 2] = t.shadowZ, it[n + 3] = t.shadowScale * (.72 + .28 * o), it[n + 4] = t.shadowAlpha * c, it[n + 8] = t.shadowGlow[0], it[n + 9] = t.shadowGlow[1], it[n + 10] = t.shadowGlow[2], it[n + 11] = t.shadowGlowAlpha * c;
 				}
 			}
-			for (let e = 1; e < r; e++) {
-				let t = Je[e], r = Ye[t], i = n.dice[t], a = e - 1;
+			for (let e = 1; e < l; e++) {
+				let t = ft[e], n = pt[t], i = r.dice[t], a = e - 1;
 				for (; a >= 0;) {
-					let e = Je[a], t = Ye[e];
-					if (t < r) break;
-					if (t === r) {
-						let t = n.dice[e];
+					let e = ft[a], t = pt[e];
+					if (t < n) break;
+					if (t === n) {
+						let t = r.dice[e];
 						if (t.atlasKey < i.atlasKey || t.atlasKey === i.atlasKey && t.meshKey <= i.meshKey) break;
 					}
-					Je[a + 1] = e, a--;
+					ft[a + 1] = e, a--;
 				}
-				Je[a + 1] = t;
+				ft[a + 1] = t;
 			}
-			r > 0 && (a.queue.writeBuffer(ze, 0, R.buffer, 0, r * Zn), n.showShadows && a.queue.writeBuffer(Ve, 0, z.buffer, 0, r * Qn));
-			let o = n.instancedBatches, c = Math.min(o ? n.instancedBatchCount ?? o.length : 0, Ke.length), l = 0;
-			for (let e = 0; e < c; e++) {
-				let t = o[e], n = Fe - l, r = Math.max(0, Math.min(t.instanceCount, n)), i = l * 48;
-				Ke[e] = i, qe[e] = r, r > 0 && (N(Ge, i, t.instances, 0, r * 12), l += r);
+			l > 0 && (o.queue.writeBuffer(tt, 0, V.buffer, 0, l * Or), r.showShadows && o.queue.writeBuffer(rt, 0, it.buffer, 0, l * kr));
+			let d = r.instancedBatches, f = Math.min(d ? r.instancedBatchCount ?? d.length : 0, ut.length), p = 0;
+			for (let e = 0; e < f; e++) {
+				let t = d[e], n = Ne - p, r = Math.max(0, Math.min(t.instanceCount, n)), i = p * 48;
+				ut[e] = i, dt[e] = r, r > 0 && (be(lt, i, t.instances, 0, r * 12), p += r);
 			}
-			let u = ve.getCurrentTexture().createView(), d = s > 1 ? {
-				view: Qe,
-				resolveTarget: u,
+			let m = ge.getCurrentTexture().createView(), h = c > 1 ? {
+				view: gt,
+				resolveTarget: m,
 				clearValue: {
 					r: .055,
 					g: .058,
@@ -6954,7 +9078,7 @@ async function er(e, t) {
 				loadOp: "clear",
 				storeOp: "discard"
 			} : {
-				view: u,
+				view: m,
 				clearValue: {
 					r: .055,
 					g: .058,
@@ -6963,87 +9087,89 @@ async function er(e, t) {
 				},
 				loadOp: "clear",
 				storeOp: "store"
-			}, f = a.createCommandEncoder(), p = f.beginRenderPass({
-				colorAttachments: [d],
+			}, g = o.createCommandEncoder(), _ = g.beginRenderPass({
+				colorAttachments: [h],
 				depthStencilAttachment: {
-					view: B,
+					view: U,
 					depthClearValue: 1,
 					depthLoadOp: "clear",
 					depthStoreOp: "discard"
 				}
 			});
-			if (p.setBindGroup(0, Re), n.showTray && (p.setPipeline(ee), p.setBindGroup(1, Ae.bg), p.setVertexBuffer(0, F), p.draw(t.feltMesh.vertexCount), p.setBindGroup(1, je.bg), p.setVertexBuffer(0, we), p.draw(t.woodMesh.vertexCount), p.setBindGroup(1, Ne.bg), p.setVertexBuffer(0, Te), p.draw(t.brassMesh.vertexCount)), n.showShadows && r > 0) {
-				p.setPipeline(te), p.setVertexBuffer(0, I);
-				for (let e = 0; e < r; e++) {
-					let r = n.dice[e];
-					r.shadowAlpha <= .01 && r.shadowGlowAlpha <= .01 || (p.setBindGroup(1, He, [e * Qn]), p.draw(t.shadowDiscMesh.vertexCount));
+			if (_.setBindGroup(0, et), i && a > .002 ? (_.setPipeline(j), _.setBindGroup(1, qe.bg), _.setVertexBuffer(0, je), _.setVertexBuffer(1, Le), _.draw(n.feltMesh.vertexCount), _.setBindGroup(1, Je.bg), _.setVertexBuffer(0, Me), _.setVertexBuffer(1, Re), _.draw(n.woodMesh.vertexCount), _.setBindGroup(1, Ye.bg), _.setVertexBuffer(0, Ie), _.setVertexBuffer(1, ze), _.draw(n.brassMesh.vertexCount)) : r.showTray && a > .002 && (_.setPipeline(j), _.setBindGroup(1, qe.bg), _.setVertexBuffer(0, Ce), _.setVertexBuffer(1, Ee), _.draw(t.feltMesh.vertexCount), _.setBindGroup(1, Je.bg), _.setVertexBuffer(0, we), _.setVertexBuffer(1, De), _.draw(t.woodMesh.vertexCount), _.setBindGroup(1, Ye.bg), _.setVertexBuffer(0, Te), _.setVertexBuffer(1, Oe), _.draw(t.brassMesh.vertexCount)), r.showShadows && l > 0) {
+				_.setPipeline(M), _.setVertexBuffer(0, ke);
+				for (let e = 0; e < l; e++) {
+					let n = r.dice[e];
+					(n.appear ?? 1) <= .002 || n.shadowAlpha <= .01 && n.shadowGlowAlpha <= .01 || (_.setBindGroup(1, at, [e * kr]), _.draw(t.shadowDiscMesh.vertexCount));
 				}
 			}
-			if (r > 0) {
-				let e = -1, t = "", a = "";
-				for (let i = 0; i < r; i++) {
-					let r = Je[i], o = n.dice[r], s = V.get(o.meshKey), c = H.get(o.atlasKey);
+			if (l > 0) {
+				let e = -1, t = "", n = "";
+				for (let i = 0; i < l; i++) {
+					let a = ft[i], o = r.dice[a];
+					if ((o.appear ?? 1) <= .002) continue;
+					let s = _t.get(o.meshKey), c = q.get(o.atlasKey);
 					if (!s || !c) continue;
-					let l = Ye[r];
-					l !== e && (p.setPipeline(Xe[r]), e = l), p.setBindGroup(1, Be, [r * Zn]), o.atlasKey !== t && (p.setBindGroup(2, c.bg), t = o.atlasKey), o.meshKey !== a && (p.setVertexBuffer(0, s.vb), a = o.meshKey), p.draw(s.vertexCount);
+					let l = pt[a];
+					l !== e && (_.setPipeline(mt[a]), e = l), _.setBindGroup(1, nt, [a * Or]), o.atlasKey !== t && (_.setBindGroup(2, c.bg), t = o.atlasKey), o.meshKey !== n && (_.setVertexBuffer(0, s.vb), n = o.meshKey), _.draw(s.vertexCount);
 				}
-				if (i) {
-					p.setPipeline(A);
+				if (u) {
+					_.setPipeline(te);
 					let e = "";
-					for (let t = 0; t < r; t++) {
-						let r = n.dice[t];
-						if (!r.wireframe) continue;
-						let i = V.get(r.meshKey);
-						i && (p.setBindGroup(1, Be, [t * Zn]), r.meshKey !== e && (p.setVertexBuffer(0, i.vb), p.setIndexBuffer(i.wireIb, "uint16"), e = r.meshKey), p.drawIndexed(i.wireCount));
+					for (let t = 0; t < l; t++) {
+						let n = r.dice[t];
+						if (!n.wireframe || (n.appear ?? 1) <= .002) continue;
+						let i = _t.get(n.meshKey);
+						i && (_.setBindGroup(1, nt, [t * Or]), n.meshKey !== e && (_.setVertexBuffer(0, i.vb), _.setIndexBuffer(i.wireIb, "uint16"), e = n.meshKey), _.drawIndexed(i.wireCount));
 					}
 				}
 			}
-			if (c > 0 && l > 0) {
-				if (n.showShadows) {
+			if (f > 0 && p > 0) {
+				if (r.showShadows) {
 					let e = !1;
-					for (let n = 0; n < c; n++) {
-						let r = o[n], i = qe[n];
-						!r.drawShadows || i <= 0 || (e ||= (p.setPipeline(re), p.setVertexBuffer(0, I), !0), p.setVertexBuffer(1, Ge, Ke[n], i * 48), p.draw(t.shadowDiscMesh.vertexCount, i));
+					for (let n = 0; n < f; n++) {
+						let r = d[n], i = dt[n];
+						!r.drawShadows || i <= 0 || (e ||= (_.setPipeline(ne), _.setVertexBuffer(0, ke), !0), _.setVertexBuffer(1, lt, ut[n], i * 48), _.draw(t.shadowDiscMesh.vertexCount, i));
 					}
 				}
-				p.setPipeline(ne), p.setBindGroup(1, We);
-				let e = "", r = "";
-				for (let t = 0; t < c; t++) {
-					let n = o[t], i = qe[t];
+				_.setPipeline(N), _.setBindGroup(1, st);
+				let e = "", n = "";
+				for (let t = 0; t < f; t++) {
+					let r = d[t], i = dt[t];
 					if (i <= 0) continue;
-					let a = V.get(n.meshKey), s = H.get(n.atlasKey);
-					a && s && (n.atlasKey !== e && (p.setBindGroup(2, s.bg), e = n.atlasKey), n.meshKey !== r && (p.setVertexBuffer(0, a.vb), r = n.meshKey), p.setVertexBuffer(1, Ge, Ke[t], i * 48), p.draw(a.vertexCount, i));
+					let a = _t.get(r.meshKey), o = q.get(r.atlasKey);
+					a && o && (r.atlasKey !== e && (_.setBindGroup(2, o.bg), e = r.atlasKey), r.meshKey !== n && (_.setVertexBuffer(0, a.vb), n = r.meshKey), _.setVertexBuffer(1, lt, ut[t], i * 48), _.draw(a.vertexCount, i));
 				}
 			}
-			p.end(), rt++, a.queue.submit([f.finish()]), a.queue.onSubmittedWorkDone().then(() => {
-				rt = Math.max(0, rt - 1);
+			_.end(), vt++, o.queue.submit([g.finish()]), o.queue.onSubmittedWorkDone().then(() => {
+				vt = Math.max(0, vt - 1);
 			}, () => {
-				rt = Math.max(0, rt - 1);
+				vt = Math.max(0, vt - 1);
 			});
 		},
 		dispose() {
-			pe = !0, Ze?.destroy(), $e?.destroy(), F.destroy(), we.destroy(), Te.destroy(), I.destroy(), Ee.destroy(), De.destroy(), Oe.destroy(), Ae.ub.destroy(), je.ub.destroy(), Ne.ub.destroy(), Pe.destroy(), ze.destroy(), Ve.destroy(), Ue.destroy(), Ge.destroy();
-			for (let e of V.values()) e.vb.destroy(), e.wireIb.destroy();
-			for (let e of H.values()) e.decalTex.destroy(), e.normalTex.destroy();
-			V.clear(), H.clear(), j.clear(), ie.clear();
+			I = !0, ht?.destroy(), H?.destroy(), Ce.destroy(), we.destroy(), Te.destroy(), Ee.destroy(), De.destroy(), Oe.destroy(), ke.destroy(), je?.destroy(), Me?.destroy(), Ie?.destroy(), Le?.destroy(), Re?.destroy(), ze?.destroy(), Be.destroy(), Ve.destroy(), He.destroy(), qe.ub.destroy(), Je.ub.destroy(), Ye.ub.destroy(), Qe.destroy(), tt.destroy(), rt.destroy(), ot.destroy(), lt.destroy();
+			for (let e of _t.values()) e.vb.destroy(), e.wireIb.destroy();
+			for (let e of q.values()) e.decalTex.destroy(), e.normalTex.destroy();
+			_t.clear(), q.clear(), F.clear(), ue.clear();
 		}
 	};
 }
-function tr(e, t) {
+function Mr(e, t) {
 	return `${e}:${t}`;
 }
-function nr(e, t, n, r = "numerals", i = "") {
+function Nr(e, t, n, r = "numerals", i = "") {
 	return i ? `${e}:${t}:${n}:${r}:${i}` : `${e}:${t}:${n}:${r}`;
 }
 // src/orc-dice-foundry/runtime/realizer.ts
-var rr = 256, ir = class e {
+var Pr = 256, Fr = class e {
 	constructor(e, t, n = {}) {
-		this.packId = Re, this.cpuMeshCache = /* @__PURE__ */ new Map(), this.presetMap = /* @__PURE__ */ new Map(), this.presetIndexMap = /* @__PURE__ */ new Map(), this.paletteBuf = new Float32Array(Me), this.instances = /* @__PURE__ */ new Map(), this.driver = new Jn(), this.nextSpawnOrder = 1, this.nextAutoId = 1, this.gpu = e, this.wasm = t, this.budget = new Hn(n.budgetPolicy);
+		this.packId = Le, this.cpuMeshCache = /* @__PURE__ */ new Map(), this.presetMap = /* @__PURE__ */ new Map(), this.presetIndexMap = /* @__PURE__ */ new Map(), this.paletteBuf = new Float32Array(Ae), this.instances = /* @__PURE__ */ new Map(), this.driver = new Tr(), this.nextSpawnOrder = 1, this.nextAutoId = 1, this.gpu = e, this.wasm = t, this.budget = new yr(n.budgetPolicy);
 		let r = this.budget.getPolicy();
-		this.pool = new Wn(r.maxHeroInstances, r.maxTotalInstances), this.setPalette(n.presets ?? o, n.paletteOptions);
+		this.pool = new xr(r.maxHeroInstances, r.maxTotalInstances), this.setPalette(n.presets ?? o, n.paletteOptions);
 	}
 	static async create(t, n = {}) {
-		let r = Bt(), [i, a] = await Promise.all([Ln(), er(t, r)]);
+		let r = rn(), [i, a] = await Promise.all([ur(), jr(t, r)]);
 		return new e(a, i, n);
 	}
 	get backendKind() {
@@ -7061,13 +9187,13 @@ var rr = 256, ir = class e {
 	setPalette(e = o, t) {
 		this.presetMap.clear(), this.presetIndexMap.clear();
 		for (let t = 0; t < e.length; t++) this.presetMap.set(e[t].id, e[t]), this.presetIndexMap.set(e[t].id, t);
-		Bn(e, this.paletteBuf, t), this.gpu.uploadShaderPalette(this.paletteBuf);
+		_r(e, this.paletteBuf, t), this.gpu.uploadShaderPalette(this.paletteBuf);
 	}
 	ensureDieMesh(e, t = "standard") {
-		let n = tr(e, t);
+		let n = Mr(e, t);
 		if (!this.gpu.hasMesh(n)) {
 			let r = this.cpuMeshCache.get(n);
-			r || (r = kt(e, t, 1), this.cpuMeshCache.set(n, r)), this.gpu.uploadDieMesh(n, r);
+			r || (r = Pt(e, t, 1), this.cpuMeshCache.set(n, r)), this.gpu.uploadDieMesh(n, r);
 		}
 		return n;
 	}
@@ -7075,14 +9201,14 @@ var rr = 256, ir = class e {
 		let t = `${e}:swarm-lod`;
 		if (!this.gpu.hasMesh(t)) {
 			let n = this.cpuMeshCache.get(t);
-			n || (n = At(e, 1), this.cpuMeshCache.set(t, n)), this.gpu.uploadDieMesh(t, n);
+			n || (n = Ft(e, 1), this.cpuMeshCache.set(t, n)), this.gpu.uploadDieMesh(t, n);
 		}
 		return t;
 	}
 	ensureAtlas(e, t = "standard", n = "serif", r = "numerals", i = {}) {
-		let a = Object.entries(i).filter(([, e]) => e && e.trim().length > 0).sort(([e], [t]) => Number(e) - Number(t)), o = nr(e, t, n, r, a.length > 0 ? `${e}:${a.map(([e, t]) => `${e}=${t}`).join(",")}` : "");
+		let a = Object.entries(i).filter(([, e]) => e && e.trim().length > 0).sort(([e], [t]) => Number(e) - Number(t)), o = Nr(e, t, n, r, a.length > 0 ? `${e}:${a.map(([e, t]) => `${e}=${t}`).join(",")}` : "");
 		if (!this.gpu.hasAtlas(o)) {
-			let a = Zt(this.wasm, e, t, n, r, i);
+			let a = Tn(this.wasm, e, t, n, r, i);
 			this.gpu.uploadAtlas(o, a);
 		}
 		return o;
@@ -7096,7 +9222,7 @@ var rr = 256, ir = class e {
 			1,
 			0
 		];
-		qn(e.quaternion, c);
+		wr(e.quaternion, c);
 		let l = {
 			id: o,
 			dieType: e.dieType,
@@ -7124,7 +9250,7 @@ var rr = 256, ir = class e {
 			loadedTargetValue: e.loadedTargetValue,
 			loadedBlendAlpha: e.loadedBlendAlpha ?? 0,
 			agitation: e.agitation ?? .25,
-			sloshPhase: Kn(s, 0, Math.PI * 2),
+			sloshPhase: Cr(s, 0, Math.PI * 2),
 			localGravity: c,
 			critStrength: e.critStrength ?? 0,
 			critColor: e.critColor ? [...e.critColor] : [
@@ -7170,20 +9296,20 @@ var rr = 256, ir = class e {
 			}
 			let t = this.pool.acquireHeroCommand();
 			if (!t) break;
-			let r = zn(this.presetMap.get(e.presetId) ?? We(e.presetId), {
+			let r = gr(this.presetMap.get(e.presetId) ?? We(e.presetId), {
 				materialOverride: e.materialOverride,
 				interiorCoreOverride: e.interiorCore,
 				glassClarityOverride: e.glassClarity,
 				labelVfxOverride: e.labelVfx,
 				inkFinish: e.inkFinish
-			}), a = e.loadedTargetValue !== void 0 && e.loadedBlendAlpha > 0 ? dn(e.dieType, e.quaternion, e.loadedTargetValue, e.loadedBlendAlpha) : e.quaternion;
-			t.meshKey = this.ensureDieMesh(e.dieType, e.profile), t.atlasKey = this.ensureAtlas(e.dieType, e.profile, e.decalStyle, e.symbolPack, e.faceOverrides), fn(e.position, a, e.scale, t.modelMatrix), t.shadowX = e.position[0], t.shadowZ = e.position[2], t.shadowScale = e.scale * .96, t.shadowAlpha = .45 * Math.max(.1, 1 - Math.max(0, e.position[1] - .6) * .16), t.shadowGlow[0] = r.glowLinear[0], t.shadowGlow[1] = r.glowLinear[1], t.shadowGlow[2] = r.glowLinear[2], t.shadowGlowAlpha = r.interiorModeId > 0 && r.glassClarity > .1 ? .16 : 0, t.tint = r.tintLinear, t.accent = r.accentLinear, t.glow = r.glowLinear, t.intensity = r.intensity, t.layerId = r.layerId, t.inkFinish = r.inkFinishId, t.params[0] = r.params[0], t.params[1] = r.params[1], t.params[2] = r.params[2], t.params[3] = e.edgeSoftness, t.numColor = r.numeralColorLinear, t.numOutline = r.numeralOutlineLinear, t.numDepth = .78, t.critStrength = e.critStrength, t.critColor = e.critColor, t.critMode = e.critMode, t.metalness = r.surface.metalness, t.roughness = r.surface.roughness, t.clearcoat = r.surface.clearcoat, t.transmission = r.surface.transmission, t.interiorMode = r.interiorModeId, t.glassClarity = r.glassClarity, t.interiorFill = e.interiorFill ?? r.interiorFill, t.agitation = e.agitation, t.localGravity = e.localGravity, t.labelVfxMode = r.labelVfxId, t.worldCenter[0] = e.position[0], t.worldCenter[1] = e.position[1], t.worldCenter[2] = e.position[2], t.dieScale = e.scale, t.sloshPhase = e.sloshPhase, t.viscosity = r.viscosity, t.ior = r.ior, t.dieSeed = e.seed % 1e3 * .013 + 1, t.wireframe = e.wireframe;
+			}), a = e.loadedTargetValue !== void 0 && e.loadedBlendAlpha > 0 ? Rn(e.dieType, e.quaternion, e.loadedTargetValue, e.loadedBlendAlpha) : e.quaternion;
+			t.meshKey = this.ensureDieMesh(e.dieType, e.profile), t.atlasKey = this.ensureAtlas(e.dieType, e.profile, e.decalStyle, e.symbolPack, e.faceOverrides), zn(e.position, a, e.scale, t.modelMatrix), t.shadowX = e.position[0], t.shadowZ = e.position[2], t.shadowScale = e.scale * .96, t.shadowAlpha = .45 * Math.max(.1, 1 - Math.max(0, e.position[1] - .6) * .16), t.shadowGlow[0] = r.glowLinear[0], t.shadowGlow[1] = r.glowLinear[1], t.shadowGlow[2] = r.glowLinear[2], t.shadowGlowAlpha = r.interiorModeId > 0 && r.glassClarity > .1 ? .16 : 0, t.tint = r.tintLinear, t.accent = r.accentLinear, t.glow = r.glowLinear, t.intensity = r.intensity, t.layerId = r.layerId, t.inkFinish = r.inkFinishId, t.params[0] = r.params[0], t.params[1] = r.params[1], t.params[2] = r.params[2], t.params[3] = e.edgeSoftness, t.numColor = r.numeralColorLinear, t.numOutline = r.numeralOutlineLinear, t.numDepth = .78, t.critStrength = e.critStrength, t.critColor = e.critColor, t.critMode = e.critMode, t.metalness = r.surface.metalness, t.roughness = r.surface.roughness, t.clearcoat = r.surface.clearcoat, t.transmission = r.surface.transmission, t.interiorMode = r.interiorModeId, t.glassClarity = r.glassClarity, t.interiorFill = e.interiorFill ?? r.interiorFill, t.agitation = e.agitation, t.localGravity = e.localGravity, t.labelVfxMode = r.labelVfxId, t.worldCenter[0] = e.position[0], t.worldCenter[1] = e.position[1], t.worldCenter[2] = e.position[2], t.dieScale = e.scale, t.sloshPhase = e.sloshPhase, t.viscosity = r.viscosity, t.ior = r.ior, t.dieSeed = e.seed % 1e3 * .013 + 1, t.wireframe = e.wireframe;
 		}
 		let a = r ? [...r] : [];
 		for (let [e, t] of i.entries()) {
 			let n = this.pool.getActiveInstanceCount();
 			for (let e of t) {
-				let t = e.loadedTargetValue !== void 0 && e.loadedBlendAlpha > 0 ? dn(e.dieType, e.quaternion, e.loadedTargetValue, e.loadedBlendAlpha) : e.quaternion, n = this.presetIndexMap.get(e.presetId) ?? 0;
+				let t = e.loadedTargetValue !== void 0 && e.loadedBlendAlpha > 0 ? Rn(e.dieType, e.quaternion, e.loadedTargetValue, e.loadedBlendAlpha) : e.quaternion, n = this.presetIndexMap.get(e.presetId) ?? 0;
 				this.pool.pushInstancedSlot(e.position[0], e.position[1], e.position[2], e.scale, t.x, t.y, t.z, t.w, n, e.edgeSoftness, e.seed % 1e3 * .013 + 1, e.critStrength);
 			}
 			let r = this.pool.getActiveInstanceCount() - n;
@@ -7220,10 +9346,10 @@ var rr = 256, ir = class e {
 		return this.budget.computeSnapshot(this.instances.values());
 	}
 	exportDieGlb(e, t = "standard", n = o[0].id) {
-		let r = tr(e, t), i = this.cpuMeshCache.get(r);
-		i || (i = kt(e, t, 1), this.cpuMeshCache.set(r, i));
-		let a = zn(We(n));
-		return Qt(i, {
+		let r = Mr(e, t), i = this.cpuMeshCache.get(r);
+		i || (i = Pt(e, t, 1), this.cpuMeshCache.set(r, i));
+		let a = gr(We(n));
+		return En(i, {
 			baseColorRgb: a.tintLinear,
 			metallic: a.surface.metalness,
 			roughness: a.surface.roughness
@@ -7233,15 +9359,15 @@ var rr = 256, ir = class e {
 		this.clearAll(), this.gpu.dispose(), this.cpuMeshCache.clear();
 	}
 };
-function ar(e, t) {
-	return ir.create(e, t);
+function Ir(e, t) {
+	return Fr.create(e, t);
 }
-var or = class e {
+var Lr = class e {
 	constructor(e, t, n = {}) {
-		this.cpuMeshCache = /* @__PURE__ */ new Map(), this.presetMap = /* @__PURE__ */ new Map(), this.paletteBuf = new Float32Array(Me), this.pool = new Wn(rr, 1), this.gpu = e, this.wasm = t, this.setPalette(n.presets ?? o, n.paletteOptions);
+		this.cpuMeshCache = /* @__PURE__ */ new Map(), this.presetMap = /* @__PURE__ */ new Map(), this.paletteBuf = new Float32Array(Ae), this.pool = new xr(Pr, 1), this.gpu = e, this.wasm = t, this.setPalette(n.presets ?? o, n.paletteOptions);
 	}
 	static async create(t, n = {}) {
-		let r = Bt(), [i, a] = await Promise.all([Ln(), er(t, r)]);
+		let r = rn(), [i, a] = await Promise.all([ur(), jr(t, r)]);
 		return new e(a, i, n);
 	}
 	get backendKind() {
@@ -7259,13 +9385,13 @@ var or = class e {
 	setPalette(e = o, t) {
 		this.presetMap.clear();
 		for (let t of e) this.presetMap.set(t.id, t);
-		Bn(e, this.paletteBuf, t), this.gpu.uploadShaderPalette(this.paletteBuf);
+		_r(e, this.paletteBuf, t), this.gpu.uploadShaderPalette(this.paletteBuf);
 	}
 	ensureDieMesh(e, t = "standard") {
-		let n = tr(e, t);
+		let n = Mr(e, t);
 		if (!this.gpu.hasMesh(n)) {
 			let r = this.cpuMeshCache.get(n);
-			r || (r = kt(e, t, 1), this.cpuMeshCache.set(n, r)), this.gpu.uploadDieMesh(n, r);
+			r || (r = Pt(e, t, 1), this.cpuMeshCache.set(n, r)), this.gpu.uploadDieMesh(n, r);
 		}
 		return n;
 	}
@@ -7273,32 +9399,32 @@ var or = class e {
 		let t = `${e}:swarm-lod`;
 		if (!this.gpu.hasMesh(t)) {
 			let n = this.cpuMeshCache.get(t);
-			n || (n = At(e, 1), this.cpuMeshCache.set(t, n)), this.gpu.uploadDieMesh(t, n);
+			n || (n = Ft(e, 1), this.cpuMeshCache.set(t, n)), this.gpu.uploadDieMesh(t, n);
 		}
 		return t;
 	}
 	ensureAtlas(e, t = "standard", n = "serif", r = "numerals", i = {}) {
-		let a = Object.entries(i).filter(([, e]) => e && e.trim().length > 0).sort(([e], [t]) => Number(e) - Number(t)), o = nr(e, t, n, r, a.length > 0 ? `${e}:${a.map(([e, t]) => `${e}=${t}`).join(",")}` : "");
+		let a = Object.entries(i).filter(([, e]) => e && e.trim().length > 0).sort(([e], [t]) => Number(e) - Number(t)), o = Nr(e, t, n, r, a.length > 0 ? `${e}:${a.map(([e, t]) => `${e}=${t}`).join(",")}` : "");
 		if (!this.gpu.hasAtlas(o)) {
-			let a = Zt(this.wasm, e, t, n, r, i);
+			let a = Tn(this.wasm, e, t, n, r, i);
 			this.gpu.uploadAtlas(o, a);
 		}
 		return o;
 	}
 	renderPoses(e, t, n) {
 		this.pool.beginFrame();
-		let r = Math.min(t.length, rr);
+		let r = Math.min(t.length, Pr);
 		for (let e = 0; e < r; e++) {
 			let n = t[e], r = this.pool.acquireHeroCommand();
 			if (!r) break;
-			let i = n.profile ?? "standard", a = n.decalStyle ?? "serif", s = n.symbolPack ?? "numerals", c = typeof n.preset == "string" ? this.presetMap.get(n.preset) ?? We(n.preset) : n.preset ?? o[0], l = n.scale ?? 1, u = zn(c, {
+			let i = n.profile ?? "standard", a = n.decalStyle ?? "serif", s = n.symbolPack ?? "numerals", c = typeof n.preset == "string" ? this.presetMap.get(n.preset) ?? We(n.preset) : n.preset ?? o[0], l = n.scale ?? 1, u = gr(c, {
 				materialOverride: n.materialOverride,
 				interiorCoreOverride: n.interiorCore,
 				glassClarityOverride: n.glassClarity,
 				labelVfxOverride: n.labelVfx,
 				inkFinish: n.inkFinish
-			}), d = n.loadedTargetValue !== void 0 && (n.loadedBlendAlpha ?? 0) > 0 ? dn(n.dieType, n.quaternion, n.loadedTargetValue, n.loadedBlendAlpha ?? 1) : n.quaternion;
-			r.meshKey = this.ensureDieMesh(n.dieType, i), r.atlasKey = this.ensureAtlas(n.dieType, i, a, s, n.faceOverrides ?? {}), fn(n.position, d, l, r.modelMatrix), r.shadowX = n.position[0], r.shadowZ = n.position[2], r.shadowScale = l * .96, r.shadowAlpha = .45 * Math.max(.1, 1 - Math.max(0, n.position[1] - .6) * .16), r.shadowGlow[0] = u.glowLinear[0], r.shadowGlow[1] = u.glowLinear[1], r.shadowGlow[2] = u.glowLinear[2], r.shadowGlowAlpha = u.interiorModeId > 0 && u.glassClarity > .1 ? .16 : 0, r.tint = u.tintLinear, r.accent = u.accentLinear, r.glow = u.glowLinear, r.intensity = u.intensity, r.layerId = u.layerId, r.inkFinish = u.inkFinishId, r.params[0] = u.params[0], r.params[1] = u.params[1], r.params[2] = u.params[2], r.params[3] = n.edgeSoftness ?? 0, r.numColor = u.numeralColorLinear, r.numOutline = u.numeralOutlineLinear, r.numDepth = .78, r.critStrength = n.critStrength ?? 0, r.critColor = n.critColor ?? [
+			}), d = n.loadedTargetValue !== void 0 && (n.loadedBlendAlpha ?? 0) > 0 ? Rn(n.dieType, n.quaternion, n.loadedTargetValue, n.loadedBlendAlpha ?? 1) : n.quaternion;
+			r.meshKey = this.ensureDieMesh(n.dieType, i), r.atlasKey = this.ensureAtlas(n.dieType, i, a, s, n.faceOverrides ?? {}), zn(n.position, d, l, r.modelMatrix), r.shadowX = n.position[0], r.shadowZ = n.position[2], r.shadowScale = l * .96, r.shadowAlpha = .45 * Math.max(.1, 1 - Math.max(0, n.position[1] - .6) * .16), r.shadowGlow[0] = u.glowLinear[0], r.shadowGlow[1] = u.glowLinear[1], r.shadowGlow[2] = u.glowLinear[2], r.shadowGlowAlpha = u.interiorModeId > 0 && u.glassClarity > .1 ? .16 : 0, r.tint = u.tintLinear, r.accent = u.accentLinear, r.glow = u.glowLinear, r.intensity = u.intensity, r.layerId = u.layerId, r.inkFinish = u.inkFinishId, r.params[0] = u.params[0], r.params[1] = u.params[1], r.params[2] = u.params[2], r.params[3] = n.edgeSoftness ?? 0, r.numColor = u.numeralColorLinear, r.numOutline = u.numeralOutlineLinear, r.numDepth = .78, r.critStrength = n.critStrength ?? 0, r.critColor = n.critColor ?? [
 				1,
 				.85,
 				.35
@@ -7324,10 +9450,10 @@ var or = class e {
 		this.gpu.render(i);
 	}
 	exportDieGlb(e, t = "standard", n = o[0]) {
-		let r = tr(e, t), i = this.cpuMeshCache.get(r);
-		i || (i = kt(e, t, 1), this.cpuMeshCache.set(r, i));
-		let a = zn(typeof n == "string" ? this.presetMap.get(n) ?? We(n) : n);
-		return Qt(i, {
+		let r = Mr(e, t), i = this.cpuMeshCache.get(r);
+		i || (i = Pt(e, t, 1), this.cpuMeshCache.set(r, i));
+		let a = gr(typeof n == "string" ? this.presetMap.get(n) ?? We(n) : n);
+		return En(i, {
 			baseColorRgb: a.tintLinear,
 			metallic: a.surface.metalness,
 			roughness: a.surface.roughness
@@ -7337,6 +9463,6 @@ var or = class e {
 		this.pool.clear(), this.gpu.dispose(), this.cpuMeshCache.clear();
 	}
 };
-export { Dt as ATLAS_COLS, Ot as ATLAS_ROWS, u as DECAL_STYLES, Ve as DEFAULT_BUDGETS, Vn as DEFAULT_BUDGET_POLICY, De as DICE_COMPATIBILITY_MAPPINGS, I as DICE_ENTRIES, Ee as DICE_ENTRY_BY_SLUG, N as DICE_RECIPES, P as DICE_RECIPE_BY_ID, Ce as DICE_RECIPE_BY_PRESET_ID, ie as DICE_WGSL, be as DICE_WGSL_MINIMAL, i as DIE_SIDES_MAP, r as DIE_TYPES, dt as DIE_VERTEX_FLOATS, ft as DIE_VERTEX_STRIDE_BYTES, Wn as DiceDrawCommandPool, Hn as DiceVisualBudgetTracker, Jn as DiceVisualDriver, e as EDiceFamilyFlags, t as EDiceQualityTier, n as EDiceRenderBucket, Be as EXISTING_ORC_ENTRIES, ir as FoundryDiceRealizer, d as INK_FINISHES, te as INK_FINISH_INDEX_MAP, Ie as INSTANCED_DICE_WGSL, Le as INSTANCED_SHADOW_WGSL, Pe as INSTANCE_STRIDE_BYTES, Ne as INSTANCE_STRIDE_FLOATS, p as INTERIOR_CORES, ne as INTERIOR_MODE_INDEX_MAP, re as LABEL_VFX_INDEX_MAP, m as LABEL_VFX_PRESETS, j as LAYER_INDEX_MAP, ke as MAX_PALETTE_ENTRIES, l as MODEL_PROFILES, O as MODULAR_SHADER_ARCHETYPES, c as ORC_CRIT_HIGHLIGHTS, s as ORC_MATERIAL_PRESETS, o as ORC_SHADER_PRESETS, or as OrcDiceVisualRenderer, ze as PACKAGE_NAME, R as PACKAGE_VERSION, Re as PACK_ID, Me as PALETTE_BUFFER_FLOATS, je as PALETTE_STRIDE_FLOATS, Ae as PALETTE_STRIDE_VEC4, g as QUICK_FACE_DECALS, oe as SHADOW_WGSL, ue as SOLID_ONLY_SURFACE_LAYERS, Pt as STATIC_VERTEX_FLOATS, Ft as STATIC_VERTEX_STRIDE_BYTES, de as SURFACE_SHADER_BUCKETS, Mn as SWARM_BODY_FLOATS, Nn as SWARM_MAX_CAPACITY, h as SYMBOL_PACKS, f as THROW_STYLES, jt as TRAY_INNER_RADIUS, Nt as TRAY_SIDES, Mt as TRAY_WALL_HEIGHT, ae as TRAY_WGSL, ce as VOLUMETRIC_SHADER_BUCKETS, se as WIRE_WGSL, Yn as WebGPURequiredError, Zt as bakeNumeralAtlasWasm, dn as blendLoadedDieRotation, Xe as buildDiceManifest, ye as buildDiceWgsl, Qt as buildDieGlbBinary, E as buildOrcDieSpec, wt as buildOrcFaceManifest, Bt as buildTrayGeometryBundle, fn as composeVisualMatrix4, un as computeLoadedDieAlignment, qn as computeLocalUpVector, T as computeOrcDieId, Se as computeRecipeVisualCost, kt as createBeveledDieMeshData, Rn as createCustomVisualPreset, Un as createEmptyDieDrawCommand, ar as createFoundryDiceRealizer, er as createFoundryGpuBackend, At as createLowPolySwarmDieMeshData, nr as dieAtlasKey, tr as dieMeshKey, lt as extractFrustumPlanes, Ge as filterEntriesByArchetype, Ke as filterEntriesByFamily, Je as filterFeaturedRecipes, qe as filterVolumetricEntries, nn as findFaceIndexForValue, D as generateAntigravityPackagingPrompt, xe as generatePortableShaderSnippet, z as getEntryBySlug, cn as getFaceTowardDirection, Ln as getFoundryWasmKernel, tn as getLocalUpVectorForFace, Y as getPolyhedronBlueprint, He as getRecipeById, A as getShaderArchetype, ee as getShaderArchetypeIndex, fe as getSurfaceShaderBucket, ln as getTopFaceFromQuaternion, le as getVolumetricShaderBucket, it as hexToLinearRgb, ut as isSphereInFrustum, at as mat4Invert, Qe as mat4LookAt, $e as mat4Multiply, Ze as mat4Perspective, Bn as packShaderPaletteBuffer, S as parseDiceNotation, tt as quatFromAxisAngle, nt as quatFromEulerXYZ, V as quatFromUnitVectors, et as quatMultiply, B as quatNormalize, rt as quatSlerp, on as quaternionForFaceToward, Et as quaternionForFaceUp, rn as quaternionForFaceUpWithYaw, sn as quaternionForValueToward, an as quaternionForValueUp, ct as rayPlaneYIntersect, st as raySphereIntersect, Tt as readDieFaceValue, Ue as resolveDiceRecipe, zn as resolveDieVisualAppearance, x as resolveFaceDisplaySymbol, Oe as resolveLegacySlugMapping, _ as resolveShaderInterior, v as resolveShaderLabelVfx, We as resolveShaderPreset, Kn as seededRange, Gn as seededUnit, w as serializeOrcDieFingerprint, ot as unprojectScreenRay, Ye as validateDiceCatalog };
+export { fr as APPEAR_EFFECT_INDEX_MAP, Mt as ATLAS_COLS, Nt as ATLAS_ROWS, u as DECAL_STYLES, Ve as DEFAULT_BUDGETS, vr as DEFAULT_BUDGET_POLICY, Wt as DEFAULT_TRAY_MORPH_WEIGHTS, dr as DICE_APPEAR_EFFECTS, Te as DICE_COMPATIBILITY_MAPPINGS, Ce as DICE_ENTRIES, we as DICE_ENTRY_BY_SLUG, ve as DICE_RECIPES, ye as DICE_RECIPE_BY_ID, be as DICE_RECIPE_BY_PRESET_ID, ne as DICE_WGSL, he as DICE_WGSL_MINIMAL, i as DIE_SIDES_MAP, r as DIE_TYPES, ht as DIE_VERTEX_FLOATS, gt as DIE_VERTEX_STRIDE_BYTES, xr as DiceDrawCommandPool, yr as DiceVisualBudgetTracker, Tr as DiceVisualDriver, e as EDiceFamilyFlags, t as EDiceQualityTier, n as EDiceRenderBucket, Be as EXISTING_ORC_ENTRIES, Fr as FoundryDiceRealizer, d as INK_FINISHES, te as INK_FINISH_INDEX_MAP, Pe as INSTANCED_DICE_WGSL, Fe as INSTANCED_SHADOW_WGSL, Me as INSTANCE_STRIDE_BYTES, je as INSTANCE_STRIDE_FLOATS, p as INTERIOR_CORES, j as INTERIOR_MODE_INDEX_MAP, M as LABEL_VFX_INDEX_MAP, m as LABEL_VFX_PRESETS, N as LAYER_INDEX_MAP, De as MAX_PALETTE_ENTRIES, l as MODEL_PROFILES, O as MODULAR_SHADER_ARCHETYPES, Ht as MORPH_DELTA_FLOATS, Ut as MORPH_DELTA_STRIDE_BYTES, c as ORC_CRIT_HIGHLIGHTS, s as ORC_MATERIAL_PRESETS, o as ORC_SHADER_PRESETS, Lr as OrcDiceVisualRenderer, Re as PACKAGE_NAME, ze as PACKAGE_VERSION, Le as PACK_ID, Ae as PALETTE_BUFFER_FLOATS, ke as PALETTE_STRIDE_FLOATS, Oe as PALETTE_STRIDE_VEC4, g as QUICK_FACE_DECALS, ie as SHADOW_WGSL, se as SOLID_ONLY_SURFACE_LAYERS, Bt as STATIC_VERTEX_FLOATS, Vt as STATIC_VERTEX_STRIDE_BYTES, ce as SURFACE_SHADER_BUCKETS, ar as SWARM_BODY_FLOATS, or as SWARM_MAX_CAPACITY, h as SYMBOL_PACKS, f as THROW_STYLES, an as TOWER_DIMS, Ze as TOWER_THEMES, Qe as TOWER_THEME_BY_ID, It as TRAY_INNER_RADIUS, Rt as TRAY_SIDES, zt as TRAY_WALL_ANGLE_OFFSET, Lt as TRAY_WALL_HEIGHT, re as TRAY_WGSL, P as VOLUMETRIC_SHADER_BUCKETS, ae as WIRE_WGSL, Er as WebGPURequiredError, Tn as bakeNumeralAtlasWasm, Rn as blendLoadedDieRotation, Xe as buildDiceManifest, me as buildDiceWgsl, En as buildDieGlbBinary, E as buildOrcDieSpec, kt as buildOrcFaceManifest, mn as buildTowerGeometryBundle, rn as buildTrayGeometryBundle, zn as composeVisualMatrix4, Ln as computeLoadedDieAlignment, wr as computeLocalUpVector, T as computeOrcDieId, _e as computeRecipeVisualCost, Pt as createBeveledDieMeshData, hr as createCustomVisualPreset, br as createEmptyDieDrawCommand, Ir as createFoundryDiceRealizer, jr as createFoundryGpuBackend, Ft as createLowPolySwarmDieMeshData, Nr as dieAtlasKey, Mr as dieMeshKey, pt as extractFrustumPlanes, Ge as filterEntriesByArchetype, Ke as filterEntriesByFamily, Je as filterFeaturedRecipes, qe as filterVolumetricEntries, An as findFaceIndexForValue, D as generateAntigravityPackagingPrompt, ge as generatePortableShaderSnippet, mr as getDiceAppearEffectSpec, He as getEntryBySlug, Fn as getFaceTowardDirection, ur as getFoundryWasmKernel, kn as getLocalUpVectorForFace, Ot as getPolyhedronBlueprint, z as getRecipeById, A as getShaderArchetype, ee as getShaderArchetypeIndex, le as getSurfaceShaderBucket, In as getTopFaceFromQuaternion, $e as getTowerTheme, oe as getVolumetricShaderBucket, ct as hexToLinearRgb, mt as isSphereInFrustum, lt as mat4Invert, et as mat4LookAt, tt as mat4Multiply, B as mat4Perspective, _r as packShaderPaletteBuffer, S as parseDiceNotation, rt as quatFromAxisAngle, it as quatFromEulerXYZ, at as quatFromUnitVectors, nt as quatMultiply, V as quatNormalize, st as quatSlerp, Nn as quaternionForFaceToward, jt as quaternionForFaceUp, jn as quaternionForFaceUpWithYaw, Pn as quaternionForValueToward, Mn as quaternionForValueUp, ft as rayPlaneYIntersect, dt as raySphereIntersect, At as readDieFaceValue, Ue as resolveDiceRecipe, pr as resolveDieAppearEffect, gr as resolveDieVisualAppearance, x as resolveFaceDisplaySymbol, Ee as resolveLegacySlugMapping, _ as resolveShaderInterior, v as resolveShaderLabelVfx, We as resolveShaderPreset, Cr as seededRange, Sr as seededUnit, w as serializeOrcDieFingerprint, ut as unprojectScreenRay, Ye as validateDiceCatalog };
 
 //# sourceMappingURL=index.js.map

@@ -27,6 +27,11 @@ import {
   rayPlaneYIntersect,
   raySphereIntersect,
   readDieFaceValue,
+  STATIC_VERTEX_FLOATS,
+  TRAY_INNER_RADIUS,
+  TRAY_SIDES,
+  TRAY_WALL_ANGLE_OFFSET,
+  buildTrayGeometryBundle,
   seededRange,
   seededUnit,
   unprojectScreenRay,
@@ -277,3 +282,33 @@ test('seededUnit, seededRange, and DiceVisualDriver are bit-deterministic and mo
   assert.equal(dieA.agitation, frozenAgitation);
   assert.equal(driverA.getQuality(), EDiceQualityTier.Low);
 });
+
+test('hexagonal purple velvet tray geometry has 6 sides, finite unit normals, and valid velvet/leather buffers', () => {
+  assert.equal(TRAY_SIDES, 6);
+  assert.ok(Math.abs(TRAY_WALL_ANGLE_OFFSET - Math.PI / 6) < 1e-6);
+  assert.ok(TRAY_INNER_RADIUS > 5.0);
+
+  const tray = buildTrayGeometryBundle();
+  assert.ok(tray.feltMesh.vertexCount > 48, 'felt mesh includes hex floor, 6 velvet walls, top roll & corner folds');
+  assert.ok(tray.woodMesh.vertexCount > 120, 'leather shell includes outer walls, top rim, base & 6 pinched corner ears');
+  assert.ok(tray.brassMesh.vertexCount > 400, 'silver snap rivets built for all 6 corners');
+  assert.equal(tray.feltTexture.width, 1024);
+  assert.equal(tray.feltTexture.height, 1280);
+  assert.equal(tray.feltTexture.rgba.byteLength, 1024 * 1280 * 4);
+  assert.equal(tray.woodTexture.rgba.byteLength, tray.woodTexture.width * tray.woodTexture.height * 4);
+
+  // Verify every emitted vertex across felt, leather, and snap buttons has finite coordinates & unit normals
+  for (const mesh of [tray.feltMesh, tray.woodMesh, tray.brassMesh]) {
+    assert.equal(mesh.vertexCount % 3, 0);
+    assert.equal(mesh.vertices.length, mesh.vertexCount * STATIC_VERTEX_FLOATS);
+    for (let i = 0; i < mesh.vertexCount; i++) {
+      const o = i * STATIC_VERTEX_FLOATS;
+      for (let k = 0; k < STATIC_VERTEX_FLOATS; k++) {
+        assert.ok(Number.isFinite(mesh.vertices[o + k]), `finite vertex float at ${i}:${k}`);
+      }
+      const nLen = Math.hypot(mesh.vertices[o + 3], mesh.vertices[o + 4], mesh.vertices[o + 5]);
+      assert.ok(Math.abs(nLen - 1) < 1e-3, `unit normal length ${nLen}`);
+    }
+  }
+});
+

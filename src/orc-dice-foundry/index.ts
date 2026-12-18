@@ -72,6 +72,7 @@ export type {
   SymbolPackSpec,
   ThrowStyleId,
   TopFaceReading,
+  TrayMorphWeights,
   Vec3Tuple,
   VisualRendererOptions,
 } from './contracts/types';
@@ -133,6 +134,12 @@ export {
   validateDiceCatalog,
 } from './data/catalog';
 export type { CatalogValidationReport } from './data/catalog';
+export {
+  TOWER_THEMES,
+  TOWER_THEME_BY_ID,
+  getTowerTheme,
+} from './data/towerThemes';
+export type { TowerThemeId, TowerThemeSpec } from './data/towerThemes';
 
 // 3. Geometry, Procedural Atlas & GLB Export
 export {
@@ -147,14 +154,20 @@ export {
   readDieFaceValue,
 } from './geometry/polyhedra';
 export {
+  DEFAULT_TRAY_MORPH_WEIGHTS,
+  MORPH_DELTA_FLOATS,
+  MORPH_DELTA_STRIDE_BYTES,
   STATIC_VERTEX_FLOATS,
   STATIC_VERTEX_STRIDE_BYTES,
   TRAY_INNER_RADIUS,
   TRAY_SIDES,
+  TRAY_WALL_ANGLE_OFFSET,
   TRAY_WALL_HEIGHT,
   buildTrayGeometryBundle,
 } from './geometry/tray';
 export type { StaticMeshData, TrayGeometryBundle } from './geometry/tray';
+export { TOWER_DIMS, buildTowerGeometryBundle } from './geometry/tower';
+export type { TowerBaffleSpec } from './geometry/tower';
 export { bakeNumeralAtlasWasm } from './geometry/numeralAtlas';
 export { buildDieGlbBinary } from './geometry/glbExporter';
 
@@ -217,6 +230,17 @@ export {
   getSurfaceShaderBucket,
   getVolumetricShaderBucket,
 } from './shaders/pbrShaders';
+export {
+  APPEAR_EFFECT_INDEX_MAP,
+  DICE_APPEAR_EFFECTS,
+  getDiceAppearEffectSpec,
+  resolveDieAppearEffect,
+} from './shaders/appearEffects';
+export type {
+  DiceAppearEffectId,
+  DiceAppearEffectSpec,
+  ResolvedDiceAppearEffectId,
+} from './shaders/appearEffects';
 export {
   INSTANCED_DICE_WGSL,
   INSTANCED_SHADOW_WGSL,

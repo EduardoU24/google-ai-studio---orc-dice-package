@@ -599,6 +599,102 @@ const LOCALIZED_COPY: Readonly<Record<string, LocalizedPresetCopy>> = {
     },
     flags: F.Light | F.Metal,
   },
+  'eldritch-grimoire': {
+    name: { en: 'Eldritch Grimoire', es: 'Grimorio Arcano', de: 'Eldritch-Grimoire', fr: 'Grimoire Indicible', zh: '古神魔典', jp: '邪神の魔導書' },
+    desc: {
+      en: 'Cursed obsidian seams pulsing with crimson-violet eldritch sigils and swirling abyssal miasma.',
+      es: 'Obsidiana maldita recorrida por sigilos carmesí-violeta y miasma abisal arremolinado.',
+      de: 'Verfluchte Obsidianrisse mit pulsierenden karminroten Sigillen und wirbelndem Abgrundnebel.',
+      fr: 'Obsidienne maudite parcourue de sceaux pourpres pulsants et de miasmes abyssaux.',
+      zh: '诅咒黑曜裂隙涌动暗红古神秘纹，内蕴翻涌深渊黑雾。',
+      jp: '呪われた黒曜の裂け目に深紅の禁忌紋が脈打ち深淵の霧が渦巻く。',
+    },
+    flags: F.Shadow | F.Arcane | F.Volumetric,
+  },
+  'noir-cipher': {
+    name: { en: 'Noir Cipher', es: 'Cifrado Noir', de: 'Noir-Chiffre', fr: 'Chiffre Noir', zh: '暗夜密纹', jp: 'ノワール暗号' },
+    desc: {
+      en: 'Rain-slick brushed gunmetal titanium etched with amber detective cipher traces and crimson edge glints.',
+      es: 'Titanio gris cañón mojado por la lluvia con trazos ámbar de cifrado y destellos carmesí.',
+      de: 'Regennasses gebürstetes Gunmetal-Titan mit bernsteinfarbenen Chiffre-Linien und kühlem Glanz.',
+      fr: 'Titane gris canon luisant de pluie, gravé de lignes chiffrées ambre aux reflets cramoisis.',
+      zh: '雨夜拉丝枪灰钛金，蚀刻琥珀侦探密纹与暗红微芒。',
+      jp: '雨に濡れたガンメタルチタンに琥珀の暗号線と紅の縁光が走る。',
+    },
+    flags: F.Metal | F.Shadow,
+  },
+  'aether-paladin': {
+    name: { en: 'Elven Sanctum', es: 'Santuario Élfico', de: 'Elfenheiligtum', fr: 'Sanctuaire Elfique', zh: '精灵圣殿', jp: 'エルフの聖域' },
+    desc: {
+      en: 'Carved pale moonstone inlaid with emerald-gold elven filigree and a radiant starlight arcane core.',
+      es: 'Piedra lunar tallada con filigrana élfica en esmeralda y oro y un núcleo estelar radiante.',
+      de: 'Behauener Mondstein mit smaragdgoldener Elfenfiligranarbeit und strahlendem Sternenkern.',
+      fr: 'Pierre de lune sculptée incrustée de filigranes émeraude et or au cœur stellaire rayonnant.',
+      zh: '雕琢月光白玉镶嵌翡翠鎏金精灵纹饰，内含星辉奥术晶核。',
+      jp: '月長石の彫刻に翠金のエルフ細工と星光の魔力核を宿す聖域ダイス。',
+    },
+    flags: F.Light | F.Arcane | F.Stone | F.Volumetric,
+  },
+  'aether-boiler': {
+    name: { en: 'Aether Boiler', es: 'Caldera de Éter', de: 'Ätherkessel', fr: 'Chaudière d’Éther', zh: '以太锅炉', jp: 'エーテル機関' },
+    desc: {
+      en: 'Riveted burnished brass and copper boiler hull revealing glowing furnace-lit clockwork gears.',
+      es: 'Casco remachado de latón y cobre bruñido que revela engranajes iluminados por el horno.',
+      de: 'Genietetes Messing- und Kupferkesselgehäuse mit glühendem Uhrwerk im Ofenlicht.',
+      fr: 'Coque rivetée en laiton et cuivre bruni dévoilant des rouages embrasés par la fournaise.',
+      zh: '铆接古铜与黄铜蒸汽锅炉壳体，透出熔炉暖光照耀的发条齿轮。',
+      jp: 'リベット留めの真鍮と銅の機関殻に炉火で輝く歯車機構を内蔵。',
+    },
+    flags: F.Metal | F.Fire | F.Volumetric,
+  },
+  'ethereal-wisp': {
+    name: { en: 'Ethereal', es: 'Etéreo', de: 'Ätherisch', fr: 'Éthéré', zh: '空灵幽雾', jp: 'エーテリアル' },
+    desc: {
+      en: 'Billowing indigo-silver spirit smoke writhing inside smoked glass with drifting astral motes and an eclipse rim.',
+      es: 'Humo espiritual índigo-plata arremolinado en vidrio ahumado con motas astrales y halo eclipse.',
+      de: 'Wogender indigosilberner Geisterrauch in Rauchglas mit schwebenden Astralpartikeln und Finsternisrand.',
+      fr: 'Fumée spirituelle indigo-argent tournoyant dans un verre fumé aux poussières astrales et halo d’éclipse.',
+      zh: '烟晶中翻涌靛蓝银辉灵雾，点缀星尘微粒与日蚀流光边缘。',
+      jp: '燻しガラスの中で藍銀の霊煙が揺らめき星屑と蝕の縁光が輝く。',
+    },
+    flags: F.Arcane | F.Shadow | F.Light | F.Volumetric,
+  },
+  'mother-of-pearl': {
+    name: { en: 'Mother of Pearl', es: 'Nácar Perlado', de: 'Perlmutt', fr: 'Nacre de Perle', zh: '瑰丽贝母', jp: 'マザーオブパール' },
+    desc: {
+      en: 'Warm ivory-blush nacre shell with flowing lamellar bands, pastel rose-aqua-gold iridescence, and rose-gold numerals.',
+      es: 'Concha de nácar marfil rosado con bandas iridiscentes pastel rosa-agua-oro y números en oro rosa.',
+      de: 'Warmes elfenbein-roséfarbenes Perlmutt mit fließenden Bändern, Pastell-Irisieren und Roségold-Ziffern.',
+      fr: 'Nacre ivoire-rosé aux ondes nacrées irisées pastel rose-aqua-or et chiffres en or rose.',
+      zh: '温润象牙粉白贝母，流转柔粉青金珠光虹彩与玫瑰金雕字。',
+      jp: '淡い象牙と薔薇色の真珠層にパステル虹彩とローズゴールド数字が映える。',
+    },
+    flags: F.Light | F.Nature,
+  },
+  'abalone-shell': {
+    name: { en: 'Abalone Shell', es: 'Concha de Abulón', de: 'Abalone-Muschel', fr: 'Coquille d’Ormeau', zh: '孔雀鲍鱼贝', jp: 'アバロンシェル' },
+    desc: {
+      en: 'Polished Paua abalone shell with dark organic growth veins framing vivid peacock-teal, violet, and magenta iridescence.',
+      es: 'Concha Paua pulida con vetas oscuras que enmarcan ondas iridiscentes turquesa pavo real, violeta y magenta.',
+      de: 'Polierte Paua-Abalone mit dunklen Wachstumslinien und leuchtendem Pfauen-Türkis, Violett und Magenta.',
+      fr: 'Ormeau Paua poli aux veines sombres encadrant des reflets paon sarcelle, violet et magenta éclatants.',
+      zh: '抛光新西兰孔雀鲍鱼贝，深色生长纹映衬孔雀青、皇紫与洋红炫彩。',
+      jp: '磨かれたパウア貝の縞模様に孔雀青・紫・マゼンタの極彩虹光が渦巻く。',
+    },
+    flags: F.Light | F.Nature | F.Arcane,
+  },
+  'sakura-pearl': {
+    name: { en: 'Rose Quartz Pearl', es: 'Perla Cuarzo Rosa', de: 'Rosenquarz-Perle', fr: 'Perle Quartz Rose', zh: '星砂粉晶珠', jp: 'ローズクォーツパール' },
+    desc: {
+      en: 'Translucent pastel blush-pink and lilac fairy-pearl crystal with gossamer rainbow holographic sheen and diamond dust.',
+      es: 'Cristal perla rosa pastel y lila translúcido con brillo holográfico arcoíris y destellos de polvo de diamante.',
+      de: 'Durchscheinender pastellrosafarbener und fliederfarbener Feenperlen-Kristall mit holografischem Regenbogen-Schimmer.',
+      fr: 'Cristal perle rose pastel et lilas translucide au reflet holographique arc-en-ciel et poussière de diamant.',
+      zh: '通透樱粉淡紫仙女珠晶，流淌梦幻彩虹幻彩光晕与香槟碎钻微闪。',
+      jp: '透き通る桜ピンクと藤色の真珠結晶に虹色ホログラムと星屑が煌めく。',
+    },
+    flags: F.Light | F.Arcane | F.Volumetric,
+  },
 };
 
 function makeCueNote(archetype: string, interiorMode: ResolvedInteriorMode): string {

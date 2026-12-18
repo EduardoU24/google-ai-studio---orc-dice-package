@@ -38,3 +38,6 @@ export const iconCopy = () =>
 export const iconCheck = () => svgIcon('<path d="M20 6 9 17l-5-5"/>', 14);
 export const iconDownload = () =>
   svgIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 14);
+export const iconOrbit = () =>
+  svgIcon('<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"/><path d="M19.5 6.8 21 9.5l-3 .2"/>', 15);
+

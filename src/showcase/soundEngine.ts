@@ -15,7 +15,13 @@
  *  - Tape-warmth soft saturation + mastering compressor + StereoPanner spatialization
  */
 
-import { DieSoundClass, DieType, InteriorCoreId, ThrowStyleId } from '../orc-dice-foundry';
+import {
+  DieSoundClass,
+  DieType,
+  InteriorCoreId,
+  ResolvedDiceAppearEffectId,
+  ThrowStyleId,
+} from '../orc-dice-foundry';
 
 export type TraySurfaceId =
   | 'felt-oak'
@@ -1398,22 +1404,195 @@ class DiceSoundEngine {
   /**
    * AAA Cinematic Nat-20 Crit & Nat-1 Fumble Soundscapes across 5 Themes.
    */
-  playCritChime(isSuccess: boolean) {
+  playCritChime(isSuccess: boolean, themeOverride?: CritSfxThemeId) {
     const audio = this.ensureContext();
     if (!audio) return;
     const { ctx, dry, wet } = audio;
     const t0 = ctx.currentTime;
+    const activeTheme = themeOverride ?? this.critTheme;
 
-    if (this.critTheme === 'minimal') {
+    if (activeTheme === 'minimal') {
       this.playMinimalCrit(ctx, dry, wet, t0, isSuccess);
-    } else if (this.critTheme === 'arcane') {
+    } else if (activeTheme === 'arcane') {
       this.playArcaneCrit(ctx, dry, wet, t0, isSuccess);
-    } else if (this.critTheme === 'tavern') {
+    } else if (activeTheme === 'tavern') {
       this.playTavernCrit(ctx, dry, wet, t0, isSuccess);
-    } else if (this.critTheme === 'forged') {
+    } else if (activeTheme === 'forged') {
       this.playForgedCrit(ctx, dry, wet, t0, isSuccess);
     } else {
       this.playHeroicCrit(ctx, dry, wet, t0, isSuccess);
+    }
+  }
+
+  /**
+   * VFX-Synchronized Critical Max / Critical Min Soundscape:
+   * Layers elemental VFX foley (thunderbolt, dragonfire ignition, crystal shatter,
+   * abyssal fracture, void implosion, sakura wind chimes) onto the active Crit Theme.
+   */
+  playCritVfxSfx(options: {
+    isMax: boolean;
+    vfxStyle: string;
+    theme?: CritSfxThemeId;
+    panX?: number;
+  }) {
+    const audio = this.ensureContext();
+    if (!audio) return;
+    const { ctx, dry, wet } = audio;
+    const t0 = ctx.currentTime;
+    const panX = Math.max(-0.85, Math.min(0.85, options.panX ?? 0));
+
+    // Base thematic musical fanfare / fumble sting
+    this.playCritChime(options.isMax, options.theme);
+
+    // Elemental VFX foley layer synced to the visual spectacle
+    const voice = this.createPannedVoice(ctx, dry, wet, panX, 1.55);
+    const style = options.vfxStyle;
+
+    if (style === 'lightning-strike') {
+      // Sharp electric arc snap + rolling thunderclap
+      if (this.noiseCache) {
+        const snap = ctx.createBufferSource();
+        snap.buffer = this.noiseCache;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(2200, t0);
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t0);
+        sg.gain.linearRampToValueAtTime(0.32, t0 + 0.004);
+        sg.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.16);
+        snap.connect(hp);
+        hp.connect(sg);
+        sg.connect(voice);
+        snap.start(t0);
+        snap.stop(t0 + 0.18);
+
+        const thunder = ctx.createBufferSource();
+        thunder.buffer = this.noiseCache;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(520, t0 + 0.03);
+        lp.frequency.exponentialRampToValueAtTime(85, t0 + 0.68);
+        const tg = ctx.createGain();
+        tg.gain.setValueAtTime(0.001, t0 + 0.03);
+        tg.gain.linearRampToValueAtTime(0.28, t0 + 0.07);
+        tg.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.68);
+        thunder.connect(lp);
+        lp.connect(tg);
+        tg.connect(voice);
+        thunder.start(t0 + 0.03);
+        thunder.stop(t0 + 0.7);
+      }
+      // High-voltage plasma crackle
+      const zap = ctx.createOscillator();
+      const zg = ctx.createGain();
+      zap.type = 'sawtooth';
+      zap.frequency.setValueAtTime(1650, t0);
+      zap.frequency.exponentialRampToValueAtTime(210, t0 + 0.14);
+      zg.gain.setValueAtTime(0.075, t0);
+      zg.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.15);
+      zap.connect(zg);
+      zg.connect(voice);
+      zap.start(t0);
+      zap.stop(t0 + 0.16);
+    } else if (style === 'solar-burst' || style === 'crimson-flare') {
+      // Roaring solar/dragonfire ignition whoosh
+      if (this.noiseCache) {
+        const fire = ctx.createBufferSource();
+        fire.buffer = this.noiseCache;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 1.6;
+        bp.frequency.setValueAtTime(260, t0);
+        bp.frequency.exponentialRampToValueAtTime(1450, t0 + 0.18);
+        bp.frequency.exponentialRampToValueAtTime(320, t0 + 0.65);
+        const fg = ctx.createGain();
+        fg.gain.setValueAtTime(0.001, t0);
+        fg.gain.linearRampToValueAtTime(0.26, t0 + 0.08);
+        fg.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.66);
+        fire.connect(bp);
+        bp.connect(fg);
+        fg.connect(voice);
+        fire.start(t0);
+        fire.stop(t0 + 0.68);
+      }
+    } else if (style === 'frost-nova' || style === 'frost-fracture') {
+      // Glittering crystalline ice chime burst / shatter splinters
+      const freqs = options.isMax
+        ? [1760, 2349.32, 3135.96, 4186.01, 5274.04]
+        : [1480, 1396.9, 1108.7, 932.3, 622.25];
+      freqs.forEach((f, idx) => {
+        const st = t0 + idx * (options.isMax ? 0.032 : 0.025);
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, st);
+        if (!options.isMax) {
+          osc.frequency.exponentialRampToValueAtTime(f * 0.92, st + 0.22);
+        }
+        g.gain.setValueAtTime(0.0006, st);
+        g.gain.linearRampToValueAtTime(0.055, st + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0003, st + (options.isMax ? 0.62 : 0.26));
+        osc.connect(g);
+        g.connect(voice);
+        osc.start(st);
+        osc.stop(st + 0.65);
+      });
+    } else if (style === 'sakura-bloom' || style === 'arcane-nova' || style === 'golden-halo') {
+      // Airy celestial shimmer sweep + upper wind-chime glitter
+      const shimmerNotes =
+        style === 'sakura-bloom'
+          ? [1046.5, 1318.51, 1567.98, 2093.0, 2637.02]
+          : [1174.66, 1479.98, 1760.0, 2349.32, 2959.96];
+      shimmerNotes.forEach((f, idx) => {
+        const st = t0 + 0.04 + idx * 0.045;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, st);
+        g.gain.setValueAtTime(0.0004, st);
+        g.gain.linearRampToValueAtTime(0.038, st + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0003, st + 0.72);
+        osc.connect(g);
+        g.connect(voice);
+        osc.start(st);
+        osc.stop(st + 0.75);
+      });
+    } else if (style === 'abyssal-crack' || style === 'ember-scorch') {
+      // Seismic stone-fracture impacts + crumbling grit bursts
+      if (this.noiseCache) {
+        for (let k = 0; k < 3; k++) {
+          const st = t0 + k * 0.065;
+          const crack = ctx.createBufferSource();
+          crack.buffer = this.noiseCache;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(420 + k * 240, st);
+          bp.Q.value = 2.4;
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.001, st);
+          cg.gain.linearRampToValueAtTime(0.24 - k * 0.05, st + 0.006);
+          cg.gain.exponentialRampToValueAtTime(0.0005, st + 0.22);
+          crack.connect(bp);
+          bp.connect(cg);
+          cg.connect(voice);
+          crack.start(st);
+          crack.stop(st + 0.24);
+        }
+      }
+    } else if (style === 'void-shatter') {
+      // Singularity downward warp + dissonant glass shatter
+      const warp = ctx.createOscillator();
+      const wg = ctx.createGain();
+      warp.type = 'sine';
+      warp.frequency.setValueAtTime(420, t0);
+      warp.frequency.exponentialRampToValueAtTime(48, t0 + 0.45);
+      wg.gain.setValueAtTime(0.001, t0);
+      wg.gain.linearRampToValueAtTime(0.14, t0 + 0.04);
+      wg.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.48);
+      warp.connect(wg);
+      wg.connect(voice);
+      warp.start(t0);
+      warp.stop(t0 + 0.5);
     }
   }
 
@@ -1778,6 +1957,277 @@ class DiceSoundEngine {
         this.playCritChime(false);
         break;
     }
+  }
+
+  /**
+   * Pre-roll velvet dice mat unfold / fold-away foley:
+   * Plush suede unfurl sweep + subtle ORC constellation harmonic + crisp nickel snap-button lock clicks.
+   */
+  playMatUnfold(appearing: boolean) {
+    const audio = this.ensureContext();
+    if (!audio) return;
+    const { ctx, dry, wet } = audio;
+    const t0 = ctx.currentTime;
+
+    // 1. Plush velvet & padded leather cloth sweep
+    if (this.noiseCache) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseCache;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      const g = ctx.createGain();
+
+      if (appearing) {
+        bp.frequency.setValueAtTime(240, t0);
+        bp.frequency.exponentialRampToValueAtTime(1180, t0 + 0.42);
+        bp.frequency.exponentialRampToValueAtTime(420, t0 + 0.72);
+        bp.Q.value = 1.35;
+        g.gain.setValueAtTime(0.0005, t0);
+        g.gain.linearRampToValueAtTime(0.085, t0 + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.76);
+        src.start(t0, Math.random() * 0.25, 0.78);
+      } else {
+        bp.frequency.setValueAtTime(860, t0 + 0.05);
+        bp.frequency.exponentialRampToValueAtTime(210, t0 + 0.48);
+        bp.Q.value = 1.4;
+        g.gain.setValueAtTime(0.0005, t0 + 0.05);
+        g.gain.linearRampToValueAtTime(0.068, t0 + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.50);
+        src.start(t0 + 0.05, Math.random() * 0.25, 0.52);
+      }
+
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(dry);
+      g.connect(wet);
+    }
+
+    // 2. Crisp metal-on-leather corner snap clicks (6-corner hexagonal pinch snaps)
+    const snapDelays = appearing ? [0.50, 0.56, 0.61, 0.66, 0.70, 0.73] : [0.015, 0.055, 0.095];
+    snapDelays.forEach((delay, idx) => {
+      const st = t0 + delay;
+      const pan = ((idx % 2 === 0 ? -1 : 1) * (0.28 + (idx % 3) * 0.14));
+      const voice = this.createPannedVoice(ctx, dry, wet, pan, 0.8);
+
+      // Sharp metallic click transient
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      const baseHz = appearing ? 2150 + idx * 115 : 1680 - idx * 140;
+      osc.frequency.setValueAtTime(baseHz, st);
+      osc.frequency.exponentialRampToValueAtTime(baseHz * 0.42, st + 0.022);
+      g.gain.setValueAtTime(0.0006, st);
+      g.gain.linearRampToValueAtTime(appearing ? 0.052 : 0.036, st + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0004, st + 0.028);
+      osc.connect(g);
+      g.connect(voice);
+      osc.start(st);
+      osc.stop(st + 0.032);
+
+      // Muted leather thump under the snap
+      const thump = ctx.createOscillator();
+      const tg = ctx.createGain();
+      thump.type = 'sine';
+      thump.frequency.setValueAtTime(165, st);
+      thump.frequency.exponentialRampToValueAtTime(72, st + 0.045);
+      tg.gain.setValueAtTime(0.035, st);
+      tg.gain.exponentialRampToValueAtTime(0.0004, st + 0.05);
+      thump.connect(tg);
+      tg.connect(voice);
+      thump.start(st);
+      thump.stop(st + 0.055);
+    });
+
+    // 3. Subtle astral constellation shimmer on unfold lock-in
+    if (appearing) {
+      [523.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const st = t0 + 0.24 + idx * 0.07;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, st);
+        g.gain.setValueAtTime(0.0004, st);
+        g.gain.linearRampToValueAtTime(0.022 / (1 + idx * 0.25), st + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0003, st + 0.55);
+        const voice = this.createPannedVoice(ctx, dry, wet, (idx - 1) * 0.24, 1.4);
+        osc.connect(g);
+        g.connect(voice);
+        osc.start(st);
+        osc.stop(st + 0.58);
+      });
+    }
+  }
+
+  /**
+   * Style-matched appear / disappear audio flourish tailored to each of the 8 dice materialization shaders.
+   */
+  playDieAppearSfx(effectId: ResolvedDiceAppearEffectId, appearing: boolean) {
+    const audio = this.ensureContext();
+    if (!audio) return;
+    const { ctx, dry, wet } = audio;
+    const t0 = ctx.currentTime;
+
+    if (effectId === 'crystal-condense' || effectId === 'prism-shimmer') {
+      const notes =
+        effectId === 'prism-shimmer'
+          ? (appearing ? [659.25, 880, 1174.66, 1567.98] : [1318.5, 987.77, 739.99])
+          : (appearing ? [587.33, 880, 1318.5] : [1174.66, 783.99, 523.25]);
+      notes.forEach((hz, idx) => {
+        const st = t0 + idx * 0.048;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(hz, st);
+        g.gain.setValueAtTime(0.0004, st);
+        g.gain.linearRampToValueAtTime(0.036 / (1 + idx * 0.2), st + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0003, st + 0.36);
+        const voice = this.createPannedVoice(ctx, dry, wet, (idx - 1.5) * 0.18, 1.35);
+        osc.connect(g);
+        g.connect(voice);
+        osc.start(st);
+        osc.stop(st + 0.39);
+      });
+      return;
+    }
+
+    if (effectId === 'ember-forge') {
+      if (this.noiseCache) {
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseCache;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(appearing ? 320 : 1200, t0);
+        bp.frequency.exponentialRampToValueAtTime(appearing ? 1480 : 260, t0 + 0.34);
+        bp.Q.value = 1.6;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0005, t0);
+        g.gain.linearRampToValueAtTime(0.075, t0 + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.38);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(dry);
+        g.connect(wet);
+        src.start(t0, Math.random() * 0.3, 0.40);
+      }
+      this.playSubBoom(ctx, dry, wet, t0, appearing ? 110 : 145, appearing ? 58 : 44, 0.14, 0.24);
+      return;
+    }
+
+    if (effectId === 'metallic-cast') {
+      const partials = appearing ? [440, 880, 1492, 2240] : [1320, 740, 390];
+      partials.forEach((hz, idx) => {
+        const st = t0 + idx * 0.025;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(hz, st);
+        osc.frequency.exponentialRampToValueAtTime(appearing ? hz * 1.01 : hz * 0.88, st + 0.32);
+        g.gain.setValueAtTime(0.0005, st);
+        g.gain.linearRampToValueAtTime(0.042 / (1 + idx * 0.45), st + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0004, st + 0.38);
+        osc.connect(g);
+        g.connect(dry);
+        g.connect(wet);
+        osc.start(st);
+        osc.stop(st + 0.41);
+      });
+      return;
+    }
+
+    if (effectId === 'mercury-coalesce') {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(appearing ? 240 : 680, t0);
+      osc.frequency.exponentialRampToValueAtTime(appearing ? 720 : 190, t0 + 0.32);
+      g.gain.setValueAtTime(0.0005, t0);
+      g.gain.linearRampToValueAtTime(0.055, t0 + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.38);
+      osc.connect(g);
+      g.connect(dry);
+      g.connect(wet);
+      osc.start(t0);
+      osc.stop(t0 + 0.40);
+      return;
+    }
+
+    if (effectId === 'stone-assemble') {
+      this.playSubBoom(ctx, dry, wet, t0, appearing ? 128 : 96, 46, 0.18, 0.28);
+      if (this.noiseCache) {
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseCache;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(appearing ? 920 : 640, t0);
+        lp.frequency.exponentialRampToValueAtTime(240, t0 + 0.24);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0005, t0);
+        g.gain.linearRampToValueAtTime(0.065, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.26);
+        src.connect(lp);
+        lp.connect(g);
+        g.connect(dry);
+        g.connect(wet);
+        src.start(t0, Math.random() * 0.3, 0.28);
+      }
+      return;
+    }
+
+    if (effectId === 'cyber-scan') {
+      const steps = appearing ? [520, 780, 1040, 1560] : [1440, 960, 640, 420];
+      steps.forEach((hz, idx) => {
+        const st = t0 + idx * 0.036;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2400, st);
+        osc.frequency.setValueAtTime(hz, st);
+        g.gain.setValueAtTime(0.0005, st);
+        g.gain.linearRampToValueAtTime(0.024, st + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0004, st + 0.085);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(dry);
+        g.connect(wet);
+        osc.start(st);
+        osc.stop(st + 0.095);
+      });
+      return;
+    }
+
+    // spectral-mist (ethereal whisper swell)
+    if (this.noiseCache) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseCache;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(appearing ? 640 : 1240, t0);
+      bp.frequency.exponentialRampToValueAtTime(appearing ? 1460 : 480, t0 + 0.42);
+      bp.Q.value = 3.2;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0005, t0);
+      g.gain.linearRampToValueAtTime(0.055, t0 + 0.11);
+      g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.45);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(dry);
+      g.connect(wet);
+      src.start(t0, Math.random() * 0.3, 0.48);
+    }
+    const ghost = ctx.createOscillator();
+    const gg = ctx.createGain();
+    ghost.type = 'sine';
+    ghost.frequency.setValueAtTime(appearing ? 392 : 523.25, t0);
+    ghost.frequency.exponentialRampToValueAtTime(appearing ? 587.33 : 329.63, t0 + 0.44);
+    gg.gain.setValueAtTime(0.0004, t0);
+    gg.gain.linearRampToValueAtTime(0.028, t0 + 0.12);
+    gg.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.48);
+    ghost.connect(gg);
+    gg.connect(wet);
+    ghost.start(t0);
+    ghost.stop(t0 + 0.50);
   }
 }
 
